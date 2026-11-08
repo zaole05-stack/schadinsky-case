@@ -34,6 +34,12 @@ quelle: "99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf (Folien 4�
 **Offen:** In welcher Gruppe (I+K1 oder I+K2) ist unser Team? → in [[Offene Fragen Iteration 2]] eintragen.
 
 ## Iterationen
+> [!important] Rhythmus (Angabe des Teams, 08.11.2026)
+> - **Wöchentliche** Fragerunden. Das hat Vorrang vor den drei Iterationen auf der Folie, weil es die neuere Information ist.
+> - Gewünscht sind **10–15 Fragen pro Iteration insgesamt**, für alle drei Ansprechpartner zusammen.
+> - Wir sind **Gruppe 1B**. Die Antworten aller Gruppen (1A, 1B, 1C, 2B …) werden gemeinsam ausgewertet.
+> - Vermutung, nicht bestätigt: Gruppen 1x = I+K1 (TP 1 Do 17.12.), 2x = I+K2 (Fr 18.12.).
+
 - **Iteration 1** (erledigt): Fragen an GF, CFO, Fachingenieur → [[Interview R1 – Ernie Schadinsky]], [[Interview R2 – Gisela von Alexingen]], [[Interview R3 – Matteo Blanco]]
 - **Iteration 2**: Fragen vorbereiten → [[Offene Fragen Iteration 2]]
 - **Iteration 3**: Empfehlung finalisieren

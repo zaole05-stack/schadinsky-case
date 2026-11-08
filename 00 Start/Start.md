@@ -18,6 +18,9 @@ stand: 2026-11-08
 
 Details: [[Meilensteine & Termine]]
 
+## Vorgehen des Teams
+**Verstehen → Probleme → Lösungsideen → Prüfen.** Wir starten nicht mit einer Lösung. Wöchentliche Fragerunden (≤ 15 Fragen, Gruppe **1B**). Agenten-Team: Projektmanager, Analyst, Fragen-Agent, Recherche (`.claude/agents/`).
+
 ## Das Unternehmen in 30 Sekunden
 Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mitarbeitende, 1,79 Mio. € Umsatz (2025). **Engpass ist Kapazität, nicht Nachfrage**: 10–15 % der Anfragen werden abgelehnt, Projektleiter verbringen 40–50 % ihrer Zeit im Büro. Die Rendite sinkt (14 % → 11 %). → [[Schadinsky GmbH – Profil]], [[Kennzahlen & Finanzen]]
 
@@ -32,7 +35,7 @@ Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mita
 
 **Interviews Iteration 1:** [[Interview R1 – Ernie Schadinsky]] · [[Interview R2 – Gisela von Alexingen]] · [[Interview R3 – Matteo Blanco]]
 
-**Analyse:** [[Problemnetz]] · [[Leitplanken für KI-Agenten]] · [[Kandidaten Einsatzbereiche]] · [[Widersprüche & Datenlücken]] · [[Offene Fragen Iteration 2]]
+**Analyse:** [[Dokumentenfluss]] · [[Schwachstellen]] · [[Problemnetz]] · [[Leitplanken für KI-Agenten]] · [[Kandidaten Einsatzbereiche]] · [[Widersprüche & Datenlücken]] · [[Offene Fragen Iteration 2]]
 
 **Umfeld:** [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]]
 
