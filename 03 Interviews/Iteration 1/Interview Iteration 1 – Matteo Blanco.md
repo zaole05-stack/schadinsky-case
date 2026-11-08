@@ -7,9 +7,9 @@ quelle: "99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx"
 tags: [interview, zusammenfassung, fachebene]
 ---
 
-# Interview R3 – Matteo Blanco (Fachingenieur)
+# Interview Iteration 1 – Matteo Blanco (Fachingenieur, R3)
 
-Volltext: [[R3 Volltext]] · Prozessdetails: [[Prozess – Projekt End-to-End]], [[Prozess – Schadstoffbericht]], [[Prozess – Abfallmanagement & Entsorgung]]
+Volltext: [[Volltext Iteration 1 – Matteo Blanco]] · Prozessdetails: [[Prozess – Projekt End-to-End]], [[Prozess – Schadstoffbericht]], [[Prozess – Abfallmanagement & Entsorgung]]
 
 ## Kernaussagen
 | Code | Thema | Aussage |

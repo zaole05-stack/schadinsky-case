@@ -40,4 +40,4 @@ Baseline-Vorschlag: **3–4 Mitarbeitende schreiben 4 Wochen lang ihre Zeiten je
 - Kein nutzungsabhängiger Preis ohne Obergrenze (CFO 1C 1.1)
 - Sie sieht den Hebel bei den PL, nicht in ihrer Verwaltung (CFO 1A 1.2)
 
-Interview: [[Interview R2 – Gisela von Alexingen]] · Volltext: [[R2 Volltext]]
+Interview: [[Interview Iteration 1 – Gisela von Alexingen]] · Volltext: [[Volltext Iteration 1 – Gisela von Alexingen]]

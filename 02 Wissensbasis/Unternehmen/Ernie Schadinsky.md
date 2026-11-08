@@ -36,4 +36,4 @@ Laden soll in 5 Jahren nicht mehr an ihm hängen. Ziel: 22–25 Leute, mehr B2B,
 - Nennt keine Konkurrenten, gibt keine Gehälter heraus
 - Rechnet optimistisch (120 T€ Mehrumsatz). Die CFO verlangt den Beleg.
 
-Interview: [[Interview R1 – Ernie Schadinsky]] · Volltext: [[R1 Volltext]]
+Interview: [[Interview Iteration 1 – Ernie Schadinsky]] · Volltext: [[Volltext Iteration 1 – Ernie Schadinsky]]

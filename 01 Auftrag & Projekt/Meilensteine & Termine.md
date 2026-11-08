@@ -40,7 +40,7 @@ quelle: "99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf (Folien 4�
 > - Wir sind **Gruppe 1B**. Die Antworten aller Gruppen (1A, 1B, 1C, 2B …) werden gemeinsam ausgewertet.
 > - Vermutung, nicht bestätigt: Gruppen 1x = I+K1 (TP 1 Do 17.12.), 2x = I+K2 (Fr 18.12.).
 
-- **Iteration 1** (erledigt): Fragen an GF, CFO, Fachingenieur → [[Interview R1 – Ernie Schadinsky]], [[Interview R2 – Gisela von Alexingen]], [[Interview R3 – Matteo Blanco]]
+- **Iteration 1** (erledigt): Fragen an GF, CFO, Fachingenieur → [[Interview Iteration 1 – Ernie Schadinsky]], [[Interview Iteration 1 – Gisela von Alexingen]], [[Interview Iteration 1 – Matteo Blanco]]
 - **Iteration 2**: Fragen vorbereiten → [[Offene Fragen Iteration 2]]
 - **Iteration 3**: Empfehlung finalisieren
 

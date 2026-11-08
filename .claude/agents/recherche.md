@@ -30,7 +30,7 @@ Der Case ist vertraulich. In Suchanfragen gehören **keine** internen Daten: kei
 - Zahlen, die du übernimmst, einmal gegen die Quelle gegenlesen.
 
 ## Output
-Eine Notiz an dem Ort, den der Projektmanager nennt, sonst in `06 Branche & Umfeld/`. YAML-Frontmatter mit `typ: recherche` und `tags`. Jede Aussage mit:
+Eine Notiz an dem Ort, den der Projektmanager nennt, sonst in `02 Wissensbasis/Extern/`. YAML-Frontmatter mit `typ: recherche` und `tags`. Jede Aussage mit:
 
 `Aussage | Quelle (Autor, Jahr, Titel, URL) | Stufe A/B/C | Abrufdatum`
 

@@ -7,9 +7,9 @@ quelle: "99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx"
 tags: [interview, zusammenfassung, cfo]
 ---
 
-# Interview R2 – Gisela von Alexingen (CFO)
+# Interview Iteration 1 – Gisela von Alexingen (CFO, R2)
 
-Volltext: [[R2 Volltext]]
+Volltext: [[Volltext Iteration 1 – Gisela von Alexingen]]
 
 ## Kernaussagen
 | Code | Thema | Aussage |

@@ -1,0 +1,21 @@
+---
+typ: projekt
+tags: [projekt, entscheidungen, tp2]
+---
+
+# Entscheidungslog
+
+Jede Team-Entscheidung mit Datum, Begründung und verworfenen Alternativen. Zweck: Im Reflexionsgespräch (TP 2) zeigen, **warum** wir wann wie entschieden haben.
+
+| # | Datum | Entscheidung | Begründung | Verworfen | Wer |
+|---|---|---|---|---|---|
+| 1 | 08.11.2026 | Vorgehen in vier Phasen: Verstehen → Probleme → Lösungsideen → Prüfen | Nicht mit einer Lösung starten und dann das Problem suchen | direkt mit Kandidaten starten | Team (Commit `7f7877f`) |
+| 2 | 08.11.2026 | Wöchentliche Fragerunden, ≤ 15 Fragen insgesamt, wir sind Gruppe 1B | neuere Information als die drei Iterationen auf der Folie → [[Meilensteine & Termine]] | – | Team (Commit `7f7877f`) |
+| 3 | 08.11.2026 | Neue Ordnerstruktur: 02 Wissensbasis · 03 Interviews (je Iteration) · 04 Probleme · 05 Lösungsansätze (nach Reifegrad) · 06 Abgabe | Ordner folgen den Phasen. Lösungsansätze nach Reifegrad, weil der Auftrag ein Trichter ist (2–3 Ideen → 1 PoC). Auswahl als eigene Stufe, weil der Dozent die Begründung bewertet. Interviews oben, weil Primärquelle und „letzte Information gilt“ | Ordner pro Kandidat (halbleere Ordner für verworfene Kandidaten); nur Phasenordner hinten anhängen | Nutzer mit Projektmanager |
+
+## Offene Entscheidungen
+- PoC-Verantwortung → [Issue #1](https://github.com/zaole05-stack/schadinsky-case/issues/1)
+- Abgabeformat am 16.12.: Bericht, Folien oder beides? **Arbeitsannahme: beides** (08.11.2026), beim Dozenten klären
+- Pilot-Laufzeit 3 vs. 6 Monate → [[Widersprüche & Datenlücken]]
+
+Siehe auch: [[Projektplan]], [[Vorgehensmodell]]

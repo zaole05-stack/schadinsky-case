@@ -7,9 +7,9 @@ quelle: "99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx"
 tags: [interview, zusammenfassung, gf]
 ---
 
-# Interview R1 – Ernie Schadinsky (GF)
+# Interview Iteration 1 – Ernie Schadinsky (GF, R1)
 
-Volltext: [[R1 Volltext]]
+Volltext: [[Volltext Iteration 1 – Ernie Schadinsky]]
 
 ## Kernaussagen
 | Code | Thema | Aussage |

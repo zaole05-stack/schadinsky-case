@@ -25,23 +25,26 @@ Details: [[Meilensteine & Termine]]
 Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mitarbeitende, 1,79 Mio. € Umsatz (2025). **Engpass ist Kapazität, nicht Nachfrage**: 10–15 % der Anfragen werden abgelehnt, Projektleiter verbringen 40–50 % ihrer Zeit im Büro. Die Rendite sinkt (14 % → 11 %). → [[Schadinsky GmbH – Profil]], [[Kennzahlen & Finanzen]]
 
 ## Navigation
-**Auftrag:** [[Kernaufgabe]] · [[Meilensteine & Termine]] · [[Vorgehensmodell]] · [[Teamrollen]]
+**01 Auftrag & Projekt:** [[Kernaufgabe]] · [[Meilensteine & Termine]] · [[Vorgehensmodell]] · [[Projektplan]] · [[Entscheidungslog]] · [[Teamrollen]]
 
-**Unternehmen:** [[Schadinsky GmbH – Profil]] · [[Kennzahlen & Finanzen]] · [[Leistungen & Kundengruppen]] · [[Personal & Kapazität]] · [[IT-Systeme & Daten]]
+**02 Wissensbasis** (Phase Verstehen)
+- Unternehmen: [[Schadinsky GmbH – Profil]] · [[Kennzahlen & Finanzen]] · [[Leistungen & Kundengruppen]] · [[Personal & Kapazität]]
+- Personen: [[Ernie Schadinsky]] · [[Gisela von Alexingen]] · [[Matteo Blanco]]
+- Prozesse: [[Dokumentenfluss]] · [[Prozess – Projekt End-to-End]] · [[Prozess – Schadstoffbericht]] · [[Prozess – Abfallmanagement & Entsorgung]] · [[Prozess – Angebot bis Zahlung]]
+- IT & Daten: [[IT-Systeme & Daten]]
+- Extern: [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]]
+- Methodik: [[KI-Agent vs. Chatbot vs. Workflow]] · [[Business Benefit & AI Benefit Matrix]] · [[Enterprise AI Playbook (Stanford 2026)]]
+- Nachschlagen: [[Glossar]]
 
-**Prozesse:** [[Prozess – Projekt End-to-End]] · [[Prozess – Schadstoffbericht]] · [[Prozess – Abfallmanagement & Entsorgung]] · [[Prozess – Angebot bis Zahlung]]
+**03 Interviews**
+- Iteration 1: [[Interview Iteration 1 – Ernie Schadinsky]] · [[Interview Iteration 1 – Gisela von Alexingen]] · [[Interview Iteration 1 – Matteo Blanco]]
+- Iteration 2: [[Fragen 1B – Teamentwurf]]
 
-**Personen:** [[Ernie Schadinsky]] · [[Gisela von Alexingen]] · [[Matteo Blanco]]
+**04 Probleme:** [[Schwachstellen]] · [[Problemnetz]] · [[Widersprüche & Datenlücken]] · [[Offene Fragen Iteration 2]]
 
-**Interviews Iteration 1:** [[Interview R1 – Ernie Schadinsky]] · [[Interview R2 – Gisela von Alexingen]] · [[Interview R3 – Matteo Blanco]]
+**05 Lösungsansätze:** 1 Ideen: [[Kandidaten Einsatzbereiche]] · 2 Auswahl: [[Leitplanken für KI-Agenten]] · [[Bewertungsmatrix]] · 3 Konzept & PoC: *noch leer* · 4 Dauerbetrieb: *noch leer*
 
-**Analyse:** [[Dokumentenfluss]] · [[Schwachstellen]] · [[Problemnetz]] · [[Leitplanken für KI-Agenten]] · [[Kandidaten Einsatzbereiche]] · [[Widersprüche & Datenlücken]] · [[Offene Fragen Iteration 2]]
-
-**Umfeld:** [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]]
-
-**Methodik:** [[KI-Agent vs. Chatbot vs. Workflow]] · [[Business Benefit & AI Benefit Matrix]] · [[Enterprise AI Playbook (Stanford 2026)]]
-
-**Nachschlagen:** [[Glossar]]
+**06 Abgabe:** Bericht · Folien TP 1 · Vorbereitung TP 2 (*noch leer*)
 
 ## Kernbefunde aus Iteration 1
 1. **Kapazitätsengpass bei Projektleitern ist die Drehscheibe** (W1) – fast alle Ketten laufen dort hinein.

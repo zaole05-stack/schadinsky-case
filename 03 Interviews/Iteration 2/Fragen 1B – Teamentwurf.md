@@ -19,8 +19,8 @@ Entwurf des Teams, Stand 08.11.2026. **Input für den Fragen-Agenten**, noch nic
 | 4 | Ohne Bezug zum Verständnis der Abläufe mit Blick auf KI-Agenten → streichen |
 | 5 | Großteils beantwortet (BL 1A 1.4, BL 1C 1.3) → streichen oder auf „Wie lernt das Team aus Fehlern?“ reduzieren |
 | 6 | Sachfehler: Die 6 Monate stammen von der CFO (CFO 1A 1.1), der GF sagt „höchstens drei Monate“ (GF 2B 1.4a). „Defensiv“ ist wertend. Besser: Widerspruch zur Laufzeit klären |
-| 7 | Allgemeines Consulting. Konkurrenz wurde schon gefragt (R1 Volltext) → streichen |
-| 8 | „Defizitär“ überzogen: Der GF sagt, die Marge sei „Beifang“, weil der Aufwand unterschätzt wird (R1 Volltext). Neutral formulieren |
+| 7 | Allgemeines Consulting. Konkurrenz wurde schon gefragt (Volltext Iteration 1 – Ernie Schadinsky) → streichen |
+| 8 | „Defizitär“ überzogen: Der GF sagt, die Marge sei „Beifang“, weil der Aufwand unterschätzt wird (Volltext Iteration 1 – Ernie Schadinsky). Neutral formulieren |
 | 9 | Geschlossene Auswahl zwischen zwei Workflows. Die Deklarationsanalyse erstellt das Labor. Offen formulieren |
 | 10 | Stark, behalten |
 | neu | Fehlt: Wie viele Standardberichte entstehen pro Jahr? (CFO) |

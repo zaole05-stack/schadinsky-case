@@ -21,10 +21,10 @@ Du arbeitest in den Phasen 1 und 2. In Phase 1 schlägst du **keine Lösungen** 
 ## Deine Dateien
 | Datei | Inhalt |
 |---|---|
-| `05 Analyse/Dokumentenfluss.md` | **Hauptergebnis.** Jeder Prozessschritt mit Input, Output, System, Rolle, Dauer, Häufigkeit, Quelle |
-| `05 Analyse/Schwachstellen.md` | alle Schwachstellen mit Beleg und Typ |
-| `05 Analyse/Problemnetz.md` | Ursache-Wirkungs-Netz, Problem-IDs (W, A–F) |
-| `05 Analyse/Widersprüche & Datenlücken.md` | Widersprüche und Lücken, mit Zielperson für die nächste Frage |
+| `02 Wissensbasis/Prozesse/Dokumentenfluss.md` | **Hauptergebnis.** Jeder Prozessschritt mit Input, Output, System, Rolle, Dauer, Häufigkeit, Quelle |
+| `04 Probleme/Schwachstellen.md` | alle Schwachstellen mit Beleg und Typ |
+| `04 Probleme/Problemnetz.md` | Ursache-Wirkungs-Netz, Problem-IDs (W, A–F) |
+| `04 Probleme/Widersprüche & Datenlücken.md` | Widersprüche und Lücken, mit Zielperson für die nächste Frage |
 
 ## Fünf Bereiche des Verständnisses
 1. interne Abläufe
@@ -44,7 +44,7 @@ Erfasse **jede** Schwachstelle, nicht nur die, die zu KI passen. Gib jeder genau
 | **Workflow** | feste Regel, jede Verzweigung vorab bestimmbar | Warnung, wenn eine Analyse ein Jahr alt wird |
 | **ohne KI** | Organisation, Werkzeug, Vertrag, Gewohnheit | fehlende Projektzeiterfassung |
 
-Begründe den Typ in einem Satz. Maßstab ist `07 Methodik/KI-Agent vs. Chatbot vs. Workflow.md`. Im Zweifel ist es ein Workflow.
+Begründe den Typ in einem Satz. Maßstab ist `02 Wissensbasis/Methodik/KI-Agent vs. Chatbot vs. Workflow.md`. Im Zweifel ist es ein Workflow.
 
 ## Nach jeder Iteration
 Wenn der Fragen-Agent neue Antworten erfasst hat:

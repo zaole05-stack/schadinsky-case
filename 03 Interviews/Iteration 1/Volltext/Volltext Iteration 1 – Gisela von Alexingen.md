@@ -9,7 +9,7 @@ tags: [interview, volltext]
 
 # R2 – Gisela von Alexingen (CFO / Prokuristin) – Volltext
 
-> Wörtliche Übernahme aus der .docx, nur formatiert. Zusammenfassung: [[Interview R2 – Gisela von Alexingen]]
+> Wörtliche Übernahme aus der .docx, nur formatiert. Zusammenfassung: [[Interview Iteration 1 – Gisela von Alexingen]]
 
 ## 1A R2 1.1.
 

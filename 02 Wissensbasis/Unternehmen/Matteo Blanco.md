@@ -38,4 +38,4 @@ Automatische Mengenbilanz pro Nachweis · Fristenwarnung · Nachweis-Statusüber
 > [!caution] Achtung, Begeisterung
 > Blanco ist der Nutzer und Treiber, aber auch der Engpass. Wenn der PoC auf seiner Zeit aufbaut (1 Tag/Woche), fehlt diese Zeit bei Freigaben. Das sollte im Business Case als Kosten auftauchen.
 
-Interview: [[Interview R3 – Matteo Blanco]] · Volltext: [[R3 Volltext]]
+Interview: [[Interview Iteration 1 – Matteo Blanco]] · Volltext: [[Volltext Iteration 1 – Matteo Blanco]]

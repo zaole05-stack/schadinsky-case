@@ -9,7 +9,7 @@ tags: [interview, volltext]
 
 # R1 – Ernie Schadinsky (Geschäftsführer) – Volltext
 
-> Wörtliche Übernahme aus der .docx, nur formatiert. Zusammenfassung: [[Interview R1 – Ernie Schadinsky]]
+> Wörtliche Übernahme aus der .docx, nur formatiert. Zusammenfassung: [[Interview Iteration 1 – Ernie Schadinsky]]
 
 ## 1A 1.1.
 
