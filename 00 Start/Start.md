@@ -19,7 +19,7 @@ stand: 2026-11-08
 Details: [[Meilensteine & Termine]]
 
 ## Vorgehen des Teams
-**Verstehen → Probleme → Lösungsideen → Prüfen.** Wir starten nicht mit einer Lösung. Wöchentliche Fragerunden (≤ 15 Fragen, Gruppe **1B**). Agenten-Team: Projektmanager, Analyst, Fragen-Agent, Recherche (`.claude/agents/`).
+**Verstehen → Probleme → Lösungsideen → Prüfen.** Wir starten nicht mit einer Lösung. Wöchentliche Fragerunden (≤ 15 Fragen, Gruppe **1B**). Agenten-Team: Projektmanager, Analyst, Fragen-Agent, Recherche, Quantifizierer, Prüfer (`.claude/agents/`).
 
 ## Das Unternehmen in 30 Sekunden
 Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mitarbeitende, 1,79 Mio. € Umsatz (2025). **Engpass ist Kapazität, nicht Nachfrage**: 10–15 % der Anfragen werden abgelehnt, Projektleiter verbringen 40–50 % ihrer Zeit im Büro. Die Rendite sinkt (14 % → 11 %). → [[Schadinsky GmbH – Profil]], [[Kennzahlen & Finanzen]]

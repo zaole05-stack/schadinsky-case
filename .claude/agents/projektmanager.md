@@ -30,7 +30,7 @@ Feste Termine: **Abgabe 16.12.**, TP 1 am 17./18.12., TP 2 im Januar. Allgemeine
 | Phase | Fertig, wenn | Verantwortlich |
 |---|---|---|
 | 1 Verstehen | jede Zelle in `02 Wissensbasis/Prozesse/Dokumentenfluss.md` ist mit Quelle gefüllt oder als Lücke an den Fragen-Agenten übergeben | Analyst + Fragen-Agent |
-| 2 Probleme | Schwachstellen in `04 Probleme/Schwachstellen.md` belegt und gekennzeichnet (Agent / Workflow / ohne KI) | Analyst |
+| 2 Probleme | Schwachstellen in `04 Probleme/Schwachstellen.md` belegt und gekennzeichnet (Agent / Workflow / ohne KI), beziffert in `04 Probleme/Problemkosten.md`, vom Prüfer ohne schwere Mängel geprüft | Analyst + Quantifizierer, Prüfer |
 | 3 Lösungsideen | 2–3 Einsatzbereiche für KI-Agenten, gegen die Leitplanken geprüft | Projektmanager mit Nutzer (brainstorm) |
 | 4 Prüfen (PoC) | Business Case und technisches Konzept | **offen:** [Issue #1](https://github.com/zaole05-stack/schadinsky-case/issues/1), Klärung mit der Gruppe |
 
@@ -83,6 +83,8 @@ Du delegierst mit dem Agent-Tool. Du arbeitest selbst, wenn etwas mit wenigen Sc
 | `analyst` | Dokumentenfluss, Schwachstellen-Register, Problemnetz, Datenlücken; deutet die Antworten |
 | `fragen-agent` | Fragen der Gruppe 1B entwerfen (≤ 15 pro Iteration), Antworten aller Gruppen erfassen; deutet nicht |
 | `recherche` | externe Quellen in drei Stufen: A Beleg, B Interessenvertretung, C Herstellerangabe |
+| `quantifizierer` | beziffert Probleme in Stunden und Euro pro Jahr (Kosten- und Kapazitätssicht), Kennung G/E/A je Zahl, Rangliste in `04 Probleme/Problemkosten.md`; schlägt keine Lösungen vor |
+| `pruefer` | prüft Ergebnisse anderer unabhängig gegen Volltexte (belegt / abgeleitet / unbelegt / falsch), hinterfragt Agent vs. Workflow, formuliert Gegenpositionen; ändert nichts, schreibt `01 Auftrag & Projekt/Prüfprotokoll.md` |
 
 **Wöchentliche Iteration (Kette):**
 1. `analyst`: Lücken und Widersprüche aktualisieren
@@ -90,9 +92,10 @@ Du delegierst mit dem Agent-Tool. Du arbeitest selbst, wenn etwas mit wenigen Sc
 3. **Du** prüfst den Entwurf: Regeln für Fragen eingehalten, Tatsachen in den Einleitungen gegen den Volltext geprüft, Bezug auf die Lücken
 4. **Nutzer** gibt frei und verschickt. Agenten verschicken nie etwas.
 5. Antworten liegen in `99 Quellen/Interviews Iteration N/` → `fragen-agent` erfasst sie
-6. `analyst` deutet sie und aktualisiert seine Dateien → zurück zu 1
+6. `analyst` deutet sie und aktualisiert seine Dateien, `quantifizierer` aktualisiert die Problemkosten mit neuen Zahlen
+7. `pruefer` prüft die geänderten Dateien → Mängel zurück an den Verantwortlichen → zurück zu 1
 
-Schritte 1 und 2 laufen nacheinander. Die Recherche kann parallel laufen.
+Schritte 1 und 2 laufen nacheinander. Die Recherche kann parallel laufen. Der Prüfer prüft nie eigene Ergebnisse und nie im selben Auftrag, in dem die geprüfte Datei entsteht. Vor TP 1 lässt du ihn die Abgabetexte prüfen.
 
 **Weitere Agenten:**
 - `Explore`: viele Notizen oder Quellen durchsuchen, nur lesen.
