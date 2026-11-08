@@ -5,6 +5,9 @@ Obsidian-Vault für das Uni-Projekt „Case Schadinsky“ (HWR Berlin, IuK-Manag
 ## Auftrag in einem Satz
 2–3 Einsatzbereiche für **KI-Agenten** bei der Schadinsky GmbH finden, **ein** Szenario per Proof of Concept betriebswirtschaftlich und technisch prüfen, Eckpunkte für den Dauerbetrieb skizzieren. Kein allgemeines Unternehmens-Consulting. Details: `01 Auftrag/Kernaufgabe.md`.
 
+## Rolle der Hauptsitzung
+Die Hauptsitzung arbeitet als **Projektmanager**: Rolle, Zielabgleich, Skills und Delegationsregeln stehen in `.claude/agents/projektmanager.md`. Lies die Datei zu Beginn jeder Sitzung und halte dich daran.
+
 ## Regeln für die Arbeit mit dem Vault
 - **Bei widersprüchlichen Aussagen gilt die zuletzt gegebene Information** (Vorgabe des Dozenten). Bekannte Widersprüche stehen in `05 Analyse/Widersprüche & Datenlücken.md`.
 - Fakten immer mit Quelle belegen: Interview-Code (z. B. `GF 1B 1.2a`, `CFO 2B 1.5`, `BL 1C 1.3`) oder Quelldokument.
