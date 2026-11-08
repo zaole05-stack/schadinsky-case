@@ -22,7 +22,7 @@ Details: [[Meilensteine & Termine]]
 **Verstehen → Probleme → Lösungsideen → Prüfen.** Wir starten nicht mit einer Lösung. Wöchentliche Fragerunden (≤ 15 Fragen, Gruppe **1B**). Agenten-Team: Projektmanager, Analyst, Fragen-Agent, Recherche, Quantifizierer, Prüfer (`.claude/agents/`).
 
 ## Das Unternehmen in 30 Sekunden
-Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mitarbeitende, 1,79 Mio. € Umsatz (2025). **Engpass ist Kapazität, nicht Nachfrage**: 10–15 % der Anfragen werden abgelehnt, Projektleiter verbringen 40–50 % ihrer Zeit im Büro. Die Rendite sinkt (14 % → 11 %). → [[Schadinsky GmbH – Profil]], [[Kennzahlen & Finanzen]]
+Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mitarbeitende, 1,79 Mio. € Umsatz (2025). **Engpass ist laut GF Kapazität, nicht Nachfrage**: geschätzt 10–15 % der Anfragen werden abgelehnt, nicht nur aus Kapazitätsgründen (GF 1C 1.3); Projektleiter verbringen grob 40–50 % ihrer Zeit im Büro (GF 1C 1.1). Beides ist nicht gemessen. Die Rendite sinkt (14 % → 11 %); als Ursache nennen GF und CFO die Personalkosten (GF 1B 1.6a, CFO 2B 1.5). → [[Schadinsky GmbH – Profil]], [[Kennzahlen & Finanzen]]
 
 ## Navigation
 **01 Auftrag & Projekt:** [[Kernaufgabe]] · [[Meilensteine & Termine]] · [[Vorgehensmodell]] · [[Projektplan]] · [[Entscheidungslog]] · [[Teamrollen]]
@@ -47,7 +47,7 @@ Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mita
 **06 Abgabe:** Bericht · Folien TP 1 · Vorbereitung TP 2 (*noch leer*)
 
 ## Kernbefunde aus Iteration 1
-1. **Kapazitätsengpass bei Projektleitern ist die Drehscheibe** (W1) – fast alle Ketten laufen dort hinein.
+1. **Kapazitätsengpass bei Projektleitern (W1) ist das meistgenannte Problem.** Als Folge ist er gut belegt, als Ursache kaum: Seine Wirkungen auf Fehler, Wissen und Rendite sind abgeleitet oder unbelegt (→ [[Problemnetz]], [[Prüfprotokoll]]).
 2. **Berichte entstehen durch Abschreiben** (B1): ca. 1 Arbeitstag je Standardbericht, davon ~70 % Regelarbeit.
 3. **Abfallmanagement ist der größte Schmerz** mit einstelligem Deckungsbeitrag; Nachforderungen der SBB bei jedem 5. Einzelnachweis.
 4. **Klare Leitplanken**: Agent darf zuarbeiten, nicht entscheiden. Alles, was das Haus verlässt, braucht menschliche Freigabe.

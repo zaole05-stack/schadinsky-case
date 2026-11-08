@@ -2,39 +2,52 @@
 typ: analyse
 tags: [analyse, problemnetz, ursache-wirkung, vester]
 quelle: "99 Quellen/Team-Artefakte/Problemnetz Schadinsky.html"
+stand: 2026-11-08
 ---
 
 # Problemnetz
 
-Team-Artefakt aus den drei Interviews der Iteration 1: **37 Probleme, 54 Pfeile** (44 belegt, 10 abgeleitet), **5 Ketten**, **3 Teufelskreise**. Interaktive Version: `99 Quellen/Team-Artefakte/Problemnetz Schadinsky.html` (im Browser öffnen).
+> [!info] Stand
+> Stand 08.11.2026 nach Prüfung. Die Markdown-Fassung ist maßgeblich; die HTML-Fassung in `99 Quellen/Team-Artefakte/` ist der ursprüngliche Stand vom Team und wird nicht verändert. Prüfbericht: [[Prüfprotokoll]] (Prüfung 08.11.2026). Änderungen: Abschnitt „Änderungen nach Prüfung“ am Ende.
 
-**Methode:** Ein Pfeil gilt als belegt, wenn eine Person den Zusammenhang selbst beschreibt. Abgeleitete Pfeile sind Schlussfolgerungen aus mehreren Aussagen und sollten in Iteration 2 bestätigt werden. Nicht im Netz: **A5** (Skepsis erfahrener PL) ist eine Umsetzungshürde, keine Ursache; **D6** (keine Rollenmatrix) hat keine belegte Wirkung.
+Team-Artefakt aus den drei Interviews der Iteration 1, nach Prüfung gegen die Volltexte: **38 Probleme, 56 Pfeile** (**40 belegt, 14 abgeleitet, 2 unbelegt**), **5 Ketten**, **3 Teufelskreise**. Ursprünglicher Stand (HTML): 37 Probleme, 54 Pfeile (44 b, 10 a). Interaktive Version des ursprünglichen Stands: `99 Quellen/Team-Artefakte/Problemnetz Schadinsky.html` (im Browser öffnen).
 
-Legende Personen: ● = stark genannt · ○ = erwähnt · – = nicht genannt. Aktiv = verursacht direkt n andere Probleme, Passiv = wird von n verursacht (Einflussprofil nach Vester, vereinfacht).
+**Methode:** Ein Pfeil gilt als **belegt (b)**, wenn eine Person den Zusammenhang selbst beschreibt. **Abgeleitet (a)** sind Schlussfolgerungen aus mehreren Aussagen; sie sollten in Iteration 2 bestätigt werden. **Unbelegt (u)** heißt: Es gibt keine Ausgangsaussage im Volltext, der Pfeil ist eine **Annahme** des Teams. Nicht im Netz: **A5** (Skepsis erfahrener PL) ist eine Umsetzungshürde, keine Ursache; **D6** (keine Rollenmatrix) hat keine belegte Wirkung. **A6** ist neu (08.11.2026). A5, A6 und D6 stehen noch nicht in der ID-Liste von `CLAUDE.md`.
+
+Legende Personen: ● = stark genannt · ○ = erwähnt · – = nicht genannt. Aktiv = verursacht direkt n andere Probleme, Passiv = wird von n verursacht (Einflussprofil nach Vester, vereinfacht; gezählt über alle Pfeile, also auch a und u).
 
 ## 4 Befunde
-1. **Der Kapazitätsengpass ist die Drehscheibe.** W1 ist Folge und Ursache zugleich. Vier Stränge münden hinein (Bürozeit, Fachkräftemangel, Einarbeitung, fehlende Planung), fünf Pfeile gehen heraus: bis in Liquidität, Fehlerquote und Wissenslücken.
-2. **Die Datenbrüche reichen am weitesten.** C2, C4 und C5 erreichen über belegte Pfeile 11–12 andere Probleme und alle drei Wirkungen.
-3. **Fehler kosten doppelt.** B3 verbindet Büro- und Entsorgungskette: Ein fehlender Parameter kostet erst eine Korrekturschleife, später eine SBB-Nachforderung mit 2–3 Wochen Wartezeit.
-4. **Unwirtschaftliche Leistungen sind ein Symptom.** In F1 münden acht Ursachen. Preise oder Leistungen direkt zu ändern reicht nicht, solange Nachkalkulation, Pauschalverträge und Behördenschleifen bleiben.
+1. **Der Kapazitätsengpass ist die Drehscheibe, belegt vor allem als Folge.** In W1 münden vier Pfeile: B2, A1 und A2 belegt, D4 nur abgeleitet (schwach: als Engpassursache nennt der GF fehlende Fachkräfte, GF 1B 1.2a, 1B 1.4a, nicht fehlende Planung). Aus W1 gehen sechs Pfeile heraus, belegt sind davon nur zwei (F3, B4: bis in die Liquidität). Die Wirkungen auf Rendite (W2), Wissenslücken (C3) und Medienbrüche (C2) sind abgeleitet, die auf die Fehlerquote (B3) ist unbelegt.
+2. **Die Datenbrüche reichen am weitesten, aber nur bis W1 und W3.** C2, C4 und C5 erreichen über belegte Pfeile 10–11 andere Probleme und die Wirkungen W1 und W3. W2 erreichen sie nach der Prüfung nur über abgeleitete Pfeile. Einschränkung: C2 und C4 haben je nur einen Ausgang (→ B1); die Reichweite misst die Lage im Netz, nicht die Stärke der Wirkung ([[Prüfprotokoll]], Gegenposition B2).
+3. **Fehler kosten doppelt.** B3 verbindet Büro- und Entsorgungskette (B3 → B2 und B3 → E1, beide belegt): Ein fehlender Parameter fällt erst auf, „wenn der Entsorger danach fragt“ (BL 1A 1.4), und führt später zu einer SBB-Nachforderung (BL 1B 1.6a) mit 2–3 Wochen je Schleife (BL 1B 1.1d). Einschränkung: B3 bündelt Berichtsfehler (Probennummern, Copy-and-paste) und Laborauftragsfehler (fehlende Parameter); nur Letztere führen in die SBB-Schleife.
+4. **Unwirtschaftliche Leistungen sind ein Symptom.** In F1 münden acht Ursachen, sieben davon belegt (D1 → F1 ist abgeleitet). Preise oder Leistungen direkt zu ändern reicht nicht, solange Nachkalkulation, Pauschalverträge und Behördenschleifen bleiben (Teamaussage). Der Pfeil F1 → W2 selbst ist nur abgeleitet: Ein dauerhaft niedriger Deckungsbeitrag erklärt das Niveau der Rendite, nicht ihren Rückgang.
 
 ## 5 Ketten
-| # | Kette | Hauptpfad | Kurz | Hebel (laut Team) | KI-Bezug |
-|---|---|---|---|---|---|
-| 1 | **Bürozeit** | C2 → B1 → B3 → B2 → W1 → W2 | Daten nicht verbunden → Bericht wird abgeschrieben → Zeit + Fehler → fehlt auf Baustelle | **B1, B3:** Bericht aus Daten erzeugen und automatisch vorprüfen (GF-Priorität 1) | hoch |
-| 2 | **Wissen & Personal** | C3 → A3 → A2 → W1 → W2 | Keine Wissensbasis, alles am GF → Wissen an wenigen Köpfen → 1,5–2 Jahre Einarbeitung; Nebenwirkung Schatten-KI | **C3:** Wissensassistent mit Quellenangabe (GF-Stufe 1) | hoch |
-| 3 | **Blindflug (Steuerung)** | C1 → D1 → D2 → F1 → W2 | Keine Projektzeiten → keine Nachkalkulation → Pauschalen und RV-Preise werden nicht korrigiert | **C1:** Projektzeiten erfassen. **Kein KI-Thema**, aber Voraussetzung für die Baseline | gering (Voraussetzung) |
-| 4 | **Entsorgungs-Schleife** | B6 → E1 → E2 → F1 → W2 | Abgelaufene Analysen, fehlende Parameter, Vollmachten, Mengen → SBB-Nachforderung → 2–3 Wochen je Schleife | **B6, B3:** Fristen, Vollständigkeit, Mengen vor Einreichung prüfen | hoch |
-| 5 | **Liquidität** | W1 → B4 → W3 | PL ausgelastet, Blanco als Prüfer-Engpass → Gutachten liegt → Rechnung verspätet; B2G-Rückläufer | **B4:** Rechnung vom Bericht entkoppeln (Abschlag), Formalien vor Versand prüfen | mittel |
+Typ nach [[KI-Agent vs. Chatbot vs. Workflow]] (Leitfrage: Steht der Lösungsweg vorher fest?). Die Einstufung bewertet den Hebel so, wie das Team ihn formuliert hat; sie ist keine Lösungsempfehlung.
+
+| # | Kette | Hauptpfad (Belegstatus) | Kurz | Hebel (laut Team) | Typ | Begründung Typ |
+|---|---|---|---|---|---|---|
+| 1 | **Bürozeit** | C2 →b B1 →b B3 →b B2 →b W1 →**a** W2 | Daten nicht verbunden → Bericht wird abgeschrieben → Zeit + Fehler → fehlt auf Baustelle | **B1, B3:** Bericht aus Daten erzeugen und automatisch vorprüfen (GF-Priorität 1) | **Workflow** (mit KI-Extraktion/Textgenerierung) | Probennummern, Grenzwerte, Einheiten und Fristen sind laut BL nach klaren Regeln prüfbar (BL 1A 1.2, 2B 1.4); ein Agent-Anteil (unbekannte Laborlayouts lesen, Lücken erkennen, nachfragen) steht nicht im Hebel. |
+| 2 | **Wissen & Personal** | C3 →b A3 →b A2 →b W1 →**a** W2 | Keine Wissensbasis, alles am GF → Wissen an wenigen Köpfen → 1,5–2 Jahre Einarbeitung; Nebenwirkung Schatten-KI | **C3:** Wissensassistent mit Quellenangabe (GF-Stufe 1) | **RAG** | Frage-Antwort mit Quelle, keine eigenen Aktionen; die Methodik-Notiz ordnet „Welcher Grenzwert gilt …?“ als Chatbot/RAG ein. |
+| 3 | **Blindflug (Steuerung)** | C1 →b D1 →**a** D2 →b F1 →**a** W2 | Keine Projektzeiten → keine Nachkalkulation → Pauschalen werden geschätzt und nicht abgesichert | **C1:** Projektzeiten erfassen. Voraussetzung für die Baseline | **ohne KI** | Zeiterfassung ist ein Werkzeug- und Organisationsthema, keine Aufgabe mit offenem Lösungsweg. |
+| 4 | **Entsorgungs-Schleife** | B6 →b E1 →b E2 →b F1 →**a** W2 | Abgelaufene Analysen, fehlende Parameter, Vollmachten, Mengen → SBB-Nachforderung → 2–3 Wochen je Schleife | **B6, B3:** Fristen, Vollständigkeit, Mengen vor Einreichung prüfen | **Workflow** | Fristwarnung und Mengenbilanz nennt die Methodik-Notiz ausdrücklich als Workflow, Vollständigkeit ist laut BL regelbasiert (BL 1A 1.2); die agentischen Teile dieses Bereichs (Entsorger finden, Absagen auswerten, Nachforderung vorbereiten) stehen nicht im Hebel. |
+| 5 | **Liquidität** | W1 →b B4 →b W3 | PL ausgelastet, Blanco als Prüfer-Engpass → Gutachten liegt → Rechnung verspätet; B2G-Rückläufer | **B4:** Rechnung vom Bericht entkoppeln (Abschlag), Formalien vor Versand prüfen | **ohne KI** (Abschlag) / **Workflow** (Formalprüfung) | Ein Abschlag ist eine Vertrags- und Abrechnungsfrage; die Formalprüfung von Rechnungen folgt festen Regeln. |
+
+**Belegstatus der Ketten:** Nur Kette 5 ist durchgehend belegt. Die Ketten 1–4 erreichen W2 jeweils nur über einen abgeleiteten letzten Pfeil; Kette 3 hat zusätzlich mit D1 → D2 einen abgeleiteten Zwischenschritt.
 
 ## 3 Teufelskreise
-- **R1 Fehler:** W1 → B3 → B2 → W1. Zeitdruck erzeugt Fehler, Fehler fressen Zeit. Günstigste Unterbrechung: **B3** (Vorprüfung).
-- **R2 Wissen:** W1 → C3 → A3 → A2 → W1 (plus A2 ↔ A3). Wer ausgelastet ist, dokumentiert kein Wissen, also bleibt die Einarbeitung lang. Unterbrechung: **C3** (Wissensbasis).
-- **R3 Budget:** W2 → C2 → B1 → B2 → W1 → W2. Sinkende Rendite hält das Budget klein, die Digitalisierung stockt, die Bürozeit bleibt hoch.
+- **R1 Fehler (Hypothese):** W1 →**u** B3 →b B2 →b W1. Annahme des Teams: Zeitdruck erzeugt Fehler, Fehler fressen Zeit. Der schließende Pfeil W1 → B3 hat keine Stütze im Volltext; die Interviews erklären B3 über die Methode (Abtippen und Copy-and-paste, GF 2B 1.8, BL 1A 1.4; fehlende Checkliste, BL 2B 1.4). Unterbrechung laut Team: **B3** (Vorprüfung).
+- **R2 Wissen (plausibelster Kreis):** W1 →**a** C3 →b A3 →b A2 →b W1 (plus A2 →**a** A3). Der schließende Pfeil stützt sich auf GF 1B 1.6a: Es läuft „immer nur ein internes Projekt zur Zeit, sonst bleibt das Tagesgeschäft liegen“. Dass deshalb Wissen nicht dokumentiert wird, sagt niemand ausdrücklich. Unterbrechung laut Team: **C3** (Wissensbasis).
+- **R3 Investition (im HTML „Investitions-Kreis“, bisher hier „Budget“; schwächster Kreis):** neu bewertet nach Prüfung, zwei Lesarten.
+  - **R3a über Budget:** W2 →**a** C2 →b B1 →b B2 →b W1 →**a** W2. Schließt über zwei abgeleitete Pfeile. Belegt ist nur: Der Gewinn ist gesunken und das Budget klein (GF 1B 1.6a, CFO 2B 1.5: „Für Experimente ohne Ertrag ist kein Platz“). Dass das Budget die Medienbrüche erhält, sagt niemand, und die Rendite sinkt laut GF und CFO wegen der Personalkosten (A6), nicht wegen abgelehnter Aufträge.
+  - **R3b über Zeit:** W1 →**a** C2 →b B1 →b B2 →b W1. Schließt über einen abgeleiteten Pfeil: Der GF begründet „ein internes Projekt zur Zeit“ mit dem Tagesgeschäft (GF 1B 1.6a), also mit Kapazität. Dass dadurch die Medienbrüche bleiben, ist ein Schluss. Als Ursachen von C2 nennt der Volltext fehlende Schnittstellen (C5; CFO 1A 1.3, 2B 1.3a).
+  - Ob Digitalisierung am Geld oder an der Zeit scheitert, ist offen ([[Widersprüche & Datenlücken]]).
 
 > [!warning] Kritische Prüfung des Netzes
-> - **Alle drei Kreise schließen sich nur über abgeleitete Pfeile** (W1 → B3, W1 → C3, W2 → C2). Niemand hat z. B. „Zeitdruck erzeugt Fehler“ so gesagt. Vor einer Präsentation in Iteration 2 bestätigen lassen.
-> - Die Schwere „hoch“ von W1 beruht auf GF-Schätzungen (40–50 % Bürozeit, 10–15 % Ablehnungen). **Gemessen ist davon nichts** (C1).
+> - **Kein Kreis ist belegt.** R1 schließt über einen unbelegten Pfeil (W1 → B3), R2 über zwei abgeleitete (W1 → C3, A2 → A3), R3a über zwei abgeleitete (W2 → C2, W1 → W2), R3b über einen abgeleiteten (W1 → C2). Vor einer Präsentation in Iteration 2 bestätigen lassen.
+> - **W2 hängt fast nur an abgeleiteten Pfeilen.** Belegt ist allein A6 → W2 (Personalkosten). W1 → W2, F1 → W2, F2 → W2 und B8 → W2 sind abgeleitet. Damit erreicht kein Problem außer A6 die Rendite über belegte Pfeile.
+> - **Befund 1 beruht zur Hälfte auf Ableitungen.** Von den zehn W1-Pfeilen sind sechs belegt (B2, A1, A2 hinein; F3, B4 heraus), drei abgeleitet (D4 hinein; W2, C3, C2 heraus) und einer unbelegt (B3).
+> - Die Schwere „hoch“ von W1 beruht auf **Schätzungen einer Person**: 40–50 % Bürozeit („grob“, GF 1C 1.1) und 10–15 % abgelehnte oder verschobene Anfragen („ich schätze“, GF 1C 1.3). In den 10–15 % stecken auch Ablehnungen wegen Privataufträgen, Region und Ausschreibungsfristen (GF 1C 1.3). **Gemessen ist davon nichts** (C1; CFO 1C 1.3).
 > - Kette 3 ist der eigentliche Grund, warum der Business Case wackelt: Ohne Zeiterfassung kann kein Vorher-Nachher belegt werden.
 
 ## Probleme nach Kategorie
@@ -43,25 +56,26 @@ Legende Personen: ● = stark genannt · ○ = erwähnt · – = nicht genannt. 
 
 | ID | Problem | Schwere | GF | CFO | BL | Aktiv | Passiv | Beleg | Quelle |
 |---|---|---|---|---|---|---|---|---|---|
-| **W1** | Kapazitätsengpass Projektleiter | hoch | ● | ● | ● | 5 | 4 | Mehr Nachfrage als Kapazität: 10–15 % der Anfragen werden abgelehnt oder verschoben, Start frühestens nach 6 Wochen. | GF 1B 1.2a, 1C 1.3 · CFO 1A 1.2 · BL 1B 1.2 |
-| **W2** | Sinkende Profitabilität | hoch | ● | ● | – | 1 | 4 | Umsatzrendite 14 % (2023) → 11 % (2025), Personalkostenquote 50 → 53 %. | CFO 2B 1.5 · GF 1B 1.6a |
+| **W1** | Kapazitätsengpass Projektleiter | hoch | ● | ○ | ● | 6 | 4 | GF schätzt 10–15 % aller Anfragen als abgelehnt oder per Abwehrangebot verschoben. Fehlende Kapazität ist „an erster Stelle“ der Gründe, daneben Privataufträge, Projekte außerhalb der Region und Ausschreibungen mit unrealistischen Fristen. Start frühestens nach 6 Wochen, Kunde will nach 3. | GF 1B 1.2a, 1C 1.3 · CFO 2B 1.7 · BL 1B 1.2 |
+| **W2** | Sinkende Profitabilität | hoch | ● | ● | – | 1 | 5 | Umsatzrendite gut 14 % (2023) → rund 11 % (2025). Als Ursache nennen GF und CFO die Personalkosten (→ A6). | CFO 2B 1.5 · GF 1B 1.6a |
 | **W3** | Gebundene Liquidität | hoch | ● | ● | – | 0 | 3 | Rund 100.000 € dauerhaft gebunden, B2G zahlt nach 55–60 Tagen. | CFO 2B 1.1, 1C 1.2 · GF 1B 1.1a |
 
 ### A – Mensch & Personal
 
 | ID | Problem | Schwere | GF | CFO | BL | Aktiv | Passiv | Beleg | Quelle |
 |---|---|---|---|---|---|---|---|---|---|
-| **A1** | Fachkräftemangel Projektleiter | hoch | ● | – | ○ | 2 | 0 | Eine Stelle zu besetzen dauert ein halbes Jahr oder länger, deshalb Quereinsteiger. | GF 1B 1.4a |
-| **A2** | Lange Einarbeitung | hoch | ● | – | ○ | 2 | 2 | Neue PL nach 3–6 Monaten teilweise produktiv, selbstständig erst nach 1,5–2 Jahren. Erfahrene verlieren Zeit. | GF 1B 1.4b |
+| **A1** | Fachkräftemangel Projektleiter | hoch | ● | – | – | 2 | 0 | Eine Stelle zu besetzen dauert ein halbes Jahr oder länger, deshalb Quereinsteiger. | GF 1B 1.4a, 1B 1.2a |
+| **A2** | Lange Einarbeitung | hoch | ● | – | – | 2 | 2 | Neue PL nach 3–6 Monaten teilweise produktiv, selbstständig erst nach 1,5–2 Jahren. Erfahrene verlieren Zeit. | GF 1B 1.4b |
 | **A3** | Wissen & Freigaben an wenigen Köpfen | hoch | ● | ○ | ● | 2 | 3 | „Matteo, kurze Frage …“ ca. 10-mal am Tag. Fällt Blanco aus, stauen sich die Freigaben. Signaturkarten sind personengebunden. | BL 1B 1.7a/b · GF 1B 1.4b |
 | **A4** | Schatten-KI & WhatsApp | mittel–hoch | ● | ○ | ● | 0 | 1 | ChatGPT inoffiziell für E-Mails, Vorschriften und Berichtstexte (Risiko veralteter Grenzwerte), WhatsApp-Gruppen mit Bauleitern. | GF 1B 1.7a · BL 1B 1.7b, 2B 1.7 |
+| **A6** *(neu 08.11.)* | Personalkosten steigen schneller als der Umsatz | hoch | ● | ● | – | 1 | 0 | GF: Der Gewinn ist in den letzten drei Jahren leicht gesunken, „weil die Personalkosten schneller steigen als der Umsatz“. CFO: Personalkostenquote von 50 auf 53 % gestiegen. Warum die Personalkosten steigen, wurde nicht erfragt. Schwere „hoch“ ist **Annahme** (von W2 übernommen). | GF 1B 1.6a · CFO 2B 1.5 |
 
 ### B – Methode & Prozess
 
 | ID | Problem | Schwere | GF | CFO | BL | Aktiv | Passiv | Beleg | Quelle |
 |---|---|---|---|---|---|---|---|---|---|
 | **B1** | Bericht entsteht durch Abschreiben | hoch | ● | ● | ● | 2 | 2 | Ein Standardbericht kostet gut einen Arbeitstag, davon ca. 70 % Regelarbeit. | GF 1A 1.1 · CFO 2B 1.1 · BL 1A 1.2, 1B 1.2 |
-| **B2** | PL-Zeit in Büro & Verwaltung | hoch | ● | ● | ○ | 1 | 6 | PL sind 40–50 % ihrer Zeit im Büro. Vom Angebot bis zur Rechnung 2,5–3 h je kleinem Auftrag. | GF 1C 1.1 · CFO 1C 1.2 |
+| **B2** | PL-Zeit in Büro & Verwaltung | hoch | ● | ● | ○ | 1 | 6 | PL sind laut GF „grob 40 bis 50 %“ ihrer Zeit im Büro (Schätzung, nicht gemessen). Vom Angebot bis zur Rechnung 2,5–3 h je kleinem Auftrag. | GF 1C 1.1 · CFO 1C 1.2 |
 | **B3** | Fehler & Korrekturschleifen | hoch | ○ | ○ | ● | 2 | 3 | Vertauschte Probennummern, Copy-and-paste, Einheiten, fehlende Parameter. Zusammen mit Behördenschleifen ca. 10 % der PL-Zeit. | BL 1A 1.4, 1C 1.3 |
 | **B4** | Rechnung hängt am liegenden Bericht | hoch | ○ | ● | ● | 1 | 2 | Gutachten liegen 2–3 Wochen, „weil die Baustellen vorgehen“. Die Rechnung geht 3–4 Wochen nach der Feldarbeit raus. | CFO 2B 1.1 · BL 1B 1.1b |
 | **B5** | Entsorger-Angebote von Hand | mittel–hoch | ● | ● | ● | 2 | 0 | 5–8 Anfragen je Fraktion, ca. 50 % Absagen bei gefährlichen Abfällen, Preisspiegel von Hand. | GF 2B 1.8 · CFO 2B 1.8 · BL 1B 1.3 |
@@ -77,20 +91,20 @@ Legende Personen: ● = stark genannt · ○ = erwähnt · – = nicht genannt. 
 | ID | Problem | Schwere | GF | CFO | BL | Aktiv | Passiv | Beleg | Quelle |
 |---|---|---|---|---|---|---|---|---|---|
 | **C1** | Keine Projekt-Zeiterfassung | hoch | ○ | ● | ○ | 2 | 0 | Crewmeister erfasst nur die Anwesenheit. Es gibt keine Minuten je Tätigkeit und keine Nacharbeitsquote. | CFO 1A 1.3, 1C 1.3, 2B 1.2 |
-| **C2** | Medienbrüche zwischen Systemen | mittel–hoch | ○ | ● | ● | 1 | 2 | Nur mobiplan → bauAV läuft automatisch. Gutachten, Analysen und eANV sind nicht verbunden. | BL 1B 1.1c, 1B 1.6b · CFO 2B 1.1 |
+| **C2** | Medienbrüche zwischen Systemen | mittel–hoch | ○ | ● | ● | 1 | 3 | Nur mobiplan → bauAV läuft automatisch. Gutachten, Analysen und eANV sind nicht verbunden. | BL 1B 1.1c, 1B 1.6b · CFO 2B 1.1 |
 | **C3** | Keine Wissensbasis | mittel–hoch | ● | ● | ● | 2 | 1 | Kein Wiki. Vorschriften-Recherche ist eine „Schnitzeljagd“, Wissen liegt in Postfächern, das CRM wird kaum gepflegt. | GF 1C 1.2 · CFO 1A 1.3 · BL 1B 1.7b |
-| **C4** | Uneinheitliche Datenformate | mittel | ○ | ● | ● | 1 | 0 | Labor-PDFs je Labor anders (CSV wäre möglich, wird nicht genutzt). Word-Vorlagen aus vielen Jahren. | CFO 1A 1.3 · BL 1A 1.3, 1C 1.1 |
+| **C4** | Uneinheitliche Datenformate | mittel | ○ | ● | ● | 1 | 0 | Labor-PDFs je Labor anders (CSV wäre bei zwei Laboren möglich, wird nicht genutzt). Word-Vorlagen aus vielen Jahren. | CFO 1A 1.3 · BL 1A 1.3, 1C 1.1 |
 | **C5** | Offene Schnittstellen (bauAV, DATEV) | mittel–hoch | ● | ● | – | 1 | 0 | Die Anbindung der bauAV ist ungeklärt, DATEV ist tabu. | CFO 1A 1.3, 2B 1.3a · GF 1A 1.3 |
 
 ### D – Steuerung & Management
 
 | ID | Problem | Schwere | GF | CFO | BL | Aktiv | Passiv | Beleg | Quelle |
 |---|---|---|---|---|---|---|---|---|---|
-| **D1** | Keine Nachkalkulation | hoch | ● | ● | – | 3 | 1 | „Wir unterschätzen den Aufwand regelmäßig“ (GF). Die Nachkalkulation scheitert an der Zeiterfassung (CFO). | GF 1B 1.1a · CFO 2B 1.7 |
-| **D2** | Pauschalen ohne Absicherung | hoch | ● | ○ | ● | 1 | 1 | Pauschalen gelten für die geplante Bauzeit. Die Gültigkeit von Analysen ist oft nicht im Vertrag geregelt. | GF 1B 1.1b · BL 1C 1.4 |
+| **D1** | Keine Nachkalkulation | hoch | ● | ● | – | 3 | 1 | GF: Das Abfallmanagement ist Beifang, „weil wir den Aufwand regelmäßig unterschätzen“ (bezogen nur auf das Abfallmanagement). CFO: „Eine Nachkalkulation scheitert an der fehlenden Projektzeiterfassung.“ | GF 1B 1.1a · CFO 2B 1.7 |
+| **D2** | Pauschalen geschätzt und ohne Absicherung *(Definition erweitert 08.11.)* | hoch | ● | ○ | ● | 1 | 1 | Bei Pauschalen „schätzen die Projektleiter“ die Projektzeiten (CFO). Pauschalen gelten für die geplante Bauzeit; die Gültigkeit von Analysen ist oft nicht im Vertrag geregelt (GF). Eine knappe Pauschale kann die Beprobung bremsen (BL). | GF 1B 1.1b · CFO 1C 1.3 · BL 1C 1.4 |
 | **D3** | Alles hängt am Geschäftsführer | hoch | ● | ○ | ● | 1 | 0 | „Der Geschäftsführer kann, weiß und macht alles.“ | GF 1B 1.5a · BL 1B 1.7a |
 | **D4** | Keine Kapazitätsplanung | mittel–hoch | ● | ● | – | 1 | 1 | Outlook, Excel und Einschätzung der PL. Abwehrangebote mit 30–50 % Aufschlag. | CFO 2B 1.7 · GF 1C 1.3 |
-| **D5** | Veraltete Rahmenvertragspreise | mittel | ● | ● | – | 1 | 1 | Abrufe zu Preisen von vor ca. 3 Jahren, dazu Fahrzeit. | GF 1B 1.2b · CFO 2B 1.8 |
+| **D5** | Veraltete Rahmenvertragspreise | mittel | ● | ● | – | 1 | 1 | Abrufe zu Preisen von vor ca. 3 Jahren, dazu Fahrzeit. Preise in Rahmenverträgen sind „über Jahre festgeschrieben“. | GF 1B 1.2b · CFO 2B 1.8 |
 
 ### E – Externe Beteiligte
 
@@ -113,61 +127,76 @@ Legende Personen: ● = stark genannt · ○ = erwähnt · – = nicht genannt. 
 
 ## Alle Ursache-Wirkungs-Pfeile
 
-`b` = belegt (Person beschreibt den Zusammenhang selbst), `a` = abgeleitet (sollte bestätigt werden)
+`b` = belegt (Person beschreibt den Zusammenhang selbst), `a` = abgeleitet (Schluss aus mehreren Aussagen, sollte bestätigt werden), `u` = unbelegt (**Annahme**, keine Ausgangsaussage im Volltext). Spalte „Prüfung“: Änderung am 08.11.2026, Nummer = Mangel im [[Prüfprotokoll]].
 
-| Von | → Nach | Art | Begründung | Quelle |
-|---|---|---|---|---|
-| C4 | B1 | b | PDFs und alte Vorlagen müssen abgetippt werden | BL 1A 1.3 |
-| C2 | B1 | b | keine Verbindung, alles wird neu getippt | BL 1B 1.6b |
-| C5 | C2 | b | nur Schnittstellen zu mobiplan und DATEV | CFO 2B 1.3a |
-| B1 | B3 | b | Abtippen und Copy-and-paste mit Fehlerrisiko | GF 2B 1.8 · BL 1A 1.4 |
-| B10 | B3 | a | Fehler fallen erst spät auf | BL 2B 1.4 |
-| B1 | B2 | b | gut ein Arbeitstag je Standardbericht | BL 1B 1.2 |
-| B3 | B2 | b | Korrekturen ca. 10 % der PL-Zeit | BL 1C 1.3 |
-| B7 | B2 | b | 2–3 Tage je Ausschreibung | GF 1B 1.2c |
-| B9 | B2 | b | Telefonate, Missverständnisse ausräumen | GF 1C 1.2 |
-| B2 | W1 | b | fehlt auf der Baustelle und für neue Aufträge | GF 1B 1.2a |
-| W1 | F3 | b | Start erst nach 6 statt 2 Wochen | GF 1B 1.3b |
-| W1 | W2 | b | 10–15 % der Anfragen abgelehnt, B2B-Wunschkunden verloren | GF 1C 1.3 |
-| D3 | A3 | b | GF als einziger Wissensträger für Kunden und Behörden | BL 1B 1.7a |
-| C3 | A3 | b | alle Fragen landen bei Blanco | BL 1B 1.7b |
-| C3 | A4 | b | ChatGPT als Ersatz-Nachschlagewerk | BL 1B 1.7b |
-| A3 | A2 | b | Wissen nur in Köpfen und alten Akten | GF 1B 1.4b |
-| A1 | A2 | b | Quereinsteiger müssen selbst ausgebildet werden | GF 1B 1.4a |
-| A1 | W1 | b | Stellen bleiben 6 Monate oder länger unbesetzt | GF 1B 1.4a |
-| A2 | W1 | b | 1,5–2 Jahre bis zur Selbstständigkeit | GF 1B 1.4b |
-| A3 | B4 | b | Freigaben stauen sich, wenn Blanco ausfällt | BL 1B 1.7a |
-| C1 | D1 | b | keine Ist-Stunden je Projekt | CFO 2B 1.7 |
-| C1 | D4 | a | Auslastung ist nicht messbar | CFO 2B 1.7 |
-| D1 | F1 | b | Aufwand wird regelmäßig unterschätzt | GF 1B 1.1a |
-| D1 | D5 | a | Preise werden nicht nachgezogen | eigene Ableitung |
-| D1 | D2 | a | Pauschalen ohne Erfahrungswerte kalkuliert | eigene Ableitung |
-| D5 | F1 | b | Abrufe zu Preisen von vor 3 Jahren | CFO 2B 1.8 |
-| D4 | W1 | a | Bauchgefühl statt Planung | CFO 2B 1.7 |
-| B9 | F1 | b | 10 h Aufwand für 600–800 € | CFO 2B 1.8 |
-| F1 | W2 | b | Abfallmanagement und Privatkunden ohne Marge | CFO 2B 1.6 |
-| E3 | E1 | b | Analysen älter als ein Jahr | BL 1B 1.1d |
-| B6 | E1 | b | Ablauf wird zu spät bemerkt | BL 1B 1.6a |
-| B3 | E1 | b | fehlende Parameter, unvollständige Deklaration | BL 1B 1.6a |
-| E5 | E1 | b | fehlende Vollmacht | BL 1B 1.6a |
-| B11 | E1 | b | Mengenerhöhung, dann erneut zur SBB | BL 1B 1.4b |
-| E6 | E2 | b | Nachanalysen und Ärger mit dem Entsorger | BL 1B 1.4a |
-| E1 | E2 | b | jede Schleife kostet 2–3 Wochen | BL 1B 1.1d |
-| E1 | F1 | b | 10–15 T€ pro Jahr nicht weiterberechenbar | CFO 2B 1.1 |
-| E1 | B2 | b | Hin und Her mit Behörden bindet PL | BL 1C 1.3 |
-| E2 | F1 | b | halbes Jahr je Fraktion, kaum Ertrag | GF 2B 1.6 |
-| B5 | B2 | b | 12 h für 8 Fraktionen | BL 1B 1.8b |
-| B5 | F1 | b | steckt in der Pauschale, nie gedeckt | GF 1C 1.2 |
-| E3 | F1 | b | Stunden laufen weiter, Honorar nicht | GF 1B 1.1b |
-| D2 | F1 | b | Verzögerung ist nicht abgesichert | GF 1B 1.1b |
-| W1 | B4 | b | Baustelle geht vor, Gutachten bleibt liegen | BL 1B 1.1b |
-| B4 | W3 | b | Rechnung 3–4 Wochen nach der Feldarbeit | CFO 2B 1.1 |
-| E4 | W3 | b | Rückläufer +3–4 Wochen, Zahlung nach 55–60 Tagen | CFO 2B 1.1 |
-| E4 | B8 | b | 1 h Verwaltung je Rückläufer | CFO 2B 1.1 |
-| F2 | W3 | b | 60 % des Umsatzes zahlt spät | GF 1B 1.1a |
-| F2 | W2 | b | 20–25 % Deckungsbeitrag im größten Segment | CFO 2B 1.6 |
-| B8 | W2 | a | Personalkosten der Verwaltung | CFO 1A 1.2 |
-| W1 | B3 | a | Zeitdruck erzeugt Fehler | eigene Ableitung |
-| W1 | C3 | a | keine Zeit, Wissen aufzuschreiben | eigene Ableitung (GF 1B 1.4b) |
-| A2 | A3 | a | Neue fragen die Erfahrenen | BL 1B 1.7b |
-| W2 | C2 | a | kleines Budget, nur ein internes Projekt zur Zeit | GF 1B 1.6a |
+| Von | → Nach | Art | Begründung | Quelle | Prüfung |
+|---|---|---|---|---|---|
+| C4 | B1 | b | Labor-PDFs je Labor anders, Werte werden von Hand in Berichte übertragen | BL 1A 1.3 · CFO 2B 1.1 · GF 2B 1.8 | Quellen ergänzt (#13) |
+| C2 | B1 | b | keine Verbindung, alles wird neu getippt | BL 1B 1.6b | – |
+| C5 | C2 | b | nur Schnittstellen zu mobiplan und DATEV | CFO 2B 1.3a | – |
+| B1 | B3 | b | Abtippen und Copy-and-paste mit Fehlerrisiko | GF 2B 1.8 · BL 1A 1.4 | – |
+| B10 | B3 | a | Checkliste nur im Kopf; Fehler fallen erst spät auf, z. B. „wenn der Entsorger danach fragt“ | BL 2B 1.4 · BL 1A 1.4 | Quelle ergänzt (#5) |
+| B1 | B2 | b | gut ein Arbeitstag je Standardbericht | BL 1B 1.2 | – |
+| B3 | B2 | b | Korrekturen zusammen mit Behördenschleifen ca. 10 % der PL-Zeit (B3 allein weniger) | BL 1C 1.3 | präzisiert (#15) |
+| B7 | B2 | b | 2–3 Tage je Ausschreibung | GF 1B 1.2c | – |
+| B9 | B2 | b | Telefonate, Missverständnisse ausräumen | GF 1C 1.2 | – |
+| B2 | W1 | b | fehlt auf der Baustelle und für neue Aufträge | GF 1B 1.2a | – |
+| W1 | F3 | b | Start erst nach 6 statt 2 Wochen | GF 1B 1.3b | – |
+| W1 | W2 | a | Belegt sind nur die Ablehnungen und verlorene B2B-Wunschkunden (GF 1C 1.3). Schluss: Ablehnungen bremsen den Umsatz, während die Personalkosten schneller steigen (GF 1B 1.6a). Als Ursache des Rückgangs nennen GF und CFO nur die Personalkosten; Abwehrangebote „lohnen sich wenigstens“, wenn sie angenommen werden (CFO 2B 1.7). | GF 1C 1.3 · GF 1B 1.6a · CFO 2B 1.5 · CFO 2B 1.7 | b → a (#18) |
+| D3 | A3 | b | GF als einziger Wissensträger für Kunden und Behörden | BL 1B 1.7a | – |
+| C3 | A3 | b | alle Fragen landen bei Blanco | BL 1B 1.7b | – |
+| C3 | A4 | b | ChatGPT als Ersatz-Nachschlagewerk | BL 1B 1.7b | – |
+| A3 | A2 | b | Wissen nur in Köpfen und alten Akten | GF 1B 1.4b | – |
+| A1 | A2 | b | Quereinsteiger müssen selbst ausgebildet werden | GF 1B 1.4a | – |
+| A1 | W1 | b | Stellen bleiben 6 Monate oder länger unbesetzt | GF 1B 1.4a | – |
+| A2 | W1 | b | 1,5–2 Jahre bis zur Selbstständigkeit | GF 1B 1.4b | – |
+| A3 | B4 | b | Freigaben stauen sich, wenn Blanco oder der Abfall-Kollege ausfällt (zwei Wochen); im Normalbetrieb nicht belegt | BL 1B 1.7a | Bedingung ergänzt (#39) |
+| C1 | D1 | b | keine Ist-Stunden je Projekt | CFO 2B 1.7 | – |
+| C1 | D4 | a | Schluss: Ohne Minuten je Tätigkeit (CFO 1C 1.3) gibt es keine gemessene Auslastung; geplant wird mit Outlook, Excel und Einschätzung der PL (CFO 2B 1.7). Kein wörtliches Zitat. | CFO 2B 1.7 · CFO 1C 1.3 | Quelle ergänzt (#6) |
+| D1 | F1 | a | GF: Aufwand im Abfallmanagement wird regelmäßig unterschätzt (ohne Bezug auf Nachkalkulation); Verbindung zu D1 erst über CFO: Nachkalkulation scheitert an fehlender Zeiterfassung | GF 1B 1.1a · CFO 2B 1.7 | b → a (#25) |
+| D1 | D5 | u | **Annahme:** ohne Nachkalkulation werden Preise nicht nachgezogen. Der Volltext nennt eine andere Ursache: Preise in Rahmenverträgen sind „über Jahre festgeschrieben“ (GF 1B 1.2b), bei der öffentlichen Hand gelten deren Vertragsmuster (GF 1B 1.1b). | eigene Ableitung | a → u (#7) |
+| D1 | D2 | a | Ohne Ist-Stunden schätzen die PL den Aufwand bei Pauschalen (passt zur erweiterten D2-Definition „geschätzt“); für den Teil „ohne Absicherung“ trägt der Pfeil nicht | CFO 1C 1.3 · CFO 2B 1.7 | Begründung an D2 angeglichen (#8) |
+| D5 | F1 | b | Abrufe zu Preisen von vor 3 Jahren | CFO 2B 1.8 | – |
+| D4 | W1 | a | schwach: „zu viel Bauchgefühl, zu wenig System“ bezieht sich auf die Auftragsannahme; dass fehlende Planung den Engpass verursacht, sagt niemand. Als Engpassursache nennt der GF fehlende Fachkräfte (GF 1B 1.2a, 1B 1.4a). | CFO 2B 1.7 | Einschränkung ergänzt (#9) |
+| B9 | F1 | b | 10 h Aufwand für 600–800 € | CFO 2B 1.8 | – |
+| F1 | W2 | a | Abfallmanagement und Privatkunden mit niedriger Marge erklären das Niveau der Rendite; einen Rückgang erklären sie nur, wenn ihr Anteil gewachsen ist (nicht belegt) | CFO 2B 1.6 | b → a (#26) |
+| E3 | E1 | b | Analysen älter als ein Jahr | BL 1B 1.1d | – |
+| B6 | E1 | b | Ablauf wird zu spät bemerkt | BL 1B 1.6a | – |
+| B3 | E1 | b | fehlende Parameter, unvollständige Deklaration | BL 1B 1.6a | – |
+| E5 | E1 | b | fehlende Vollmacht | BL 1B 1.6a | – |
+| B11 | E1 | b | Mengenerhöhung, dann erneut zur SBB (neues Verfahren, keine Nachforderung im engeren Sinn) | BL 1B 1.4b | – |
+| E6 | E2 | a | BL nennt Mehrkosten, Nachanalysen und „Ärger mit dem Entsorger“; die Wartezeit folgt erst daraus, dass jede Nachanalyse zwei Wochen Wartezeit kostet | BL 1B 1.4a · BL 1C 1.3 | b → a (#36) |
+| E1 | E2 | b | jede Schleife kostet 2–3 Wochen | BL 1B 1.1d | – |
+| E1 | F1 | b | 10–15 T€ pro Jahr nicht weiterberechenbar | CFO 2B 1.1 | – |
+| E1 | B2 | b | Hin und Her mit Behörden bindet PL | BL 1C 1.3 | – |
+| E2 | F1 | b | halbes Jahr je Fraktion, kaum Ertrag | GF 2B 1.6 | – |
+| B5 | B2 | b | 12 h für 8 Fraktionen | BL 1B 1.8b | – |
+| B5 | F1 | b | steckt in der Pauschale, nie gedeckt | GF 1C 1.2 | – |
+| E3 | F1 | b | Stunden laufen weiter, Honorar nicht | GF 1B 1.1b | – |
+| D2 | F1 | b | Verzögerung ist nicht abgesichert | GF 1B 1.1b | – |
+| W1 | B4 | b | Baustelle geht vor, Gutachten bleibt liegen | BL 1B 1.1b | – |
+| B4 | W3 | b | Rechnung 3–4 Wochen nach der Feldarbeit | CFO 2B 1.1 | – |
+| E4 | W3 | b | Rückläufer +3–4 Wochen, Zahlung nach 55–60 Tagen | CFO 2B 1.1 | – |
+| E4 | B8 | b | 1 h Verwaltung je Rückläufer | CFO 2B 1.1 | – |
+| F2 | W3 | b | 60 % des Umsatzes zahlt spät | GF 1B 1.1a | – |
+| F2 | W2 | a | 20–25 % Deckungsbeitrag im größten Segment erklären das Niveau, nicht den Rückgang | CFO 2B 1.6 | b → a (#27) |
+| B8 | W2 | a | schwach: CFO beziffert die Routinelast, relativiert selbst (Hälfte davon „rund 30.000 Euro“, „der größere Hebel liegt bei den Projektleitern“); Bezug zur sinkenden Rendite stellt sie nicht her. Gewicht gering. | CFO 1A 1.2 | Einschränkung ergänzt (#10) |
+| W1 | B3 | u | **Annahme:** Zeitdruck erzeugt Fehler. In keinem Volltext als Fehlerursache genannt; genannt werden Abtippen, Copy-and-paste und fehlende Checkliste | eigene Ableitung | a → u (#1) |
+| W1 | C3 | a | Interne Projekte laufen nur einzeln, „sonst bleibt das Tagesgeschäft liegen“; Erfahrene verlieren in der Einarbeitung Zeit. Dass Zeitmangel die Dokumentation verhindert, ist ein Schluss. | GF 1B 1.6a · GF 1B 1.4b | Quelle geändert (#2) |
+| A2 | A3 | a | „die Kollegen“ fragen Blanco ca. zehnmal am Tag (nicht ausdrücklich die Neuen); Erfahrene verlieren während der Einarbeitung Zeit | BL 1B 1.7b · GF 1B 1.4b | Quelle ergänzt (#4) |
+| W2 | C2 | a | Gesunkener Gewinn hält das Budget klein (Pilot höchstens 10.000 €; „Für Experimente ohne Ertrag ist kein Platz“). Dass das Budget die Medienbrüche erhält, sagt niemand; genannte Ursache von C2 sind fehlende Schnittstellen (C5). | GF 1B 1.6a · CFO 2B 1.5 | umbegründet, Zeit-Teil zu W1 → C2 (#3) |
+| W1 | C2 | a | „immer nur ein internes Projekt zur Zeit, sonst bleibt das Tagesgeschäft liegen“: Kapazität bremst interne Projekte; dass dadurch die Medienbrüche bleiben, ist ein Schluss | GF 1B 1.6a | **neu** (#3) |
+| A6 | W2 | b | Gewinn gesunken, „weil die Personalkosten schneller steigen als der Umsatz“; Personalkostenquote 50 → 53 % | GF 1B 1.6a · CFO 2B 1.5 | **neu** (Konsistenz W2) |
+
+## Änderungen nach Prüfung (08.11.2026)
+
+- **Neues Problem A6** „Personalkosten steigen schneller als der Umsatz“ mit Pfeil A6 → W2 (b). GF und CFO nennen es als Ursache des Renditerückgangs (GF 1B 1.6a, CFO 2B 1.5). Die Personalkostenquote steht jetzt bei A6, nicht mehr im Beleg von W2.
+- **Herabgestuft b → a:** W1 → W2, D1 → F1, F1 → W2, F2 → W2, E6 → E2.
+- **Herabgestuft a → u (Annahme):** W1 → B3, D1 → D5.
+- **Umbegründet:** W2 → C2 (nur Budget), W1 → C3 (Quelle GF 1B 1.6a), D1 → D2 (an D2 angeglichen), C1 → D4 (kein Zitat), D4 → W1 und B8 → W2 (als schwach gekennzeichnet).
+- **Neu:** W1 → C2 (a), Zeit-Teil der bisherigen W2 → C2-Begründung.
+- **Quellen ergänzt:** C4 → B1, B10 → B3, A2 → A3, C1 → D4, E6 → E2.
+- **Tabellen:** W1-Beleg präzisiert (Schätzung, weitere Ablehnungsgründe), W1-Quelle CFO 1A 1.2 → CFO 2B 1.7, CFO-Marker W1 ● → ○, BL-Marker A1 und A2 ○ → –, D1-Zitat korrigiert, D2-Definition erweitert, D5 um festgeschriebene RV-Preise ergänzt, B2 als Schätzung gekennzeichnet.
+- **Befunde, Kreise, Warnbox** neu gefasst; R3 einheitlich „Investition“ (wie im HTML), zwei Lesarten R3a/R3b.
+- **Ketten:** Spalte „KI-Bezug“ ersetzt durch „Typ“ (Agent / Workflow / RAG / ohne KI) mit Begründung; Belegstatus je Pfeil im Hauptpfad.
+- **Kopfzahlen** neu gezählt: 38 Probleme, 56 Pfeile, 40 b / 14 a / 2 u. Aktiv/Passiv geändert bei W1 (6/4), W2 (1/5), C2 (1/3), A6 (1/0).
