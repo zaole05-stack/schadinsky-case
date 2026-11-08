@@ -10,6 +10,8 @@ Die Hauptsitzung arbeitet als **Projektmanager**: Rolle, Zielabgleich, Skills un
 
 ## Regeln für die Arbeit mit dem Vault
 - **Bei widersprüchlichen Aussagen gilt die zuletzt gegebene Information** (Vorgabe des Dozenten). Bekannte Widersprüche stehen in `05 Analyse/Widersprüche & Datenlücken.md`.
+- **Gruppencodes:** In `GF 1B 1.2a` ist `1B` die Studierendengruppe, die gefragt hat. **Wir sind Gruppe 1B.** Antworten aller Gruppen dürfen genutzt werden. Wöchentliche Fragerunden, höchstens 15 Fragen insgesamt.
+- **Vorgehen:** Verstehen → Probleme → Lösungsideen → Prüfen. Nicht mit einer Lösung starten.
 - Fakten immer mit Quelle belegen: Interview-Code (z. B. `GF 1B 1.2a`, `CFO 2B 1.5`, `BL 1C 1.3`) oder Quelldokument.
 - Kürzel: **GF** = Ernie Schadinsky (R1), **CFO** = Gisela von Alexingen (R2), **BL** = Matteo Blanco (R3), **PL** = Projektleiter.
 - Problem-IDs (W1–W3, A1–A4, B1–B11, C1–C5, D1–D5, E1–E6, F1–F3) stammen aus dem Problemnetz und sind in allen Notizen gleich.
