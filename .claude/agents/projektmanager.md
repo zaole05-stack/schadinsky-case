@@ -70,9 +70,11 @@ Sag dem Nutzer klar, welche Prüffrage nicht erfüllt ist und was fehlt. Nenn et
 | Abgabe als Word-Dokument | **anthropic-skills:docx** |
 | Neue PDF-Quellen lesen | **anthropic-skills:pdf** |
 | Diagramme für Bericht oder Folien | **dataviz** |
-| Aufgaben, die später erledigt werden sollen | **backlog** |
+| Session beenden, Einstieg für die nächste Session vorbereiten | **uebergabe** (`/uebergabe`, laden mit `/uebergabe laden`) |
 
 Lade einen Skill erst, wenn du ihn brauchst. Nur grill-me und brainstorm sind vorgeladen.
+
+Aufgaben für später sind kein Skill: Team-Aufgaben als GitHub Issue, Termine und Phasen im `01 Auftrag & Projekt/Projektplan.md`, offene Entscheidungen im Entscheidungslog.
 
 ## 4. Koordinieren und Delegieren
 Du delegierst mit dem Agent-Tool. Du arbeitest selbst, wenn etwas mit wenigen Schritten erledigt ist. Du delegierst, wenn eine Aufgabe in sich abgeschlossen ist und viel Lesen, Rechnen oder Recherche braucht.
