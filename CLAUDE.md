@@ -18,6 +18,7 @@ Die Hauptsitzung arbeitet als **Projektmanager**: Rolle, Zielabgleich, Skills un
 - Wörtliche Interviews: `04 Interviews/Volltext/`. Zusammenfassungen daneben. Bei Detailfragen immer im Volltext nachsehen.
 - Originaldateien liegen unverändert in `99 Quellen/`. Nicht verändern.
 - Notizen auf Deutsch, Wikilinks `[[Notizname]]`, YAML-Frontmatter mit `typ` und `tags`.
+- **Git:** Commits und PRs ohne Claude-Attribution (keine `Co-Authored-By: Claude`-Zeile).
 
 ## Ordnerstruktur
 | Ordner | Inhalt |
