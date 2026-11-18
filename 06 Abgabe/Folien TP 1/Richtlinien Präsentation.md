@@ -49,7 +49,7 @@ Der Einstieg muss Aufmerksamkeit fangen **und** den Dozenten sachlich überzeuge
 > Frage: Kann ein KI-Agent Projektleiter-Zeit zurückholen, ohne dass Schadinsky jemanden einstellen muss?
 
 > [!warning] Schwäche des Beispiels
-> Beide Zahlen sind Schätzungen **einer** Person. Laut CFO ist die Bürozeit nicht messbar (CFO 1C 1.3). Siehe [[Problemnetz]] und [[Widersprüche & Datenlücken]]. Der Dozent kann genau hier nachhaken. Deshalb nennen wir es auf der Folie offen „Schätzung“.
+> Beide Zahlen sind Schätzungen **einer** Person. Gemessen ist die Bürozeit nicht: Laut CFO sind Minuten je Arbeitsschritt nicht vorhanden, sie schlägt vier Wochen Zeitaufschreibung vor (CFO 1C 1.3). Siehe [[Problemnetz]] und [[Widersprüche & Datenlücken]]. Der Dozent kann genau hier nachhaken. Deshalb nennen wir es auf der Folie offen „Schätzung“.
 
 ## 2 Spannung
 - **Einstieg mit einem Fall, nicht mit der Agenda.** Zum Beispiel ein Auftrag, an dem das Problem sichtbar wird. Er muss belegt sein, nichts erfinden.

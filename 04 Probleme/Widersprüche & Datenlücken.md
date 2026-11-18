@@ -15,6 +15,7 @@ quelle: "Interviews R1–R3, Case Intro, One-Pager"
 | 1 | Mitarbeitende | **16** (Case Intro Folie 22) | **17–18** (One-Pager 21.10.; Fragetext GF 1C 1.1) | **17–18**, da neuer. Plausibel: GF + 2 Verwaltung + Blanco + ~9 PL + 4–5 Hilfskräfte = 17–18 |
 | 2 | Pilot-Laufzeit | GF: **höchstens 3 Monate** (GF 2B 1.4a) | CFO: **Pilot über 6 Monate** (CFO 1A 1.1, 2B 1.5) | **offen**. Interviews gleichzeitig, keine Reihenfolge erkennbar. In Iteration 2 klären. Folge: interne Kosten ~6 T€ (3 Mon.) vs. ~12 T€ (6 Mon.) |
 | 3 | Ziel-Auslastung PL | GF: „rund **80 %** verrechenbar“ (GF 1B 1.8a) | CFO-KPI: **85 %** fakturierbar (Case Intro Folie 24) | **offen**. Evtl. 85 % als Firmenziel, 80 % als PL-Ziel. Klären |
+| 5 | Häufigkeit abgelehnter Anfragen *(neu 18.11., Prüfung Präsentation)* | GF: „ein, zwei pro Woche“ (GF 1C 1.3) | GF: **10–15 %** aller Anfragen (GF 1C 1.3); bei rund 1.400 Angeboten/Jahr (CFO 2B 1.2) wären das eher 3–4 pro Woche | **offen**. Anfragen und Angebote sind nicht dasselbe. In Iteration 2 beim GF klären (Ablehnungen nach Grund) |
 | 4 | Geschwindigkeit | One-Pager: „weniger Medienbrüche, schnellere Berichte“, „Datenübergabe direkt ins Büro“ | BL: nur mobiplan → bauAV automatisiert, Gutachten liegen 2–3 Wochen (BL 1B 1.1b/c) | Kein echter Widerspruch: Marketing vs. Realität |
 
 ## Konsistenzprüfungen (stimmen)

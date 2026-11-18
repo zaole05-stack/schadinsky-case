@@ -7,6 +7,143 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 18.11.2026 – Präsentation Zwischenstand Problemanalyse
+
+**Prüfgegenstand:** 13 Folien (cover, fall, tafel, vault, team, schleife, netz, w1, w2, w3, hebel, offen, weiter), HTML im Scratchpad des Projektmanagers (`…/scratchpad/zwischenstand/project/slides/`). Geprüft: sichtbarer Text, Fußzeilen-Quellen, Sprechernotizen (`<aside>`). Abgleich mit den drei Volltexten der Iteration 1, [[Problemnetz]], [[Widersprüche & Datenlücken]], [[KI-Agent vs. Chatbot vs. Workflow]], `.claude/agents/*.md`, [[Richtlinien Präsentation]], Tafelbild 3 (`99 Quellen/Team-Artefakte/Tafelbilder Iteration 1/`).
+
+**Vollprüfung, keine Stichprobe: 64 Aussagen** (jede Zahl, jedes Zitat, jede Tatsachenbehauptung). Ergebnis: **50 belegt · 8 abgeleitet · 3 unbelegt · 3 falsch.**
+
+Nicht prüfbar: das Leitfrage-Zitat im Original (Vorlesungsfolie, PDF nicht renderbar). Geprüft nur gegen die Methodik-Notiz.
+
+### Beleg-Prüfung
+
+| # | Folie | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | cover | Titel nennt die drei Wirkungen W1–W3 | Problemnetz | belegt | | |
+| 2 | fall | Projektentwickler, Kataster für drei Gebäude in vier Wochen | GF 1C 1.3 | belegt | | |
+| 3 | fall | Zitat „Genau so ein Kunde, den wir wollen – und wir mussten passen.“ | GF 1C 1.3 | belegt | wörtlich | |
+| 4 | fall | Titel „musste einen Wunschkunden absagen“ | GF 1C 1.3 | belegt | Grund für diesen Fall nennt der GF nicht ausdrücklich; Folie behauptet keinen. | |
+| 5 | tafel | Tafelnotiz „Nachanalysen kosten rund 10 % der Projektzeit“ | Tafel 3 | belegt | steht so auf Tafel 3 | |
+| 6 | tafel | Korrektur: 10 % PL-Zeit für alle Fehler und Behördenschleifen | BL 1C 1.3 | belegt | „Zusammen mit dem Behörden-Pingpong … bestimmt 10 %“ | |
+| 7 | tafel (aside) | „jede Zahl im Wortlaut nachgeprüft“ | Prüfprotokoll 08.11. | **unbelegt** | Die Prüfung vom 08.11. war eine Stichprobe (45 Aussagen) am Problemnetz, keine Prüfung jeder Zahl. | „die tragenden Zahlen nachgeprüft“ |
+| 8 | vault | rund 45 Notizen | Vault | belegt | 45 `.md` außerhalb `.claude/` | |
+| 9 | vault | 16 Originalquellen | `99 Quellen/` | abgeleitet | 20 Dateien; 16 nur ohne die 4 Tafelbilder (seit 18.11. dort), und das HWR-Logo zählt mit. | Zahl neu zählen oder „rund 20“ |
+| 10 | vault (aside) | Ordner 05 „bewusst noch fast leer“ | Vault | abgeleitet | 05 enthält Leitplanken, Bewertungsmatrix (Vorlage) und [[Kandidaten Einsatzbereiche]] mit K1–K4 (Entwurf). | „nur Entwürfe und Vorlagen“ |
+| 11 | vault (aside) | Code-Erklärung CFO 2B 1.5 | CLAUDE.md | belegt | | |
+| 12 | team | PM + fünf Fach-Agenten, Rollenbeschreibungen | `.claude/agents/*.md` | belegt | | |
+| 13 | team | Fragen-Agent: höchstens 15 Fragen pro Woche | fragen-agent.md | belegt | „pro Iteration“, Iterationen wöchentlich | |
+| 14 | team (aside) | Quantifizierer hat noch keine Problemkosten geliefert | `04 Probleme/` | belegt | `Problemkosten.md` fehlt | |
+| 15 | team (aside) | Prüfer prüft nie eigene Ergebnisse | projektmanager.md | belegt | | |
+| 16 | schleife | 7 Schritte, Zuständigkeiten | projektmanager.md (Wöchentliche Iteration) | belegt | | |
+| 17 | schleife | höchstens 15 Fragen pro Iteration „laut Case-Vorgabe“ | Meilensteine (10–15 gewünscht), Entscheidungslog #2 | belegt | | |
+| 18 | schleife (aside) | Prüfer stuft „jede Aussage“ als belegt/abgeleitet/unbelegt ein | pruefer.md | abgeleitet | Vier Stufen (auch „falsch“), in der Regel Stichprobe. | „stuft geprüfte Aussagen in vier Stufen ein“ |
+| 19 | netz | 38 Probleme | Problemnetz | belegt | | |
+| 20 | netz | 56 Pfeile | Problemnetz | belegt | | |
+| 21 | netz | 40 belegt, 14 abgeleitet, 2 unbelegt | Problemnetz | belegt | | |
+| 22 | netz | „19 von 38 Problemen“ | Problemnetz | belegt | Nachgezählt: C2, B1, B3, B2, W1, C3, A3, A2, B4, W3, C1, D1, D2, F1, W2, B6, E1, E2, A6 = 19 | |
+| 23 | netz | Belegstatus der 17 gezeichneten Pfeile | Problemnetz (Pfeilliste) | belegt | Alle 17 stimmen: durchgezogen C2→B1, B1→B3, B3→B2, B2→W1, C3→A3, A3→A2, A2→W1, W1→B4, B4→W3, C1→D1, D2→F1, B6→E1, E1→E2, E2→F1, A6→W2; gestrichelt D1→D2, F1→W2. | |
+| 24 | netz (aside) | Liquidität einzige durchgehend belegte Kette | Problemnetz | belegt | | |
+| 25 | netz (aside) | Personalkosten einzige belegte Ursache von W2 | Problemnetz | belegt | | |
+| 26 | netz | „die fünf Hauptketten, 19 von 38“ | Problemnetz | abgeleitet | A6 → W2 ist keine der fünf Ketten, ist aber in den 19 enthalten. | „fünf Ketten plus Personalkosten“ |
+| 27 | w1 | 10–15 % aller Anfragen abgelehnt oder verschoben | GF 1C 1.3 | belegt | „ich schätze“ | |
+| 28 | w1 | ein bis zwei pro Woche | GF 1C 1.3 | belegt | „ein, zwei“ | |
+| 29 | w1 | Erster Grund: fehlende Kapazität | GF 1C 1.3 | belegt | | |
+| 30 | w1 | 40–50 % Bürozeit | GF 1C 1.1 | belegt | „grob“ | |
+| 31 | w1 | rund neun Projektleiter | GF 1B 1.8a | belegt | | |
+| 32 | w1 | Fußzeile „CFO 1C 1.3 (nicht messbar)“; aside „die Bürozeit sei nicht messbar“ | CFO 1C 1.3 | **falsch** | Die CFO sagt: Minuten sind „nicht vorhanden“, und schlägt vor, sie vier Wochen lang aufzuschreiben. Messbar ist es also, nur nicht gemessen. | „nicht gemessen“ |
+| 33 | w1 | Titel „Die Projektleiter sind der Engpass“ | GF 1A 1.4 | belegt | „die sind unser Engpass“. Code fehlt in der Fußzeile. | GF 1A 1.4 ergänzen |
+| 34 | w1 | Titel „lehnt jede Woche Anfragen ab“ | GF 1C 1.3 | belegt | GF: „ablehnen oder schieben“, oft per Abwehrangebot | |
+| 35 | w1 | 1–2 pro Woche = 10–15 % aller Anfragen | GF 1C 1.3 · CFO 2B 1.2 | abgeleitet | Passt nicht zusammen: Bei rund 1.400 Angeboten pro Jahr (CFO 2B 1.2) wären 10–15 % mindestens 140–210 im Jahr, also 3–4 pro Woche. 1–2 pro Woche sind 4–7 %. | als Widerspruch in [[Widersprüche & Datenlücken]] aufnehmen, GF fragen |
+| 36 | w2 | Umsatzrendite gut 14 % → rund 11 % | CFO 2B 1.5 | belegt | | |
+| 37 | w2 | Personalkostenquote 50 → 53 % | CFO 2B 1.5 | belegt | | |
+| 38 | w2 | Titel „Rendite fällt, weil Personalkosten schneller steigen als der Umsatz“ | GF 1B 1.6a | belegt | GF spricht vom Gewinn („leicht gesunken“), nicht von der Rendite | |
+| 39 | w2 (aside) | „GF und CFO nennen beide die Personalkosten als Ursache“ | CFO 2B 1.5 | abgeleitet | Die CFO nennt beide Zahlen nebeneinander, ohne „weil“. Als Ursache nennt sie nur der GF. Das Problemnetz sagt dasselbe (A6). | „GF nennt die Ursache, die CFO-Zahlen passen dazu“ |
+| 40 | w2 (aside) | Abfallmanagement einstellig, Privatkunden kaum über Kosten | CFO 2B 1.6, 2B 1.8 | belegt | | |
+| 41 | w2 (aside) | „Für Experimente ohne Ertrag ist kein Platz“ | CFO 2B 1.5 | belegt | | |
+| 42 | w3 | Gutachten liegt 2–3 Wochen | BL 1B 1.1b | belegt | gilt für das Beispielprojekt, nicht als Durchschnitt | |
+| 43 | w3 | Rechnung 3–4 Wochen nach der Feldarbeit | CFO 2B 1.1 | belegt | „im Schnitt“ | |
+| 44 | w3 | öffentliche Kunden zahlen nach 55–60 Tagen | CFO 1C 1.2 | belegt | Bezugspunkt (ab Rechnung?) nennt die CFO nicht | |
+| 45 | w3 | 100.000 € „dadurch“ gebunden (nach der Kette inkl. Zahlung) | CFO 2B 1.1 | abgeleitet | Die CFO führt die 100.000 € nur auf die 3–4 Wochen Rechnungsverzug zurück (1,5 Mio. × 3,5/52 ≈ 100.000). Das Zahlungsziel ist nicht enthalten. Die Folie legt das „dadurch“ hinter alle vier Schritte. | „100.000 € gebunden durch den Rechnungsverzug“ |
+| 46 | w3 | rund 1,5 Mio. € Projektumsatz | CFO 2B 1.1 | belegt | Konsistenz mit 2B 1.6 bestätigt ([[Widersprüche & Datenlücken]]) | |
+| 47 | w3 | jede zehnte Rechnung an öffentliche Kunden zurück | CFO 2B 1.1 | belegt | „Etwa jede zehnte B2G-Rechnung“ | |
+| 48 | w3 (aside) | je Rückläufer 1 h, Zahlung 3–4 Wochen später | CFO 2B 1.1 | belegt | | |
+| 49 | w3 (aside) | B2B zahlt nach rund 30 Tagen | CFO 1C 1.2 | belegt | | |
+| 50 | w3 (aside) | „weil die Baustellen vorgehen“ (Blanco) | BL 1B 1.1b | belegt | wörtlich | |
+| 51 | hebel | Leitfrage-Zitat | Methodik-Notiz | belegt | gegen die Notiz geprüft, Originalfolie nicht | |
+| 52 | hebel (aside) | Probennummern, Grenzwerte, Einheiten, Fristen nach Regeln prüfbar | BL 1A 1.2 | abgeleitet | Grenzwerte und Fristen stehen in 1A 1.2. Probennummern und Einheiten stehen in BL 2B 1.4 (und 1A 1.4). | BL 2B 1.4 ergänzen |
+| 53 | hebel (aside) | Tafel-Ideen Container-Sortierung, Waagendifferenz, Berichtskorrektur als Quick Win | Tafel 3 | belegt | | |
+| 54 | hebel | Titel „offenen Lösungsweg sehen wir bisher nur in der Entsorgung“ | Methodik-Notiz, Kandidaten | **unbelegt** | Die eigene Methodik-Notiz stuft auch „Laborbericht mit unbekanntem Layout lesen, Proben zuordnen, Lücken erkennen und nachfragen“ als Agent ein. Die [[Kandidaten Einsatzbereiche]] geben K1 und K4 „mittel“ Agent-Charakter. Problemnetz Kette 1 nennt den Agent-Anteil ausdrücklich. | „am deutlichsten in der Entsorgung“ oder den Agent-Teil der Berichtskette nennen |
+| 55 | hebel | Zeile „Entsorger finden, Absagen auswerten, Nachforderungen vorbereiten – Agent“ unter „Hebel laut Team“ | Problemnetz Kette 4 | **unbelegt** | Das Problemnetz sagt das Gegenteil: Diese agentischen Teile „stehen nicht im Hebel“. Die Zeile stammt aus der Methodik-Notiz. | Quelle der Zeile nennen (Methodik-Notiz) oder Spalte umbenennen |
+| 56 | offen | „Projektzeiten erfasst niemand“ | CFO 1C 1.3 | **falsch** | CFO 1C 1.3 (auf derselben Karte zitiert): „Projektzeiten werden nur bei Stundenaufträgen sauber erfasst, bei Pauschalen schätzen die Projektleiter.“ | „Projektzeiten werden bei Pauschalen nur geschätzt“ |
+| 57 | offen | Bürozeit und Absagen schätzt nur der GF | GF 1C 1.1, 1C 1.3 | belegt | | |
+| 58 | offen | Rendite: nur Personalkosten belegt | Problemnetz | belegt | | |
+| 59 | offen | Kein Teufelskreis belegt | Problemnetz (Warnbox) | belegt | | |
+| 60 | offen | Anzahl Standardberichte pro Jahr fehlt | Widersprüche & Datenlücken | belegt | | |
+| 61 | offen (aside) | mindestens 400 freigesetzte PL-Stunden pro Jahr | CFO 2B 1.5 | belegt | Kriterium für den Dauerbetrieb | |
+| 62 | weiter | Abgabe am 16.12. | Meilensteine | belegt | | |
+| 63 | weiter (aside) | Pilot höchstens 10.000 € extern in sechs Monaten | GF 1B 1.6a, CFO 1A 1.1 | belegt | Widerspruch #2 nicht erwähnt: GF 2B 1.4a nennt eine Laufzeit von höchstens drei Monaten. | „(Laufzeit 3 oder 6 Monate offen)“ |
+| 64 | weiter (aside) | „Payback nach höchstens 12 Monaten (GF 1B 1.6a, CFO 1A 1.1, CFO 2B 1.5)“ | s. Befund | **falsch** | GF 1B 1.6a nennt kein Payback. GF 1A 1.4: „12 bis 18 Monaten“. CFO 1A 1.1 und 2B 1.4: 12 Monate Ziel, 18 Grenze. CFO 2B 1.5: „höchstens 18 Monaten“. Außerdem stammen die Leitplanken überwiegend von der CFO, nicht von der „Geschäftsführung“. | „Payback 12 Monate angestrebt, 18 Monate Grenze (GF 1A 1.4, CFO 1A 1.1, 2B 1.4)“ |
+
+### Typ-Prüfung (Folie hebel)
+| Hebel | Typ auf Folie | Urteil |
+|---|---|---|
+| Bericht aus Daten erzeugen und vorprüfen | Workflow | haltbar für die Vorprüfung (BL 1A 1.2, 2B 1.4). Für die Erzeugung aus uneinheitlichen Labor-PDFs (C4) nennt die Methodik-Notiz einen Agent-Anteil. Die Folie verschweigt ihn, deshalb ist ihr Titel (Nr. 54) nicht haltbar. |
+| Wissensassistent mit Quellen | Chatbot (RAG) | haltbar (Methodik-Notiz: Frage-Antwort mit Quelle) |
+| Projektzeiten erfassen | ohne KI | haltbar |
+| Fristen, Vollständigkeit, Mengen prüfen | Workflow | haltbar (Methodik-Notiz nennt Fristwarnung und Mengenbilanz als Workflow; BL 1A 1.2) |
+| Entsorger finden, Absagen auswerten, Nachforderungen vorbereiten | Agent | **angreifbar** (s. Gegenposition 2) |
+| Abschlag · Rechnung formal prüfen | ohne KI · Workflow | haltbar |
+
+Hier wird kein Workflow ausdrücklich als Agent verkauft. Die einzige Agent-Zeile steht aber auf dünnem Boden, und sie ist nicht „laut Team“ (Nr. 55).
+
+Nebenbefund Folie team/schleife: Die eigene Wochenschleife ist ein fester Ablauf (aside: „der eigentliche Workflow unseres Teams“). Die Rollen darin heißen trotzdem „KI-Agenten“. Nach der Vorlesungsdefinition ist das angreifbar. Laut [[Richtlinien Präsentation]] soll in einer Problem-Präsentation „KI-Agent“ erst nach den Problemen fallen. Der Titel von Folie 5 nennt „KI-Agenten“ vor dem Problemteil. Die Regel erlaubt „unsere eigene Arbeit“ zuerst, der Begriff ist hier aber doppelt belegt.
+
+### Konsistenz
+- Problemnetz-Zahlen (38/56/40/14/2, 19 Knoten, Belegstatus aller 17 Pfeile) stimmen mit dem Stand vom 08.11.2026 überein.
+- Neu entdeckt: 1–2 Ablehnungen pro Woche passen nicht zu 10–15 % aller Anfragen bei rund 1.400 Angeboten pro Jahr (Nr. 35). Steht noch nicht in [[Widersprüche & Datenlücken]].
+- Widerspruch #2 (Pilot 3 vs. 6 Monate) ist offen, die Folie weiter nennt nur 6 Monate (Nr. 63).
+- Die Hebel-Folie weicht von der Methodik-Notiz, vom Problemnetz (Kette 1 und 4) und von den Kandidaten ab (Nr. 54, 55).
+- [[Richtlinien Präsentation]] enthält dieselbe falsche Formulierung „Laut CFO ist die Bürozeit nicht messbar (CFO 1C 1.3)“ wie Folie w1. Die Richtlinie ist nicht Gegenstand dieser Prüfung, sollte aber mit korrigiert werden.
+- Richtlinie „höchstens ca. 30 Wörter pro Folie“: überschritten auf w3, hebel, offen, team (Gestaltung, nicht Beleg).
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| W1: Die PL sind der Engpass, Anfragen gehen verloren | „Ihre beiden Kernzahlen sind Schätzungen einer Person, und sie passen nicht einmal zueinander: 1–2 pro Woche sind keine 10–15 % von 1.400 Angeboten. Wie viele Aufträge gingen wirklich *nur* wegen der Kapazität verloren?“ | Widerspruch offen auf der Folie nennen. In Iteration 2 GF fragen: Ablehnungen der letzten 3 Monate mit Grund (Datenlücke #1). CFO: Angebote/Aufträge aus der bauAV (CFO 1C 1.3: Fallzahlen vorhanden). |
+| W2: Rendite fällt wegen Personalkosten | „Das ist keine Ursache, das ist Buchhaltung: Steigt die Personalkostenquote um 3 Punkte, fällt die Rendite um etwa 3 Punkte. Warum steigen die Personalkosten schneller als der Umsatz, und was hat das mit Büroarbeit oder KI zu tun?“ | Datenlücke #5 (Warum steigen die Personalkosten?) in Iteration 2 an die CFO. Den Schritt W1 → W2 (Umsatz kann wegen des Engpasses nicht mitwachsen) bestätigen lassen; heute nur abgeleitet. |
+| W3: 100.000 € gebunden, weil die Rechnung am Bericht hängt | „Von 3–4 Wochen Verzug sind 1–2 Wochen Laborzeit (BL 1B 1.1b), die kein Werkzeug verkürzt. Und 100.000 € Liquidität kosten bei einem Zins von wenigen Prozent nur einige Tausend Euro im Jahr. Ist das überhaupt ein relevantes Problem?“ | Hausgemachten Anteil trennen (BL: „Ein Teil ist aber hausgemacht“). Zinskosten oder Kreditlinie bei der CFO erfragen. Auf der Folie „gebunden“ statt Schadenshöhe sagen. |
+| Hebel: Agent nur in der Entsorgung | „Entsorger anfragen, Absagen sammeln, Preisspiegel bauen ist ein fester Ablauf (GF 2B 1.8: ‚zehn E-Mails raus … in eine Tabelle‘). Der wirklich offene Teil, die Wahl des Entsorgungswegs, braucht laut Blanco ‚zwingend fachliche Beurteilung‘ (BL 1A 1.2), und entscheiden tut der Bauherr (BL 1B 1.3). Wo entscheidet Ihr Agent also selbst?“ | Konkret zeigen, welche Schritte vom Fall abhängen: Nachfassen bei Nicht-Antwort, Alternativen suchen, wenn ein Entsorger „doch nicht“ sagt (BL 1B 1.3), sechs verschiedene SBB-Nachforderungsgründe (BL 1B 1.6a). Abgrenzen, dass Bewertung und Vergabe beim Menschen bleiben. |
+| Gesamt: Vorgehen mit KI-Agenten-Team | „Sie nennen einen festen Wochenablauf ‚Team aus KI-Agenten‘. Nach der Definition aus der Vorlesung ist das ein Workflow. Warum sollen wir Ihrer Agent/Workflow-Einstufung für Schadinsky glauben?“ | Auf Folie team von „KI-Assistenten mit festen Rollen“ sprechen oder den Widerspruch selbst benennen. |
+
+**Stärkste Gegenposition zur ganzen Präsentation:** Alle drei Wirkungen stehen auf Zahlen einer einzigen Person oder auf einer einzigen Zeile pro Wirkung. Kein Weg von einem Büro-Problem zur sinkenden Rendite ist belegt, und die einzige belegte Ursache (Personalkosten) hat mit Büroarbeit nichts zu tun. Der Dozent wird fragen: „Wenn die Rendite wegen der Personalkosten fällt und Sie die Bürozeit nicht gemessen haben, woher wissen Sie, dass ein KI-Agent hier irgendetwas an Geld bewegt?“ Die Folie offen nimmt das teilweise vorweg, Folie w2 und der Titel der Folie hebel überdecken es aber.
+
+### Mängel nach Schwere
+**Schwer** (falsch oder unbelegt auf der Folie)
+1. **offen**, Karte 1: „Projektzeiten erfasst niemand“ ist falsch (CFO 1C 1.3: bei Stundenaufträgen sauber erfasst). → „Bei Pauschalen werden Projektzeiten nur geschätzt.“
+2. **w1**, Fußzeile „CFO 1C 1.3 (nicht messbar)“ und aside: falsch, die CFO schlägt eine Messung vor. → „nicht gemessen“.
+3. **hebel**, Titel „nur in der Entsorgung“: unbelegt und im Widerspruch zur eigenen Methodik-Notiz, zum Problemnetz (Kette 1) und zu den Kandidaten. → „am deutlichsten in der Entsorgung“ oder den Agent-Anteil der Berichtskette nennen.
+4. **hebel**, Agent-Zeile als „Hebel laut Team“: Das Problemnetz sagt ausdrücklich, dass diese Teile nicht im Hebel stehen. → Quelle „Methodik-Notiz“ angeben oder Spalte „Hebel“ nennen.
+
+**Mittel**
+5. **w1**: 1–2 pro Woche und 10–15 % widersprechen sich bei rund 1.400 Angeboten (CFO 2B 1.2). → offen sagen, in Widersprüche aufnehmen, GF fragen.
+6. **w3**: „100.000 € dadurch“ hinter der ganzen Kette inkl. Zahlungsziel. Die CFO bezieht sie nur auf den Rechnungsverzug. → „durch den Rechnungsverzug gebunden“.
+7. **weiter** (aside): „Payback höchstens 12 Monate“ mit falschen Codes (GF 1B 1.6a ohne Payback, CFO 2B 1.5 sagt 18). → „12 angestrebt, 18 Grenze (GF 1A 1.4, CFO 1A 1.1, 2B 1.4)“.
+8. **team**: „KI-Agenten“ für einen festen Wochenablauf, vor dem Problemteil. Angreifbar nach der eigenen Methodik und der Richtlinie zur Problem-Präsentation. → Begriff anpassen oder Spannung offen benennen.
+9. **tafel** (aside): „jede Zahl im Wortlaut nachgeprüft“ ist zu viel; es war eine Stichprobe. → „die tragenden Zahlen“.
+
+**Leicht**
+10. **w2** (aside): „GF und CFO nennen beide die Personalkosten als Ursache“. Die CFO nennt nur die Zahlen. → „GF nennt die Ursache, die CFO-Zahlen passen dazu“.
+11. **w1**: Fußzeile ohne GF 1A 1.4 für „Engpass“ im Titel.
+12. **hebel** (aside): BL 1A 1.2 belegt Probennummern und Einheiten nicht. → BL 2B 1.4 ergänzen.
+13. **weiter** (aside): Pilot „in sechs Monaten“ ohne Hinweis auf Widerspruch #2 (GF 2B 1.4a: höchstens drei Monate).
+14. **netz**: „die fünf Hauptketten, 19 von 38“ enthält A6, das keine Kette ist. → „fünf Ketten plus Personalkosten“.
+15. **vault**: „16 Originalquellen“ (heute 20 Dateien) und „Ordner 05 fast leer“ (enthält K1–K4-Entwurf).
+16. **schleife** (aside): Der Prüfer stuft nicht „jede Aussage“ in drei Stufen ein, sondern Stichproben in vier Stufen.
+17. **w3**: „Gutachten liegt 2–3 Wochen“ stammt aus dem Beispielprojekt (BL 1B 1.1b), nicht aus einem Durchschnitt.
+18. Wortzahl über 30 auf w3, hebel, offen, team (Richtlinie Abschnitt 3).
+
+**Nachbessern:** Projektmanager (Folien). Analyst: Widerspruch „1–2 pro Woche vs. 10–15 %“ in [[Widersprüche & Datenlücken]] aufnehmen. Richtlinie Präsentation: Satz „Bürozeit nicht messbar“ korrigieren (Verantwortlicher: Projektmanager).
+
 ## Prüfung 08.11.2026 – `04 Probleme/Problemnetz.md`
 
 **Prüfgegenstand:** 4 Befunde, 5 Ketten, 3 Teufelskreise, Problemtabellen (Stichprobe), Pfeilliste (L120–173). Abgleich mit [[Volltext Iteration 1 – Ernie Schadinsky]], [[Volltext Iteration 1 – Gisela von Alexingen]], [[Volltext Iteration 1 – Matteo Blanco]]. Die Pfeilliste im Markdown ist identisch mit `EDGES` in `99 Quellen/Team-Artefakte/Problemnetz Schadinsky.html` (54 Pfeile, maschinell verglichen).
