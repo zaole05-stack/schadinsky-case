@@ -2,6 +2,8 @@
 typ: prozess
 tags: [prozess, end-to-end, wartezeit, beispielprojekt]
 quelle: "BL 1B 1.1a–d, BL 1B 1.8b"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Prozess – Projekt End-to-End

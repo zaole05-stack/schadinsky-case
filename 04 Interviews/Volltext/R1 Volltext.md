@@ -4,6 +4,8 @@ runde: Iteration 1
 interview: R1
 person: "[[Ernie Schadinsky]]"
 quelle: "99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
 tags: [interview, volltext]
 ---
 

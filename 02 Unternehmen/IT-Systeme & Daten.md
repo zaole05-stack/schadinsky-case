@@ -2,6 +2,9 @@
 typ: unternehmen
 tags: [it, systeme, daten, schnittstellen, datenschutz]
 quelle: "CFO 1A 1.3, 2B 1.3a/b; BL 1A 1.3, 1C 1.1, 2B 1.7, 1B 1.6b"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # IT-Systeme & Daten

@@ -2,6 +2,8 @@
 typ: branche
 tags: [nachweisverfahren, eanv, abfallrecht, sbb]
 quelle: "99 Quellen – Case Intro (Folie Nachweisszenarien)"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
 ---
 
 # Nachweisverfahren – 3 Szenarien

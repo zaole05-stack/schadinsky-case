@@ -2,6 +2,12 @@
 typ: branche
 tags: [marktdaten, statistik, abfallbilanz, konjunktur]
 quelle: "99 Quellen – Abfallbilanz Berlin 2023, Konjunkturbericht Bau Berlin H2 2025, Monitoring-Bericht 14, IDDK-Statusbericht 2026, Case Intro"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Branchenberichte/abfallbilanz_2023-1.pdf]]"
+  - "[[99 Quellen/Branchenberichte/konjunktur-_und_strukturdaten_der_berliner_bauwirtschaft_4_quartal_2025-1.pdf]]"
+  - "[[99 Quellen/Branchenberichte/Bericht-14-1.pdf]]"
+  - "[[99 Quellen/Branchenberichte/Statusbericht_2026_Einzelseiten_96ppi-1.pdf]]"
 ---
 
 # Marktdaten Abfall & Bau

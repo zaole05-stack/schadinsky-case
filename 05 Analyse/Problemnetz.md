@@ -2,6 +2,8 @@
 typ: analyse
 tags: [analyse, problemnetz, ursache-wirkung, vester]
 quelle: "99 Quellen/Team-Artefakte/Problemnetz Schadinsky.html"
+quelldateien:
+  - "[[99 Quellen/Team-Artefakte/Problemnetz Schadinsky.html]]"
 ---
 
 # Problemnetz

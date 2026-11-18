@@ -2,6 +2,10 @@
 typ: unternehmen
 tags: [personal, kapazität, engpass, wissen]
 quelle: "GF 1B 1.4, 1B 1.8a, 1C 1.1; CFO 1A 1.2; BL 1B 1.7"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Personal & Kapazität

@@ -2,6 +2,8 @@
 typ: branche
 tags: [branche, akteure, business-network, abfallrecht]
 quelle: "99 Quellen – Case Intro (Folien Business Network, BEVERZ-Aufgaben)"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
 ---
 
 # Business Network & Akteure

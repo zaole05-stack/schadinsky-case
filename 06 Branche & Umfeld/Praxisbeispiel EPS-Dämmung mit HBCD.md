@@ -2,6 +2,9 @@
 typ: branche
 tags: [praxisbeispiel, hbcd, pop, eps, entsorgung]
 quelle: "99 Quellen – Case Intro (Praxisbeispiel EPS); BL 1C 1.2, 2B 1.6"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Praxisbeispiel EPS-Dämmung mit HBCD

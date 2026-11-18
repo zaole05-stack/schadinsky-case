@@ -2,6 +2,8 @@
 typ: auftrag
 tags: [termine, meilensteine]
 quelle: "99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf (Folien 4–5, Stand 21.10.26)"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf]]"
 ---
 
 # Meilensteine & Termine

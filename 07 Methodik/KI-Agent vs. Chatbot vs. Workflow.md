@@ -2,6 +2,8 @@
 typ: methodik
 tags: [methodik, agent, definition, vorlesung]
 quelle: "99 Quellen – IuKWI_WS2627 Vorgehensmodell, Folie 3"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf]]"
 ---
 
 # KI-Agent vs. Chatbot vs. Workflow

@@ -3,6 +3,12 @@ typ: analyse
 status: entwurf
 tags: [analyse, kandidaten, einsatzbereiche, poc, business-case]
 quelle: "Interviews R1–R3, Problemnetz, Vorgehensmodell"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
+  - "[[99 Quellen/Team-Artefakte/Problemnetz Schadinsky.html]]"
 ---
 
 # Kandidaten Einsatzbereiche

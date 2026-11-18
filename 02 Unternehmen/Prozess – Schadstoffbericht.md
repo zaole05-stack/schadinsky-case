@@ -2,6 +2,9 @@
 typ: prozess
 tags: [prozess, bericht, gutachten, qualitätssicherung, ki-kandidat]
 quelle: "GF 1A 1.1, 2B 1.1, 2B 1.2; BL 1A 1.1–1.5, 1B 1.2, 1C 1.1, 1C 1.3, 1C 1.4, 2B 1.4, 2B 1.5"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Prozess – Schadstoffbericht

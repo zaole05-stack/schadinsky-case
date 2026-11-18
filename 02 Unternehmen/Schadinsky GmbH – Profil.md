@@ -2,6 +2,9 @@
 typ: unternehmen
 tags: [unternehmen, profil]
 quelle: "Case Schadinsky Intro.pdf (Folie 22), Schadinsky_OnePager 21.10..pdf"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Case & Vorlesung/Schadinsky_OnePager 21.10..pdf]]"
 ---
 
 # Schadinsky GmbH – Profil

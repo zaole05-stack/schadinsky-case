@@ -4,6 +4,8 @@ runde: Iteration 1
 interview: R3
 person: "[[Matteo Blanco]]"
 quelle: "99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 tags: [interview, volltext]
 ---
 

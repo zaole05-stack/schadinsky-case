@@ -2,6 +2,9 @@
 typ: methodik
 tags: [methodik, business-benefit, ai-benefit-matrix, vorlesung]
 quelle: "99 Quellen – IuKWI_WS2627_Business Benefit Intro (I + II)"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627_Business Benefit Intro.pdf]]"
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627_Business Benefit Intro II.pdf]]"
 ---
 
 # Business Benefit & AI Benefit Matrix

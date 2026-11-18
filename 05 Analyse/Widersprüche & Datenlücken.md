@@ -2,6 +2,12 @@
 typ: analyse
 tags: [widersprüche, datenlücken, qualitätssicherung]
 quelle: "Interviews R1–R3, Case Intro, One-Pager"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Case & Vorlesung/Schadinsky_OnePager 21.10..pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Widersprüche & Datenlücken

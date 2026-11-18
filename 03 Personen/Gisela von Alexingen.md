@@ -5,6 +5,9 @@ kuerzel: CFO
 interview: R2
 tags: [person, stakeholder, finanzen, gatekeeper]
 quelle: "Case Intro Folie 24, Interview R2"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
 ---
 
 # Gisela von Alexingen (CFO)

@@ -1,0 +1,99 @@
+/* Case Schadinsky: Bereichsfarben und bessere Lesbarkeit.
+   Die Farben entsprechen den Farbgruppen im Graphen (.obsidian/graph.json). */
+
+/* ---------- Bereichsfarben ---------- */
+.nav-folder:has(> .nav-folder-title[data-path="00 Start"])                { --bereich: #F2B705; }
+.nav-folder:has(> .nav-folder-title[data-path="01 Auftrag"])              { --bereich: #F76707; }
+.nav-folder:has(> .nav-folder-title[data-path="02 Unternehmen"])          { --bereich: #5CB531; }
+.nav-folder:has(> .nav-folder-title[data-path="03 Personen"])             { --bereich: #F06595; }
+.nav-folder:has(> .nav-folder-title[data-path="04 Interviews"])           { --bereich: #1C7ED6; }
+.nav-folder:has(> .nav-folder-title[data-path="04 Interviews/Volltext"])  { --bereich: #74C0FC; }
+.nav-folder:has(> .nav-folder-title[data-path="05 Analyse"])              { --bereich: #E03131; }
+.nav-folder:has(> .nav-folder-title[data-path="06 Branche & Umfeld"])     { --bereich: #11B5A4; }
+.nav-folder:has(> .nav-folder-title[data-path="07 Methodik"])             { --bereich: #7950F2; }
+.nav-folder:has(> .nav-folder-title[data-path="08 Glossar"])              { --bereich: #A9714B; }
+.nav-folder:has(> .nav-folder-title[data-path="10 Präsentationen"])       { --bereich: #BE4BDB; }
+.nav-folder:has(> .nav-folder-title[data-path="99 Quellen"])              { --bereich: #868E96; }
+
+/* ---------- Graph ---------- */
+/* Farbgruppen greifen nur bei Notizen. Anhänge (99 Quellen) färbt Obsidian
+   sonst gelb, deshalb wird ihre Farbe hier festgelegt. */
+.graph-view.color-fill-attachment {
+  color: #868E96;
+}
+
+/* ---------- Dateiexplorer ---------- */
+.nav-folder-title[data-path] {
+  color: color-mix(in srgb, var(--bereich, var(--text-muted)) 55%, var(--text-normal));
+  font-weight: 600;
+}
+
+.nav-folder-title[data-path] .nav-folder-title-content::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background-color: var(--bereich, var(--text-faint));
+}
+
+.nav-folder-title[data-path]:hover {
+  background-color: color-mix(in srgb, var(--bereich, var(--text-muted)) 14%, transparent);
+}
+
+.nav-folder > .nav-folder-children {
+  border-inline-start-color: color-mix(in srgb, var(--bereich, var(--text-faint)) 55%, transparent);
+}
+
+.nav-file-title {
+  font-weight: 400;
+}
+
+.nav-file-title.is-active {
+  box-shadow: inset 3px 0 0 var(--bereich, var(--interactive-accent));
+}
+
+/* ---------- Überschriften ---------- */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid var(--interactive-accent);
+}
+
+.markdown-rendered h2 {
+  margin-top: 1.6em;
+  padding-bottom: 0.15em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* ---------- Tabellen ---------- */
+.markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.markdown-rendered th {
+  background-color: color-mix(in srgb, var(--interactive-accent) 14%, var(--background-primary));
+  font-weight: 600;
+  text-align: start;
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  vertical-align: top;
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.markdown-rendered tbody tr:nth-child(even) td {
+  background-color: var(--background-secondary);
+}
