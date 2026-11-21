@@ -120,7 +120,7 @@ Maßstab: [[KI-Agent vs. Chatbot vs. Workflow]], Leitfrage „Steht der Lösungs
 - **Problem-IDs:** A5 und D6 (L11) liegen außerhalb der ID-Liste in `CLAUDE.md` (A1–A4, D1–D5). Unschädlich, da ausdrücklich nicht im Netz. Die ID-Liste sollte sie aber erwähnen oder die Notiz sie anders benennen.
 - **Zahlen gegen [[Kennzahlen & Finanzen]] und [[Personal & Kapazität]]:** 10–15 % Ablehnungen, 40–50 % Bürozeit, 10 % PL-Zeit für Korrekturen, 14 → 11 % Rendite, 50 → 53 % Personalkostenquote, ca. 100 T€ Liquidität, 10–15 T€ Nachforderungen, 55–60 Tage B2G stimmen überall überein.
 - **[[Widersprüche & Datenlücken]]:** Keiner der dort offenen Widersprüche (Mitarbeiterzahl, Pilotlaufzeit, Auslastung 80/85 %) wird im Problemnetz verwendet. Die Regel „die neueste Information gilt“ ist daher nicht berührt. Die Datenlücken „Bürozeitanteil 40–50 %?“ und „Welche Ablehnungen wären mit mehr Kapazität gewonnen worden?“ passen zur Warnbox L37 und zu Mangel #42.
-- **Pfad-Hinweis (nicht Problemnetz):** `CLAUDE.md` verweist auf `05 Analyse/Widersprüche & Datenlücken.md`. Die Datei liegt in `04 Probleme/`. Die Ordnertabelle in `CLAUDE.md` gibt noch die alte Struktur wieder.
+- **Pfad-Hinweis (nicht Problemnetz):** `CLAUDE.md` verweist auf `04 Probleme/Widersprüche & Datenlücken.md`. Die Datei liegt in `04 Probleme/`. Die Ordnertabelle in `CLAUDE.md` gibt noch die alte Struktur wieder.
 - **HTML und Markdown:** Pfeilliste identisch (54/54).
 
 ### Gegenpositionen

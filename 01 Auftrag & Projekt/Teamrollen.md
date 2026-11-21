@@ -2,6 +2,8 @@
 typ: auftrag
 tags: [team, rollen]
 quelle: "99 Quellen/Case & Vorlesung/Ideen Rollen im Team.pdf"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Ideen Rollen im Team.pdf]]"
 ---
 
 # Teamrollen

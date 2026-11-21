@@ -2,6 +2,8 @@
 typ: methodik
 tags: [vorgehensmodell, projektplan]
 quelle: "99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf]]"
 ---
 
 # Vorgehensmodell & Projektplan

@@ -1,3 +1,5 @@
 - [Ordnerstruktur](project_ordnerstruktur.md) — vereinbarte Vault-Struktur vom 08.11.2026 (00–06 + 99), Umsetzungshinweise
 - [Musterfolien](reference_musterfolien.md) — Slides-Artifact-URL, Logo-Asset, wo die Gestaltung liegt
 - [Präsentationen](feedback_praesentationen.md) — Stichpunkte rein, Empfehlung geben, Outfit + Nunito
+- [Projektstand](project_stand.md) — Phase, Fragerunden, Frist ~25.11. für Szenario-Auswahl
+- [Zahlen endgültig](feedback_zahlen_endgueltig.md) — Interviewzahlen laut Dozent richtig, nicht relativieren

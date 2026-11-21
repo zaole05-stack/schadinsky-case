@@ -2,6 +2,8 @@
 typ: methodik
 tags: [methodik, agent, definition, vorlesung]
 quelle: "99 Quellen – IuKWI_WS2627 Vorgehensmodell, Folie 3"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf]]"
 ---
 
 # KI-Agent vs. Chatbot vs. Workflow
@@ -29,5 +31,8 @@ Begriffsabgrenzung aus der Vorlesung (Pohland, Folie „Was ist ein AI Agent?“
 
 > [!warning] Falle für die Präsentation
 > Ein „Agent“, der nur Daten abtippt und Grenzwerte vergleicht, ist nach dieser Definition ein **Workflow mit KI-Extraktion**. Der Dozent wird fragen, wo der Agent **entscheidet**. Ein gutes Konzept kombiniert beides: deterministische Prüfschritte als Werkzeuge, die der Agent aufruft.
+
+> [!tip] Vorauswahl-Baum
+> Impuls 2 enthält einen Entscheidungsbaum mit fünf Fragen, u. a. „Sind 90 % Genauigkeit akzeptabel?“ → [[Impuls 2 – KI-Agents (Bausteine & Tools)]]
 
 Siehe auch: [[Kandidaten Einsatzbereiche]], [[Business Benefit & AI Benefit Matrix]], [[Vorgehensmodell]]

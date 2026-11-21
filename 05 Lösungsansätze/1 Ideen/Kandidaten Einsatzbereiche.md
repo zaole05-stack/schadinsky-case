@@ -3,12 +3,20 @@ typ: analyse
 status: entwurf
 tags: [analyse, kandidaten, einsatzbereiche, poc, business-case]
 quelle: "Interviews R1–R3, Problemnetz, Vorgehensmodell"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
+  - "[[99 Quellen/Team-Artefakte/Problemnetz Schadinsky.html]]"
 ---
 
 # Kandidaten Einsatzbereiche
 
 > [!warning] Entwurf, keine Empfehlung
-> Erste Sammlung für die Teamdiskussion. Alle Stundenzahlen sind **Hochrechnungen aus Interview-Schätzungen**. Gemessen ist nichts (keine Projektzeiterfassung, CFO 1A 1.3).
+> Erste Sammlung für die Teamdiskussion. Alle Stundenzahlen sind **Hochrechnungen aus Interview-Zahlen**.
+>
+> **Vorgabe des Dozenten (Stand 21.11.2026):** Die Zahlen aus den Interviews sind richtig und gelten als **endgültig**. Annahmen nur dort, wo eine Zahl ganz fehlt.
 
 ## Prüffrage des Dozenten
 „Ein Agent lohnt sich erst, wenn der Lösungsweg vorher nicht feststeht. Steht er fest, ist ein klassischer Workflow billiger, schneller und leichter zu testen.“ → [[KI-Agent vs. Chatbot vs. Workflow]]

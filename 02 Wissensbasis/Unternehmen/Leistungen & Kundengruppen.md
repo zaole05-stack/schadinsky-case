@@ -2,6 +2,10 @@
 typ: unternehmen
 tags: [leistungen, kunden, deckungsbeitrag]
 quelle: "GF 1B 1.1a, CFO 2B 1.6, CFO 2B 1.8, One-Pager"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Schadinsky_OnePager 21.10..pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
 ---
 
 # Leistungen & Kundengruppen
