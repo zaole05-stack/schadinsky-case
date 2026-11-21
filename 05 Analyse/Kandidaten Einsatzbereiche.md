@@ -14,7 +14,9 @@ quelldateien:
 # Kandidaten Einsatzbereiche
 
 > [!warning] Entwurf, keine Empfehlung
-> Erste Sammlung für die Teamdiskussion. Alle Stundenzahlen sind **Hochrechnungen aus Interview-Schätzungen**. Gemessen ist nichts (keine Projektzeiterfassung, CFO 1A 1.3).
+> Erste Sammlung für die Teamdiskussion. Alle Stundenzahlen sind **Hochrechnungen aus Interview-Zahlen**.
+>
+> **Vorgabe des Dozenten (Stand 21.11.2026):** Die Zahlen aus den Interviews sind richtig und gelten als **endgültig**. Annahmen nur dort, wo eine Zahl ganz fehlt.
 
 ## Prüffrage des Dozenten
 „Ein Agent lohnt sich erst, wenn der Lösungsweg vorher nicht feststeht. Steht er fest, ist ein klassischer Workflow billiger, schneller und leichter zu testen.“ → [[KI-Agent vs. Chatbot vs. Workflow]]

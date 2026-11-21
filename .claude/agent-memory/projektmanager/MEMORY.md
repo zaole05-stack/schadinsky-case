@@ -1,1 +1,2 @@
 - [Projektstand](project_stand.md) — Phase, Präsentationen, Frist ~25.11. für Szenario-Auswahl
+- [Zahlen endgültig](feedback_zahlen_endgueltig.md) — Interviewzahlen laut Dozent richtig, nicht relativieren
