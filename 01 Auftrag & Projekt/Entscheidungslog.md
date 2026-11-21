@@ -21,5 +21,12 @@ Jede Team-Entscheidung mit Datum, Begründung und verworfenen Alternativen. Zwec
 - PoC-Verantwortung → [Issue #1](https://github.com/zaole05-stack/schadinsky-case/issues/1)
 - Abgabeformat am 16.12.: Bericht, Folien oder beides? **Arbeitsannahme: beides** (08.11.2026), beim Dozenten klären
 - Pilot-Laufzeit 3 vs. 6 Monate → [[Widersprüche & Datenlücken]]
+- **Gewichte der [[Bewertungsmatrix]] bestätigen** (Vorschlag PM zu #6), bis 25.11. → [Issue #3](https://github.com/zaole05-stack/schadinsky-case/issues/3)
+- **Fragerunde 3 auf L1, L3, L2 ausrichten** (Standardberichte/Jahr, Prüfzeit, Drittverarbeitung in Rahmenverträgen), Versand 28.11. → [Issue #4](https://github.com/zaole05-stack/schadinsky-case/issues/4), [[Annahmen & Basiswerte]] §5
+- **Phase 2 formal abschließen** (Dokumentenfluss, Schwachstellen-Register) → [Issue #5](https://github.com/zaole05-stack/schadinsky-case/issues/5)
+- **Recherche EU-LLM** (Hosting, AV-Vertrag, Preis ≤ 1.000 €/Monat) → [Issue #6](https://github.com/zaole05-stack/schadinsky-case/issues/6)
+- Baseline: CFO verlangt 20–30 Vorgänge (CFO 1A 1.4), BL nennt 15–20 Testberichte (BL 2B 1.5). Wie schließen wir die Lücke?
+- Abbruchkriterien für den Pilot schriftlich festlegen (GF 2B 1.4a)
+- Codex-CLI für `berater-ki` nicht installiert (nur Desktop-App); ohne sie keine Codex-Zweitmeinung
 
 Siehe auch: [[Projektplan]], [[Vorgehensmodell]]
