@@ -37,9 +37,11 @@ Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mita
 
 **Analyse:** [[Dokumentenfluss]] · [[Schwachstellen]] · [[Problemnetz]] · [[Leitplanken für KI-Agenten]] · [[Kandidaten Einsatzbereiche]] · [[Widersprüche & Datenlücken]] · [[Offene Fragen Iteration 2]]
 
-**Umfeld:** [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]]
+**Umfeld:** [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]] · [[Berliner Vorgaben Bauabfall (Merkblätter 2 & 4)]] · [[Leitfaden Rückbau- und Entsorgungskonzept]] · [[Behörden, Register & Schnittstellen]] · [[Pohland & Kühl 2025 – Abfallmanagement am Bau]]
 
-**Methodik:** [[KI-Agent vs. Chatbot vs. Workflow]] · [[Business Benefit & AI Benefit Matrix]] · [[Enterprise AI Playbook (Stanford 2026)]]
+**Methodik:** [[KI-Agent vs. Chatbot vs. Workflow]] · [[Business Benefit & AI Benefit Matrix]] · [[Enterprise AI Playbook (Stanford 2026)]] · [[Impuls 1 – Analyse & Ansatzpunkte]] · [[Impuls 2 – KI-Agents (Bausteine & Tools)]]
+
+**Quellen:** [[Quellenverzeichnis]]
 
 **Nachschlagen:** [[Glossar]]
 

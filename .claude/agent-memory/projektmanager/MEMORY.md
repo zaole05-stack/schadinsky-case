@@ -1,0 +1,1 @@
+- [Projektstand](project_stand.md) — Phase, Präsentationen, Frist ~25.11. für Szenario-Auswahl

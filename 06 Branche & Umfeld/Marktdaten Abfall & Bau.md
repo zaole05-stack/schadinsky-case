@@ -28,7 +28,7 @@ quelldateien:
 | 17 03 03* | Kohlenteer/teerhaltige Produkte | 5.505 | 93,2 % |
 
 ## Bundesweit
-- **> 54 %** des gesamten Abfallaufkommens sind Bau- und Abbruchabfälle (Destatis, zit. nach Pohland/Kühl 2025)
+- **> 54 %** des gesamten Abfallaufkommens sind Bau- und Abbruchabfälle (Destatis, zit. nach [[Pohland & Kühl 2025 – Abfallmanagement am Bau|Pohland/Kühl 2025]])
 - 207,9 Mio. t mineralische Bauabfälle 2022, 90,4 % verwertet (**Monitoring-Bericht 14, Verband**)
 - 5,5 Mio. t gefährliche Abfälle 2023 deponiert, davon 0,5 Mio. t Asbest (**IDDK 2026, Verband**)
 
@@ -48,4 +48,4 @@ Weitere Kontextdaten (Case Intro): 26 Monate von Genehmigung bis Fertigstellung;
 > [!question] Einordnung für den Case
 > Steigender Auftragsbestand = mehr Nachfrage nach Schadstoffgutachten in 1–2 Jahren. Das stützt die **Kapazitätssicht** der GF: Freigesetzte PL-Stunden lassen sich wahrscheinlich in Aufträge umsetzen. Das ist eine **Annahme**, kein Beleg (→ [[Offene Fragen Iteration 2]], GF Frage 3).
 
-Siehe auch: [[Schadinsky GmbH – Profil]], [[Business Network & Akteure]]
+Siehe auch: [[Schadinsky GmbH – Profil]], [[Business Network & Akteure]], [[Pohland & Kühl 2025 – Abfallmanagement am Bau]], [[Leitfaden Rückbau- und Entsorgungskonzept]]

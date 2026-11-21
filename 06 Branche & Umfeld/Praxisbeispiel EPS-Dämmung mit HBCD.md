@@ -33,4 +33,4 @@ Der Entsorgungsweg wurde also **zweimal entschieden** (BL 2B 1.6).
 - **Realistische Agent-Rolle:** Status verfolgen, Fristen, Dokumente zusammenstellen, Annahmekriterien vs. Analysen prüfen, Optionen mit Belegen vorbereiten.
 - **Seltenheit:** Fälle wie dieser sind die Ausnahme. Für den Business Case zählen die vielen Standardfälle.
 
-Siehe auch: [[Prozess – Abfallmanagement & Entsorgung]], [[Nachweisverfahren – 3 Szenarien]], [[Glossar]]
+Siehe auch: [[Prozess – Abfallmanagement & Entsorgung]], [[Nachweisverfahren – 3 Szenarien]], [[Glossar]], [[Pohland & Kühl 2025 – Abfallmanagement am Bau]] (gleicher Fall, S. 458–459)

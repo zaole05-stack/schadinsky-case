@@ -39,4 +39,7 @@ Welche Dokumente je nach Abfallart und Menge nötig sind. Kardinalität in Klamm
 
 Bestätigung im Schnitt 2–4 Wochen, Worst Case mehrere Monate. → **1, 2, 5, 6 sind vor dem Einreichen regelbasiert prüfbar** (Workflow-Aufgabe). 3 und 4 sind Urteil und bleiben beim Menschen (BL 2B 1.4).
 
-Siehe auch: [[Business Network & Akteure]], [[Prozess – Abfallmanagement & Entsorgung]], [[Glossar]]
+> [!note] Präzisierung aus Merkblatt 2 und 4 (SenMVKU, 03/2026)
+> Die 20-t-Grenze gilt **je Jahr, Abfallschlüssel und Anfallstelle** (Erzeugernummer). Unter 2 t gefährlichem Abfall pro Jahr entfällt für den Erzeuger das elektronische Verfahren. Ist der Entsorger Entsorgungsfachbetrieb, kann im **privilegierten Verfahren** die behördliche Bestätigung (BB) entfallen. Die Behörde erkennt in der Regel nur Analysen an, die **höchstens ein Jahr** alt sind. → [[Berliner Vorgaben Bauabfall (Merkblätter 2 & 4)]]
+
+Siehe auch: [[Behörden, Register & Schnittstellen]], [[Business Network & Akteure]], [[Prozess – Abfallmanagement & Entsorgung]], [[Glossar]]
