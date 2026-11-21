@@ -1,0 +1,114 @@
+---
+typ: interview-fragen
+runde: Iteration 3
+gruppe: 1B
+status: fassung-1
+versand-bis: 2026-11-28
+tags: [interview, iteration-3, fragen, fassung-1]
+---
+
+# Fragen 1B – Fassung 1 (Iteration 3)
+
+Stand 21.11.2026. Letzte Fragerunde. **Nicht versendet.** Das Team prüft, der Nutzer gibt frei und verschickt bis Samstag, 28.11.2026.
+
+**Grundlage:** [[Fragen 1B – Entwurf]] (Iteration 2, nie verschickt), [[Annahme Standardberichte pro Jahr]], [[Widersprüche & Datenlücken]] (inkl. 21.11.), [[Kandidaten Einsatzbereiche]], [[Fragenregister]], [[Volltext Iteration 1 – Ernie Schadinsky]], [[Volltext Iteration 1 – Gisela von Alexingen]], [[Volltext Iteration 1 – Matteo Blanco]] (alle Gruppen: 1A, 1B, 1C, 2B). Format: `99 Quellen/Case & Vorlesung/Template Fragen Runde 2.docx` (je 5 Fragen an GF, CFO, BL).
+
+**Auswahlregeln dieser Runde**
+- Vorgabe des Dozenten: Die Zahlen aus den Interviews sind endgültig. Gefragt wird nur, was **ganz fehlt** oder aus einem **Widerspruch** zwischen zwei Aussagen kommt. Keine Frage bestätigt oder verfeinert eine vorhandene Zahl.
+- Jede Frage zahlt auf **K1 Bericht-Agent**, **K2 Entsorgungs-Agent** oder beide ein: CFO-Kriterien (≥ 30 % Zeit, ≥ 400 PL-h/Jahr, Payback ≤ 12 Monate), PoC oder Dauerbetrieb.
+- Verteilung: **GF 5 · CFO 5 · BL 5 = 15**. Verteilung nach Ziel: K1 5 · K2 3 · beide 7.
+
+> [!note] Codes und Vorlage
+> Das Versanddokument folgt genau der Vorlage `99 Quellen/Case & Vorlesung/Template Fragen Runde 2.docx`: Kopf unverändert, „Nr.“ 1–5 je Person, nur die gelben Felder (Gruppe, Fragen) ausgefüllt. Die Codes unten gelten nur im Vault: GF `GF 1B 3.x`, CFO `CFO 1B 3.x`, BL `BL 1B 3.x`. Die Nummer x entspricht der Nr. im Dokument.
+
+## Fragen
+
+| Nr | An | Frage (Versandtext) | Zweck (welche Lücke, K1/K2/beide) | Bezug (Code) |
+|---|---|---|---|---|
+| 1B 3.1 | GF | Für einen Pilotversuch nennen Sie eine Laufzeit von höchstens drei Monaten. Frau von Alexingen spricht von einem Piloten über sechs Monate. Mit welcher Laufzeit sollen wir den Piloten planen? | Widerspruch #2 Pilot-Laufzeit. Bestimmt die internen Pilotkosten und damit die Payback-Rechnung (≤ 12 Monate) und den PoC-Zeitplan. **beide** | GF 2B 1.4a; CFO 1A 1.1 |
+| 1B 3.2 | GF | Für die interne Zeit im Piloten nennen Sie einmal „ein Projektleiter etwa einen Tag pro Woche“. An anderer Stelle nennen Sie ein kleines Team aus Herrn Blanco und ein, zwei Mitarbeitern mit höchstens einem Tag pro Woche je Beteiligtem. Wie viele interne Arbeitstage pro Woche stehen für den Piloten insgesamt zur Verfügung? | **Neuer Widerspruch** (nicht in [[Widersprüche & Datenlücken]]): 1 Tag/Woche gesamt vs. bis zu 3 Tage/Woche. Die CFO rechnet mit 1 PL-Tag/Woche (gut 12.000 €). Entscheidet die interne Kostenbasis für den Payback. **beide** | GF 1B 1.6a; GF 2B 1.4a; CFO 1A 1.1; CFO 2B 1.5 |
+| 1B 3.3 | GF | Erfolgs- und Abbruchkriterien für den Piloten wollen Sie vorher schriftlich festlegen. Welches Ergebnis im Piloten wäre für Sie ein Grund, ihn abzubrechen? | Abbruchkriterien fehlen ganz. Erfolgskriterien gibt nur die CFO (Dauerbetrieb). Nötig für PoC-Design und die Entscheidungsvorlage. **beide** | GF 2B 1.4a; CFO 2B 1.5 |
+| 1B 3.4 | GF | Sie sprechen von einem „Büro ohne IT-Abteilung“. Wer kümmert sich heute um Ihre IT, also um Server, Microsoft 365, Tablets und Benutzerkonten? | Lücke IT-Betreuung (ergänzt 12.11.): Betriebsmodell und Kosten „Externe Betreuung und Wartung“ (max. 3.000 €) im Dauerbetrieb. Vom CFO an den GF verschoben (PM 21.11.), weil das Zitat vom GF stammt. **beide** | GF 1A 1.4; GF 1A 1.3; CFO 2B 1.4 |
+| 1B 3.5 | GF | Eine neue Lösung soll ohne eigenen IT-Mitarbeiter auskommen. Wer bei Schadinsky soll im Dauerbetrieb inhaltlich für einen KI-Agenten verantwortlich sein, zum Beispiel Vorlagen und Regeln aktuell halten? | Lücke KI-Governance-Rolle (ergänzt 21.11.): Eckpunkt Dauerbetrieb. Bisher nur Zustimmung zur Einführung geklärt, nicht der Betrieb. **beide** | GF 1A 1.3; GF 1A 1.4; GF 2B 1.4b |
+| 1B R2 3.1 | CFO | Herr Schadinsky sagt, dass weit über die Hälfte der rund 1.000 Einzelaufträge im Jahr Abrufe aus Rahmenverträgen sind. Wie viele Standardberichte hat Schadinsky 2025 erstellt, also Kurzberichte oder Schadstoffkataster für Standardfälle mit gleicher Gliederung und gleichen Textbausteinen? Eine grobe Zahl reicht. | Datenlücke „Anzahl Standardberichte pro Jahr“. Ersetzt die Arbeitsannahme 250 (Schwelle 100) für die 400-h-Hürde. Text unverändert aus [[Annahme Standardberichte pro Jahr]]. **K1** | GF 1B 1.2b; BL 1A 1.1; BL 1B 1.8a |
+| 1B R2 3.2 | CFO | Sie schreiben einmal, dass Berichte als Word-Dateien auf dem Server liegen. An anderer Stelle schreiben Sie, dass Berichte und Vorlagen in Microsoft 365 (SharePoint/OneDrive) liegen. Wo sind fertige Gutachten, Textbausteine und Word-Vorlagen heute gespeichert? | Widerspruch #5 Ablageort. Entscheidet, woraus ein Agent im PoC und im Dauerbetrieb liest (Server-Freigabe oder M365). **K1** | CFO 1A 1.3; CFO 2B 1.3a; BL 1A 1.3; BL 1B 1.2 |
+| 1B R2 3.3 | CFO | Die Rahmenverträge laufen laut Herrn Schadinsky fast ausschließlich mit öffentlichen Auftraggebern und landeseigenen Wohnungsbaugesellschaften. Für Gebäudedaten öffentlicher Auftraggeber gibt es laut Ihnen oft eigene Vertraulichkeitsklauseln. Was regeln diese Verträge zur Verarbeitung der Daten durch Dritte, zum Beispiel durch einen Cloud-Dienst mit Servern in der EU? | Lücke Drittverarbeitung. Das K1-Volumen kommt fast nur aus diesen Verträgen; Klauseln können die nutzbare Menge unter die 400-h-Hürde drücken. Der GF nennt die Prüfung selbst als offen. **beide** | GF 1B 1.2b; CFO 2B 1.3b; GF 2B 1.4b |
+| 1B R2 3.4 | CFO | Sie schreiben, dass 400 freigesetzte Projektleiterstunden im Jahr bei Ihren Verrechnungssätzen knapp 30.000 Euro laufende Kosten decken. Nachanalysen und Nachforderungen der Behörden kosten Schadinsky nach Ihrer Schätzung 10.000 bis 15.000 Euro im Jahr, die sich nicht weiterberechnen lassen. Welche Rolle spielen solche vermiedenen Kosten für Sie, wenn Sie prüfen, ob die laufenden Kosten gedeckt sind? | Bewertungslogik: Zählen vermiedene externe Kosten neben freigesetzten PL-Stunden? Entscheidet, ob K2 trotz < 400 h den Dauerbetrieb tragen kann. **K2** | CFO 2B 1.5; CFO 2B 1.1; CFO 1A 1.4 |
+| 1B R2 3.5 | CFO | Sie schreiben, dass die Einführungskosten nach 12 Monaten zurück sein müssen. Wie rechnen Sie dabei die laufenden Kosten für Lizenzen, Betreuung und interne Kontrolle ein? | Lücke L8 Payback-Definition ([[Annahmen & Basiswerte]]): netto oder brutto. Entscheidet K2 Fall B (netto 16,5 Monate, brutto 7,4 Monate). Offen formuliert, keine zwei Antworten vorgegeben. **beide** | CFO 1A 1.1; CFO 2B 1.4; CFO 2B 1.5 |
+| 1B R3 3.1 | BL | Heute prüfen Sie oder ein erfahrener Kollege jeden Bericht nach dem Vier-Augen-Prinzip. Wie lange dauert diese Prüfung bei einem Standardbericht? Eine grobe Zahl reicht. | Lücke Prüfdauer Standardbericht (ergänzt 12.11.). Bekannt sind nur 3 h für das 24-WE-Gutachten, kein Standardfall. Ausgangswert für „Prüfen muss deutlich schneller gehen als Schreiben“ und für die Prüfzeit im Pilot. **K1** | BL 2B 1.4; BL 1A 1.5; BL 1B 1.1b; CFO 1A 1.4 |
+| 1B R3 3.2 | BL | Eine Korrekturschleife beim Bericht kostet laut Ihnen ein bis drei Stunden. Wie viele von zehn Standardberichten gehen nach Ihrer Prüfung mit Korrekturen an den Projektleiter zurück? | Lücke Nacharbeitsquote (wird nicht erfasst). Ausgangswert für das CFO-Kriterium „keine höhere Fehlerquote“. **K1** | BL 1C 1.3; CFO 2B 1.2; CFO 2B 1.5; GF 2B 1.2 |
+| 1B R3 3.3 | BL | Zwei Ihrer Labore könnten Ergebnisse auch als Excel oder CSV liefern. Welcher Anteil Ihrer Proben geht heute an diese beiden Labore? | Datenlücke Labor-CSV: Wie viel muss der PoC aus PDFs lesen? Entscheidet Extraktionsaufwand und Technik. **K1** | BL 1A 1.3; CFO 1A 1.3 |
+| 1B R3 3.4 | BL | Im Beispielprojekt mit 24 Wohnungen haben Sie für acht Abfallfraktionen Entsorger angefragt, bei großen Bauvorhaben sind es 20 bis 30 Fraktionen. Für wie viele Abfallfraktionen holt Ihr Team im Jahr ungefähr Entsorgerangebote ein? | Datenlücke „Abfallfraktionen pro Jahr“. Ersetzt die Annahme 40–50 Projekte × ~8 Fraktionen in der K2-Hochrechnung gegen die 400-h-Hürde. **K2** | BL 1B 1.1a; BL 1B 1.8b; BL 1B 1.8a; GF 2B 1.6 |
+| 1B R3 3.5 | BL | Ihr Team bearbeitet rund 700 Begleitscheine im Jahr. Den Abgleich mit Wiegescheinen und die Mengenbilanz machen Sie laut Ihnen von Hand in Excel. Wie viele Minuten Büroarbeit kostet ein Begleitschein ungefähr? Eine grobe Zahl reicht. | Lücke L7 ([[Annahmen & Basiswerte]]). Bisher nur 60 h „Fachbauleitung und Begleitscheine“ zusammen im Beispielprojekt, nicht trennbar. Ab 13,5 min je Begleitschein besteht K2 Fall B den Payback ≤ 12. **K2** | BL 1B 1.8a; BL 1B 1.4b; BL 1B 1.8b |
+
+## Gestrichen aus Entwurf Iteration 2 und warum
+
+| Frage It. 2 | Thema | Grund | Code |
+|---|---|---|---|
+| 1B 2.2 (GF) | Abgelehnte Anfragen, die mit einem zusätzlichen PL angenommen worden wären | Verfeinert vorhandene Zahlen: 10–15 % abgelehnt oder geschoben, fehlende Kapazität an erster Stelle. Die Kapazitätssicht ist beantwortet („Ja, eindeutig“, „Nachfrage haben wir mehr als genug“) | GF 1C 1.3; GF 1C 1.1; GF 1B 1.2a |
+| 1B R2 2.6 (CFO) | Stand bauAV-Schnittstelle | Kein neuer Stand zu erwarten (Klärung mit dem Hersteller offen). Für K1/K2-PoC nicht nötig: keine Eingriffe in die bauAV im Piloten, Anbindung ist die letzte Stufe | CFO 1A 1.3; CFO 2B 1.3a; GF 2B 1.4a; GF 2B 1.5 |
+| 1B R3 2.1 (BL), Teil 1 | Zeitverteilung des Standardberichts auf Einzelschritte | Verfeinert vorhandene Zahlen: 8 h je Bericht und „70 % Regelarbeit und 30 % Kopf“. Die Minuten je Schritt erhebt die Zeitaufschreibung. **Behalten** wurde nur die Prüfdauer (→ 1B R3 3.1), weil sie für Standardberichte ganz fehlt | BL 1B 1.2; BL 1A 1.2; CFO 1C 1.3 |
+| 1B R3 2.4 (BL) | Aufgabenteilung zwischen den PL | Teilweise beantwortet (PL bereitet Entsorgungsweg vor, BL bei kniffligen Fällen; Abfall-Kollege seit fast 20 Jahren). Nicht entscheidend für CFO-Kriterien, PoC oder Dauerbetrieb | BL 2B 1.6; BL 1B 1.7a; GF 1B 1.8a |
+| 1B R3 2.5 (BL) | Häufigste „Matteo, kurze Frage …“-Themen | Dient K3 Wissensassistent, der nicht mehr im Rennen ist | BL 1B 1.7b; [[Kandidaten Einsatzbereiche]] |
+| 1B R3 2.6 (BL) | Umstände häufigerer Fehler | Prüft den Pfeil W1 → B3 im Problemnetz, entscheidet nicht zwischen K1 und K2. Fehlerarten sind beantwortet | BL 1A 1.4; BL 1C 1.3 |
+
+**Übernommen, teils umformuliert:** 1B 2.1 → 3.1 · R2 2.1 → R2 3.1 (Text aus der Annahme-Notiz) · R2 2.2 → R2 3.4 (Frage neutraler, Bezug auf die 30.000-€-Deckung) · R2 2.3 → 1B 3.4 (an den GF) · R2 2.4 → R2 3.2 · R2 2.5 → R2 3.3 (Rahmenvertragsbezug ergänzt, „größten“ gestrichen) · R3 2.2 → R3 3.3 · R3 2.3 → R3 3.4 (auf Entsorgerangebote zugespitzt) · R3 2.7 → R3 3.2.
+**Neu:** 1B 3.2 (interne Pilotzeit), 1B 3.3 (Abbruchkriterium), 1B 3.5 (KI-Verantwortung), 1B R2 3.5 (Payback-Definition, L8), 1B R3 3.5 (Minuten je Begleitschein, L7). IT-Betreuung (R2 2.3) jetzt an den GF als 1B 3.4.
+**Nach PM-Prüfung gestrichen (21.11.):** Margenziel Abfall (GF, kein CFO-Kriterium) und Postfächer der Entsorger-Korrespondenz (BL, als Annahme im PoC-Konzept).
+
+### Aus [[Widersprüche & Datenlücken]] bewusst nicht aufgenommen
+- **#3 Ziel-Auslastung 80 % / 85 %:** verschiedene Kennzahlen, ohne Einfluss auf die 400-h-Rechnung (Entscheidung PM 12.11.).
+- **Payback-Basis:** beantwortet, die CFO rechnet die interne Zeit mit (CFO 1A 1.1).
+- **ZEDAL-XML-Import:** Produktfrage, eher per Recherche beim Hersteller zu klären. Der BL sagt nur: „Heute tippen wir alles noch einmal ab“ (BL 1B 1.6b).
+- **10-MB-Grenze eANV:** beantwortet, der BL zerlegt Anhänge „jedes Mal in mehrere PDFs“ (BL 1B 1.6b).
+- **VwVBU-Aufträge:** verfeinert das K2-Volumen von 40–50 Projekten mit Abfallmanagement (BL 1B 1.8a); geringere Priorität als Fraktionen pro Jahr.
+- **Start der Zeitaufschreibung:** betrifft die Planung des Unternehmens, nicht unsere Entscheidung K1/K2.
+
+## Prüfung der Einleitungs-Tatsachen
+
+| Frage | Tatsache | Ergebnis | Fundstelle |
+|---|---|---|---|
+| 1B 3.1 | GF: höchstens drei Monate | wörtlich „Laufzeit höchstens drei Monate“ | GF 2B 1.4a (R1 Z. 330) |
+| 1B 3.1 | CFO: Pilot über sechs Monate | wörtlich „ein Pilot über sechs Monate“ | CFO 1A 1.1 (R2 Z. 20) |
+| 1B 3.2 | „ein Projektleiter etwa einen Tag pro Woche“ | wörtlich | GF 1B 1.6a (R1 Z. 191) |
+| 1B 3.2 | Herr Blanco plus ein, zwei Mitarbeiter; höchstens ein Tag pro Woche je Beteiligtem | wörtlich „Herr Blanco plus ein, zwei Mitarbeiter“, „intern höchstens ein Tag pro Woche je Beteiligtem“ | GF 2B 1.4a (R1 Z. 329, 331) |
+| 1B 3.3 | Erfolgs- und Abbruchkriterien vorher schriftlich | wörtlich „legen wir vorher schriftlich fest“ | GF 2B 1.4a (R1 Z. 335) |
+| 1B 3.4 | GF | Sie sprechen von einem „Büro ohne IT-Abteilung“. Wer kümmert sich heute um Ihre IT, also um Server, Microsoft 365, Tablets und Benutzerkonten? | Lücke IT-Betreuung (ergänzt 12.11.): Betriebsmodell und Kosten „Externe Betreuung und Wartung“ (max. 3.000 €) im Dauerbetrieb. Vom CFO an den GF verschoben (PM 21.11.), weil das Zitat vom GF stammt. **beide** | GF 1A 1.4; GF 1A 1.3; CFO 2B 1.4 |
+| 1B 3.4 | GF | Sie sprechen von einem „Büro ohne IT-Abteilung“. Wer kümmert sich heute um Ihre IT, also um Server, Microsoft 365, Tablets und Benutzerkonten? | Lücke IT-Betreuung (ergänzt 12.11.): Betriebsmodell und Kosten „Externe Betreuung und Wartung“ (max. 3.000 €) im Dauerbetrieb. Vom CFO an den GF verschoben (PM 21.11.), weil das Zitat vom GF stammt. **beide** | GF 1A 1.4; GF 1A 1.3; CFO 2B 1.4 |
+| 1B 3.5 | Lösung ohne eigenen IT-Mitarbeiter | stimmt („Wir brauchen dafür keinen eigenen IT-Mann“) | GF 1A 1.3 (R1 Z. 50) |
+| R2 3.1 | weit über die Hälfte der rund 1.000 Einzelaufträge sind Abrufe | wörtlich | GF 1B 1.2b (R1 Z. 104) |
+| R2 3.1 | Kurzberichte/Kataster für Standardfälle, gleiche Gliederung, gleiche Textbausteine | wörtlich, Aussage des BL (in der Frage keiner Person zugeschrieben) | BL 1A 1.1 (R3 Z. 25) |
+| R2 3.2 | Berichte als Word-Dateien auf dem Server | wörtlich | CFO 1A 1.3 (R2 Z. 50) |
+| R2 3.2 | Berichte und Vorlagen in M365 (SharePoint/OneDrive) | stimmt („Dort liegen Berichte, Vorlagen und E-Mails“) | CFO 2B 1.3a (R2 Z. 153) |
+| R2 3.3 | Rahmenverträge fast ausschließlich mit öffentlichen AG und landeseigenen WBG | wörtlich | GF 1B 1.2b (R1 Z. 104) |
+| R2 3.3 | Für Gebäudedaten öffentlicher AG oft eigene Vertraulichkeitsklauseln | wörtlich „Dafür gibt es oft eigene Vertraulichkeitsklauseln“ | CFO 2B 1.3b (R2 Z. 168) |
+| R2 3.4 | 400 PL-h decken knapp 30.000 € laufende Kosten | stimmt („Bei unseren Verrechnungssätzen und rund 80 % Deckungsbeitrag deckt das knapp 30.000 Euro“; DB in der Frage weggelassen) | CFO 2B 1.5 (R2 Z. 200) |
+| R2 3.4 | Nachanalysen/Nachforderungen 10.000–15.000 €/Jahr, nicht weiterberechenbar | sinngemäß („Was wir nicht weiterberechnen können, kostet uns geschätzt 10.000 bis 15.000 Euro“) | CFO 2B 1.1 (R2 Z. 125) |
+| R2 3.5 | „Büro ohne IT-Abteilung“ | wörtlich, Aussage des GF | GF 1A 1.4 (R1 Z. 66) |
+| R3 3.1 | PL schreibt, BL oder erfahrener Kollege prüft (Vier-Augen-Prinzip) | stimmt („Der Projektleiter schreibt, ich oder ein erfahrener Kollege prüfen“) | BL 2B 1.4 (R3 Z. 465) |
+| R3 3.2 | Korrekturschleife 1–3 h | wörtlich | BL 1C 1.3 (R3 Z. 383) |
+| R3 3.3 | Zwei Labore könnten Excel/CSV liefern | wörtlich | BL 1A 1.3 (R3 Z. 62) |
+| R3 3.4 | Beispielprojekt 24 Wohnungen, acht Fraktionen angefragt | stimmt (24 WE; „Angebotsanfrage an Entsorger, acht Fraktionen“) | BL 1B 1.1a (R3 Z. 103); BL 1B 1.8b (R3 Z. 336) |
+| R3 3.4 | Große Bauvorhaben 20–30 Fraktionen | wörtlich | BL 1B 1.8a (R3 Z. 322); GF 2B 1.6 |
+| R3 3.5 | Entsorger-Anfragen fast alle per E-Mail | stimmt („Fast alles läuft per E-Mail“) | BL 1B 1.3 (R3 Z. 202) |
+
+**Ergebnis:** Alle Tatsachen belegt. Keine Annahme in einem Versandtext.
+
+## Auffälligkeiten (für den Analysten, ohne Deutung)
+- **Neuer Widerspruch interne Pilotzeit:** GF 1B 1.6a („ein Projektleiter etwa einen Tag pro Woche“) vs. GF 2B 1.4a („Herr Blanco plus ein, zwei Mitarbeiter“, „höchstens ein Tag pro Woche je Beteiligtem“). CFO 1A 1.1 rechnet mit einem PL-Tag/Woche. Noch nicht in [[Widersprüche & Datenlücken]]. Gefragt mit 1B 3.2.
+- **Herleitbare Zahl Stunden im Abfallmanagement:** CFO 2B 1.6 (145.000 € Umsatz) und CFO 2B 1.8 (effektiv „oft unter 60 Euro“ je Stunde) ergeben zusammen eine Stundenzahl, die die K2-Hochrechnung in [[Kandidaten Einsatzbereiche]] berührt. Nicht gefragt, weil herleitbar.
+- [[Fragenregister]] nicht geändert (Vorgabe PM: keine anderen Vault-Dateien). Nachtrag Iteration 3 steht aus.
+
+Siehe auch: [[Fragenregister]], [[Fragen 1B – Entwurf]], [[Annahme Standardberichte pro Jahr]], [[Widersprüche & Datenlücken]], [[Kandidaten Einsatzbereiche]]
+
+## Prüfung Projektmanager (21.11.2026)
+- **Tatsachen geprüft:** Alle Einleitungen sind im Volltext belegt. Stichproben: GF 2B 1.4a (drei Monate, Blanco plus ein, zwei Mitarbeiter, Abbruchkriterien), GF 1A 1.4 („Büro ohne IT-Abteilung“), BL 1C 1.3 (Korrekturschleife 1–3 h), BL 1A 1.3 (zwei Labore CSV), CFO 1A 1.1.
+- **Widerspruch interne Pilotzeit** steht jetzt als #6 in [[Widersprüche & Datenlücken]].
+- **Lücken aus [[Annahmen & Basiswerte]] fehlen noch** (der Fragen-Agent kannte die Datei nicht):
+  - **L8 Payback netto oder brutto** (CFO). Entscheidet K2 Fall B: netto 16,5 Monate, brutto 7,4 Monate. Die Begründung „Payback-Basis beantwortet“ betrifft nur die interne Zeit, nicht netto/brutto.
+  - **L7 Minuten je Begleitschein** (BL). Ab 13,5 min besteht K2 Fall B den Payback ≤ 12.
+- **Vorschlag zum Tausch** bis zur Endfassung am 28.11.:
+  - Streichen: GF 1B 3.4 (Margenziel Abfall, kein CFO-Kriterium) und BL 1B R3 3.5 (Postfächer, kann im PoC-Konzept als Annahme stehen).
+  - IT-Betreuung (R2 3.5) an den GF verschieben. Er hat das „Büro ohne IT-Abteilung“ selbst genannt.
+  - Neu: L8 an die CFO, L7 an den BL.
+  - **Vom Nutzer freigegeben am 21.11.2026 und umgesetzt.**

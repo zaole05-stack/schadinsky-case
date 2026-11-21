@@ -1,1 +1,7 @@
-{}
+{
+  "showRibbon": true,
+  "accentColor": "#1C7ED6",
+  "enabledCssSnippets": [
+    "schadinsky"
+  ]
+}

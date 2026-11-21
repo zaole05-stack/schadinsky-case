@@ -5,6 +5,9 @@ kuerzel: GF
 interview: R1
 tags: [person, stakeholder, entscheider]
 quelle: "Case Intro Folie 23, Interview R1"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
 ---
 
 # Ernie Schadinsky (GF)

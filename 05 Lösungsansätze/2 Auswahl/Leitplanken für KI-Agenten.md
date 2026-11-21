@@ -2,6 +2,10 @@
 typ: analyse
 tags: [leitplanken, anforderungen, budget, datenschutz, autonomie, business-case]
 quelle: "GF 1A 1.2, 1A 1.3, 1B 1.6a, 2B 1.3, 2B 1.4; CFO 1A 1.1, 1A 1.4, 1C 1.1, 2B 1.3, 2B 1.4, 2B 1.5; BL 1A 1.5, 2B 1.4"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Leitplanken für KI-Agenten

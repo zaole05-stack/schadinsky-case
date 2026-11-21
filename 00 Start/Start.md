@@ -32,17 +32,18 @@ Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mita
 - Personen: [[Ernie Schadinsky]] · [[Gisela von Alexingen]] · [[Matteo Blanco]]
 - Prozesse: [[Dokumentenfluss]] · [[Prozess – Projekt End-to-End]] · [[Prozess – Schadstoffbericht]] · [[Prozess – Abfallmanagement & Entsorgung]] · [[Prozess – Angebot bis Zahlung]]
 - IT & Daten: [[IT-Systeme & Daten]]
-- Extern: [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]]
-- Methodik: [[KI-Agent vs. Chatbot vs. Workflow]] · [[Business Benefit & AI Benefit Matrix]] · [[Enterprise AI Playbook (Stanford 2026)]]
-- Nachschlagen: [[Glossar]]
+- Extern: [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]] · [[Behörden, Register & Schnittstellen]] · [[Berliner Vorgaben Bauabfall (Merkblätter 2 & 4)]] · [[Leitfaden Rückbau- und Entsorgungskonzept]] · [[Pohland & Kühl 2025 – Abfallmanagement am Bau]]
+- Methodik: [[KI-Agent vs. Chatbot vs. Workflow]] · [[Business Benefit & AI Benefit Matrix]] · [[Enterprise AI Playbook (Stanford 2026)]] · [[Impuls 1 – Analyse & Ansatzpunkte]] · [[Impuls 2 – KI-Agents (Bausteine & Tools)]]
+- Nachschlagen: [[Glossar]] · [[Quellenverzeichnis]]
 
 **03 Interviews**
 - Iteration 1: [[Interview Iteration 1 – Ernie Schadinsky]] · [[Interview Iteration 1 – Gisela von Alexingen]] · [[Interview Iteration 1 – Matteo Blanco]]
-- Iteration 2: [[Fragen 1B – Teamentwurf]]
+- Iteration 2: [[Fragen 1B – Teamentwurf]] · [[Fragen 1B – Entwurf]] (Runde 2 verpasst, keine Daten)
+- [[Fragenregister]]
 
 **04 Probleme:** [[Schwachstellen]] · [[Problemnetz]] · [[Widersprüche & Datenlücken]] · [[Offene Fragen Iteration 2]]
 
-**05 Lösungsansätze:** 1 Ideen: [[Kandidaten Einsatzbereiche]] · 2 Auswahl: [[Leitplanken für KI-Agenten]] · [[Bewertungsmatrix]] · 3 Konzept & PoC: *noch leer* · 4 Dauerbetrieb: *noch leer*
+**05 Lösungsansätze:** 1 Ideen: [[Kandidaten Einsatzbereiche]] · 2 Auswahl: [[Leitplanken für KI-Agenten]] · [[Bewertungsmatrix]] · [[Annahme Standardberichte pro Jahr]] · 3 Konzept & PoC: *noch leer* · 4 Dauerbetrieb: *noch leer*
 
 **06 Abgabe:** Bericht · Folien TP 1 · Vorbereitung TP 2 (*noch leer*)
 

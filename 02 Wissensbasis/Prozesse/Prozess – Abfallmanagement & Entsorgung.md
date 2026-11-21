@@ -2,6 +2,10 @@
 typ: prozess
 tags: [prozess, abfallmanagement, entsorgung, eanv, sbb, ki-kandidat]
 quelle: "GF 1A 1.1, 1C 1.4, 2B 1.6, 2B 1.8; CFO 2B 1.8; BL 1B 1.3–1.8, 1C 1.2, 2B 1.1–1.6"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Prozess – Abfallmanagement & Entsorgung

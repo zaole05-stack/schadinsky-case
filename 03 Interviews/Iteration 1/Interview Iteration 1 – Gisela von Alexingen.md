@@ -4,6 +4,8 @@ runde: Iteration 1
 interview: R2
 person: "[[Gisela von Alexingen]]"
 quelle: "99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
 tags: [interview, zusammenfassung, cfo]
 ---
 
