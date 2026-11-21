@@ -18,8 +18,8 @@ Stand 21.11.2026. Letzte Fragerunde. **Nicht versendet.** Das Team prüft, der N
 - Jede Frage zahlt auf **K1 Bericht-Agent**, **K2 Entsorgungs-Agent** oder beide ein: CFO-Kriterien (≥ 30 % Zeit, ≥ 400 PL-h/Jahr, Payback ≤ 12 Monate), PoC oder Dauerbetrieb.
 - Verteilung: **GF 5 · CFO 5 · BL 5 = 15**. Verteilung nach Ziel: K1 5 · K2 3 · beide 7.
 
-> [!note] Codes
-> „Nr“ folgt dem Format des Versanddokuments wie in Iteration 1 und im Entwurf Iteration 2: GF ohne Kürzel (`1B 3.1`), CFO `1B R2 3.x`, BL `1B R3 3.x`. Im Vault gelten `GF 1B 3.x`, `CFO 1B 3.x`, `BL 1B 3.x`.
+> [!note] Codes und Vorlage
+> Das Versanddokument folgt genau der Vorlage `99 Quellen/Case & Vorlesung/Template Fragen Runde 2.docx`: Kopf unverändert, „Nr.“ 1–5 je Person, nur die gelben Felder (Gruppe, Fragen) ausgefüllt. Die Codes unten gelten nur im Vault: GF `GF 1B 3.x`, CFO `CFO 1B 3.x`, BL `BL 1B 3.x`. Die Nummer x entspricht der Nr. im Dokument.
 
 ## Fragen
 

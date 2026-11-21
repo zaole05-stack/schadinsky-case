@@ -1,7 +1,7 @@
 ---
 typ: register
 tags: [interview, fragenregister]
-stand: 2026-11-12
+stand: 2026-11-21
 verantwortlich: fragen-agent
 ---
 
@@ -9,7 +9,7 @@ verantwortlich: fragen-agent
 
 Alle gestellten Fragen aller Gruppen, mit Antwortstatus. Vor jedem neuen Entwurf hier prüfen, ob eine Frage schon beantwortet ist. Wortlaut: [[Volltext Iteration 1 – Ernie Schadinsky]], [[Volltext Iteration 1 – Gisela von Alexingen]], [[Volltext Iteration 1 – Matteo Blanco]].
 
-**Status:** ja = beantwortet · teilweise · ausgewichen · offen · entwurf = noch nicht versendet
+**Status:** ja = beantwortet · teilweise · ausgewichen · offen · entwurf = noch nicht versendet · nicht versendet = Frist verpasst
 
 ## Iteration 1
 
@@ -106,24 +106,47 @@ Alle gestellten Fragen aller Gruppen, mit Antwortstatus. Vor jedem neuen Entwurf
 | BL 2B 1.7 | Digitale Tools vor Ort | ja |
 
 ## Iteration 2 – Gruppe 1B
-Entwurf: [[Fragen 1B – Entwurf]] (Versand bis 14.11.2026)
+Entwurf: [[Fragen 1B – Entwurf]] (Versand bis 14.11.2026). **Nicht verschickt**, Frist verpasst. Keine Antworten.
 
 | Code | Person | Thema | beantwortet |
 |---|---|---|---|
-| GF 1B 2.1 | GF | Laufzeit des Piloten (3 vs. 6 Monate) | entwurf |
-| GF 1B 2.2 | GF | Abgelehnte Anfragen, die mit mehr Kapazität angenommen worden wären | entwurf |
-| CFO 1B 2.1 | CFO | Anzahl Standardberichte 2025 | entwurf |
-| CFO 1B 2.2 | CFO | Vermiedene Kosten in der Bewertung | entwurf |
-| CFO 1B 2.3 | CFO | Wer betreut die IT | entwurf |
-| CFO 1B 2.4 | CFO | Ablageort Gutachten, Textbausteine, Vorlagen | entwurf |
-| CFO 1B 2.5 | CFO | Verträge öffentlicher AG zur Verarbeitung durch Dritte | entwurf |
-| CFO 1B 2.6 | CFO | Stand bauAV-Schnittstelle und Kosten | entwurf |
-| BL 1B 2.1 | BL | Zeitverteilung im Standardbericht inkl. Vier-Augen-Prüfung | entwurf |
-| BL 1B 2.2 | BL | Probenanteil der Labore mit Excel/CSV | entwurf |
-| BL 1B 2.3 | BL | Abfallfraktionen pro Jahr | entwurf |
-| BL 1B 2.4 | BL | Aufgabenteilung zwischen den PL | entwurf |
-| BL 1B 2.5 | BL | Häufigste Rückfragen an den BL | entwurf |
-| BL 1B 2.6 | BL | Umstände häufigerer Fehler | entwurf |
-| BL 1B 2.7 | BL | Anteil Standardberichte mit Korrekturen nach Prüfung | entwurf |
+| GF 1B 2.1 | GF | Laufzeit des Piloten (3 vs. 6 Monate) | nicht versendet |
+| GF 1B 2.2 | GF | Abgelehnte Anfragen, die mit mehr Kapazität angenommen worden wären | nicht versendet |
+| CFO 1B 2.1 | CFO | Anzahl Standardberichte 2025 | nicht versendet |
+| CFO 1B 2.2 | CFO | Vermiedene Kosten in der Bewertung | nicht versendet |
+| CFO 1B 2.3 | CFO | Wer betreut die IT | nicht versendet |
+| CFO 1B 2.4 | CFO | Ablageort Gutachten, Textbausteine, Vorlagen | nicht versendet |
+| CFO 1B 2.5 | CFO | Verträge öffentlicher AG zur Verarbeitung durch Dritte | nicht versendet |
+| CFO 1B 2.6 | CFO | Stand bauAV-Schnittstelle und Kosten | nicht versendet |
+| BL 1B 2.1 | BL | Zeitverteilung im Standardbericht inkl. Vier-Augen-Prüfung | nicht versendet |
+| BL 1B 2.2 | BL | Probenanteil der Labore mit Excel/CSV | nicht versendet |
+| BL 1B 2.3 | BL | Abfallfraktionen pro Jahr | nicht versendet |
+| BL 1B 2.4 | BL | Aufgabenteilung zwischen den PL | nicht versendet |
+| BL 1B 2.5 | BL | Häufigste Rückfragen an den BL | nicht versendet |
+| BL 1B 2.6 | BL | Umstände häufigerer Fehler | nicht versendet |
+| BL 1B 2.7 | BL | Anteil Standardberichte mit Korrekturen nach Prüfung | nicht versendet |
+
+## Iteration 3 – Gruppe 1B
+Fassung 1: [[Fragen 1B – Fassung 1]] (Stand 21.11.2026, Versand der Endfassung am 28.11.2026). Iteration 2 wurde nicht verschickt, die Fragen sind hier aufgegangen.
+
+| Code | Person | Thema | aus It. 2 | beantwortet |
+|---|---|---|---|---|
+| GF 1B 3.1 | GF | Laufzeit des Piloten (3 vs. 6 Monate) | GF 1B 2.1 | entwurf |
+| GF 1B 3.2 | GF | Interne Arbeitstage pro Woche im Pilot | neu | entwurf |
+| GF 1B 3.3 | GF | Abbruchkriterium für den Piloten | neu | entwurf |
+| GF 1B 3.4 | GF | Wer betreut die IT | CFO 1B 2.3 | entwurf |
+| GF 1B 3.5 | GF | Inhaltliche Verantwortung für den Agenten im Dauerbetrieb | neu | entwurf |
+| CFO 1B 3.1 | CFO | Anzahl Standardberichte 2025 | CFO 1B 2.1 | entwurf |
+| CFO 1B 3.2 | CFO | Ablageort Gutachten, Textbausteine, Vorlagen | CFO 1B 2.4 | entwurf |
+| CFO 1B 3.3 | CFO | Verträge öffentlicher AG zur Verarbeitung durch Dritte | CFO 1B 2.5 | entwurf |
+| CFO 1B 3.4 | CFO | Vermiedene Kosten bei der Deckung der laufenden Kosten | CFO 1B 2.2 | entwurf |
+| CFO 1B 3.5 | CFO | Laufende Kosten in der Payback-Rechnung | neu | entwurf |
+| BL 1B 3.1 | BL | Dauer der Vier-Augen-Prüfung eines Standardberichts | BL 1B 2.1 (Teil) | entwurf |
+| BL 1B 3.2 | BL | Anteil Standardberichte mit Korrekturen nach Prüfung | BL 1B 2.7 | entwurf |
+| BL 1B 3.3 | BL | Probenanteil der Labore mit Excel/CSV | BL 1B 2.2 | entwurf |
+| BL 1B 3.4 | BL | Abfallfraktionen pro Jahr mit Entsorgerangeboten | BL 1B 2.3 | entwurf |
+| BL 1B 3.5 | BL | Minuten Büroarbeit je Begleitschein | neu | entwurf |
+
+**Nicht übernommen aus Iteration 2:** GF 1B 2.2, CFO 1B 2.6, BL 1B 2.1 (Zeitverteilung), BL 1B 2.4, BL 1B 2.5, BL 1B 2.6. Gründe: [[Fragen 1B – Fassung 1]].
 
 Siehe auch: [[Widersprüche & Datenlücken]], [[Offene Fragen Iteration 2]]
