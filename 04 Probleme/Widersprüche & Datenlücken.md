@@ -23,6 +23,7 @@ quelldateien:
 | 3 | Ziel-Auslastung PL | GF: „rund **80 %** verrechenbar“ (GF 1B 1.8a) | CFO-KPI: **85 %** fakturierbar (Case Intro Folie 24) | **offen**. Evtl. 85 % als Firmenziel, 80 % als PL-Ziel. Klären |
 | 4 | Geschwindigkeit | One-Pager: „weniger Medienbrüche, schnellere Berichte“, „Datenübergabe direkt ins Büro“ | BL: nur mobiplan → bauAV automatisiert, Gutachten liegen 2–3 Wochen (BL 1B 1.1b/c) | Kein echter Widerspruch: Marketing vs. Realität |
 | 5 | Ablageort Berichte & Vorlagen | „Berichte liegen als Word-Dateien **auf dem Server**“ (CFO 1A 1.3); Textbausteine, Altgutachten „Word-Dateien auf dem Server“, Suche per Windows-Suche (BL 1A 1.3, 1B 1.2) | „Microsoft 365 (… SharePoint/OneDrive …): **Dort liegen Berichte, Vorlagen** und E-Mails“ (CFO 2B 1.3a) | **offen**, alle Iteration 1. Entscheidet, woraus ein Agent liest (Server-Freigabe vs. M365). Frage 1B R2 2.4 (Iteration 2) |
+| 6 | Interne Zeit im Pilot | GF: „ein Projektleiter etwa einen Tag pro Woche“ (GF 1B 1.6a) | GF: „Herr Blanco plus ein, zwei Mitarbeiter“, „höchstens ein Tag pro Woche je Beteiligtem“ (GF 2B 1.4a) | **offen**, beide Iteration 1. 1 bis 3 Tage pro Woche → interne Pilotkosten 12.480–18.720 € (→ [[Annahmen & Basiswerte]]). Frage GF 1B 3.2 (Iteration 3, ergänzt 21.11.) |
 
 > [!note] Ergänzung Analyst (12.11.2026) zu #2
 > Die 6 Monate stützen sich nur auf CFO 1A 1.1 („ein Pilot über sechs Monate“). CFO 2B 1.5 („um **in** sechs Monaten einen Pilotbetrieb … zu empfehlen“) nennt einen Zeitpunkt, keine Laufzeit. GF 1B 1.6a („kurzfristig (6 Monate)“) ist ein Budgethorizont.
