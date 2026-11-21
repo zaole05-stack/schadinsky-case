@@ -2,6 +2,9 @@
 typ: branche
 tags: [praxisbeispiel, hbcd, pop, eps, entsorgung]
 quelle: "99 Quellen – Case Intro (Praxisbeispiel EPS); BL 1C 1.2, 2B 1.6"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Praxisbeispiel EPS-Dämmung mit HBCD
@@ -30,4 +33,4 @@ Der Entsorgungsweg wurde also **zweimal entschieden** (BL 2B 1.6).
 - **Realistische Agent-Rolle:** Status verfolgen, Fristen, Dokumente zusammenstellen, Annahmekriterien vs. Analysen prüfen, Optionen mit Belegen vorbereiten.
 - **Seltenheit:** Fälle wie dieser sind die Ausnahme. Für den Business Case zählen die vielen Standardfälle.
 
-Siehe auch: [[Prozess – Abfallmanagement & Entsorgung]], [[Nachweisverfahren – 3 Szenarien]], [[Glossar]]
+Siehe auch: [[Prozess – Abfallmanagement & Entsorgung]], [[Nachweisverfahren – 3 Szenarien]], [[Glossar]], [[Pohland & Kühl 2025 – Abfallmanagement am Bau]] (gleicher Fall, S. 458–459)

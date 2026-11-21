@@ -2,6 +2,8 @@
 typ: methodik
 tags: [methodik, studie, stanford, enterprise-ai]
 quelle: "Pereira, Graylin, Brynjolfsson (2026): The Enterprise AI Playbook – Lessons from 51 Successful Deployments. Stanford Digital Economy Lab. 99 Quellen/"
+quelldateien:
+  - "[[99 Quellen/Branchenberichte/EnterpriseAIPlaybook_PereiraGraylinBrynjolfsson.pdf]]"
 ---
 
 # Enterprise AI Playbook (Stanford 2026)

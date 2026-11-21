@@ -2,6 +2,9 @@
 typ: prozess
 tags: [prozess, angebot, rechnung, liquidität, auftragsannahme]
 quelle: "CFO 1C 1.2, 2B 1.1, 2B 1.7, 1A 1.2; GF 1B 1.2, 1C 1.2"
+quelldateien:
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
 ---
 
 # Prozess – Angebot bis Zahlung

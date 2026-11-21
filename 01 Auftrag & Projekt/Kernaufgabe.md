@@ -2,6 +2,8 @@
 typ: auftrag
 tags: [auftrag, scope]
 quelle: "99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/IuKWI_WS2627 Vorgehensmodell.pdf]]"
 ---
 
 # Kernaufgabe der Lehrveranstaltung

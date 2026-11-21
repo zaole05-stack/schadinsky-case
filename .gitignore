@@ -1,7 +1,6 @@
 # Obsidian: lokaler Zustand, nicht teilen
 .obsidian/workspace*.json
 .obsidian/cache
-.obsidian/graph.json
 .trash/
 
 # System

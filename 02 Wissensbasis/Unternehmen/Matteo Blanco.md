@@ -5,6 +5,10 @@ kuerzel: BL
 interview: R3
 tags: [person, stakeholder, fachexperte, treiber]
 quelle: "Case Intro Folie 25, Interview R3, GF 1B 1.8a"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Matteo Blanco (BL)

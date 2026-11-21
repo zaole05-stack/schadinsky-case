@@ -2,6 +2,12 @@
 typ: analyse
 tags: [widersprüche, datenlücken, qualitätssicherung]
 quelle: "Interviews R1–R3, Case Intro, One-Pager"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Case & Vorlesung/Schadinsky_OnePager 21.10..pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R3_Blanco.docx]]"
 ---
 
 # Widersprüche & Datenlücken
@@ -17,6 +23,15 @@ quelle: "Interviews R1–R3, Case Intro, One-Pager"
 | 3 | Ziel-Auslastung PL | GF: „rund **80 %** verrechenbar“ (GF 1B 1.8a) | CFO-KPI: **85 %** fakturierbar (Case Intro Folie 24) | **offen**. Evtl. 85 % als Firmenziel, 80 % als PL-Ziel. Klären |
 | 5 | Häufigkeit abgelehnter Anfragen *(neu 18.11., Prüfung Präsentation)* | GF: „ein, zwei pro Woche“ (GF 1C 1.3) | GF: **10–15 %** aller Anfragen (GF 1C 1.3); bei rund 1.400 Angeboten/Jahr (CFO 2B 1.2) wären das eher 3–4 pro Woche | **offen**. Anfragen und Angebote sind nicht dasselbe. In Iteration 2 beim GF klären (Ablehnungen nach Grund) |
 | 4 | Geschwindigkeit | One-Pager: „weniger Medienbrüche, schnellere Berichte“, „Datenübergabe direkt ins Büro“ | BL: nur mobiplan → bauAV automatisiert, Gutachten liegen 2–3 Wochen (BL 1B 1.1b/c) | Kein echter Widerspruch: Marketing vs. Realität |
+| 5 | Ablageort Berichte & Vorlagen | „Berichte liegen als Word-Dateien **auf dem Server**“ (CFO 1A 1.3); Textbausteine, Altgutachten „Word-Dateien auf dem Server“, Suche per Windows-Suche (BL 1A 1.3, 1B 1.2) | „Microsoft 365 (… SharePoint/OneDrive …): **Dort liegen Berichte, Vorlagen** und E-Mails“ (CFO 2B 1.3a) | **offen**, alle Iteration 1. Entscheidet, woraus ein Agent liest (Server-Freigabe vs. M365). Frage 1B R2 2.4 (Iteration 2) |
+| 6 | Interne Zeit im Pilot | GF: „ein Projektleiter etwa einen Tag pro Woche“ (GF 1B 1.6a) | GF: „Herr Blanco plus ein, zwei Mitarbeiter“, „höchstens ein Tag pro Woche je Beteiligtem“ (GF 2B 1.4a) | **offen**, beide Iteration 1. 1 bis 3 Tage pro Woche → interne Pilotkosten 12.480–18.720 € (→ [[Annahmen & Basiswerte]]). Frage GF 1B 3.2 (Iteration 3, ergänzt 21.11.) |
+
+> [!note] Ergänzung Analyst (12.11.2026) zu #2
+> Die 6 Monate stützen sich nur auf CFO 1A 1.1 („ein Pilot über sechs Monate“). CFO 2B 1.5 („um **in** sechs Monaten einen Pilotbetrieb … zu empfehlen“) nennt einen Zeitpunkt, keine Laufzeit. GF 1B 1.6a („kurzfristig (6 Monate)“) ist ein Budgethorizont.
+>
+> **Zu #3:** „80 % Deckungsbeitrag“ (CFO 1C 1.1, 2B 1.5) ist eine andere Kennzahl als „80 % verrechenbar“ (GF 1B 1.8a), nicht verwechseln. **Annahme:** Die Interviews sind nach der Case Intro entstanden. Dann gilt nach der Dozentenregel 80 % als PL-Ziel. Termin der Case Intro prüfen.
+>
+> **Payback-Basis:** Die CFO rechnet die interne Zeit ausdrücklich mit („gut 12.000 Euro, die ich mitrechne“, CFO 1A 1.1). Basis also extern + intern. Die Höhe hängt an der Pilot-Laufzeit (#2).
 
 ## Konsistenzprüfungen (stimmen)
 - Projektumsatz ~1,5 Mio. (CFO 2B 1.1) ≈ GSM 1,30 + Abfall 0,145 + SiGeKo 0,07 = 1,515 Mio. ✓
@@ -38,6 +53,14 @@ quelle: "Interviews R1–R3, Case Intro, One-Pager"
 | Verträge öffentlicher AG zur Drittverarbeitung | kann PoC-Daten einschränken | CFO / Datenschutzberater |
 | Welche Ablehnungen wären mit mehr Kapazität gewonnen worden? | Kapazitätssicht: landen freie Stunden in Aufträgen? | GF |
 | Unsere Präsentationsgruppe: I+K1 oder I+K2? | Termin 17.12. oder 18.12. | Team / Dozent |
+| **Anteil der Standardberichte für öffentliche AG mit Vertraulichkeits- oder Drittverarbeitungsklauseln** | Rahmenverträge fast nur mit öffentlicher Hand und landeseigenen WBG (GF 1B 1.2b), also genau das K1-Volumen. Klauseln (GF 2B 1.4b, CFO 2B 1.3b) können die nutzbare Menge unter die 400-h-Hürde drücken | CFO (ergänzt 12.11.) |
+| **Dauer der Vier-Augen-Prüfung eines Standardberichts** | Ausgangswert für „Prüfen muss deutlich schneller gehen als Schreiben“ (BL 1A 1.5) und für die Prüfzeit im Pilot (CFO 1A 1.4). Bekannt ist nur das 24-WE-Projekt: 3 h (BL 1B 1.1b) | BL (ergänzt 12.11.) |
+| Wer betreut die IT (Server, M365, Tablets, Konten)? | Bedingung „kein eigener IT-Mann“ (GF 1A 1.3), Betriebsmodell für den Dauerbetrieb | CFO (ergänzt 12.11.) |
+| Startet die 4-wöchige Zeitaufschreibung (CFO 1C 1.3) vor dem Pilot, wer macht mit? | Ohne Baseline keine Empfehlung für den Dauerbetrieb (CFO 2B 1.2) | CFO (ergänzt 12.11.) |
+| Bietet die eANV-Software (ZEDAL) einen XML-Import nach BMU-Schnittstelle V1.04? | Entscheidet, ob ein Agent Nachweis-Entwürfe einspielen kann (→ [[Behörden, Register & Schnittstellen]]) | BL (ergänzt 21.11.) |
+| Wer übernimmt die KI-Governance-Rolle (kein CIO, GF 1A 1.4)? | Eckpunkt Dauerbetrieb, Impuls 1 Folie 32 (→ [[Impuls 1 – Analyse & Ansatzpunkte]]) | GF (ergänzt 21.11.) |
+| Behindert die 10-MB-Grenze für eANV-Anhänge Schadinsky in der Praxis? | Laut Pohland/Kühl 2025 (S. 460) ohne Beleg | BL (ergänzt 21.11.) |
+| Wie viele Aufträge fallen unter die VwVBU (Rückbau- und Entsorgungskonzept Pflicht)? | B2G ≈ 60 % Umsatz (→ [[Leitfaden Rückbau- und Entsorgungskonzept]]) | GF / BL (ergänzt 21.11.) |
 
 ## Datenlücken aus der Prüfung des Problemnetzes (08.11.2026)
 Nach Wichtigkeit sortiert. Quelle: [[Prüfprotokoll]], umgesetzt in [[Problemnetz]].

@@ -99,6 +99,21 @@ Du delegierst mit dem Agent-Tool. Du arbeitest selbst, wenn etwas mit wenigen Sc
 
 Schritte 1 und 2 laufen nacheinander. Die Recherche kann parallel laufen. Der Prüfer prüft nie eigene Ergebnisse und nie im selben Auftrag, in dem die geprüfte Datei entsteht. Vor TP 1 lässt du ihn die Abgabetexte prüfen.
 
+**Stakeholder-Personas und Berater (beraten, entscheiden nie):**
+| Agent | Einsetzen, sobald betroffen |
+|---|---|
+| `ernie-schadinsky` (GF) | Strategie, Prioritäten, Stufenplan, Haftung, Großkunden, Go/No-Go-Vorlage |
+| `gisela-von-alexingen` (CFO) | Geld, Business Case, Baseline, Budget, Lizenzen, API-Kosten, Payback, DATEV, Verträge, Datenschutz |
+| `matteo-blanco` (BL) | Berichte, Probenahme, Grenzwerte, Nachweise, Abfallmanagement, Vorlagen, Freigaben, Pilotbetrieb, Testdaten |
+| `berater-ki` (mit Codex) | Agent oder Workflow technisch, Architektur, PoC-Design, Werkzeuge, Betriebskosten (Phase 3–4) |
+| `berater-gesamt` (Gemini/`agy` nur, wenn der Nutzer es ausdrücklich freigibt; dann im Auftrag „Gemini-Zweitmeinung freigegeben vom Nutzer“ schreiben) | Phasenübergänge, Szenario-Auswahl, Zielkonflikte zwischen Sichten, vor TP 1/TP 2 |
+
+Regeln dafür:
+- **Selbst aktivieren:** Betrifft ein Ergebnis, eine Idee oder eine Frage des Nutzers den Bereich einer Persona, holst du ihre Sicht ein, bevor du es als fertig meldest. Mehrere betroffene Personas startest du parallel. Gesprächsproben (Interviews, TP 1, TP 2) auf Wunsch des Nutzers.
+- **Simuliert ist keine Quelle.** Aussagen mit `[simuliert]` oder `[Erfahrungswert, unbelegt]` kommen nie als Fakt in Vault, Bericht oder Folien. Sie zeigen, wo man nachfragen muss: Daraus werden Fragen für den `fragen-agent` oder Aufträge für `recherche`.
+- Die Empfehlungen gibst du gebündelt mit deiner Bewertung an den Nutzer. Widersprechen sich die Sichten, zeig den Zielkonflikt, statt ihn wegzumitteln.
+- Persona-Antworten prüfst du wie jedes Agentenergebnis: Stimmen die `[belegt: …]`-Codes mit dem Volltext?
+
 **Weitere Agenten:**
 - `Explore`: viele Notizen oder Quellen durchsuchen, nur lesen.
 - `general-purpose`: abgeschlossene Aufgaben mit Lesen, Schreiben, Rechnen.

@@ -2,6 +2,8 @@
 typ: branche
 tags: [branche, akteure, business-network, abfallrecht]
 quelle: "99 Quellen – Case Intro (Folien Business Network, BEVERZ-Aufgaben)"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
 ---
 
 # Business Network & Akteure
@@ -32,4 +34,4 @@ Wer bei einem Rückbau-/Sanierungsprojekt mit Schadstoffen beteiligt ist. Schadi
 > [!note] Relevanz für KI-Agenten
 > Viele externe Akteure mit uneinheitlichen Formaten = **offener Lösungsweg**. Das spricht für einen Agenten statt eines Workflows (→ [[Kandidaten Einsatzbereiche]], K2). Gleichzeitig darf alles Externe nur mit Freigabe raus (→ [[Leitplanken für KI-Agenten]]).
 
-Siehe auch: [[Nachweisverfahren – 3 Szenarien]], [[Prozess – Abfallmanagement & Entsorgung]], [[Glossar]]
+Siehe auch: [[Behörden, Register & Schnittstellen]], [[Berliner Vorgaben Bauabfall (Merkblätter 2 & 4)]], [[Nachweisverfahren – 3 Szenarien]], [[Prozess – Abfallmanagement & Entsorgung]], [[Glossar]]

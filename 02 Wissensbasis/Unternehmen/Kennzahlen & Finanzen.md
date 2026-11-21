@@ -2,6 +2,10 @@
 typ: unternehmen
 tags: [kennzahlen, finanzen, business-case]
 quelle: "Interview R2 (CFO), R1 (GF), Case Intro Folie 24"
+quelldateien:
+  - "[[99 Quellen/Case & Vorlesung/Case Schadinsky Intro.pdf]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
+  - "[[99 Quellen/Interviews Iteration 1/Iteration1_R2_Alexingen.docx]]"
 ---
 
 # Kennzahlen & Finanzen

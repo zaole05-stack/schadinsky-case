@@ -1,0 +1,107 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": true,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:\"00 Start\"",
+      "color": {
+        "a": 1,
+        "rgb": 15906565
+      }
+    },
+    {
+      "query": "path:\"01 Auftrag\"",
+      "color": {
+        "a": 1,
+        "rgb": 16213767
+      }
+    },
+    {
+      "query": "path:\"02 Unternehmen\"",
+      "color": {
+        "a": 1,
+        "rgb": 6075697
+      }
+    },
+    {
+      "query": "path:\"03 Personen\"",
+      "color": {
+        "a": 1,
+        "rgb": 15754645
+      }
+    },
+    {
+      "query": "path:\"04 Interviews/Volltext\"",
+      "color": {
+        "a": 1,
+        "rgb": 7651580
+      }
+    },
+    {
+      "query": "path:\"04 Interviews\"",
+      "color": {
+        "a": 1,
+        "rgb": 1867478
+      }
+    },
+    {
+      "query": "path:\"05 Analyse\"",
+      "color": {
+        "a": 1,
+        "rgb": 14692657
+      }
+    },
+    {
+      "query": "path:\"06 Branche & Umfeld\"",
+      "color": {
+        "a": 1,
+        "rgb": 1160612
+      }
+    },
+    {
+      "query": "path:\"07 Methodik\"",
+      "color": {
+        "a": 1,
+        "rgb": 7950578
+      }
+    },
+    {
+      "query": "path:\"08 Glossar\"",
+      "color": {
+        "a": 1,
+        "rgb": 11104587
+      }
+    },
+    {
+      "query": "path:\"10 Präsentationen\"",
+      "color": {
+        "a": 1,
+        "rgb": 12471259
+      }
+    },
+    {
+      "query": "path:\"99 Quellen\"",
+      "color": {
+        "a": 1,
+        "rgb": 8818326
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.3,
+  "lineSizeMultiplier": 0.7,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.4154170994955794,
+  "close": false
+}
