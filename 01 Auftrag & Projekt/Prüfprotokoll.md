@@ -7,6 +7,94 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 24.11.2026 – `04 Probleme/Ursachen-Cluster.md`
+
+**Prüfgegenstand:** [[Ursachen-Cluster]] (Stand 24.11.2026, Nutzer und Projektmanager). Abgleich mit den drei Volltexten der Iteration 1 (Iteration 2 hat keine Volltexte, Iteration 3 nur Fragen), [[Problemnetz]], [[Problemkosten]], [[Leitplanken für KI-Agenten]], [[Bewertungsmatrix]], [[Annahmen & Basiswerte]], [[Widersprüche & Datenlücken]], [[Fragen 1B – Fassung 1]].
+
+**Vollprüfung, keine Stichprobe: 30 Aussagen** (jeder Code, jedes Zitat, jede Zahl). Ergebnis: **19 belegt · 6 abgeleitet · 2 unbelegt · 3 falsch.**
+**Mängel:** 2 schwer · 4 mittel · 9 leicht. Zeilenangaben beziehen sich auf `Ursachen-Cluster.md`.
+
+### Beleg-Prüfung
+
+| # | Zeile | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | 15, 56 | W1 → B4 → W3 belegt | BL 1B 1.1b | belegt | W1 → B4 stimmt („weil die Baustellen vorgehen“). B4 → W3 steht bei CFO 2B 1.1, nicht bei BL. | Code ergänzen: CFO 2B 1.1 |
+| 2 | 15 | E4 und F2 wirken ohne W1 | Problemnetz | belegt | E4 → W3, F2 → W3 im Netz, beide b | – |
+| 3 | 16 | Maßstab freigesetzte PL-Stunden | CFO 2B 1.5 | belegt | | – |
+| 4 | 16 | Startzeit heute 6 Wochen, Kunde will 3 | GF 1B 1.3b | **unbelegt** (Code) | 1B 1.3b nennt 6 Wochen gegen 2 Wochen der Großen. „Der Kunde will in drei Wochen anfangen“ steht in GF 1C 1.3. | Code ergänzen: GF 1C 1.3 |
+| 5 | 17 | A1 Fachkräftemangel | GF 1B 1.2a, 1B 1.4a | belegt | | – |
+| 6 | 19 | B3a Probennummern, Copy-and-paste; „bleibt im Haus“ | BL 1A 1.4 | **falsch** (Teilaussage) | Beispiele stimmen. „Bleibt im Haus“ nicht: Der Copy-and-paste-Fehler im Kita-Gutachten fiel dem Kunden auf (BL 1A 1.4). Einheitenfehler (mg/kg vs. Massenprozent, gleiche Stelle) fehlen in beiden Teilen. | „führt nicht in die SBB-Schleife“ statt „bleibt im Haus“; Einheiten zu B3a |
+| 7 | 20 | B3b fehlende Parameter → SBB; „entsteht bei der Probenahme“ | BL 1B 1.6a | abgeleitet | SBB-Grund „Parameter fehlen“ belegt. Der Fehler entsteht beim **Laborauftrag** (BL 1B 1.1a Schritt 5, 1C 1.3), nicht bei der Probenahme. Er fällt meist zuerst beim **Entsorger** auf (BL 1A 1.4, 1B 1.1d Punkt 1), und nicht jeder fehlende Parameter ist ein eigener Fehler: Der Entsorger fordert teils laut seiner Genehmigung zusätzliche Parameter (BL 2B 1.1 Schritt 4). | „entsteht beim Laborauftrag; führt in Entsorger- und SBB-Nachforderungen“ |
+| 8 | 21 | Nachforderung bei etwa jedem 5. Einzelnachweis | BL 1B 1.8a | belegt | Die Quote umfasst alle sechs Gründe aus BL 1B 1.6a, ist also nur eine Obergrenze für B3b. | Satz ergänzen |
+| 9 | 25 | 30 % und ≥ 400 PL-h | CFO 2B 1.5 | belegt | Anwendung „30 % des Clusters“ ist Teamkonstruktion (CFO meint 30 % im Pilotprozess), wie in [[Problemkosten]] Abschn. 4 | – |
+| 10 | 26 | Rahmen: bauAV/DATEV, ≤ 10 T€, ≤ 1.000 €/Monat, ≤ 1 Tag/Woche | GF 2B 1.4a, CFO 1A 1.1, 1C 1.1 | belegt | über [[Leitplanken für KI-Agenten]] | – |
+| 11 | 33 | C5 tabu | CFO 2B 1.3a, GF 2B 1.4a | belegt | „Da fasst kein Agent etwas an“ (DATEV), keine Eingriffe in bauAV oder DATEV im Pilot | – |
+| 12 | 33 | Cloud-Verarbeitung offen | CFO 2B 1.3b | abgeleitet | CFO nennt Bedingungen (AVV, EU-Server, kein Training), nicht „offen“. Offen nennt es der GF: Verträge öffentlicher AG „müssen wir außerdem prüfen“ (GF 2B 1.4b). | Code ergänzen: GF 2B 1.4b |
+| 13 | 33 | 600–1.200 h, wenn ≥ 167 Standardberichte | Problemkosten | belegt | Rechnung stimmt (B1 2.000–4.000 h × 30 %). „(Annahme)“ hängt am falschen Wert: 167 ist errechnet, Annahme ist die Menge 250–500 (Ann.2). Zählt nur B1; B3a, B10, A3-Freigabe sind zu Recht nicht addiert. | „(errechnet; Menge 250–500 ist Annahme)“, „nur B1“ |
+| 14 | 34 | Entsorgung zusammen „vielleicht um 400 h“ | – | **unbelegt** | Mit der 30 %-Rechnung, die Kriterium 2 vorschreibt: Bereich Entsorgung 225–377 h ([[Problemkosten]] Abschn. 4). Die 417–478 h der [[Bewertungsmatrix]] beruhen auf 51,25 % Ersparnis, nicht auf 30 %. Hinzu käme nur ein unbekannter Teil des Blocks FB (B3b, E1, E5); dessen 442–497 h enthalten auch B3a und zweite Begehungen. | „225–377 h plus unbekannter Anteil Block FB; in keiner belegten Variante ≥ 400 h“ |
+| 15 | 35 | A3: 115–230 h; A2 fast nur Annahmen | Problemkosten | belegt | | – |
+| 16 | 36 | Akquise 48–288 h | Problemkosten | belegt | Zahl gilt nur für B7, B9 ist nicht beziffert | „B7: 48–288 h, B9 unbeziffert“ |
+| 17 | 39 | „Er prüft jeden Bericht“ | BL 2B 1.4 | **falsch** | „Der Projektleiter schreibt, ich **oder ein erfahrener Kollege** prüfen.“ Blanco prüft nicht jeden Bericht selbst. | „Er oder ein erfahrener Kollege prüft jeden Bericht“ |
+| 18 | 39 | Ohne ihn stauen sich die Freigaben | BL 1B 1.7a | abgeleitet | Gilt nur bei zwei Wochen Ausfall. Im Normalbetrieb nicht belegt (so auch Problemnetz, Pfeil A3 → B4, Prüfung #39). Stärkerer Beleg fehlt: Prüfung und Freigabe 3 h aktiv, „bis zu einer Woche“ Liegezeit (BL 1B 1.1b). | BL 1B 1.1b ergänzen, Bedingung „bei Ausfall“ nennen |
+| 19 | 39 | Er verlangt „Prüfen deutlich schneller als Schreiben“ | BL 1A 1.5 | abgeleitet | Zitat verkürzt (wörtlich: „Prüfen muss deutlich schneller gehen als Schreiben“). Bezug ist die Prüfung von KI-Entwürfen, nicht die Vier-Augen-Prüfung durch Blanco. | wörtlich zitieren, Bezug richtig stellen |
+| 20 | 41 | „Nachfrage haben wir mehr als genug“ | GF 1C 1.1 | **falsch** (Code) | Satz steht in GF 1B 1.2a. GF 1C 1.1 sagt sinngemäß dasselbe („Ja, eindeutig“, mehr Aufträge möglich), aber nicht diesen Satz. | Code: GF 1B 1.2a; GF 1C 1.1 als Zusatzbeleg |
+| 21 | 41 | Fehlende Kapazität „an erster Stelle“ | GF 1C 1.3 | belegt | wörtlich | – |
+| 22 | 47 | Gewinn sinkt, „weil die Personalkosten schneller steigen als der Umsatz“ | GF 1B 1.6a | belegt | wörtlich | – |
+| 23 | 47 | „eindeutig Kapazität. Nachfrage haben wir mehr als genug …“ | GF 1B 1.2a | belegt | wörtlich | – |
+| 24 | 47, 57 | Personalmangel als Wachstumsbremse in der Region | GF 1C 1.4 | belegt | „Hier ist das Hauptproblem der Personalmangel.“ | – |
+| 25 | 47 | Personalkostenquote 50 → 53 % | CFO 2B 1.5 | belegt | | – |
+| 26 | 47 | Folgerung W1 → A6 | GF 1B 1.6a, 1B 1.2a, 1C 1.4, CFO 2B 1.5 | abgeleitet | Stufe richtig, aber schwach. Siehe Konsistenz und Gegenposition 2. | „abgeleitet, schwach“, Alternativen nennen |
+| 27 | 52 | Direkte Kosten 10–15 T€/Jahr | CFO 2B 1.1 | belegt | | – |
+| 28 | 57 | Rund 100.000 € gebundene Liquidität | CFO 2B 1.1 | belegt | | – |
+| 29 | 57 | GF und CFO begründen das kleine Budget mit dem gesunkenen Gewinn | GF 1B 1.6a, CFO 2B 1.5 | abgeleitet | Kein „weil“: Beide stellen Gewinn und Budget nebeneinander. Nächster Beleg: „10.000 Euro sind 5 % unseres Jahresgewinns 2025“ (CFO 1A 1.1). | „stellen … neben den gesunkenen Gewinn“, CFO 1A 1.1 ergänzen |
+| 30 | 57 | Teamthese W3 → Investitionen ist unbelegt | – | belegt | Bestätigt: Kein Volltext verbindet Liquidität mit Investitionen oder Wachstum. Die CFO nennt die 100 T€ nur als Folge der späten Rechnungen (CFO 2B 1.1), der GF nur „das Geld kommt spät“ (GF 1B 1.1a). Kennzeichnung korrekt. | – |
+
+### Typ-Prüfung
+Die Notiz ist lösungsneutral und stuft nichts als Agent ein. Einzige Typaussage: Cluster f „nur ohne KI“, deckt sich mit Kette 3 im [[Problemnetz]]. **Kein Mangel.**
+Hinweis für Phase 3: Das Kern-Cluster a entspricht Kette 1, die das Netz als **Workflow** einstuft. Die [[Bewertungsmatrix]] gibt K1 nur einen „eng begrenzten“ Agent-Anteil. Der Auftrag verlangt Einsatzbereiche für KI-Agenten. Wer aus Cluster a einen Einsatzbereich macht, muss den Agent-Anteil eigens begründen.
+
+### Konsistenz
+- **W1 → A6 doppelt zu W1 → W2:** Das Netz hat schon W1 →a W2 mit fast derselben Begründung (GF 1C 1.3, 1B 1.6a, CFO 2B 1.7). Die Notiz nennt den Pfeil „neu“ und erwähnt W1 → W2 nicht. Wird W1 → A6 aufgenommen, muss W1 → W2 entfallen oder ausdrücklich ersetzt werden. Sonst zählt dieselbe Ableitung zweimal.
+- **Offene Lücke nicht verknüpft:** [[Widersprüche & Datenlücken]], Netz-Lücke #5, fragt schon „Warum steigen die Personalkosten schneller als der Umsatz (Tarif, Neueinstellungen, Einarbeitungszeit)?“. Die Notiz verweist nur auf CFO 3.4 (abgelehnte Anfragen). Diese Frage misst den entgangenen Umsatz, prüft aber nicht, ob die Quote deshalb steigt.
+- **Zwei Rechenwege für dieselbe Hürde:** Ursachen-Cluster und [[Problemkosten]] rechnen mit 30 % (Cluster a ab 167 Berichten, Entsorgung 225–377 h). Die [[Bewertungsmatrix]] rechnet mit 51,25 % (K1 ab 98 Berichten, K2 417–478 h). Die Notiz nennt ihre Basis nicht ausdrücklich und übernimmt bei der Entsorgung offenbar die höhere Zahl.
+- **Kriterium 4 ungleich angewendet:** A1 bleibt für alle Cluster bestehen (Zeile 17). Nur Cluster e bekommt dafür ✗.
+- **B3a/B3b:** Die Aufteilung ist durch Befund 3 im Problemnetz gedeckt („nur Letztere führen in die SBB-Schleife“). Ebenso durch BL 1A 1.4 und BL 1B 1.6a, mit den Einschränkungen in Zeile 6 und 7. Noch nicht nachgezogen in Netz, [[Problemkosten]] (Block FB) und der ID-Liste in `CLAUDE.md`. Das steht korrekt unter „Offen“.
+- **Runde-3-Bezeichner:** „CFO 3.1/3.3/3.4“ und „BL 3.1“ heißen in [[Fragen 1B – Fassung 1]] „1B R2 3.1“ usw. Inhalt passt (Standardberichte, Drittverarbeitung, abgelehnte Anfragen, Prüfdauer).
+- Regel „neueste Information gilt“: kein Konflikt. Es gibt nur Iteration 1.
+
+### Mängelliste
+
+| # | Schwere | Fundstelle | Mangel | Vorschlag |
+|---|---|---|---|---|
+| M1 | **schwer** | Z. 33 (Spalte 4), Z. 39 | Kriterium 4 „✓ durch Aufnahme von A3-Freigabe“ ist zirkulär. Ein Cluster um eine Ursache zu erweitern beseitigt den Blocker nicht. Ob die Prüfung schneller wird, ist offen (BL 3.1). Die Begründung trägt nur teilweise (Tabelle #17–19). **Übersehene Rest-Blocker:** (a) Vor-Ort-Arbeit bleibt beim Menschen: Probenahme und Fachbauleitung (GF 1C 1.1, 1A 1.1). Die Großen gewinnen mit „Personalkonzept mit zehn Namen“ (GF 1B 1.3b). (b) Die Startzeit, die als Prüfstein dient (Z. 16), hängt auch an Terminfindung (2–3 Wochen, bis Wohnungen zugänglich, BL 1B 1.1b) und Probenahme-Kapazität, nicht nur an Bürozeit. (c) Die CFO rechnet Stunden nur an, „wenn diese Stunden tatsächlich in zusätzlichen Aufträgen landen“ (CFO 1A 1.4). (d) Freigesetzte Zeit fällt verstreut bei ca. 9 PL an (rund 4 h je Bericht). Ob daraus ganze Aufträge werden, sagt niemand (**Annahme des Prüfers**, als Frage, nicht als Befund). (e) Die Vertraulichkeitsklauseln öffentlicher AG können das Berichtsvolumen schrumpfen lassen. Das steht schon unter Kriterium 3. | Spalte 4 für Cluster a auf **offen** setzen. Blocker (a)–(c) aufnehmen. Stärksten Beleg für den Prüfstau ergänzen (BL 1B 1.1b: bis zu einer Woche Liegezeit). Prüfstein Startzeit als nur teilweise von Cluster a beeinflusst kennzeichnen. |
+| M2 | **schwer** | Gesamtaussage (nicht in der Notiz) | „Cluster a wirkt als einziges auf W1, W2 und W3“ steht nicht in der Notiz und folgt auch nicht aus ihr. Laut W2-Tabelle (Z. 49–53) erreichen alle drei W1-Cluster W2 über W1 → A6. W3 erreicht jedes W1-Cluster über W1 → B4 (Z. 56). Die Entsorgung wirkt auf W2 sogar doppelt (A6 und F1) und mit direkten Kosten (CFO 2B 1.1). Einen eigenen Pfad von Cluster a zu B4 (B1 → B4) gibt es im Netz nicht. B4 entsteht durch Liegezeit („weil die Baustellen vorgehen“), nicht durch Schreibdauer. | Aussage so nicht verwenden. Haltbar ist: „Cluster a hat den größten belegten Hebel auf W1; W2 und W3 erreicht es, wie alle W1-Cluster, nur als Folge von W1.“ |
+| M3 | mittel | Z. 47, Z. 61 | W1 → A6: „abgeleitet“ ist richtig, aber ohne Alternativen und doppelt zu W1 → W2 (siehe Konsistenz). Gegenbelege: alte, festgeschriebene Rahmenvertragspreise dämpfen den Umsatz je Stunde (GF 1B 1.2b, CFO 2B 1.8; D5). Quereinsteiger werden selbst ausgebildet und sind erst nach 1,5–2 Jahren selbstständig (GF 1B 1.4a/b), Personalkosten laufen also dem Umsatz voraus (A1/A2 → A6, ebenfalls nur abgeleitet). Abwehrangebote „lohnen sich wenigstens“, wenn angenommen (CFO 2B 1.7), meist aber nicht (GF 1C 1.3). | „abgeleitet, schwach“. Alternativen D5 und A2 als gleichrangige Erklärungen nennen. W1 → W2 ersetzen statt ergänzen. Netz-Lücke #5 verlinken. |
+| M4 | mittel | Z. 34 | „Entsorgung um 400 h“ ist zu optimistisch und mit der eigenen 30 %-Regel nicht vereinbar (Tabelle #14). Nach Aufteilung von B3 wird der Anteil aus dem Block FB eher kleiner. | Spanne 225–377 h plus unbekannter FB-Anteil. Ergebnis „unter 400 h, solange B3b und E1 nicht beziffert“ |
+| M5 | mittel | Z. 35 (Spalte 4) | A1 als Rest-Blocker nur bei Cluster e. A1 bleibt für alle Cluster (Z. 17). | Begründen, warum A1 gerade e trifft (weniger Neue → kleinerer Einarbeitungshebel), oder für alle gleich bewerten |
+| M6 | mittel | Z. 33, Z. 34 | Rechenbasis nicht genannt. Die Werte widersprechen der [[Bewertungsmatrix]] (98 vs. 167 Berichte, 417–478 vs. 225–377 h). | Satz „Alle Stunden mit 30 % nach [[Problemkosten]] Abschn. 4; die Bewertungsmatrix rechnet mit 51,25 %“ |
+| L1 | leicht | Z. 16 | „Kunde will 3“: Code GF 1C 1.3 fehlt | ergänzen |
+| L2 | leicht | Z. 19 | B3a „bleibt im Haus“ falsch, Einheitenfehler fehlen | siehe Tabelle #6 |
+| L3 | leicht | Z. 20 | B3b „bei der Probenahme“, Entsorger-Pfad fehlt | siehe Tabelle #7 |
+| L4 | leicht | Z. 33 | „(Annahme)“ am errechneten Wert 167 | siehe Tabelle #13 |
+| L5 | leicht | Z. 36 | 48–288 h nur B7 | siehe Tabelle #16 |
+| L6 | leicht | Z. 15 | B4 → W3 ohne Code | CFO 2B 1.1 |
+| L7 | leicht | Z. 41 | Zitat mit falschem Code GF 1C 1.1 | GF 1B 1.2a |
+| L8 | leicht | Z. 33 | „Cloud-Verarbeitung offen“ mit CFO 2B 1.3b | GF 2B 1.4b ergänzen |
+| L9 | leicht | Z. 33, 39, 47 | Runde-3-Bezeichner weichen vom Fragenpapier ab | „1B R2 3.1“ usw. |
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Cluster a ist Kern-Cluster für W1 | „Ihr macht das Schreiben schneller. Aber der Start nach 6 Wochen hängt an Terminfindung, Probenahme und Labor (BL 1B 1.1b, 1B 1.1d). Gewonnene Bürostunden verkürzen die Startzeit nicht.“ | In der Zeitaufschreibung (CFO 1C 1.3) erfassen, woran der Starttermin scheitert. Prüfstein auf PL-h umstellen, Startzeit nur als Nebenwirkung führen. |
+| W1 → A6 | „Die Quote steigt wegen Gehältern, Neueinstellungen und Einarbeitung. Der Umsatz je Stunde ist durch alte Rahmenvertragspreise gedeckelt (D5). Mit Kapazität hat das nichts zu tun.“ | Bei der CFO: Umsatz, Personalkosten und Köpfe 2023–2025 (Netz-Lücke #5). Erst wenn der Umsatz bei gleichen Köpfen stagniert, trägt der Pfeil. |
+| Cluster a wirkt als einziges auf W1–W3 | „Jedes W1-Cluster erreicht W2 über A6 und W3 über B4. Die Entsorgung wirkt auf W2 sogar doppelt und mit belegten F1-Eingängen.“ | Nicht entkräftbar mit heutigen Daten. Aussage umformulieren (M2). |
+| A3-Freigabe als Engpass | „Blanco ist im Normalbetrieb kein Engpass. Prüfen kann auch ein erfahrener Kollege (BL 2B 1.4). Mehr KI-Entwürfe erhöhen die Prüflast eher (CFO 1A 1.4).“ | BL 3.1 (Prüfdauer) beantworten lassen. Liegezeit vor der Prüfung aus BL 1B 1.1b (bis zu einer Woche) als Beleg nutzen. |
+| 400-h-Hürde für Cluster a | „Die Hürde hängt an einer Berichtsmenge, die niemand genannt hat. Das Volumen kommt fast nur aus Rahmenverträgen mit Vertraulichkeitsklauseln.“ | CFO 3.1 (Standardberichte 2025) und CFO 3.3 (Drittverarbeitung). Die Notiz nennt beide schon als Bedingungen. |
+
+### Gesamturteil
+Die Notiz ist sorgfältig. Die meisten Codes stimmen, Ableitungen und die Teamthese sind ehrlich gekennzeichnet. Die Prüfpunkte 1, 2 und 4 (B3-Aufteilung) halten im Kern. **Nicht tragfähig** ist Kriterium 4 für Cluster a (M1) und die Gesamtaussage „einziges Cluster auf W1–W3“ (M2). Beides muss vor TP 1 korrigiert werden. Nachbessern: **Projektmanager/Nutzer** (Verantwortliche der Notiz). **Analyst** für Netz-Pfeile (W1 → A6 statt W1 → W2) und B3a/B3b. **Quantifizierer** für die Entsorgungsspanne und den Hinweis auf die zwei Rechenwege in der [[Bewertungsmatrix]].
+
 ## Prüfung 18.11.2026 – Präsentation Zwischenstand Problemanalyse
 
 **Prüfgegenstand:** 13 Folien (cover, fall, tafel, vault, team, schleife, netz, w1, w2, w3, hebel, offen, weiter), HTML im Scratchpad des Projektmanagers (`…/scratchpad/zwischenstand/project/slides/`). Geprüft: sichtbarer Text, Fußzeilen-Quellen, Sprechernotizen (`<aside>`). Abgleich mit den drei Volltexten der Iteration 1, [[Problemnetz]], [[Widersprüche & Datenlücken]], [[KI-Agent vs. Chatbot vs. Workflow]], `.claude/agents/*.md`, [[Richtlinien Präsentation]], Tafelbild 3 (`99 Quellen/Team-Artefakte/Tafelbilder Iteration 1/`).

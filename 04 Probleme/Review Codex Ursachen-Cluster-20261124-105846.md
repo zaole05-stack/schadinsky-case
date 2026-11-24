@@ -1,0 +1,29 @@
+Urteil: 🟡 Die Probleme sind echt und belegt; die überarbeitete Analyse trägt als vorläufige Grundlage, aber die Bewertung der Entsorgung und die behauptete Rangfolge sind noch nicht ausreichend abgesichert.
+
+1. **Schwer – Ann.15/16 erlauben Szenarien, aber keine Aussage „eher nein“.**  
+   Fundstelle: [Problemkosten.md:53](</Users/elouanhusgen/Desktop/Schadinsky-Case/04 Probleme/Problemkosten.md:53>), außerdem Z. 54, 226 und 455. Die Anzahl genannter Fehlerarten begründet keine Stundenanteile. „Fehlende Parameter“, „unvollständige Deklarationsanalyse“ und anschließendes „Behörden-Pingpong“ können denselben Fall beschreiben. Auch die Gegenproben begrenzen Ann.16 nicht zuverlässig: Rund 20 SBB-Nachforderungen erfassen nicht sämtliche Entsorger- und Laborschleifen; die 10–15 T€ der CFO betreffen ausdrücklich nur **nicht weiterberechenbare** Kosten (CFO 2B 1.1). Schon die angenommene Untergrenze von 294 h überschreitet deren rechnerische Personalobergrenze von 250 h.  
+   **Vorschlag:** Ann.15/16 als unbestätigte Rechenszenarien behalten. „Entsorgung: unklar“ schreiben; „eher nein“ und „nur bei oberen Annahmen“ streichen, bis Fallzahlen und Stundenanteile vorliegen.
+
+2. **Mittel – Beim Entsorgungscluster ist eine Doppelzählung weiterhin möglich.**  
+   Fundstelle: [Problemkosten.md:441](</Users/elouanhusgen/Desktop/Schadinsky-Case/04 Probleme/Problemkosten.md:441>), zusätzlich Z. 444; BL 1B 1.8b. Die 333 h „Regelaufwand“ stammen aus zehn Stunden für drei Nachweise **inklusive SBB**; im Beispiel stehen daneben Nachanalysekosten. Dass diese zehn Stunden keinerlei Schleifenaufwand enthalten, ist nicht belegt. Trotzdem wird der Anteil B3b + E1 vollständig addiert.  
+   **Vorschlag:** Regelbearbeitung und Nacharbeit ausdrücklich abgrenzen. Bis dahin die Summe als möglicherweise überhöht kennzeichnen und eine Rechnung ohne überlappende Anteile zeigen. Die Aufteilung des Blocks FB verhindert allein noch keine Überschneidung mit anderen Prozesszeiten.
+
+3. **Mittel – Die 30-%-Regel ist ein sinnvoller Vergleichsmaßstab, aber kein zwingender Ausschlussmaßstab.**  
+   Fundstelle: [Problemkosten.md:388](</Users/elouanhusgen/Desktop/Schadinsky-Case/04 Probleme/Problemkosten.md:388>), außerdem Z. 495; CFO 2B 1.5. Die CFO verlangt gleichzeitig mindestens 30 % Ersparnis und 400 h. Daraus folgt keine zwingende Mindestgröße von 1.333 Prozessstunden: Auch 800 h mit 50 % Ersparnis erfüllen beide Anforderungen.  
+   **Vorschlag:** 167 Berichte als vorsichtige Hauptschwelle verwenden; 100 und 98 als Szenarien ausweisen. Die geplante K2-Abwertung ist unter diesem Vergleichsmaßstab nachvollziehbar: 244–280 h bei 30 %, **2,10 Punkte**, Reihenfolge unverändert. Sie beweist keine grundsätzliche Unwirtschaftlichkeit. Bei Umsetzung auch die Robustheitswerte anpassen: K2 im besten Fall 2,85, bei gleichen Gewichten 2,33. Die geplante Änderung ist damit rechnerisch richtig, aber noch nicht umgesetzt.
+
+4. **Mittel – Unbezifferte Wirkungen werden teilweise wie kleine Wirkungen behandelt.**  
+   Fundstelle: [Problemkosten.md:467](</Users/elouanhusgen/Desktop/Schadinsky-Case/04 Probleme/Problemkosten.md:467>) und [Ursachen-Cluster.md:35](</Users/elouanhusgen/Desktop/Schadinsky-Case/04 Probleme/Ursachen-Cluster.md:35>). Der belegte Wirkpfad des Wissensclusters führt gerade über A2, die lange Einarbeitung (GF 1B 1.4b). A2 auszuklammern und anschließend das gesamte Cluster als „allein zu klein“ einzustufen, verengt den Vergleich. Ähnlich gelten die 48–288 h bei Akquise nur für B7; B9 bleibt unbeziffert.  
+   **Vorschlag:** Für Wissen „Rückfragen allein zu klein; Gesamtwirkung offen“ schreiben. A2 nach Abzug möglicher Überschneidungen gesondert prüfen. Bei Akquise zwischen dem berechneten B7-Anteil und offenen Anteilen unterscheiden.
+
+5. **Mittel – Kriterium 4 bleibt unterschiedlich streng angewendet.**  
+   Fundstelle: [Ursachen-Cluster.md:34](</Users/elouanhusgen/Desktop/Schadinsky-Case/04 Probleme/Ursachen-Cluster.md:34>). Bauzeitverzögerungen können Analysen weiterhin ungültig machen. Daraus folgt aber nicht, dass eingesparte Stunden bei Entsorgeranfragen oder Mengenabgleichen vollständig wieder verloren gehen. Bei Cluster a werden vergleichbare verbleibende Grenzen inzwischen zutreffend als „offen“ behandelt.  
+   **Vorschlag:** Auch bei Entsorgung „offen“ setzen und prüfen, welcher Aufwand bestehen bleibt beziehungsweise zusätzliche Arbeit erzeugt. Ein verbleibendes Problem ist noch kein vollständiger Blocker.
+
+6. **Leicht – Ein ausdrücklich beanstandeter Belegfehler besteht fort.**  
+   Fundstelle: [Ursachen-Cluster.md:19](</Users/elouanhusgen/Desktop/Schadinsky-Case/04 Probleme/Ursachen-Cluster.md:19>); BL 1A 1.4. Berichtsfehler „bleiben im Haus“ ist weiterhin falsch: Den Kita-Fehler bemerkte der Kunde.  
+   **Vorschlag:** Wie im überarbeiteten Problemnetz formulieren und Einheitenfehler ergänzen.
+
+**Gegenposition:** Cluster a hat den am besten begründeten Vorrang für die weitere Untersuchung, aber noch nicht nachweislich den größten realisierbaren Hebel auf W1. Die Berichtsmenge von 250–500 ist Ann.2; zusätzlich muss genügend nutzbares Volumen innerhalb der Datenschutzgrenzen verbleiben. Ohne die ergänzenden Annahmen zu Freigabe und Fehlerzeit ergeben sich 600–1.200 h bei 30 % – diese Spanne überschneidet sich mit der Entsorgung. Wissen einschließlich Einarbeitung bleibt ebenfalls offen. Zudem garantieren freie Bürostunden keinen früheren Projektstart.
+
+Die früheren Hauptkorrekturen tragen: Die Zirkularität bei A3-Freigabe ist beseitigt, W1→A6 ist als **schwache Ableitung** vertretbar und ersetzt W1→W2 korrekt. Die Verbindung W3→Investitionen bleibt zutreffend als unbelegte Teamthese gekennzeichnet. Ein weiteres sicher größeres Cluster ist nicht belegt; eine abschließend belegte Rangfolge ebenso wenig.

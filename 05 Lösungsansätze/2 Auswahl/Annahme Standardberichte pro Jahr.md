@@ -10,7 +10,7 @@ stand: 2026-11-21
 Die Zahl fehlt in allen Interviews. Von ihr hängt ab, ob K1 die 400-h-Hürde der CFO schafft. Wir rechnen deshalb mit einer **Annahme**, prüfen sie auf zwei Wegen gegen und fragen sie in Fragerunde 3 trotzdem ab.
 
 > [!important] Arbeitsannahme
-> **250 Standardberichte pro Jahr.** Nötig für die 400 h sind **100**. Die Annahme liegt also das 2,5-Fache über der Schwelle.
+> **250 Standardberichte pro Jahr.** Nötig für die 400 h sind **167** beim CFO-Mindestsatz von 30 % (CFO 2B 1.5). Beim GF-Ziel von 50 % (GF 2B 1.2) sind es 100, beim Planwert 51,25 % ([[Annahmen & Basiswerte]]) 98. Die Annahme 250 liegt das 1,5-Fache über der strengsten Schwelle.
 
 ## Herleitung
 | Schritt | Wert | Quelle |
@@ -26,7 +26,8 @@ Die Zahl fehlt in allen Interviews. Von ihr hängt ab, ob K1 die 400-h-Hürde de
 | Zeit je Standardbericht | „gut einen Arbeitstag“ = 8 h | BL 1B 1.2 |
 | Ziel des GF | „heute einen Arbeitstag und danach einen halben“ → 4 h gespart | GF 2B 1.2 |
 | Zeitersparnis ≥ 30 % | 4 h / 8 h = **50 %** | erfüllt |
-| ≥ 400 PL-h/Jahr | 400 h / 4 h = **100 Berichte** | Schwelle |
+| ≥ 400 PL-h/Jahr bei 30 % | 400 h / (8 h × 0,3) = **167 Berichte** | Schwelle (CFO-Minimum) |
+| ≥ 400 PL-h/Jahr beim GF-Ziel 50 % | 400 h / 4 h = **100 Berichte** | Szenario |
 | bei 250 Berichten | 250 × 4 h = **1.000 h** | erfüllt |
 
 ## Gegencheck 1: Umsatz
@@ -37,15 +38,15 @@ Die Zahl fehlt in allen Interviews. Von ihr hängt ab, ob K1 die 400-h-Hürde de
 
 ## Gegencheck 2: Kapazität
 - Rund 9 Projektleiter (GF 1B 1.8a). Davon 40–50 % der Zeit im Büro (GF 1C 1.1).
-- **Annahme:** 1.600 Jahresarbeitsstunden je PL (nicht im Case belegt).
+- **Annahme:** 1.600 Jahresarbeitsstunden je PL (nicht im Case belegt). [[Problemkosten]] rechnet mit 1.840 h (Ann.1); der Unterschied ist noch nicht angeglichen.
 - Bürozeit gesamt: 9 × 1.600 × 40–50 % = **5.760–7.200 h**.
 - 250 Standardberichte × 8 h = **2.000 h**, also **28–35 %** der Bürozeit. Der Rest ist Platz für die übrigen Berichte, Angebote, Abfallmanagement und Formulare. ✓ Plausibel.
 - Gegenprobe nach oben: 500 Standardberichte wären 4.000 h, also 56–69 % der Bürozeit. Das ist zu viel neben allen anderen Büroaufgaben. Die Zahl liegt also eher **unter 500**. Auch deshalb rechnen wir vorsichtig mit 250.
 
 ## Ergebnis
-- K1 erfüllt die 400 h schon ab **100 Berichten**, das sind **10 % der Aufträge** oder **20 % der Abrufe**.
+- K1 erfüllt die 400 h ab **167 Berichten** (30 %), das sind 17 % der Aufträge oder 33 % der > 500 Abrufe. Beim GF-Ziel 50 % ab 100.
 - Beide Gegenchecks stützen 250. Dass die Zahl unter 100 liegt, ist nach den Interviews unwahrscheinlich [Deutung].
-- **Restrisiko:** Die 4 h Ersparnis sind das Ziel des GF, kein Messwert. Prüfzeit danach ist offen (BL 1A 1.5, CFO 1A 1.4). Selbst bei nur 2 h netto je Bericht reichen 250 Berichte für 500 h.
+- **Restrisiko:** Die 4 h Ersparnis sind das Ziel des GF, kein Messwert. Prüfzeit danach ist offen (BL 1A 1.5, CFO 1A 1.4). Selbst bei nur 2 h netto je Bericht reichen 250 Berichte für 500 h. 2 h sind aber nur 25 % von 8 h und verfehlen das 30-%-Kriterium; nötig sind mindestens 2,4 h netto je Bericht.
 
 ## Für Fragerunde 3
 Bleibt drin, an die **CFO**, weil sie die Fallzahlen aus der bauAV hat („Die genauen Zahlen hat Frau von Alexingen“, GF 1B 1.2b):

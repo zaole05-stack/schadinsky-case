@@ -14,7 +14,7 @@ Die Hauptsitzung arbeitet als **Projektmanager**: Rolle, Zielabgleich, Skills un
 - **Vorgehen:** Verstehen → Probleme → Lösungsideen → Prüfen. Nicht mit einer Lösung starten.
 - Fakten immer mit Quelle belegen: Interview-Code (z. B. `GF 1B 1.2a`, `CFO 2B 1.5`, `BL 1C 1.3`) oder Quelldokument.
 - Kürzel: **GF** = Ernie Schadinsky (R1), **CFO** = Gisela von Alexingen (R2), **BL** = Matteo Blanco (R3), **PL** = Projektleiter.
-- Problem-IDs (W1–W3, A1–A6, B1–B11, C1–C5, D1–D6, E1–E6, F1–F3) stammen aus dem Problemnetz und sind in allen Notizen gleich. A5 und D6 stehen nicht im Netz (ohne belegte Wirkung), A6 ist am 08.11.2026 nach der Prüfung dazugekommen.
+- Problem-IDs (W1–W3, A1–A6, B1–B2, B3a, B3b, B4–B11, C1–C5, D1–D6, E1–E6, F1–F3) stammen aus dem Problemnetz und sind in allen Notizen gleich. A5 und D6 stehen nicht im Netz (ohne belegte Wirkung), A6 ist am 08.11.2026 nach der Prüfung dazugekommen. B3 ist seit 24.11.2026 geteilt in B3a (Berichtsfehler) und B3b (Laborauftragsfehler); „B3“ in älteren Notizen meint beide.
 - Wörtliche Interviews: `03 Interviews/Iteration N/Volltext/`. Zusammenfassungen daneben. Bei Detailfragen immer im Volltext nachsehen.
 - Originaldateien liegen unverändert in `99 Quellen/`. Nicht verändern.
 - Notizen auf Deutsch, Wikilinks `[[Notizname]]`, YAML-Frontmatter mit `typ` und `tags`.
