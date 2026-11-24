@@ -139,14 +139,14 @@ Fassung 1: [[Fragen 1B – Fassung 1]] (Stand 21.11.2026, Versand der Endfassung
 | CFO 1B 3.1 | CFO | Anzahl Standardberichte 2025 | CFO 1B 2.1 | entwurf |
 | CFO 1B 3.2 | CFO | Ablageort Gutachten, Textbausteine, Vorlagen | CFO 1B 2.4 | entwurf |
 | CFO 1B 3.3 | CFO | Verträge öffentlicher AG zur Verarbeitung durch Dritte | CFO 1B 2.5 | entwurf |
-| CFO 1B 3.4 | CFO | Vermiedene Kosten bei der Deckung der laufenden Kosten | CFO 1B 2.2 | entwurf |
+| CFO 1B 3.4 | CFO | Abgelehnte, verschobene oder mit Abwehrangebot beantwortete Anfragen 2025 (Widerspruch #5) | neu | entwurf |
 | CFO 1B 3.5 | CFO | Laufende Kosten in der Payback-Rechnung | neu | entwurf |
 | BL 1B 3.1 | BL | Dauer der Vier-Augen-Prüfung eines Standardberichts | BL 1B 2.1 (Teil) | entwurf |
 | BL 1B 3.2 | BL | Anteil Standardberichte mit Korrekturen nach Prüfung | BL 1B 2.7 | entwurf |
 | BL 1B 3.3 | BL | Probenanteil der Labore mit Excel/CSV | BL 1B 2.2 | entwurf |
-| BL 1B 3.4 | BL | Abfallfraktionen pro Jahr mit Entsorgerangeboten | BL 1B 2.3 | entwurf |
-| BL 1B 3.5 | BL | Minuten Büroarbeit je Begleitschein | neu | entwurf |
+| BL 1B 3.4 | BL | Zahl der Labore 2025 | neu | entwurf |
+| BL 1B 3.5 | BL | Klärfälle je zehn Standardberichte | neu | entwurf |
 
-**Nicht übernommen aus Iteration 2:** GF 1B 2.2, CFO 1B 2.6, BL 1B 2.1 (Zeitverteilung), BL 1B 2.4, BL 1B 2.5, BL 1B 2.6. Gründe: [[Fragen 1B – Fassung 1]].
+**Nicht übernommen aus Iteration 2:** GF 1B 2.2, CFO 1B 2.2 (vermiedene Kosten, nur K2), CFO 1B 2.6, BL 1B 2.1 (Zeitverteilung), BL 1B 2.3 (Abfallfraktionen, nur K2), BL 1B 2.4, BL 1B 2.5, BL 1B 2.6. Gründe: [[Fragen 1B – Fassung 1]].
 
 Siehe auch: [[Widersprüche & Datenlücken]], [[Offene Fragen Iteration 2]]
