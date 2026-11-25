@@ -77,7 +77,7 @@ Nur nach Pfeilen im Netz. Nähe im Prozess zählt erst in Abschnitt 5.
 - **Allein:** B5, B7, B9, C1 → D4.
 
 ## 4 Wie die Bereiche gefunden werden (Abweichung von Entscheidungslog #8)
-**Entscheidung des Projektmanagers (Option B), Codex 🟢:** Die 400-h-Schwelle bei 30 % ist beim **Finden** der Einsatzbereiche **kein Ausschlusskriterium**. Sie ist ein **konservatives Vergleichsszenario** und gilt als **Go-Kriterium für den Dauerbetrieb** des gewählten Szenarios.
+**Entscheidung des Projektmanagers (Option B), Codex 🟢:** Die 400-h-Schwelle bei 30 % ist beim **Finden** der Einsatzbereiche **kein Ausschlusskriterium**. Die 30 % sind ein **konservatives Vergleichsszenario**. Für den Dauerbetrieb des gewählten Szenarios gelten davon unabhängig die Go-Kriterien der CFO: **≥ 30 % gemessene Nettoersparnis und ≥ 400 freigesetzte PL-h pro Jahr** (CFO 2B 1.5; Abschnitt 10).
 
 **Warum das von [[Entscheidungslog]] #8 und [[Problemkosten]] 4b abweicht:**
 - #8 und 4b wenden „400 h bei 30 %“ schon in der Problemphase als Ausschluss an („Ist das Problem groß genug?“). Das ist eine **Teamregel**, keine Vorgabe des Auftraggebers.
@@ -86,7 +86,7 @@ Nur nach Pfeilen im Netz. Nähe im Prozess zählt erst in Abschnitt 5.
 - Die alte Regel erzeugte einen **Doppelmaßstab**: AP2 allein (111–323 h) blieb drin, B5 (108–225 h) und B7 (48–288 h) fielen raus, und AP3 (179–828 h, fast nur Annahmen) hätte die Schwelle ebenfalls nicht belegt ([[Prüfprotokoll]] 25.11., Mangel 1; Codex).
 - „Unter 400 h bei 30 %“ beweist keine Unwirtschaftlichkeit bei jeder erreichbaren Ersparnis.
 
-**Was bleibt:** Jeder Bereich nennt weiter seinen 30-%-Wert und die Schwelle (Satz im selben Satz, [[Problemkosten]] 4b). Die Schwelle wird bei der **Auswahl** (Bewertungsmatrix, Tor 2) und im PoC angewendet, nicht beim Finden. Das Ergebnis „K1 trägt“ ändert sich nicht.
+**Was bleibt:** Jeder Bereich nennt weiter seinen 30-%-Wert und die Schwelle (Satz im selben Satz, [[Problemkosten]] 4b). Die Schwelle wird bei der **Auswahl** (Bewertungsmatrix, Tor 2) und im PoC angewendet, nicht beim Finden. K1 bleibt die beschlossene, bevorzugte Arbeitshypothese (Entscheidungslog #6). Ob K1 wirtschaftlich trägt, ist **nicht belegt**: Die 600 h sind eine Szenario-Untergrenze unter Ann.2 und 30 %, keine belegte Mindestentlastung. Sie hängt an der nutzbaren Berichtsmenge und an der gemessenen Nettoersparnis (Codex Tor 1 R1, Punkt 4).
 
 **Kriterien für die Bereiche statt der Schwelle:** (1) belegter Wirkungsweg bis W1 oder in die Bürozeit, (2) belegter Bedarf bei GF, CFO oder BL, (3) plausibler Agentenanteil, der in Phase 3 konkret begründet werden muss (Codex), (4) Rahmen der [[Leitplanken für KI-Agenten]] eingehalten.
 
@@ -95,10 +95,10 @@ Nur nach Pfeilen im Netz. Nähe im Prozess zählt erst in Abschnitt 5.
 ### EB1 Bericht erstellen und prüfen
 = frühere AP1 + B10. Entspricht K1 ([[Entscheidungslog]] #6). Schnelleres Schreiben darf den Engpass nicht in die Prüfung verschieben (Folge aus #8; BL 1A 1.5: „Prüfen muss deutlich schneller gehen als Schreiben“).
 
-- **Problemzustand:** Der Bericht entsteht durch Abschreiben von Laborwerten aus PDFs (B1), Fehler fallen erst nach dem Absenden auf (B3a), und die Prüfung hat keine Checkliste (B10).
+- **Problemzustand:** Der Bericht entsteht durch Abschreiben von Laborwerten aus PDFs (B1). Fehler werden bei der internen Prüfung gefunden und kosten Korrekturschleifen (GF 2B 1.2), oder erst beim Kunden, etwa zweimal „Turnhalle“ im Kita-Gutachten (B3a, BL 1A 1.4). Die Prüfung hat keine Checkliste (B10).
 - **Wurzeln:** C4, C5 → C2 → B1; B10 → B3a.
 - **Belege:** Labor-PDFs je Labor anders, zwei Labore könnten Excel oder CSV liefern, „nur nie konsequent genutzt“ (BL 1A 1.3). Daten abtippen ist Platz 2 der Disparität (GF 2B 1.8 Nr. 2). 8 h je Standardbericht (BL 1B 1.2), 10 % der PL-Zeit für Fehler und Behördenschleifen (BL 1C 1.3). Sechs Fehlerarten im Bericht und im Laborauftrag (BL 1A 1.4). Checkliste „nur im Kopf und als halb gepflegte Word-Datei“ (BL 2B 1.4). Der PoC-Wunsch des GF: größter Hebel bei den Standardberichten (GF 2B 1.1 Nr. 1).
-- **Stunden:** B1 2.000–4.000 h (250–500 Berichte × 8 h, Ann.2) plus B3a **0–662 h**. Die Untergrenze von B3a ist 0, weil offen ist, ob die Korrekturschleifen schon in den 8 h je Bericht stecken ([[Problemkosten]] 4a, Frage 2). Die frühere Fassung setzte 294 h und kam auf 688 h. **Richtig: 30 % = 600–1.399 h**, ab **167 Berichten pro Jahr** (400 ÷ (8 × 0,3)). Hängt an einer Annahme, der Berichtsmenge (Problemkosten, Frage 1).
+- **Stunden:** Berichtsarbeit insgesamt 2.000–4.000 h (250–500 Berichte × 8 h, Ann.2; die 8 h enthalten auch fachliche Arbeit, Regelarbeit ca. 70 %, BL 1A 1.2, 1B 1.2) plus B3a **0–662 h**. Die Untergrenze von B3a ist 0, weil offen ist, ob die Korrekturschleifen schon in den 8 h je Bericht stecken ([[Problemkosten]] 4a, Frage 2). Die frühere Fassung setzte 294 h und kam auf 688 h. **Richtig: 30 % = 600–1.399 h**, ab **167 Berichten pro Jahr** (400 ÷ (8 × 0,3)). Hängt an einer Annahme, der Berichtsmenge (Problemkosten, Frage 1).
 - **B3a und B10:** Beide gehören jetzt zu EB1. Die frühere Zuordnungsfrage (B3a bei AP1 oder AP2) entfällt.
 - **Prüfzeit nachrichtlich:** Die Vier-Augen-Prüfung (250–750 h, Ann.17) steht **nicht** in der Summe. Es gibt keinen belegten Pfeil von Rückfrage- und Freigabestunden zu B2, und BL ist kein Projektleiter (GF 1B 1.8a: Fachkoordinator mit „eigenen Projekten“ neben „rund neun Projektleitern“; BL 2B 1.4: „Der Projektleiter schreibt, ich oder ein erfahrener Kollege prüfen“). Ob BL-Stunden als freigesetzte PL-Stunden zählen, hat die CFO nicht gesagt (offen, Abschnitt Offen).
 - **Grenzen:** Ergebnis in der Word-Vorlage, jeder Wert mit Quelle, Ampel, nichts geht automatisch raus (BL 1A 1.5). Fachliche Bewertung, Einstufung, Handlungsempfehlung, Freigabe und Signatur bleiben beim Menschen (BL 2B 1.4, GF 2B 1.3).
@@ -136,7 +136,12 @@ Nur nach Pfeilen im Netz. Nähe im Prozess zählt erst in Abschnitt 5.
 - **Nicht in EB3:** Der Regelaufwand der Nachweise (333 h, Problemkosten B5) und der Mengenabgleich B11.
 
 ### Offene Typfrage für Phase 3
-Der Auftrag verlangt KI-**Agenten** ([[Kernaufgabe]]). Für keinen der drei Bereiche ist der Agent-Anteil belegt. Nach den Ketten im [[Problemnetz]] wirkt EB1 überwiegend wie ein Workflow (feste Regeln, Extraktion, Abgleich), EB2 wie Frage-Antwort mit Quelle (RAG). Bei EB3 hängt es an den uneinheitlichen Rückläufen und Absagen. Das ist Hypothese und wird erst in Phase 3 gegen [[KI-Agent vs. Chatbot vs. Workflow]] begründet. **K1 bleibt das gewählte PoC-Szenario. Die breitere Bereichssuche erweitert dessen Umfang nicht** (GF 2B 1.1: „Ausschnitt aus einem der Bereiche“; Entscheidungslog #6).
+Der Auftrag verlangt KI-**Agenten** ([[Kernaufgabe]]). Der Stand ist je Bereich verschieden ([[Schwachstellen]], Muster 6):
+- **EB1:** überwiegend Workflow (feste Regeln, Extraktion, Abgleich). **Beleggestützte Hypothese:** schmaler Agent-Anteil für **Klärfälle im Bericht** (S50: fehlende Unterlagen, widersprüchliche Werte). Die Handlungsoptionen nennt BL für Entsorgungsnachweise (BL 2B 1.3); die Übertragung auf den Bericht ist **abgeleitet**. Offener Klärschritt: Wie häufig sind diese Fälle (DF25)?
+- **EB3:** **Beleggestützte Hypothese:** Agent-Anteil bei **Entsorgeranfragen** (S10: Absagen, Nachfassen, uneinheitliche Rückläufe, BL 1B 1.3, GF 2B 1.8). Offener Klärschritt: Wie oft ändert sich der Weg je Fraktion?
+- **EB2:** Frage-Antwort mit Quelle (RAG). Eine Agenteneignung ist offen.
+
+Häufigkeit und abschließende Typentscheidung sind offen und fallen in Phase 3 gegen [[KI-Agent vs. Chatbot vs. Workflow]] (Codex Tor 1 R1, Punkt 3). **K1 bleibt das gewählte PoC-Szenario. Die breitere Bereichssuche erweitert dessen Umfang nicht** (GF 2B 1.1: „Ausschnitt aus einem der Bereiche“; Entscheidungslog #6).
 
 ## 6 Nicht als Bereich
 
@@ -188,7 +193,7 @@ A1 (Arbeitsmarkt), E3 (Bauzeit), B9 (Erklären gehört zur Leistung, GF 1C 1.2 N
 | Punkt | [[Ursachen-Cluster]] (24.11.) | Hier (25.11.) | Folge |
 |---|---|---|---|
 | Bündelung | nach Prozessbereich | erst nach Pfeilen, dann nach Prozessbereich | Bündel sind als belegt oder selbst gebildet erkennbar |
-| Schwelle | 400 h bei 30 % als Ausschluss (#8) | Vergleichsszenario, Go-Kriterium für den Dauerbetrieb (Abschnitt 4) | Doppelmaßstab entfällt |
+| Schwelle | 400 h bei 30 % als Ausschluss (#8) | 30 % als Vergleichsszenario; Go-Kriterien ≥ 30 % und ≥ 400 h davon unabhängig (Abschnitte 4, 10) | Doppelmaßstab entfällt |
 | B10 Checkliste | in Cluster a (Bericht) | EB1 | wie im Cluster |
 | B3b, B6, B11, E5 | Cluster Entsorgung | dokumentierter Befund, Baustein, Zahlen vorläufig | kein eigener Bereich |
 | **B5** | im Cluster Entsorgung | **EB3 allein**, kein Pfeil zu E1 | Prozessnähe war der einzige Grund für die frühere Bündelung |
@@ -207,6 +212,30 @@ A1 (Arbeitsmarkt), E3 (Bauzeit), B9 (Erklären gehört zur Leistung, GF 1C 1.2 N
 | **EB2 besteht die CFO-Kriterien nie**, weil die Wirkung 1,5–2 Jahre braucht | Die Recherche ist der kurzfristig messbare Teil. Wenn die Messung nichts ergibt, führen wir EB2 als Stufe 1 (GF 2B 1.5). |
 | **EB3 fällt nur wegen der Autonomiegrenze durch** | Nein: Vorbereiten ist erlaubt (GF 1A 1.2), Entscheiden bleibt beim Menschen. Dagegen steht die Menge als Annahme (Ann.3). |
 | **Nachweis-Vorprüfung gehört in einen Bereich** (BL 2B 1.4, ein Prüferpaar für beide Seiten) | Zahlen nur Fehlerzeit und vorläufig; #6 hat die Kombination verworfen. Als Baustein dokumentiert, mit Fragen zu Prüfvorgängen. |
+
+## 10 Ergänzungen aus den Rollen-Reviews (Tor 1, 25.11.2026)
+Sichten von GF, CFO und BL sind simuliert und keine Quelle. Übernommen wurde nur, was im Volltext belegt ist.
+
+**Für die Auswahl (Phase 3) festgelegt:**
+- **Zuverlässigkeit ist K.-o.-Kriterium vor den Stunden.** „Ein falscher Grenzwert im Bericht kostet mehr als jede Ersparnis“ (GF 1A 1.4). Ein falscher Wert im Bericht wird Abbruchkriterium im Pilot (Abbruchkriterien vorab schriftlich, GF 2B 1.4a).
+- **Vergleichsszenario und Go-Kriterien bleiben getrennt.** Die 30 % sind nur ein einheitliches Vergleichsszenario. Die Go-Kriterien der CFO sind zwei eigenständige Mindestwerte: mindestens 30 % Zeitersparnis im Pilotprozess **und** mindestens 400 freigesetzte PL-h pro Jahr (CFO 2B 1.5). Ein Bereich mit 750 Prozessstunden erfüllt beide bei 60 % Ersparnis. Bei der Auswahl wird deshalb je Bereich angegeben, welche Ersparnis er für 400 h bräuchte (400 ÷ Prozessstunden, für Unter- und Obergrenze). Gerechnet wird mit Spannen, nie mit Mittelwerten (Codex Tor 1 R1, Punkt 2).
+- **Stunden zählen nur über die Kapazitätssicht**, „wenn diese Stunden tatsächlich in zusätzlichen Aufträgen landen“ (CFO 1A 1.4). Bis die Brücke Bürostunden → zusätzliche Aufträge belegt ist, steht die Kapazitätssicht als „offen“, nicht als Zahl.
+- **EB1 netto:** Die Messung gilt „inklusive Prüf- und Korrekturzeit“ (CFO 1A 1.4). Gerechnet wird **Gesamtzeit vorher minus Gesamtzeit nachher**, jeweils mit Prüfung und Korrektur. Eine unveränderte Prüfzeit kürzt sich heraus. Abgezogen wird nur **zusätzlicher** Prüfaufwand, etwa wenn ein Entwurf gründlicher geprüft werden muss als ein selbst geschriebener Bericht (Codex Tor 1 R1, Punkt 1).
+- **Rangfolge des GF:** Schadstoffberichte vor Abfallmanagement vor Anfragen und Angeboten (GF 2B 1.1). Übertragen: EB1 vor EB3; EB2 steht beim GF als Stufe 1 des Stufenplans (GF 2B 1.5), nicht als gleichrangiger Hebel. Der PoC nimmt einen Ausschnitt aus **einem** Bereich (GF 2B 1.1).
+- Kosten gegen Nutzen und Datenschutz-Blocker je Bereich gehören in die Auswahl, nicht in dieses Tor. Die Drittverarbeitung bei öffentlichen AG (GF 2B 1.4b) muss vor dem PoC geklärt sein, nicht erst danach.
+
+**Stützen und Präzisierungen:**
+- Ann.2 (Berichtsmenge) wird gestützt: „Weit über die Hälfte unserer rund 1.000 Einzelaufträge im Jahr sind Abrufe“ aus Rahmenverträgen (GF 1B 1.2b). Abrufe sind nicht gleich Standardberichte, die Zahl bleibt Annahme. Die echte Zahl liefert ein Fallzahl-Auszug aus bauAV (CFO 1A 1.4).
+- **Nachforderungsgründe der SBB** (BL 1B 1.6a) aufgeteilt: vor dem Absenden prüfbar sind fehlende Parameter, zu alte Analysen und Formalien (Vollmacht, Erklärungen). Nicht prüfbar, weil fachliches Urteil oder extern: Repräsentativität der Probenahme, Einstufung bei Spiegeleinträgen (BL 2B 1.4), Anlagengenehmigung. Der vermeidbare Anteil ersetzt Ann.16, wenn BL ihn nennt.
+- **Nachweis- und Fristenüberwachung** (B6, B11, E1) ist ein echtes, belegtes Problem (BL 1B 1.6a: Excel und Outlook je PL, kein Warnsystem). Sie ist geprüft und nicht als eigener Bereich gewählt, weil ihre Stunden nur Fehlerzeit sind und K1 Vorrang hat (Entscheidungslog #6), nicht weil sie kein Problem wäre.
+
+**Neue offene Punkte:**
+- Anteil Standardberichte an allen Berichten; Sonderfälle (vertauschte Nummern, widersprüchliche Werte) gehen an den Menschen: BL.
+- Der Pilot bindet BL-Zeit, für ihn gilt ebenfalls höchstens ein Tag pro Woche (GF 2B 1.4a). Risiko für Phase 3.
+- Zeit je Fraktion getrennt nach gefährlich und ungefährlich (Absagen, Nachfassen; BL 1B 1.3): BL.
+- Die drei Bereiche werden in der Abgabe als Stufenfolge mit „weiter, anpassen, stoppen“ gezeigt (GF 2B 1.5), nicht als parallele Vorhaben (ein internes Projekt zur Zeit, GF 1B 1.6a).
+
+**Nicht übernommen:** Kosten- und Kapazitätsspalte in € in die Tabelle von Abschnitt 5 (CFO): gehört in die Auswahl, die Kapazitätssicht ist bis zum Beleg der Brücke ohnehin „offen“.
 
 ## Offen
 Sortiert nach Wichtigkeit, mit Zielperson (GF, CFO, BL).
