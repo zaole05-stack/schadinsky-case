@@ -17,7 +17,7 @@ stand: 2026-11-25
   - **EB3 Entsorgeranfragen und Angebotsvergleich** (B5): 108–225 h bei 30 %
 - Grundlagen: `04 Probleme/Problemnetz.md` (39 Probleme, 58 Pfeile), `04 Probleme/Schwachstellen.md` (S01–S50, Agent nur bei 3 Zeilen: S50, S10, S14), `04 Probleme/Problemkosten.md`, `05 Lösungsansätze/2 Auswahl/Leitplanken für KI-Agenten.md`
 - Prüfungen: `01 Auftrag & Projekt/Prüfprotokoll.md` (oberster Abschnitt 25.11.: 2 schwer, 6 mittel, 7 leicht, eingearbeitet; Nachprüfung der Überarbeitung fehlt). Codex-Urteil zur Schwelle: `04 Probleme/Codex-Frage Schwelle-20261125-174349.md` (🟢 Option B)
-- Entscheidungen: `01 Auftrag & Projekt/Entscheidungslog.md` #6 (K1 als PoC-Szenario, 21.11.), #8 (Cluster-Analyse), #9 (diese Analyse)
+- Entscheidungen: `01 Auftrag & Projekt/Entscheidungslog.md` #6 (K1 als PoC-Szenario, 21.11.), #8 (Cluster-Analyse), #10 (diese Analyse), #11 (Tor 1); parallel #9 Konzept B2 (Team)
 
 ## Verworfene Alternativen
 - Cluster nach Prozessbereich (#8): vermischte Kausalität und Prozessnähe
