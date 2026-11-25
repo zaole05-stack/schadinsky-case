@@ -1,0 +1,366 @@
+<title>Problemnetz V2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: Netz links als Ursache→Wirkung-Fläche, Detailspalte rechts; schmal untereinander */
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --fg:#1c2321; --muted:#5b6662; --line:#d3dad7;
+  --accent:#0e6a87; --edge-b:#3a4542; --edge-a:#7d8a86; --edge-u:#cf3a1f;
+  --cW:#8f2c40; --cA:#a8620c; --cB:#2a66a6; --cC:#6a4ba3; --cD:#2b7a57; --cE:#a04677; --cF:#4c5a63;
+  --warn-bg:#fbefe9; --warn-fg:#8a2a14;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111615; --surface:#192120; --fg:#e3eae7; --muted:#97a5a0; --line:#2e3936;
+  --accent:#53b6d6; --edge-b:#c4cfcb; --edge-a:#7f8d89; --edge-u:#ff7a5c;
+  --cW:#e5798b; --cA:#e3a24d; --cB:#71a9e6; --cC:#ab8de2; --cD:#5ec196; --cE:#d98bb6; --cF:#a2b2bc;
+  --warn-bg:#2d1a15; --warn-fg:#ffb39f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111615; --surface:#192120; --fg:#e3eae7; --muted:#97a5a0; --line:#2e3936;
+  --accent:#53b6d6; --edge-b:#c4cfcb; --edge-a:#7f8d89; --edge-u:#ff7a5c;
+  --cW:#e5798b; --cA:#e3a24d; --cB:#71a9e6; --cC:#ab8de2; --cD:#5ec196; --cE:#d98bb6; --cF:#a2b2bc;
+  --warn-bg:#2d1a15; --warn-fg:#ffb39f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px;max-width:1720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+h1{font-size:1.6rem;font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.meta{color:var(--muted)}
+.badge{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--warn-bg);color:var(--warn-fg)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-variant-numeric:tabular-nums}
+.stats b{font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group>span{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}
+button.chip{font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;cursor:pointer}
+button.chip:hover{border-color:var(--accent)}
+button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button.chip:focus-visible,.node:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label.tf{display:flex;align-items:center;gap:6px;font-size:.85rem;cursor:pointer}
+label.tf svg{display:block}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+.graph{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.graph svg{display:block;width:100%;min-width:980px;height:auto}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:1000px){.panel{position:static;max-height:none}}
+.panel h2{font-size:1.1rem;margin:0;font-weight:600;text-wrap:balance}
+.panel h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:4px 0 0;font-weight:600}
+.panel p{margin:0}
+.kv{display:flex;flex-wrap:wrap;gap:6px}
+.kv span{font-size:.8rem;padding:1px 8px;border-radius:4px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.src{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.path{font-family:var(--mono);font-size:.82rem;background:var(--bg);padding:6px 8px;border-radius:4px;overflow-wrap:anywhere}
+ul.el{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.el li{border-left:3px solid var(--line);padding-left:8px}
+ul.el li.t-a{border-left-style:dashed}
+ul.el li.t-u{border-left-color:var(--edge-u)}
+.lnk{font:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.tk{font-family:var(--mono);font-size:.72rem;padding:0 5px;border-radius:3px;border:1px solid var(--line);margin-left:4px}
+.tk.u{color:var(--edge-u);border-color:var(--edge-u)}
+.note{background:var(--warn-bg);color:var(--warn-fg);padding:8px 10px;border-radius:6px;font-size:.85rem}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+/* SVG */
+.edge{fill:none;stroke-width:1.4;transition:opacity .15s}
+.edge.b{stroke:var(--edge-b)}
+.edge.a{stroke:var(--edge-a);stroke-dasharray:6 4}
+.edge.u{stroke:var(--edge-u);stroke-dasharray:2 3;stroke-width:1.8}
+.edge.hl{stroke:var(--accent);stroke-width:2.6}
+.edge.dim,.node.dim{opacity:.12}
+.edge.off{display:none}
+.hit{fill:none;stroke:transparent;stroke-width:10;cursor:pointer}
+.hit.off{display:none}
+.mk-b{fill:var(--edge-b)}.mk-a{fill:var(--edge-a)}.mk-u{fill:var(--edge-u)}.mk-hl{fill:var(--accent)}
+.node{cursor:pointer;transition:opacity .15s}
+.node rect{stroke-width:1.4}
+.node.sel rect{stroke-width:3}
+.node .id{font-family:var(--mono);font-size:12px;font-weight:500}
+.node .lb{font-family:var(--sans);font-size:11px;fill:var(--fg)}
+.node .v2{font-family:var(--mono);font-size:9px;fill:var(--warn-fg)}
+.lane{font-family:var(--sans);font-size:10px;letter-spacing:.08em;text-transform:uppercase;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){.edge,.node{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Problemnetz V2</h1>
+    <span class="badge">Entwurf</span>
+    <span class="meta">Case Schadinsky · Stand 25.11.2026 · maßgeblich bleibt bis zur Freigabe das Problemnetz vom 24.11.</span>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar">
+    <div class="group" id="g-chains"><span>Ketten</span></div>
+    <div class="group" id="g-loops"><span>Kreise</span></div>
+    <div class="group"><span>Ansicht</span><button class="chip" id="v2btn" aria-pressed="false">Neu in V2</button></div>
+    <div class="group" id="g-types"><span>Pfeile</span></div>
+  </div>
+  <div class="layout">
+    <div class="graph"><svg id="net" viewBox="0 0 1330 930" role="img" aria-label="Ursache-Wirkungs-Netz mit 40 Problemen"></svg></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="legend" id="legend"></div>
+</div>
+
+<script>
+const CATS={W:"Wirkung",A:"Mensch & Personal",B:"Methode & Prozess",C:"Daten & Systeme",D:"Steuerung & Management",E:"Externe Beteiligte",F:"Markt & Geschäftsmodell"};
+// id, Kurzname, Titel, Schwere, GF/CFO/BL, Beleg, Quelle, V2-Hinweis
+const NODES=[
+["W1","PL-Kapazitätsengpass","Kapazitätsengpass Projektleiter","hoch","●○●","GF schätzt 10–15 % aller Anfragen als abgelehnt oder per Abwehrangebot verschoben; fehlende Kapazität steht „an erster Stelle“, daneben Privataufträge, Region, unrealistische Ausschreibungsfristen. Start frühestens nach 6 Wochen, Kunde will nach 3.","GF 1B 1.2a, 1C 1.3 · CFO 2B 1.7 · BL 1B 1.2"],
+["W2","Sinkende Rendite","Sinkende Profitabilität","hoch","●●–","Umsatzrendite gut 14 % (2023) → rund 11 % (2025). Als Ursache nennen GF und CFO die Personalkosten (A6).","CFO 2B 1.5 · GF 1B 1.6a"],
+["W3","Gebundene Liquidität","Gebundene Liquidität","hoch","●●–","Rund 100.000 € dauerhaft gebunden, B2G zahlt nach 55–60 Tagen.","CFO 2B 1.1, 1C 1.2 · GF 1B 1.1a"],
+["A1","Fachkräftemangel PL","Fachkräftemangel Projektleiter","hoch","●––","Eine Stelle zu besetzen dauert ein halbes Jahr oder länger, deshalb Quereinsteiger.","GF 1B 1.4a, 1B 1.2a"],
+["A2","Lange Einarbeitung","Lange Einarbeitung","hoch","●––","Neue PL nach 3–6 Monaten teilweise produktiv, selbstständig erst nach 1,5–2 Jahren. Erfahrene verlieren Zeit.","GF 1B 1.4b"],
+["A3","Wissen an wenigen Köpfen","Wissen & Freigaben an wenigen Köpfen","hoch","●○●","„Matteo, kurze Frage …“ ca. 10-mal am Tag. Fällt Blanco aus, stauen sich die Freigaben. Signaturkarten sind personengebunden.","BL 1B 1.7a/b · GF 1B 1.4b"],
+["A4","Schatten-KI & WhatsApp","Schatten-KI & WhatsApp","mittel–hoch","●○●","ChatGPT inoffiziell für E-Mails, Vorschriften und Berichtstexte (Risiko veralteter Grenzwerte), WhatsApp-Gruppen mit Bauleitern.","GF 1B 1.7a · BL 1B 1.7b, 2B 1.7"],
+["A6","Personalkosten > Umsatz","Personalkosten steigen schneller als der Umsatz","hoch (Annahme)","●●–","Personalkostenquote von 50 auf 53 % gestiegen. Warum die Personalkosten steigen, wurde nicht erfragt; einziger Eingang ist W1 → A6 (abgeleitet, schwach).","GF 1B 1.6a · CFO 2B 1.5"],
+["B1","Bericht abschreiben","Bericht entsteht durch Abschreiben","hoch","●●●","Ein Standardbericht kostet gut einen Arbeitstag, davon ca. 70 % Regelarbeit.","GF 1A 1.1 · CFO 2B 1.1 · BL 1A 1.2, 1B 1.2"],
+["B2","PL-Zeit im Büro","PL-Zeit in Büro & Verwaltung","hoch","●●○","PL sind „grob 40 bis 50 %“ ihrer Zeit im Büro. Vom Angebot bis zur Rechnung 2,5–3 h je kleinem Auftrag. Viel Zeit mit Angeboten, Leistungsnachweisen und Rechnungsvorbereitung. Es fehlen Aufteilung je Tätigkeit und Baseline.","GF 1C 1.1 · CFO 1A 1.2, 1C 1.2, 1C 1.3, 2B 1.2","Belege ergänzt"],
+["B3a","Berichtsfehler","Berichtsfehler","hoch (Annahme)","○–●","Vertauschte Probennummern, Copy-and-paste aus alten Berichten, Einheiten. Eine Korrekturschleife kostet 1–3 h. Führt nicht in die SBB-Schleife; den Kita-Fehler fand der Kunde.","BL 1A 1.4, 1C 1.3, 2B 1.4 · GF 2B 1.8, 2B 1.2"],
+["B3b","Laborauftragsfehler","Laborauftragsfehler","hoch (Annahme)","––●","Im Laborauftrag fehlt ein Parameter, „das merkt man erst, wenn der Entsorger danach fragt“. Jede Schleife 2–3 Wochen, jede Nachanalyse 1 h plus Laborkosten. Größe offen: „jeder 5. Einzelnachweis“ gilt für alle sechs SBB-Gründe, ist also nur Obergrenze.","BL 1A 1.4, 1B 1.1a, 1B 1.1d, 1B 1.6a, 1B 1.8a, 1C 1.3, 2B 1.1"],
+["B4","Rechnung hängt am Bericht","Rechnung hängt am liegenden Bericht","hoch","○●●","Bis zum fertigen Gutachten 3–5 Wochen, Rechnung im Schnitt 3–4 Wochen nach der Feldarbeit. Im Beispielprojekt liegt das Gutachten 2–3 Wochen, „weil die Baustellen vorgehen“, dann bis zu einer Woche Prüfung und Freigabe.","CFO 2B 1.1 · BL 1B 1.1a, 1B 1.1b, 1B 1.2","Belege ergänzt"],
+["B5","Entsorger-Angebote","Entsorger-Angebote von Hand","mittel–hoch","●●●","5–8 Anfragen je Fraktion, ca. 50 % Absagen bei gefährlichen Abfällen, Preisspiegel von Hand.","GF 2B 1.8 · CFO 2B 1.8 · BL 1B 1.3"],
+["B6","Fristen manuell","Fristen manuell überwacht","mittel–hoch","●–●","Excel-Liste und Outlook je PL. Eine Analyse lief zwei Wochen vor der Entsorgung ab.","BL 1B 1.6a · GF 1A 1.2"],
+["B7","Angebote & Ausschreib.","Aufwendige Angebote und Ausschreibungen","mittel","●●–","Ausschreibungen: 2–3 Tage je Angebot bei 25–30 % Erfolgsquote. Rund 1.400 Angebote bei rund 1.000 Aufträgen; rund 400 ohne Auftrag sind errechnet (Annahme: ein Angebot je Auftrag).","GF 1B 1.2c, 1C 1.2 · CFO 2B 1.8, 2B 1.2, 2B 1.7","um Angebote erweitert"],
+["B8","Routinelast Verwaltung","Routinelast Verwaltung","mittel","–●–","Ca. 33 h pro Woche für Rechnungen, Lehrgänge, Personal, Eingangsrechnungen und Ausschreibungsformalien.","CFO 1A 1.2"],
+["B9","Erklärungsaufwand","Unbezahlter Erklärungsaufwand","mittel","●●–","Privatkunden: 600–800 € Auftrag bei ca. 10 h Aufwand. Auch Architekten brauchen viel Erklärung.","GF 1C 1.2 · CFO 2B 1.8"],
+["B10","Keine Prüf-Checkliste","Keine Prüf-Checkliste","mittel","––●","Die Checkliste gibt es „nur im Kopf und als halb gepflegte Word-Datei“.","BL 2B 1.4"],
+["B11","Mengenabgleich","Mengenabgleich von Hand","mittel","––●","Waagendifferenzen von 10–20 % sind normal. Abgleich in Excel, bei Bedarf Mengenerhöhung.","BL 1B 1.4b"],
+["C1","Keine Projektzeiten","Keine Projekt-Zeiterfassung","hoch","○●○","Crewmeister erfasst nur die Anwesenheit. Keine Minuten je Tätigkeit, keine Nacharbeitsquote.","CFO 1A 1.3, 1C 1.3, 2B 1.2"],
+["C2","Medienbrüche","Medienbrüche zwischen Systemen","mittel–hoch","○●●","Nur mobiplan → bauAV läuft automatisch. Gutachten, Analysen und eANV sind nicht verbunden.","BL 1B 1.1c, 1B 1.6b · CFO 2B 1.1"],
+["C3","Keine Wissensbasis","Keine Wissensbasis","mittel–hoch","●●●","Kein Wiki. Vorschriften-Recherche ist eine „Schnitzeljagd“, Wissen liegt in Postfächern, das CRM wird kaum gepflegt.","GF 1C 1.2 · CFO 1A 1.3 · BL 1B 1.7b"],
+["C4","Uneinheitl. Formate","Uneinheitliche Datenformate","mittel","○●●","Labor-PDFs je Labor anders (CSV bei zwei Laboren möglich, nicht genutzt). Word-Vorlagen aus vielen Jahren.","CFO 1A 1.3 · BL 1A 1.3"],
+["C5","Offene Schnittstellen","Offene Schnittstellen (bauAV, DATEV)","mittel–hoch","●●–","Die Anbindung der bauAV ist ungeklärt, DATEV ist tabu.","CFO 1A 1.3, 2B 1.3a · GF 1A 1.3"],
+["D1","Keine Nachkalkulation","Keine Nachkalkulation","hoch","●●–","Abfallmanagement ist Beifang, „weil wir den Aufwand regelmäßig unterschätzen“. CFO: Nachkalkulation scheitert an fehlender Projektzeiterfassung.","GF 1B 1.1a · CFO 2B 1.7"],
+["D2","Pauschalen geschätzt","Pauschalen geschätzt und ohne Absicherung","hoch","●○●","Bei Pauschalen schätzen die PL die Projektzeiten. Pauschalen gelten für die geplante Bauzeit, Gültigkeit von Analysen oft nicht geregelt. Knappe Pauschale kann die Beprobung bremsen.","GF 1B 1.1b · CFO 1C 1.3 · BL 1C 1.4"],
+["D3","Alles am GF","Alles hängt am Geschäftsführer","hoch","●○●","„Der Geschäftsführer kann, weiß und macht alles.“","GF 1B 1.5a · BL 1B 1.7a"],
+["D4","Keine Kapazitätsplanung","Keine Kapazitätsplanung","mittel–hoch","●●–","Outlook, Excel und Einschätzung der PL. Abwehrangebote mit 30–50 % Aufschlag.","CFO 2B 1.7 · GF 1C 1.3"],
+["D5","Veraltete RV-Preise","Veraltete Rahmenvertragspreise","mittel","●●–","Abrufe zu Preisen von vor ca. 3 Jahren, dazu Fahrzeit. Preise „über Jahre festgeschrieben“.","GF 1B 1.2b · CFO 2B 1.8"],
+["E1","SBB-Nachforderungen","Nachforderungen von SBB & Behörden","hoch","●●●","Bei ca. jedem 5. Einzelnachweis. 10–15 T€ pro Jahr lassen sich nicht weiterberechnen.","BL 1B 1.8a · CFO 2B 1.1 · GF 1C 1.2"],
+["E2","Warte-/Schleifenzeit","Warte- und Schleifenzeiten","hoch","●–●","„10 % Arbeit, 90 % Warten“. Jede Schleife 2–3 Wochen, eine Fraktion bis zu einem halben Jahr. Warten vor allem bei Mietern, Labor, Entsorgern und Behörden.","BL 1B 1.1b/d, 1B 1.3, 2B 1.1 · GF 2B 1.6","Belege ergänzt"],
+["E3","Bauzeitverzögerung","Bauzeitverzögerungen","hoch","●○●","Verzögerungen um ein halbes Jahr sind „eher Regel als Ausnahme“, Analysen verfallen.","GF 1B 1.1b · BL 1B 1.1d"],
+["E4","B2G-Formalien","B2G-Formalien & Zahlungsdauer","mittel–hoch","●●–","Jede 10. B2G-Rechnung kommt zurück. Die Zahlungsdauer wirkt seit V2 über F2 → W3; E4 → W3 trägt nur die Rückläufer.","CFO 2B 1.1, 1C 1.2 · GF 2B 1.6"],
+["E5","Fehlende Kundeninfos","Fehlende Kundeninfos & Vollmachten","mittel","––●","Kein Baujahr, keine Pläne, keine Vollmacht. Zweite Begehung kostet 3–4 h.","BL 1C 1.3, 1B 1.5","Beleg ergänzt"],
+["E6","Fehlwürfe Baustelle","Fehlwürfe auf der Baustelle","mittel","––●","Auf fast jeder größeren Baustelle, 1.000–3.000 € je Fall plus Nachanalysen.","BL 1B 1.4a"],
+["E7","Zusatzparameter Entsorger","Entsorger verlangt Zusatzparameter laut Genehmigung","offen","––●","„Der Entsorger will laut seiner Genehmigung zusätzliche Parameter“; Nachanalyse, wieder 1–2 Wochen. BL trennt das vom eigenen Fehler (B3b). Wie oft es vorkommt, sagt niemand. In „Einflüsse & Blockaden“ als N5.","BL 1B 1.1d, 2B 1.1","neu in V2"],
+["F1","Unwirtschaftl. Leistungen","Unwirtschaftliche Leistungen","hoch","●●○","Abfallmanagement mit einstelligem Deckungsbeitrag, Privatkunden nahe null.","CFO 2B 1.6, 2B 1.8 · GF 1B 1.1a"],
+["F2","B2G: wenig Marge","B2G: viel Volumen, wenig Marge","mittel","●●–","60 % des Umsatzes bei 20–25 % Deckungsbeitrag, B2G zahlt nach 55–60 Tagen.","GF 1B 1.1a · CFO 2B 1.6 · CFO 1C 1.2","Quelle ergänzt"],
+["F3","Nachteil ggü. Großen","Nachteil gegenüber großen Büros","mittel","●––","Große Büros sagen einen Start in 2 Wochen zu, Schadinsky kann frühestens in 6 Wochen anfangen.","GF 1B 1.3b"]
+].map(([id,short,title,schwere,p,beleg,quelle,v2])=>({id,short,title,schwere,p,beleg,quelle,v2,cat:id[0]}));
+
+// von, nach, Art, Begründung, Quelle, Kennzeichen
+const EDGES=[
+["C4","B1","b","Labor-PDFs je Labor anders, Werte werden von Hand in Berichte übertragen","BL 1A 1.3 · CFO 2B 1.1 · GF 2B 1.8"],
+["C2","B1","b","Keine Verbindung zwischen den Systemen, alles wird neu getippt","BL 1B 1.6b"],
+["C5","C2","b","Schnittstellen nur zu mobiplan und DATEV","CFO 2B 1.3a"],
+["B1","B3a","b","Abtippen („Fleißarbeit mit Fehlerrisiko“) und Copy-and-paste aus alten Berichten","GF 2B 1.8 · BL 1A 1.4"],
+["B10","B3a","a","Checkliste nur im Kopf. Dass Fehler deshalb durchrutschen, ist ein Schluss; den Kita-Fehler fand erst der Kunde","BL 2B 1.4 · BL 1A 1.4"],
+["B1","B2","b","Gut ein Arbeitstag je Standardbericht","BL 1B 1.2"],
+["B3a","B2","b","Eine Korrekturschleife beim Bericht kostet 1–3 h","BL 1C 1.3"],
+["B3b","B2","a","Jede Nachanalyse kostet 1 h Organisation; BL ordnet die Stunde keinem Fehler ausdrücklich zu","BL 1C 1.3 · BL 1B 1.1d"],
+["E7","B2","a","Zusatzparameter führen zur Nachanalyse (1 h Organisation). Dass die Stunde auch für diesen Anlass gilt, ist ein Schluss","BL 1C 1.3 · BL 2B 1.1","v2"],
+["B7","B2","b","2–3 Tage je Ausschreibung; Angebote: „jedes kostet Zeit, auch die, aus denen nichts wird“","GF 1B 1.2c · GF 1C 1.2 · CFO 1A 1.2"],
+["B9","B2","b","Telefonate, Missverständnisse ausräumen","GF 1C 1.2"],
+["C3","B2","a","Vorschriften recherchieren ist eine „Schnitzeljagd“, jeder sucht für sich. Dass die fehlende Wissensbasis der Grund ist, ist ein Schluss","GF 1C 1.2 · GF 2B 1.8 · BL 1B 1.2","v2"],
+["B2","W1","b","PL fehlen auf der Baustelle und für neue Aufträge","GF 1B 1.2a"],
+["W1","F3","b","Start erst nach 6 statt 2 Wochen","GF 1B 1.3b"],
+["W1","A6","a","Schwach. Schluss: Die Personalkostenquote steigt auch, weil der Umsatz mangels Kapazität nicht mitwächst. Gleichwertige Gegenerklärungen: D5, A2, Abwehrangebote","GF 1B 1.6a · GF 1B 1.2a · GF 1C 1.4 · CFO 2B 1.5"],
+["D3","A3","b","GF ist einziger Wissensträger für Kunden und Behörden","BL 1B 1.7a"],
+["C3","A3","b","Alle Fragen landen bei Blanco","BL 1B 1.7b"],
+["C3","A4","b","ChatGPT als Ersatz-Nachschlagewerk","BL 1B 1.7b"],
+["A3","A2","b","Wissen nur in Köpfen und alten Akten","GF 1B 1.4b"],
+["A1","A2","b","Quereinsteiger müssen selbst ausgebildet werden","GF 1B 1.4a"],
+["A1","W1","b","Stellen bleiben 6 Monate oder länger unbesetzt","GF 1B 1.4a"],
+["A2","W1","b","1,5–2 Jahre bis zur Selbstständigkeit","GF 1B 1.4b"],
+["A3","B4","b","Freigaben stauen sich, wenn Blanco oder der Abfall-Kollege ausfällt; im Normalbetrieb nicht belegt","BL 1B 1.7a"],
+["C1","D1","b","Keine Ist-Stunden je Projekt","CFO 2B 1.7"],
+["C1","D4","a","Ohne Minuten je Tätigkeit keine gemessene Auslastung; geplant wird mit Outlook, Excel und Einschätzung. Kein wörtliches Zitat","CFO 2B 1.7 · CFO 1C 1.3"],
+["D1","F1","a","GF: Aufwand im Abfallmanagement wird regelmäßig unterschätzt; Bezug zu D1 erst über die CFO","GF 1B 1.1a · CFO 2B 1.7"],
+["F2","D5","a","Rahmenverträge fast nur mit öffentlicher Hand und landeseigenen Wohnungsbaugesellschaften, Preise „über Jahre festgeschrieben“. Dass B2G die Ursache ist, ist ein Schluss. Ersetzt D1 → D5 (gestrichen)","GF 1B 1.2b","v2"],
+["D1","D2","a","Ohne Ist-Stunden schätzen die PL den Aufwand bei Pauschalen; für „ohne Absicherung“ trägt der Pfeil nicht","CFO 1C 1.3 · CFO 2B 1.7"],
+["D5","F1","b","Abrufe zu Preisen von vor 3 Jahren","CFO 2B 1.8"],
+["D4","W1","a","Schwach: Dass fehlende Planung den Engpass verursacht, sagt niemand. Als Engpassursache nennt der GF fehlende Fachkräfte. Entscheidung offen: auf u setzen?","CFO 2B 1.7","offen"],
+["B9","F1","b","10 h Aufwand für 600–800 €","CFO 2B 1.8"],
+["F1","W2","a","Niedrige Margen erklären das Niveau der Rendite, nicht ihren Rückgang","CFO 2B 1.6"],
+["E3","E1","b","Analysen älter als ein Jahr","BL 1B 1.1d"],
+["B6","E1","b","Ablauf wird zu spät bemerkt","BL 1B 1.6a"],
+["B3b","E1","b","SBB-Grund: Deklarationsanalyse unvollständig, Parameter fehlen. Nicht jeder fehlende Parameter ist ein eigener Fehler (E7)","BL 1B 1.6a · BL 1C 1.3"],
+["B3b","E2","b","„Wir haben selbst einen Parameter vergessen“, je Schleife 2–3 Wochen","BL 1B 1.1d · BL 1A 1.4"],
+["E7","E2","b","Günstigster Entsorger braucht laut Genehmigung zusätzliche Parameter: Nachanalyse, wieder 1–2 Wochen","BL 2B 1.1 · BL 1B 1.1d","v2"],
+["E5","E1","b","Fehlende Vollmacht","BL 1B 1.6a"],
+["B11","E1","b","Mengenerhöhung, dann erneut zur SBB","BL 1B 1.4b"],
+["E6","E2","a","Mehrkosten, Nachanalysen, Ärger mit dem Entsorger; die Wartezeit folgt erst aus den Nachanalysen","BL 1B 1.4a · BL 1C 1.3"],
+["E1","E2","b","Jede Schleife kostet 2–3 Wochen","BL 1B 1.1d"],
+["E1","F1","b","10–15 T€ pro Jahr nicht weiterberechenbar","CFO 2B 1.1"],
+["E1","B2","b","Hin und Her mit Behörden bindet PL","BL 1C 1.3"],
+["E2","F1","b","Halbes Jahr je Fraktion, kaum Ertrag","GF 2B 1.6"],
+["B5","B2","b","12 h für 8 Fraktionen","BL 1B 1.8b"],
+["B5","F1","b","Steckt in der Pauschale, nie gedeckt","GF 1C 1.2"],
+["E3","F1","b","Stunden laufen weiter, Honorar nicht","GF 1B 1.1b"],
+["D2","F1","b","Verzögerung ist nicht abgesichert","GF 1B 1.1b"],
+["W1","B4","b","Priorisierung: Baustellen gehen vor, das Gutachten bleibt liegen; Engpass ist „unser Schreibtisch“","BL 1B 1.1b · BL 1B 1.2"],
+["B4","W3","b","Mechanismus 1: Rechnungen gehen 3–4 Wochen nach der Feldarbeit raus, weil sie am Bericht hängen; rund 100.000 € gebunden","CFO 2B 1.1"],
+["E4","W3","b","Mechanismus 2: Jede zehnte B2G-Rechnung kommt zurück, je Fall 3–4 Wochen später bezahlt","CFO 2B 1.1"],
+["E4","B8","b","1 h Verwaltung je Rückläufer","CFO 2B 1.1"],
+["E4","B2","a","Formalien bei öffentlichen Auftraggebern als Zeitfresser des Teams; dass das PL-Zeit bindet, ist ein Schluss","GF 1C 1.2","v2"],
+["F2","W3","b","Mechanismus 3: B2G zahlt nach 55–60 Tagen, B2B nach rund 30","GF 1B 1.1a · CFO 1C 1.2"],
+["F2","W2","a","20–25 % Deckungsbeitrag erklären das Niveau, nicht den Rückgang","CFO 2B 1.6"],
+["B8","W2","a","Schwach: CFO beziffert die Routinelast, sieht den größeren Hebel bei den PL","CFO 1A 1.2"],
+["W1","B3a","u","Annahme: Zeitdruck erzeugt Fehler. Kein Volltext nennt das; genannt werden Abtippen, Copy-and-paste, fehlende Checkliste","eigene Ableitung"],
+["W1","C3","a","Interne Projekte nur einzeln, „sonst bleibt das Tagesgeschäft liegen“. Dass Zeitmangel die Dokumentation verhindert, ist ein Schluss","GF 1B 1.6a · GF 1B 1.4b"],
+["A2","A3","a","Die Kollegen fragen Blanco ca. zehnmal am Tag (nicht ausdrücklich die Neuen)","BL 1B 1.7b · GF 1B 1.4b"],
+["W2","C2","a","Gesunkener Gewinn hält das Budget klein. Dass das die Medienbrüche erhält, sagt niemand","GF 1B 1.6a · CFO 2B 1.5"],
+["W1","C2","a","„Immer nur ein internes Projekt zur Zeit“: Kapazität bremst interne Projekte; Folge für Medienbrüche ist ein Schluss","GF 1B 1.6a"],
+["A6","W2","b","Gewinn gesunken, „weil die Personalkosten schneller steigen als der Umsatz“; Quote 50 → 53 %","GF 1B 1.6a · CFO 2B 1.5"]
+].map(([f,t,k,r,q,tag])=>({f,t,k,r,q,tag,key:f+">"+t}));
+
+const POS={
+C5:[90,70],C4:[90,160],C2:[260,70],B1:[430,110],B10:[430,200],B7:[600,50],B3a:[600,170],B9:[600,265],B2:[780,170],
+W1:[960,330],F3:[1140,230],A6:[1140,330],W2:[1250,430],
+D3:[90,320],C3:[260,330],A4:[260,430],A3:[430,330],A1:[600,470],A2:[780,385],
+B4:[1140,470],W3:[1250,570],B8:[1140,630],E4:[960,660],F2:[960,550],
+C1:[90,560],D1:[260,560],D4:[430,520],D2:[430,620],D5:[780,560],
+E3:[90,700],B6:[90,790],E5:[90,880],B11:[260,880],B3b:[260,720],E1:[430,780],E7:[430,885],E6:[600,885],E2:[600,780],B5:[780,670],F1:[960,790]
+};
+
+const CHAINS=[
+{id:"K1",name:"1 Bürozeit",path:"C2 →b B1 →b B3a →b B2 →b W1 →a A6 →b W2",keys:["C2>B1","B1>B3a","B3a>B2","B2>W1","W1>A6","A6>W2"],typ:"Workflow (mit KI-Extraktion/Textgenerierung)",hebel:"B1, B3a: Bericht aus Daten erzeugen und automatisch vorprüfen (GF-Priorität 1)",note:"Erreicht W2 nur über den abgeleiteten Pfeil W1 → A6."},
+{id:"K2",name:"2 Wissen & Personal",path:"C3 →b A3 →b A2 →b W1 →a A6 →b W2 · Nebenweg seit V2: C3 →a B2 →b W1",keys:["C3>A3","A3>A2","A2>W1","W1>A6","A6>W2","C3>B2","B2>W1"],typ:"RAG",hebel:"C3: Wissensassistent mit Quellenangabe (GF-Stufe 1)",note:"Erreicht W2 nur über W1 → A6 (a). Der Nebenweg beginnt mit einem abgeleiteten Pfeil."},
+{id:"K3",name:"3 Blindflug",path:"C1 →b D1 →a D2 →b F1 →a W2",keys:["C1>D1","D1>D2","D2>F1","F1>W2"],typ:"ohne KI",hebel:"C1: Projektzeiten erfassen. Voraussetzung für die Baseline",note:"Ohne Baseline keine Empfehlung für den Dauerbetrieb (CFO 2B 1.2)."},
+{id:"K4",name:"4 Entsorgungs-Schleife",path:"B6 →b E1 →b E2 →b F1 →a W2 · Einstieg seit V2: E7 →b E2",keys:["B6>E1","E1>E2","E2>F1","F1>W2","E7>E2"],typ:"Workflow",hebel:"B6, B3b: Fristen, Vollständigkeit, Mengen vor Einreichung prüfen",note:"Agentische Teile (Entsorger finden, Absagen auswerten, Nachforderung vorbereiten) stehen nicht im Hebel."},
+{id:"K5",name:"5 Liquidität",path:"W1 →b B4 →b W3",keys:["W1>B4","B4>W3"],typ:"ohne KI (Abschlag) / Workflow (Formalprüfung)",hebel:"B4: Rechnung vom Bericht entkoppeln (Abschlag), Formalien vor Versand prüfen",note:"Einzige durchgehend belegte Kette. „Blanco als Prüfer-Engpass“ in V2 gestrichen (unbelegt)."}
+];
+const LOOPS=[
+{id:"R1",name:"R1 Fehler",path:"W1 →u B3a →b B2 →b W1",keys:["W1>B3a","B3a>B2","B2>W1"],note:"Hypothese. Schließt über den einzigen unbelegten Pfeil. Unterbrechung laut Team: B3a (Vorprüfung)."},
+{id:"R2",name:"R2 Wissen",path:"W1 →a C3 →b A3 →b A2 →b W1 (+ A2 →a A3)",keys:["W1>C3","C3>A3","A3>A2","A2>W1","A2>A3"],note:"Plausibelster Kreis, schließt über zwei abgeleitete Pfeile. Unterbrechung laut Team: C3 (Wissensbasis)."},
+{id:"R3a",name:"R3a Budget",path:"W2 →a C2 →b B1 →b B2 →b W1 →a A6 →b W2",keys:["W2>C2","C2>B1","B1>B2","B2>W1","W1>A6","A6>W2"],note:"Schwächster Kreis: zwei abgeleitete Pfeile. Dass das Budget die Medienbrüche erhält, sagt niemand."},
+{id:"R3b",name:"R3b Zeit",path:"W1 →a C2 →b B1 →b B2 →b W1",keys:["W1>C2","C2>B1","B1>B2","B2>W1"],note:"Schließt über einen abgeleiteten Pfeil. Ob Digitalisierung am Geld oder an der Zeit scheitert, ist offen."},
+{id:"NK",name:"Nebenkreis",path:"W1 →a C3 →a B2 →b W1",keys:["W1>C3","C3>B2","B2>W1"],note:"Seit V2, folgt rechnerisch aus C3 → B2. Nicht mitgezählt, zwei abgeleitete Pfeile."}
+];
+const TYPES={b:"belegt",a:"abgeleitet",u:"unbelegt"};
+
+const NS="http://www.w3.org/2000/svg", BW=150, BH=42;
+const svg=document.getElementById("net"), panel=document.getElementById("panel");
+const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+const act={},pas={};NODES.forEach(n=>{act[n.id]=0;pas[n.id]=0});
+EDGES.forEach(e=>{if(!byId[e.f]||!byId[e.t])console.error("Unbekannte ID",e.key);act[e.f]++;pas[e.t]++});
+const cnt={b:0,a:0,u:0};EDGES.forEach(e=>cnt[e.k]++);
+
+document.getElementById("stats").innerHTML=
+ `<span><b>${NODES.length}</b> Probleme</span><span><b>${EDGES.length}</b> Pfeile</span><span><b>${cnt.b}</b> belegt · <b>${cnt.a}</b> abgeleitet · <b>${cnt.u}</b> unbelegt</span><span><b>5</b> Ketten · <b>3</b> Teufelskreise + Nebenkreis</span>`;
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const defs=el("defs",{},svg);
+["b","a","u","hl"].forEach(k=>{const m=el("marker",{id:"m-"+k,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"9",markerHeight:"9",markerUnits:"userSpaceOnUse",orient:"auto"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",class:"mk-"+k},m)});
+const gE=el("g",{},svg), gH=el("g",{},svg), gN=el("g",{},svg);
+
+function clip(cx,cy,dx,dy,pad){const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const s=Math.min(dx?(BW/2)/Math.abs(dx):1e9,dy?(BH/2)/Math.abs(dy):1e9);return[cx+dx*(s+pad),cy+dy*(s+pad)]}
+function geom(e){const a=POS[e.f],b=POS[e.t],dx=b[0]-a[0],dy=b[1]-a[1];const cx=(a[0]+b[0])/2-dy*.12,cy=(a[1]+b[1])/2+dx*.12;
+ const s=clip(a[0],a[1],cx-a[0],cy-a[1],1),t=clip(b[0],b[1],cx-b[0],cy-b[1],2);return`M${s[0].toFixed(1)},${s[1].toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${t[0].toFixed(1)},${t[1].toFixed(1)}`}
+
+EDGES.forEach(e=>{const d=geom(e);
+ e.el=el("path",{d,class:"edge "+e.k,"marker-end":`url(#m-${e.k})`},gE);
+ e.hit=el("path",{d,class:"hit"},gH);const tt=el("title",{},e.hit);tt.textContent=`${e.f} → ${e.t} (${TYPES[e.k]}): ${e.r}`;
+ e.hit.addEventListener("click",ev=>{ev.stopPropagation();state.node=null;state.path=null;state.v2=false;syncChips();showEdge(e);apply()})});
+
+NODES.forEach(n=>{const[x,y]=POS[n.id];const g=el("g",{class:"node",transform:`translate(${x-BW/2},${y-BH/2})`,tabindex:"0",role:"button","aria-label":`${n.id} ${n.title}`},gN);
+ const col=`var(--c${n.cat})`;
+ el("rect",{width:BW,height:BH,rx:6,style:`fill:color-mix(in srgb, ${col} 13%, var(--surface));stroke:${col}`},g);
+ const t1=el("text",{x:9,y:17,class:"id",style:`fill:${col}`},g);t1.textContent=n.id;
+ const t2=el("text",{x:9,y:33,class:"lb"},g);t2.textContent=n.short;
+ if(n.v2){const t3=el("text",{x:BW-7,y:14,class:"v2","text-anchor":"end"},g);t3.textContent="V2"}
+ n.el=g;
+ g.addEventListener("click",ev=>{ev.stopPropagation();selectNode(n.id)});
+ g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectNode(n.id)}});
+ g.addEventListener("mouseenter",()=>{if(!state.node&&!state.path&&!state.v2){state.hover=n.id;apply()}});
+ g.addEventListener("mouseleave",()=>{if(state.hover){state.hover=null;apply()}});
+});
+svg.addEventListener("click",()=>{state.node=null;state.path=null;state.v2=false;syncChips();showDefault();apply()});
+
+const state={node:null,path:null,v2:false,hover:null,types:{b:true,a:true,u:true}};
+
+function focusSet(){
+ const id=state.node||state.hover;
+ if(id){const keys=new Set(),nodes=new Set([id]);EDGES.forEach(e=>{if(e.f===id||e.t===id){keys.add(e.key);nodes.add(e.f);nodes.add(e.t)}});return{keys,nodes}}
+ if(state.path){const keys=new Set(state.path.keys),nodes=new Set();state.path.keys.forEach(k=>{const[a,b]=k.split(">");nodes.add(a);nodes.add(b)});return{keys,nodes}}
+ if(state.v2){const keys=new Set(EDGES.filter(e=>e.tag==="v2"||e.tag==="offen").map(e=>e.key)),nodes=new Set(NODES.filter(n=>n.v2).map(n=>n.id));keys.forEach(k=>k.split(">").forEach(x=>nodes.add(x)));return{keys,nodes}}
+ return null}
+function apply(){const fs=focusSet();
+ EDGES.forEach(e=>{const off=!state.types[e.k];const inF=fs&&fs.keys.has(e.key);
+  e.el.setAttribute("class",`edge ${e.k}${off?" off":""}${fs?(inF?" hl":" dim"):""}`);
+  e.el.setAttribute("marker-end",`url(#m-${fs&&inF?"hl":e.k})`);
+  e.hit.setAttribute("class","hit"+(off?" off":""))});
+ NODES.forEach(n=>{n.el.setAttribute("class","node"+(fs&&!fs.nodes.has(n.id)?" dim":"")+(state.node===n.id?" sel":""))});
+}
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tk=k=>`<span class="tk ${k==="u"?"u":""}">${k}</span>`;
+const nb=id=>`<button class="lnk" data-id="${id}">${id}</button>`;
+function edgeLi(e,other){return`<li class="t-${e.k}">${nb(other)} <span>${esc(byId[other].title)}</span>${tk(e.k)}${e.tag==="v2"?' <span class="tk">neu V2</span>':""}${e.tag==="offen"?' <span class="tk u">offen</span>':""}<br>${esc(e.r)}<br><span class="src">${esc(e.q)}</span></li>`}
+function bindLinks(){panel.querySelectorAll(".lnk").forEach(b=>b.addEventListener("click",()=>selectNode(b.dataset.id)))}
+
+function showDefault(){panel.innerHTML=`
+ <h2>So liest du das Netz</h2>
+ <p>Links stehen eher Ursachen, rechts die Wirkungen W1–W3. Klick auf ein Problem zeigt Beleg, Quelle, Ursachen und Wirkungen. Klick auf einen Pfeil zeigt seine Begründung. Ketten und Kreise oben heben einen Pfad hervor.</p>
+ <div class="note"><b>Kein Teufelskreis ist belegt.</b> W2 (Rendite) erreicht über belegte Pfeile nur A6. Abgeleitete Pfeile sollen in Iteration 2 bestätigt werden.</div>
+ <h3>Neu in V2</h3>
+ <ul class="plain">
+  <li>Knoten ${nb("E7")} Entsorger verlangt Zusatzparameter</li>
+  <li>Fünf neue Pfeile: E7 → E2 (b), E7 → B2, F2 → D5, C3 → B2, E4 → B2 (je a)</li>
+  <li>Gestrichen: D1 → D5 (u)</li>
+  <li>${nb("B7")} um Angebote erweitert</li>
+  <li>W3 hat drei getrennte Mechanismen: B4, E4, F2</li>
+ </ul>
+ <h3>Offen</h3>
+ <p>${nb("D4")} → W1 bleibt abgeleitet. Nach der Definition des Netzes wäre er unbelegt (dann 42 b · 18 a · 2 u). Entscheidung des Teams steht aus.</p>
+ <h3>Pfeilarten</h3>
+ <p>b belegt: eine Person beschreibt den Zusammenhang selbst. a abgeleitet: Schluss aus mehreren Aussagen. u unbelegt: Annahme des Teams.</p>
+ <p class="src">Quelle: 04 Probleme/Problemnetz V2.md (Entwurf, 25.11.2026)</p>`;bindLinks()}
+
+function showNode(id){const n=byId[id];const ins=EDGES.filter(e=>e.t===id),outs=EDGES.filter(e=>e.f===id);
+ const pr=n.p.split("");
+ panel.innerHTML=`<h2><span style="color:var(--c${n.cat})">${n.id}</span> ${esc(n.title)}</h2>
+ <div class="kv"><span>${CATS[n.cat]}</span><span>Schwere: ${esc(n.schwere)}</span><span>Aktiv ${act[id]} · Passiv ${pas[id]}</span><span>GF ${pr[0]} CFO ${pr[1]} BL ${pr[2]}</span>${n.v2?`<span>V2: ${esc(n.v2)}</span>`:""}</div>
+ <p>${esc(n.beleg)}</p><p class="src">${esc(n.quelle)}</p>
+ <h3>Ursachen (${ins.length})</h3>${ins.length?`<ul class="el">${ins.map(e=>edgeLi(e,e.f)).join("")}</ul>`:"<p class='src'>keine im Netz</p>"}
+ <h3>Wirkungen (${outs.length})</h3>${outs.length?`<ul class="el">${outs.map(e=>edgeLi(e,e.t)).join("")}</ul>`:"<p class='src'>keine im Netz</p>"}`;bindLinks()}
+
+function showEdge(e){panel.innerHTML=`<h2>${e.f} → ${e.t}</h2>
+ <div class="kv"><span>${TYPES[e.k]}</span>${e.tag==="v2"?"<span>neu in V2</span>":""}${e.tag==="offen"?"<span>Entscheidung offen</span>":""}</div>
+ <p>${nb(e.f)} ${esc(byId[e.f].title)}<br>→ ${nb(e.t)} ${esc(byId[e.t].title)}</p>
+ <p>${esc(e.r)}</p><p class="src">${esc(e.q)}</p>`;bindLinks()}
+
+function showPath(p,isChain){panel.innerHTML=`<h2>${isChain?"Kette ":""}${esc(p.name)}</h2>
+ <div class="path">${esc(p.path)}</div>
+ ${isChain?`<h3>Hebel laut Team</h3><p>${esc(p.hebel)}</p><h3>Typ</h3><p>${esc(p.typ)}</p>`:""}
+ <p>${esc(p.note)}</p>
+ ${isChain?'<p class="src">Die Typ-Einstufung bewertet den Hebel, wie das Team ihn formuliert hat. Sie ist keine Lösungsempfehlung.</p>':""}`}
+
+function showV2(){panel.innerHTML=`<h2>Änderungen in V2</h2>
+ <ul class="el">${EDGES.filter(e=>e.tag).map(e=>`<li class="t-${e.k}">${nb(e.f)} → ${nb(e.t)}${tk(e.k)} <span class="tk${e.tag==="offen"?" u":""}">${e.tag==="v2"?"neu":"offen"}</span><br>${esc(e.r)}<br><span class="src">${esc(e.q)}</span></li>`).join("")}</ul>
+ <p>Gestrichen: D1 → D5 (u). Der Volltext nennt eine andere Ursache: Preise sind in Rahmenverträgen „über Jahre festgeschrieben“ (GF 1B 1.2b).</p>
+ <p>Hervorgehobene Knoten mit Kennzeichen V2: neu, erweitert oder mit ergänzten Belegen.</p>`;bindLinks()}
+
+function selectNode(id){state.node=id;state.path=null;state.v2=false;state.hover=null;syncChips();showNode(id);apply()}
+
+const chipEls=[];
+function mkChip(parent,label,onClick){const b=document.createElement("button");b.className="chip";b.textContent=label;b.setAttribute("aria-pressed","false");b.addEventListener("click",onClick);document.getElementById(parent).appendChild(b);return b}
+CHAINS.forEach(c=>{const b=mkChip("g-chains",c.name,()=>togglePath(c,true));chipEls.push([b,c])});
+LOOPS.forEach(c=>{const b=mkChip("g-loops",c.name,()=>togglePath(c,false));chipEls.push([b,c])});
+function togglePath(p,isChain){if(state.path===p){state.path=null;showDefault()}else{state.path=p;state.node=null;state.v2=false;showPath(p,isChain)}syncChips();apply()}
+const v2btn=document.getElementById("v2btn");
+v2btn.addEventListener("click",()=>{state.v2=!state.v2;state.node=null;state.path=null;syncChips();state.v2?showV2():showDefault();apply()});
+function syncChips(){chipEls.forEach(([b,p])=>b.setAttribute("aria-pressed",state.path===p?"true":"false"));v2btn.setAttribute("aria-pressed",state.v2?"true":"false")}
+
+const gT=document.getElementById("g-types");
+Object.entries(TYPES).forEach(([k,name])=>{const l=document.createElement("label");l.className="tf";
+ const dash=k==="a"?'stroke-dasharray="6 4"':k==="u"?'stroke-dasharray="2 3"':"";
+ l.innerHTML=`<input type="checkbox" id="tf-${k}" checked><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--edge-${k})" stroke-width="2" ${dash}/></svg>${name} (${cnt[k]})`;
+ l.querySelector("input").addEventListener("change",ev=>{state.types[k]=ev.target.checked;apply()});gT.appendChild(l)});
+
+document.getElementById("legend").innerHTML=Object.entries(CATS).map(([k,v])=>`<span><i style="background:var(--c${k})"></i>${k} ${v}</span>`).join("");
+
+showDefault();apply();
+</script>
