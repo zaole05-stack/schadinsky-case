@@ -7,7 +7,7 @@ status: entwurf
 
 # Abgleich Konzept B2 – EB1–EB3
 
-Stand 25.11.2026, Projektmanager. Vergleicht [[Konzept B2 – Bürozeit der PL senken]] (Version 2, [[Entscheidungslog]] #9) mit [[Ansatzpunkte W1]] (#10, Tor 1 freigegeben #11). Beide entstanden am selben Tag in getrennten Sitzungen. Konzept B2 baut noch auf [[Ursachen-Cluster]] auf, das für W1 seit #10 abgelöst ist. **Am Konzept selbst ist nichts geändert.**
+Stand 25.11.2026, Projektmanager. Vergleicht [[Konzept B2 – Bürozeit der PL senken]] (Version 2, [[Entscheidungslog]] #9) mit [[Ansatzpunkte W1]] (#10, Tor 1 freigegeben #11). Beide entstanden am selben Tag in getrennten Sitzungen. Konzept B2 baut noch auf [[Ursachen-Cluster]] auf, das für W1 seit #10 abgelöst ist. **Umgesetzt in Konzept B2 Version 3** (Entscheidungslog #12), geprüft am 25.11. ([[Prüfprotokoll]]). Endgültige Zahlen im Konzept (aufgerundet: 242–360 Berichte).
 
 ## Ergebnis in Kürze
 Die Struktur passt: Der Stufenplan von Konzept B2 deckt alle drei Einsatzbereiche ab. **Vier Punkte müssen im Konzept angepasst werden**, einer davon ist eine Richtungsfrage (Reihenfolge der Stufen).

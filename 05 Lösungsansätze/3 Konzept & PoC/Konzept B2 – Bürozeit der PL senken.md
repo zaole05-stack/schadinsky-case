@@ -40,7 +40,7 @@ Dazu kommt die **Freigabe** (A3-Freigabe, 250–750 h, Ann.17). Sie muss mit bes
 |---|---|---|
 | **Gesamtziel** | Bürozeit um **ein Viertel** senken = **1.472–2.070 PL-h/Jahr** | GF 1C 1.1, [[Problemkosten]] Blatt B2 |
 | **Zustimmungsschwelle GF für Stufe 1** | Standardbericht „heute einen Arbeitstag und danach einen halben“ = 50 % | GF 2B 1.2 |
-| Mindestens je Stufe (Go-Kriterien, zwei eigenständige Werte) | ≥ 30 % gemessene Nettoersparnis inkl. Prüfzeit **und** ≥ 400 PL-h/Jahr. Die 30 % in den Tabellen unten sind nur ein Vergleichsszenario | CFO 2B 1.5, CFO 1A 1.4 |
+| Go-Kriterien für den Dauerbetrieb (zwei eigenständige Werte) | ≥ 30 % gemessene Nettoersparnis im Pilotprozess inkl. Prüfzeit **und** ≥ 400 PL-h/Jahr. Die CFO nennt sie für den Dauerbetrieb; dass wir sie **je Stufe** anwenden, ist unsere Deutung. Die 30 % in den Tabellen unten sind nur ein Vergleichsszenario | CFO 2B 1.5, CFO 1A 1.4 |
 | Wirtschaftlich | Payback ≤ 12 Monate (Grenze 18), laufende Kosten ab Monat 1 gedeckt | CFO 1A 1.1, CFO 2B 1.4 |
 | Prüfstein für W1 | Startzeit neuer Aufträge: heute frühestens nach sechs Wochen, der Kunde will nach drei | GF 1C 1.3 |
 
@@ -72,7 +72,12 @@ Jeder Auslöser bekommt das **billigste Mittel, das reicht**. Entscheidungsbaum 
 3. **Klärfälle (Agent):** Nur hier ist der Lösungsweg offen. Der Agent wählt seine Schritte selbst, der PL entscheidet:
    - **Widersprüchliche Werte oder fehlende Unterlagen** (S50, beleggestützte Hypothese; die Handlungsoptionen nennt BL für Entsorgungsnachweise, die Übertragung auf den Bericht ist abgeleitet): in Altgutachten, Plänen und mobiplan-Notizen nach einer Erklärung suchen, eine Verwechslung prüfen und dem PL die Handlungswege mit Belegen vorlegen: beim Labor nachfragen, Rückstellprobe nachanalysieren, mit dem ungünstigsten Wert rechnen, Materialien trennen (BL 2B 1.3). Eine Rückfrage an das Labor geht nur nach Freigabe raus.
    - **Nicht als Agent geführt:** Ein unbekanntes Laborlayout zu lesen ist im Register ein **Workflow** (S01, bekannte und endliche Layouts). Als Agent-Fall trägt es nur, wenn neue Labore häufig sind (1B R3 3.4).
-3a. **Assistent (RAG):** Textbausteine aus Altgutachten vorschlagen und prüfen, ob der Text zum Objekt passt; gerade dort entstehen Fehler wie „Turnhalle“ im Kita-Gutachten (BL 1A 1.4). Dazu Vorschriften-Recherche mit Quellenangabe, die heute „jeder für sich“ macht (GF 2B 1.8 Nr. 5; GF 1C 1.2 Nr. 6). Grundlage ist derselbe Wissensspeicher. Die Recherchezeit ist nicht beziffert und wird in der Baseline als eigene Kategorie erhoben.
+3a. **Assistent (RAG):** Vorschriften-Recherche mit Quellenangabe (heute: „Jeder sucht für sich“, GF 2B 1.8 Nr. 5; „eine echte Schnitzeljagd“, GF 1C 1.2 Nr. 6) und Textbausteine (GF 2B 1.5 Nr. 1). Dass die Bausteine aus Altgutachten kommen, ist **unsere Ableitung**. Risiko: Copy-and-paste aus alten Berichten ist heute selbst eine Fehlerquelle (zweimal „Turnhalle“ im Kita-Gutachten, BL 1A 1.4). Deshalb prüft der Assistent, ob ein Baustein zum Objekt passt, und markiert übernommene Stellen. Grundlage ist derselbe Wissensspeicher wie im Bericht.
+
+**Reihenfolge in Stufe 1** (Entscheidung Nutzer 25.11.: Assistent zuerst):
+- **1a Wissensspeicher und Assistent:** Gutachten, Vorlagen, Prüfregeln und Vollzugshilfen im Speicher, Recherche mit Quellenangabe. Go für 1b, wenn die Quellenangaben in einer Stichprobe stimmen und die PL den Assistenten nutzen `[Vorschlag]`. **Keine Stunden angerechnet**: Die Recherchezeit ist nie genannt worden.
+- **1b Bericht (PoC, K1):** Workflow, Klärfälle, Entwurf, Freigabe wie oben. Nur 1b wird gegen die Go-Kriterien der CFO gemessen.
+- Beide laufen im **selben** Pilot, mit denselben Beteiligten und demselben Rahmen (≤ 10 T€ extern, ≤ 1 Tag pro Woche, GF 2B 1.4a, CFO 1A 1.1). Ob das als **ein** internes Projekt gilt (GF 1B 1.6a), ist offen (Abschnitt 9). Aufwand für 1a: Befüllen und Pflege des Speichers, **nicht beziffert** `[Annahme: in den Einführungskosten unten nicht enthalten]`.
 4. **Entwurf** in der **eigenen Word-Vorlage**, jeder Wert mit Quelle verknüpft (BL 1A 1.5).
 5. **Freigabe:** Der PL schreibt die Bewertung, der Prüfer gibt frei (BL 2B 1.4). Nichts geht ungeprüft an Kunden oder Behörden (GF 2B 1.4a).
 
@@ -91,7 +96,7 @@ Autonomie: Level 2 „Assistant“ (Impuls 2, Folie 9).
 **Wirkung** ([[Ansatzpunkte W1]], EB1):
 - **600–1.399 h bei 30 %** (250–500 Berichte, inkl. B3a, ohne Freigabe). Mit der Freigabestunde als Bedingung: 675–1.624 h ([[Problemkosten]] 4a).
 - Beim Planwert 51,25 % (Annahme L3), der nur auf B1 gilt, weil der Prüfanteil schon abgezogen ist: **1.025–2.050 h** ([[Problemkosten]] 4b).
-- Bindende Berichtsmenge siehe Abschnitt 6: **241–360 Berichte** (mit Freigabestunde 214–320), nicht 167.
+- Bindende Berichtsmenge siehe Abschnitt 6: **242–360 Berichte** (mit Freigabestunde 215–320), nicht 167.
 
 ### Stufe 2: Abfallmanagement
 **Vorarbeit:** eine **Pflichtfeld-Checkliste für den Laborauftrag** (B3b), damit nichts fehlt, was erst beim Entsorger auffällt (BL 1A 1.4). **Grenze:** Viele zusätzliche Parameter verlangt erst die Genehmigung der jeweiligen Anlage (BL 1B 1.1d). Die Checkliste fängt das nur zum Teil ab.
@@ -101,7 +106,7 @@ Der klarste Agent-Fall im Case ([[Bewertungsmatrix]]): E-Mails, uneinheitliche A
 - **Workflow:** Fristenwarnung für Analysen, die bald ein Jahr alt werden (B6; ein Schadensfall im letzten Jahr, BL 1B 1.6a), Mengenabgleich der Begleitscheine (B11), Vorprüfung des Nachweises vor der SBB (E1).
 - **Bleibt beim Menschen:** Entsorgungsweg, Einstufung, AVV-Schlüssel in Grenzfällen, Vergabeempfehlung, Preise, Signatur im eANV, jede Behördenkommunikation (GF 2B 1.3, BL 1A 1.2). „Entscheiden tut der Bauherr“ (BL 1B 1.3).
 
-**Wirkung:** 319–647 h bei 30 % (alter Cluster Entsorgung, [[Problemkosten]] 4a). Davon B5 allein 108–225 h, der Rest ist Nachweis-Vorprüfung mit vorläufigen Zahlen ([[Ansatzpunkte W1]] Abschnitt 6). Für die Go-Kriterien zählt die gemessene Ersparnis: 400 h wären bei 1.063–2.157 Prozessstunden mit 19–38 % erreichbar `[E: 400 ÷ (319/0,3) bis 400 ÷ (647/0,3)]`. **Als eigenes Projekt trägt sich die Entsorgung nicht:** K2 erreicht in Fall A keinen Payback, in Fall B 16,5 Monate ([[Annahmen & Basiswerte]] §4). Stufe 2 bekommt deshalb nur ein Go, wenn eine eigene Rechnung auf der schon bezahlten Plattform aufgeht.
+**Wirkung:** 319–647 h bei 30 % (alter Cluster Entsorgung, [[Problemkosten]] 4a). Davon B5 allein 108–225 h, der Rest ist Nachweis-Vorprüfung mit vorläufigen Zahlen ([[Ansatzpunkte W1]] Abschnitt 6). Für die Go-Kriterien zählt die gemessene Ersparnis. Mit Nachweis-Vorprüfung wären 400 h bei 1.063–2.157 Prozessstunden mit 19–38 % erreichbar `[E: 400 ÷ (647/0,3) bis 400 ÷ (319/0,3)]`. **B5 allein** (360–750 Prozessstunden) bräuchte 53–111 % Ersparnis, also praktisch nicht erreichbar `[E: 400 ÷ 750 bis 400 ÷ 360]`. **Als eigenes Projekt trägt sich die Entsorgung nicht:** K2 erreicht in Fall A keinen Payback, in Fall B 16,5 Monate ([[Annahmen & Basiswerte]] §4). Stufe 2 bekommt deshalb nur ein Go, wenn eine eigene Rechnung auf der schon bezahlten Plattform aufgeht.
 
 ### Stufe 3: Erweiterungen
 - **Kunden-Merkblatt und Auftrags-Checkliste** (B9, Rest des Blocks FB): erklärt Ablauf und Zweck, fragt Baujahr, Pläne, Vollmacht und Zugang vorher ab (BL 1C 1.3).
@@ -117,9 +122,10 @@ Eine Summe über die Stufen ist nicht zulässig: Die Cluster überschneiden sich
 |---|---|---|
 | 1 Bericht | 600–1.399 h (mit Freigabestunde 675–1.624 h) | 29–95 % (33–110 %) |
 | 1 Bericht, Planwert 51,25 % auf B1 | 1.025–2.050 h | 50–139 % |
-| 2 Abfallmanagement | 319–647 h | 15–44 % |
+| 2 Abfallmanagement (alter Cluster, mit Nachweis-Vorprüfung, vorläufig) | 319–647 h | 15–44 % |
+| davon nur B5 (EB3) | 108–225 h | 5–15 % |
 
-**Aussage für die Entscheidungsvorlage:** Stufe 1 allein erreicht das Viertel bei 30 % nicht, mit Freigabestunde nur im oberen Bereich. Mit Stufe 2 ist es möglich. **Gesichert ist es nicht, und belegen lässt es sich erst mit der Baseline** (Abschnitt 8). Es hängt an der Berichtsmenge, an der Ersparnis im Pilot und daran, ob die Prüfzeit wirklich sinkt.
+**Aussage für die Entscheidungsvorlage:** Stufe 1 allein erreicht das Viertel bei 30 % nicht, mit Freigabestunde nur im oberen Bereich. Mit Stufe 2 ist es nur möglich, wenn die Nachweis-Vorprüfung (B3b, E1, B6, B11) mitzählt; deren Zahlen sind vorläufig ([[Ansatzpunkte W1]] Abschnitt 6). B5 allein reicht nicht. **Gesichert ist es nicht, und belegen lässt es sich erst mit der Baseline** (Abschnitt 8). Es hängt an der Berichtsmenge, an der Ersparnis im Pilot und daran, ob die Prüfzeit wirklich sinkt.
 
 ## 5. Werkzeuge
 | Baustein (Impuls 2, Folien 11–15) | Wahl | Begründung |
@@ -127,7 +133,7 @@ Eine Summe über die Stufen ist nicht zulässig: Die Cluster überschneiden sich
 | Orchestrierung | **n8n Cloud** | Low-Code, Einstieg in Stunden bis Tagen; Freigabe-Knoten für Menschen; MCP; laut Folie ab 20–50 pro Monat (Währung nicht lesbar). Kein eigener Server (GF 1A 1.3). **EU-Hosting, AV-Vertrag und Preis in € prüfen** |
 | A Modell | **EU-gehostetes Sprachmodell über API** | EU-Server, AV-Vertrag, kein Training mit den Daten (CFO 2B 1.3b). Das Kostendach muss **der Anbieter technisch durchsetzen**, eine Warnmail reicht nicht: „Nutzungsabhängige Preise ohne Obergrenze unterschreibe ich nicht“ (CFO 1C 1.1). Auswahl: [Issue #6](https://github.com/zaole05-stack/schadinsky-case/issues/6) |
 | B Werkzeuge | mobiplan-Export, Labor-PDF/CSV, Grenzwert-Excel, Word-Vorlage, Outlook (nur Projektpostfächer `[Vorschlag]`) | nur lesend; schreiben erst nach Freigabe (CFO 2B 1.3a). DATEV dauerhaft tabu (CFO 2B 1.3a), bauAV im Pilot tabu (GF 2B 1.4a) |
-| C Gedächtnis | **Microsoft 365** (SharePoint/OneDrive) für Altgutachten, Textbausteine, Prüfregeln | schon im Einsatz (GF 1A 1.3), kein weiteres Werkzeug. Ablageort noch widersprüchlich (1B R2 3.2) |
+| C Gedächtnis | **Microsoft 365** (SharePoint/OneDrive) für Altgutachten, Textbausteine, Prüfregeln, Vollzugshilfen (Wissensspeicher für Assistent und Bericht) | schon im Einsatz (GF 1A 1.3), kein weiteres Werkzeug. Ablageort noch widersprüchlich (1B R2 3.2). Pflege: Vollzugshilfen und Grenzwerte mit Datum, veraltete Stände raus (Risiko veralteter Grenzwerte, BL 1B 1.7b); Pflege durch den KI-Paten |
 | D Leitplanken | in n8n | höchstens sechs Durchläufe je Vorgang, Budgetlimit, Schreibrechte erst nach Freigabe, Schutz vor Prompt Injection aus PDFs und E-Mails, Meldung bei Vorgängen ohne Ergebnis (Impuls 2, Folie 15). Pilotdaten anonymisiert, Bundesobjekte komplett raus (BL 2B 1.5) |
 
 Architektur: **eine Plattform, je Stufe ein Agent mit mehreren Werkzeugen** (Cascading Functionality), kein Multi-Agent-System (Impuls 2, Folie 38). Wer die n8n-Abläufe baut und pflegt, ist offen: im Pilot extern (aus den 10 T€), danach externe Betreuung (≤ 3 T€/Jahr) und KI-Pate. Frage GF 1B 3.4.
@@ -156,17 +162,17 @@ Formel aus [[Annahmen & Basiswerte]] §0: nötige Stunden = (L + I × 12/Monate)
 
 | Fall | Wert/h | L laufend | I Einführung | Payback ≤ 12 Monate | ≤ 18 Monate |
 |---|---|---|---|---|---|
-| **Fall A** (CFO ungünstig) | 68 € | 30.000 € | 28.720 € | 864 h = **360 Berichte** (320) | 723 h = **301 Berichte** (268) |
-| **Planfall** (eigene Kosten, ungünstiger Satz) | 68 € | 20.200 € | 28.720 € | 719 h = **300 Berichte** (266) | 579 h = **241 Berichte** (214) |
-| **Fall B** (günstig) | 76 € | 20.000 € | 22.480 € | 559 h = **233 Berichte** (207) | 460 h = **192 Berichte** (170) |
+| **Fall A** (CFO ungünstig) | 68 € | 30.000 € | 28.720 € | 864 h = **360 Berichte** (320) | 723 h = **302 Berichte** (268) |
+| **Planfall** (eigene Kosten, ungünstiger Satz) | 68 € | 20.200 € | 28.720 € | 719 h = **300 Berichte** (267) | 579 h = **242 Berichte** (215) |
+| **Fall B** (günstig) | 76 € | 20.000 € | 22.480 € | 559 h = **233 Berichte** (208) | 460 h = **192 Berichte** (171) |
+| Kostensicht (Planfall) | 60 € | 20.200 € | 28.720 € | 815 h = 340 Berichte (302) | 656 h = 274 Berichte (243) |
 
-In Klammern: mit Freigabestunde (2,7 h je Bericht).
-| Kostensicht (Planfall) | 60 € | 20.200 € | 28.720 € | 815 h | 656 h |
+In Klammern: mit Freigabestunde (2,7 h je Bericht). Gerundet wird auf (nötige Mindestmenge).
 
 **Lesart** (Stufe 1 bringt 600 h bei 250 Berichten, 1.200–1.399 h bei 500; ohne Freigabestunde):
 - Bei **250 Berichten** hält nur Fall B beide Grenzen. Der Planfall hält 18 Monate, aber nicht 12. **Fall A verfehlt auch die absolute Grenze von 18 Monaten.**
 - Ab **rund 360 Berichten** hält Stufe 1 in jedem Fall 12 Monate (mit Freigabestunde ab 320).
-- Bei 3 Beteiligten im Pilot (I ≈ 47 T€) braucht der Planfall für 12 Monate 995 h, also rund 415 Berichte (mit Freigabestunde 370).
+- Bei 3 Beteiligten im Pilot (I ≈ 47 T€) braucht der Planfall für 12 Monate 995 h, also rund 415 Berichte (mit Freigabestunde 369).
 - Payback netto ab Start des Dauerbetriebs (Definition offen, L8, Frage 1B R2 3.5). Der Wert 68 €/h gilt nur für Stunden in zusätzlichen Aufträgen (CFO 1A 1.4).
 
 **Folge:** Die Berichtsmenge (1B R2 3.1) entscheidet über Go oder No-Go. Hält der ungünstige Fall die 18 Monate nicht, wird das ein schriftliches Abbruchkriterium.
@@ -189,7 +195,8 @@ In Klammern: mit Freigabestunde (2,7 h je Bericht).
 > Der Nutzer hatte „nur Pilotvorgänge“ gewählt. Prüfer (M8) und CFO zeigen: Damit lässt sich das Viertel der Bürozeit nicht messen. Die vierwöchige Aufschreibung bleibt freiwillig, zeitlich begrenzt und anonym, ist also keine allgemeine Zeiterfassung. **Vom Nutzer am 25.11.2026 bestätigt.** Die App für die gesetzliche Arbeitszeiterfassung (GF 2B 1.8) erfasst keine Arbeitsschritte `[Deutung]`.
 
 **Baseline je Stufe:**
-- Stufe 1: **mindestens 20 Standardberichte**, vorher und nachher, je Vorgang pseudonymisiert, mit Prüfzeit, Korrekturschleifen und Nacharbeitsquote (CFO 1A 1.4, CFO 2B 1.5).
+- Stufe 1a: **Recherchezeit** als eigene Kategorie in der vierwöchigen Aufschreibung (je PL und Woche), damit der Assistent später gemessen werden kann.
+- Stufe 1b: **mindestens 20 Standardberichte**, vorher und nachher, je Vorgang pseudonymisiert, mit Prüfzeit, Korrekturschleifen und Nacharbeitsquote (CFO 1A 1.4, CFO 2B 1.5).
 - Testdaten: 15–20 vollständige Standardberichte plus unvollständige und widersprüchliche Fälle, zusammen „die 20 bis 30 Vorgänge, die Frau von Alexingen für die Messung haben möchte“ (BL 2B 1.5). Für Stufe 1 zählen nur die Berichtsfälle.
 - Zeitbedarf: 3–4 von 9 PL schreiben rund 7–19 Standardberichte im Monat `[E aus Ann.2]`. 20 Berichte brauchen also 1–3 Monate. Das muss in den Zeitplan.
 
@@ -224,7 +231,7 @@ In Klammern: mit Freigabestunde (2,7 h je Bericht).
 
 | # | Offen | Wirkung | Wo geklärt |
 |---|---|---|---|
-| 1 | Standardberichte pro Jahr (241–360 nötig für den Payback, mit Freigabestunde 214–320) | Go/No-Go Stufe 1 | 1B R2 3.1 |
+| 1 | Standardberichte pro Jahr (242–360 nötig für den Payback, mit Freigabestunde 215–320) | Go/No-Go Stufe 1 | 1B R2 3.1 |
 | 2 | Drittverarbeitung in Rahmenverträgen | nutzbare Berichtsmenge | 1B R2 3.3 |
 | 3 | Prüfdauer, Nacharbeitsquote | Freigabe-Engpass, Ausgangswerte | 1B R3 3.1, 1B R3 3.2 |
 | 4 | Zahl der Labore, Häufigkeit der Klärfälle | **Agent-Anteil von Stufe 1** | 1B R3 3.4, 1B R3 3.5 |
@@ -235,5 +242,7 @@ In Klammern: mit Freigabestunde (2,7 h je Bericht).
 | 9 | IT-Betreuung, KI-Pate | Dauerbetrieb | 1B 3.4, 1B 3.5 |
 | 10 | Ablageort Gutachten und Vorlagen | Gedächtnis | 1B R2 3.2 |
 | 11 | Anlagenspezifische Parameter für die Checkliste Laborauftrag | Vorarbeit Stufe 2 | `recherche` |
+| 12 | Gelten Assistent (1a) und Bericht (1b) im selben Pilot als **ein** internes Projekt? Aufwand für Befüllen und Pflege des Speichers | Rahmen und Einführungskosten Stufe 1 | GF, CFO |
+| 13 | Recherchezeit je PL und Woche | Messbarkeit 1a | Baseline (vier Wochen) |
 
 Siehe auch: [[Ansatzpunkte W1]], [[Abgleich Konzept B2 – EB1–EB3]], [[Leitplanken für KI-Agenten]], [[Bewertungsmatrix]], [[Ursachen-Cluster]], [[Problemkosten]], [[Annahmen & Basiswerte]], [[Impuls 1 – Analyse & Ansatzpunkte]], [[Impuls 2 – KI-Agents (Bausteine & Tools)]], [[KI-Agent vs. Chatbot vs. Workflow]], [[Prüfprotokoll]]

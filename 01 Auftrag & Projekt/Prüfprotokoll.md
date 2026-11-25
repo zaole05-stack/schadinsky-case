@@ -7,6 +7,90 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 25.11.2026 – Konzept B2 Version 3 (`05 Lösungsansätze/3 Konzept & PoC/Konzept B2 – Bürozeit der PL senken.md`)
+
+**Prüfgegenstand:** nur die Änderungen von Version 2 zu 3 (`git diff HEAD~1`), gegen [[Ansatzpunkte W1]], [[Abgleich Konzept B2 – EB1–EB3]], [[Entscheidungslog]] #10–#12, [[Schwachstellen]] (S01, S10, S50) und die Volltexte der Iteration 1. Zeilen beziehen sich auf die Konzeptdatei.
+
+**Stichprobe: 13 von 13 neuen oder geänderten Quellenaussagen** plus alle neuen Zahlen nachgerechnet.
+Ergebnis: **10 belegt · 3 abgeleitet · 0 unbelegt · 0 falsch.** Mängel: **1 schwer · 3 mittel · 6 leicht.**
+**Kurzurteil:** Rechnung und Codes tragen. Die Rahmung „Assistent als Teil von Stufe 1“ steht im Text von Abschnitt 3, ist aber in Werkzeugen, Kosten, Messung und Go-Kriterien nicht nachgezogen. Das ist der schwere Mangel.
+
+### Beleg-Prüfung
+| # | Zeile | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | 61 | Schadstoffberichte Rang 1, PoC = Ausschnitt aus einem Bereich | GF 2B 1.1 | belegt | wörtlich („größter Hebel“, „einen Ausschnitt aus einem der Bereiche“) | – |
+| 2 | 61 | GF-Zwischenziele: erst Assistent (Recherche mit Quellenangabe, Textbausteine, E-Mail-Entwürfe), dann Berichtsentwurf | GF 2B 1.5 | belegt | Stufe 1 und 2 stimmen. In Zeile 75 fehlen die E-Mail-Entwürfe; „Assistent“ erfüllt das GF-Zwischenziel also nur teilweise. | E-Mail-Entwürfe nennen oder bewusst ausnehmen |
+| 3 | 61, 64 | „immer nur ein internes Projekt zur Zeit“ | GF 1B 1.6a | belegt | wörtlich. Begründung des GF: „sonst bleibt das Tagesgeschäft liegen“. Das ist ein Kapazitätsargument, kein Etikettenargument (siehe Gegenposition 1). | – |
+| 4 | 34 | BL ist kein Projektleiter | GF 1B 1.8a, BL 2B 1.4 | belegt | 1B 1.8a: „Rund neun Projektleiter“ getrennt vom „Fachkoordinator“ Blanco. 2B 1.4: „Der Projektleiter schreibt, ich oder ein erfahrener Kollege prüfen.“ | – |
+| 5 | 75 | Vorschriften-Recherche ist unbezahlte Bürozeit | GF 1C 1.2 Nr. 6 | belegt | „Eine echte Schnitzeljagd“, unter den Zeitfressern, „die uns keiner bezahlt“ | – |
+| 6 | 75 | Recherche macht „jeder für sich“ | GF 2B 1.8 Nr. 5 | belegt (Zitat ungenau) | Volltext: „Jeder sucht für sich, das Wissen bleibt in einzelnen Köpfen.“ Das Anführungszeichen-Zitat ist verkürzt und im Wortlaut falsch. | ohne Anführungszeichen oder wörtlich |
+| 7 | 75 | Turnhalle im Kita-Gutachten | BL 1A 1.4 | belegt | wörtlich | – |
+| 8 | 75 | Assistent schlägt „Textbausteine aus Altgutachten“ vor | BL 1A 1.4, GF 2B 1.5 | abgeleitet | GF nennt „Textbausteine“, BL nennt Copy-and-paste aus alten Berichten als **Fehlerquelle**. Dass Altgutachten die Quelle der Bausteine sein sollen, ist Schluss des Teams und nicht gekennzeichnet. | als Ableitung kennzeichnen, Spannung zu BL benennen |
+| 9 | 73 | Handlungswege bei widersprüchlichen Werten: Labor fragen, Rückstellprobe, ungünstigster Wert, trennen | BL 2B 1.3 | belegt | wörtlich vollständig. Die Frage 2B 1.3 gilt allgemein (Unterlagen fehlen, Laborwerte widersprüchlich, SBB), nicht nur Nachweisen. „Für Entsorgungsnachweise“ ist die Lesart des Registers, der Hinweis „Übertragung abgeleitet“ ist eher zu streng als zu lasch. | – |
+| 10 | 73 | S50 als beleggestützte Hypothese, S01 = Workflow | Schwachstellen | belegt | S01 Typ Workflow mit genau dieser Begründung, S50 mit demselben Hinweis zur Übertragung | – |
+| 11 | 56, 57 | Agent-Anteil Stufe 2 „beleggestützt (S10)“ | Schwachstellen S10 | belegt | S10 ist Agent, aber nur für **unbekannte** Entsorger. Zeile 100 führt „Anfragen vorbereiten, versenden, Preisspiegel füllen“ pauschal als Agent. | Zeile 100 auf unbekannte Entsorger eingrenzen (leicht, nicht Teil der Änderung) |
+| 12 | 43 | Go-Kriterien ≥ 30 % und ≥ 400 h | CFO 2B 1.5, CFO 1A 1.4 | abgeleitet | CFO 2B 1.5 nennt beides „für den Dauerbetrieb“, gemessen „im Pilotprozess“ und „hochgerechnet“. „Mindestens je Stufe“ ist Übertragung. | „je Stufe“ als Deutung kennzeichnen |
+| 13 | 34 | Freigabe-/Rückfragestunden haben keinen belegten Pfeil zu B2 | Ansatzpunkte W1 | abgeleitet | stimmt mit W1 überein (dort ebenfalls abgeleitet aus dem Pfeilnetz) | – |
+
+### Zahlen nachgerechnet
+| Wert | Rechnung | Ergebnis |
+|---|---|---|
+| 2,4 h je Bericht | 30 % von 8 h (2.000–4.000 h ÷ 250–500) | stimmt |
+| 600–1.399 h | 250 × 2,4 = 600; 0,3 × (4.000 + 662) = 1.399 | stimmt. Die 600 enthalten **kein** B3a (Untergrenze B3a = 0), die Klammer „inkl. B3a“ in Zeile 92 stimmt nur für die Obergrenze. Der Payback (2,4 h) rechnet nur B1. |
+| 675–1.624 h | 600 + 75; 1.399 + 225 | stimmt |
+| Anteil 29–95 % / 33–110 % / Stufe 2 15–44 % | 600 ÷ 2.070 = 29,0; 1.399 ÷ 1.472 = 95,0; 675 ÷ 2.070 = 32,6; 1.624 ÷ 1.472 = 110,3; 319 ÷ 2.070 = 15,4; 647 ÷ 1.472 = 44,0 | stimmt |
+| Nötige Stunden | (L + I) ÷ Satz: 863,5 / 719,4 / 558,9 (12 Mon.); mit I × 12/18: 722,7 / 578,6 / 460,3 | stimmt (864 / 719 / 559; 723 / 579 / 460) |
+| Berichtsschwellen = Stunden ÷ 2,4 | 864 ÷ 2,4 = 360; 719 ÷ 2,4 = 299,6 → 300; 559 ÷ 2,4 = 232,9 → 233; 460 ÷ 2,4 = 191,7 → 192; **723 ÷ 2,4 = 301,25; 579 ÷ 2,4 = 241,25** | stimmt bis auf Rundung: bei 301 bzw. 241 Berichten fehlen 0,6 h. Streng gerundet 302 und 242. Damit wird auch die „bindende Menge 241–360“ streng 242–360. |
+| 415 Berichte bei 3 Beteiligten | 995 ÷ 2,4 = 414,6 → 415; 995 ÷ 2,7 = 368,5 → 369 (Konzept: 370) | stimmt, mit Freigabestunde streng 369 |
+| Stufe 2: 19–38 % | 400 ÷ (319 ÷ 0,3) = 400 ÷ 1.063 = 37,6 %; 400 ÷ (647 ÷ 0,3) = 400 ÷ 2.157 = 18,5 % | rechnerisch richtig, trägt aber nur auf den alten Cluster (siehe Mangel 2) |
+| Kostensicht-Zeile | 815 ÷ 2,4 = 340; 656 ÷ 2,4 = 273 | in der Zeile nicht umgerechnet |
+
+**Lesart gegen Tabelle:** „Bei 250 Berichten hält nur Fall B beide Grenzen“ (Fall B 233 und 192 ≤ 250; Planfall 300 > 250, 241 ≤ 250; Fall A beide > 250): stimmt. „Ab rund 360 Berichten in jedem Fall 12 Monate“: stimmt. Lesart und Tabellen passen zusammen.
+
+### Mängel
+**Schwer (1)**
+1. **Assistent ist in Stufe 1 aufgenommen, aber nicht durchgezogen (Zeilen 56, 61, 75, 123–133, 148–153, 205–213, 227–236).** Der Assistent hat keine Zeile bei Werkzeugen (kein Wissensspeicher mit Pflege, keine Suche über Vorschriften; „C Gedächtnis“ nennt nur Altgutachten und Prüfregeln), keine Kosten (Pilotrahmen unverändert 10 T€, ein Tag je Woche, I = 28.720 €), keine Baseline-Zeile (W1 Offene Punkte Nr. 4 verlangt „Recherchezeit“ in der Aufschreibung, im Konzept steht sie nur in Zeile 75), kein Go- oder Abbruchkriterium und keinen Offen-Punkt in Abschnitt 9. Der Assistent bringt 0 anrechenbare Stunden. Dazu: Der Pilot misst K1 (Bericht), der Assistent läuft im selben Pilot mit denselben Beteiligten. Damit ist die Aussage „ein internes Projekt zur Zeit bleibt gewahrt“ (Zeile 61) nur im Etikett belegt, nicht im Aufwand. Siehe Gegenposition 1.
+
+**Mittel (3)**
+2. **Stufe 2 rechnet noch mit dem alten Cluster (Zeilen 57, 104, 120).** Die Tabelle in Abschnitt 4 und die Wirkung zeigen 319–647 h (15–44 %). W1 führt EB3 nur mit B5 (360–750 h Prozessstunden, 108–225 h bei 30 %) und die Nachweis-Vorprüfung ausdrücklich nicht als Bereich. Für B5 allein bräuchte die 400-h-Hürde 53–111 % (400 ÷ 750; 400 ÷ 360), also kaum erreichbar. Die Aussage „400 h wären mit 19–38 % erreichbar“ gilt nur, wenn B3b, E1, B6, B11 mitzählen, genau der Teil, der in W1 als vorläufig gilt. Zeile 104 erwähnt „vorläufige Zahlen“, die Tabelle in Zeile 120 und die Entscheidungsaussage (Zeile 122 „Mit Stufe 2 ist es möglich“) nicht.
+3. **Tabelle zerrissen (Zeilen 159–164).** Der neue Absatz „In Klammern: …“ steht zwischen Fall B und der Zeile „Kostensicht (Planfall)“. Die Zeile verliert ihre Tabelle (Obsidian zeigt sie als Fließtext), und ihre Werte 815 und 656 h sind nicht in Berichte umgerechnet (340 und 273 bei 2,4 h). Die Klammerwerte stehen zudem in derselben Zelle wie die Hauptwerte, ohne Spaltenkopf.
+4. **Go-Kriterium „je Stufe“ ist Deutung (Zeile 43).** Die CFO nennt 30 % und 400 h für den Dauerbetrieb im Pilotprozess, nicht je Stufe, und „hochgerechnet“. Für Stufe 1 und 2 ist das plausibel, aber nicht belegt. Siehe #12.
+
+**Leicht (6)**
+5. Rundung der Schwellen 301 und 241 (streng 302 und 242), betrifft die Spanne 241–360 in Zeilen 94 und 227 und die Zahl 370 (streng 369) in Zeile 169.
+6. Zeile 92 „inkl. B3a“: Die Untergrenze 600 enthält kein B3a, der Payback rechnet nur B1. Das sollte im selben Satz stehen.
+7. Zitat „jeder für sich“ (Zeile 75) ist nicht wörtlich (siehe #6).
+8. Begriffskonflikt: „Assistent (RAG)“ in Stufe 1 gegen „Level 2 ‚Assistant‘“ (Zeile 89, Autonomiestufe nach Impuls 2) und „je Stufe ein Agent“ (Zeile 133). Stufe 1 enthält jetzt einen Nicht-Agent.
+9. Textreste: Frontmatter `quelle` und Zeile 239 nennen [[Ursachen-Cluster]] ohne Hinweis, dass es für W1 abgelöst ist; Zeile 114 führt noch die Cluster-Logik („Die Cluster überschneiden sich“); Zeile 20 „Abgleich mit den S-Nummern steht noch aus“ stimmt nicht mehr, S01, S10 und S50 werden jetzt genannt. Zeile 100 führt die ganze Entsorger-Korrespondenz als Agent (nur unbekannte Entsorger sind es, S10).
+10. Der Abgleich-Text sagt noch „Am Konzept selbst ist nichts geändert“ (andere Datei, vom Projektmanager zu aktualisieren).
+
+### Typ-Prüfung
+Gegen `KI-Agent vs. Chatbot vs. Workflow` („Steht der Lösungsweg vorher fest?“):
+- **Stufe 1:** Workflow für Daten, Regelprüfung, Entwurf: richtig. Agent nur für S50 (Zeile 73): vertretbar als beleggestützte Hypothese, Häufigkeit offen, wird offen gesagt. Laborlayout ist jetzt zu Recht Workflow (S01). Der Assistent ist als RAG und ausdrücklich „kein Agent“ geführt (Zeile 61): richtig. **Kein Workflow wird als Agent verkauft.**
+- **Stufe 2:** Agent für **unbekannte** Entsorger (S10) vertretbar. Anfragen an bekannte Entsorger und Preisspiegel füllen (Zeile 100) sind Workflow. Zeile 57 sagt „beleggestützt“, Zeile 100 sagt pauschal „Agent“: Einschränkung fehlt.
+- **Stufe 3 und 4:** ohne KI, korrekt.
+
+### Konsistenz
+- Zahlen: alle neuen Werte stimmen untereinander (Wirkung, Anteil, Schwellen, Lesart), bis auf die Rundung (#5) und die zerrissene Tabelle (#3). 241–360 stimmt mit [[Entscheidungslog]] #12 überein.
+- Regel „neueste Information gilt“: Der Konflikt zwischen Konzept (Version 2) und W1 ist zugunsten von W1 aufgelöst, Freigabe nur als Bedingung ist durchgängig (Zeilen 34, 56, 92, 155, 168–169, 227). Kein Rest einer festen Freigabeersparnis gefunden.
+- Reste der alten Version, die der neuen widersprechen: **keine**, was Assistent in Stufe 3, Agent für Laborlayout und Freigabe als feste Ersparnis betrifft (gesucht, nicht gefunden). Reste anderer Art siehe Mangel 9. Die Baseline in Abschnitt 8 nennt für Stufe 1 weiter nur Berichte (siehe Mangel 1).
+- Problem-IDs, S-Nummern und Codes: gleich wie in Schwachstellen und Ansatzpunkte W1.
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| **Assistent als Teil von Stufe 1 hält „ein internes Projekt zur Zeit“ ein** (Zeile 61) | Der GF meint Kapazität („sonst bleibt das Tagesgeschäft liegen“, GF 1B 1.6a), nicht ein Etikett. Wissensspeicher aufbauen, Vorschriften-Korpus pflegen (BL fürchtet veraltete Grenzwerte, BL 1B 1.7b), Bericht-Workflow, Agent und Assistent laufen im selben Pilot mit denselben Leuten, im Rahmen von höchstens 10 T€ und einem Tag je Woche. Das ist ein Projekt mit zwei Lieferobjekten, nicht eines. Wenn der Pilot hakt, ist unklar, ob Bericht oder Assistent schuld. | Aufwand des Assistenten gesondert beziffern und im Pilotrahmen zeigen. Meilenstein 1a (Bericht, K1) und 1b (Assistent) mit eigenem Go. Frage in Runde 3: „Zählt der Assistent im selben Pilot für Sie als ein Projekt?“ |
+| **Assistent „zuerst“** | Im Ablauf steht er als Schritt 3a hinter dem Bericht, „zuerst“ ist nur ein Wort. Der GF meint eine Reihenfolge der Lieferung (GF 2B 1.5: „Nach jeder Stufe eine klare Entscheidung“). In Version 3 gibt es keine Entscheidung nach dem Assistenten. | Reihenfolge innerhalb Stufe 1 festlegen (Wissensspeicher und Assistent zuerst, dann Bericht) oder offen sagen, dass der Assistent nur mitläuft. |
+| **Freigabestunde nur als Bedingung** | CFO und GF: Der Engpass ist die Prüfung (BL 1B 1.7a, heute Stau bei Ausfall). Ohne Freigabestunde rechnet man den Engpass weg und unterschätzt den Nutzen. Umgekehrt: mit ihr rechnet man Stunden von Blanco ein, der kein PL ist. | CFO-Frage, ob BL-Stunden zählen; Baseline mit Prüfzeit und Liegezeit (steht in Abschnitt 8). Beide Varianten stehen schon in den Tabellen. |
+| **Stufe 2 erreicht die 400 h** (19–38 %) | Der Hauptteil von Stufe 2 in W1 ist nur B5 (108–225 h bei 30 %). Die Nachweis-Seite ist vorläufig und kein Bereich. 400 h sind dann nur mit über 50 % Ersparnis erreichbar. | Stufe 2 getrennt für B5 und für Nachweis-Vorprüfung rechnen; Mengen B5 und Zahl der Fraktionen in Runde 3 erfragen. |
+| **Berichtsmenge 241–360** | Die Schwelle hängt an 250–500 Berichten, die niemand belegt (Annahme 2). | Frage 1B R2 3.1, Baseline aus echten Zahlen. |
+
+### Rückmeldung
+- Stufen: 10 belegt · 3 abgeleitet · 0 unbelegt · 0 falsch.
+- Nachbessern: Konzeptverantwortlicher (Projektmanager mit Analyst), Mängel 1 bis 4 vor Tor 2.
+
+---
+
 ## Prüfung 25.11.2026 – Ansatzpunkte W1 (`04 Probleme/Ansatzpunkte W1.md`)
 
 **Prüfgegenstand:** [[Ansatzpunkte W1]] (Stand 25.11.2026, Entwurf Nutzer und Projektmanager), Arbeitsgrundlage für Tor 1 und Auftragsschritt 1. Gegen die drei Volltexte der Iteration 1 (Iteration 2 hat noch keinen Volltext), [[Problemnetz]] (Pfeiltabelle), [[Problemkosten]] (1b, 4, 4a, 4b), [[Leitplanken für KI-Agenten]], [[Ursachen-Cluster]], [[Widersprüche & Datenlücken]], [[Entscheidungslog]] (#6, #8, #9). Zeilenangaben beziehen sich auf `Ansatzpunkte W1.md`.
