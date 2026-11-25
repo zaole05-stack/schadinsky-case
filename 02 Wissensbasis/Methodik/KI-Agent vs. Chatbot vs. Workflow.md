@@ -20,6 +20,9 @@ Begriffsabgrenzung aus der Vorlesung (Pohland, Folie „Was ist ein AI Agent?“
 > „Ein Agent lohnt sich erst, wenn der Lösungsweg vorher nicht feststeht. Steht er fest, ist ein klassischer Workflow billiger, schneller und leichter zu testen.“
 
 ## Übertragen auf Schadinsky (eigene Einordnung)
+
+> [!warning] Keine Quelle für Einstufungen
+> Diese Tabelle ist eine Einordnung des Teams, keine Vorlesungsquelle. Seit 25.11.2026 gilt für Einstufungen der Maßstab in [[Schwachstellen]] (Kopfbox): Agent nur bei einem belegten internen Schritt mit offenem Weg, den eine Maschine übernehmen darf. Abweichung: Das Lesen der Laborberichte ist dort Workflow (S01), der offene Teil steht als Klärfall in S50.
 | Aufgabe | Typ | Begründung |
 |---|---|---|
 | Analyse wird bald 1 Jahr alt → Warnung | **Workflow** | feste Regel, Datum + Schwelle |

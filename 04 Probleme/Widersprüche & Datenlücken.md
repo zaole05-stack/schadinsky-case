@@ -78,4 +78,37 @@ Nach Wichtigkeit sortiert (Stand 08.11.). #7 kam am 24.11. aus der Cluster-Analy
 | 7 | **Wie groß ist B3b (Laborauftragsfehler)?** Bei wie vielen Nachforderungen von Entsorger oder SBB fehlte ein Parameter, weil er im Laborauftrag vergessen wurde, und bei wie vielen verlangte der Entsorger laut Genehmigung zusätzliche Parameter? *(neu 24.11.)* | Belegt ist nur: Nachforderung bei ca. jedem 5. Einzelnachweis (BL 1B 1.8a), über alle sechs SBB-Gründe (BL 1B 1.6a), also nur eine Obergrenze für B3b. Nicht jeder fehlende Parameter ist ein eigener Fehler (BL 2B 1.1 Schritt 4, BL 1B 1.1d). Entscheidet die Stundenspanne des Entsorgungs-Clusters (Block FB in [[Problemkosten]]) und ob es die 400-h-Hürde erreicht ([[Ursachen-Cluster]]). **Wichtigkeit hoch**, nach #1 und #5. | BL |
 | 6 | Was verursacht die alten Rahmenvertragspreise: Festpreise im Vertrag (GF 1B 1.2b) oder fehlende Nachkalkulation? | D1 → D5 ist unbelegt (Annahme). | CFO |
 
+## Datenlücken aus dem Dokumentenfluss (24.11.2026)
+Offene Zellen aus [[Dokumentenfluss]] (Stand 25.11.2026: 172 von 210 Zellen belegt). Nach Wichtigkeit sortiert; die Nummer DFn steht in der Zelle. **Nicht nachgefragt (Entscheidung PM, 25.11.2026):** Die Fragerunde 3 ist voll und die letzte. Die Lücken gelten als dokumentiert; wo sie den PoC betreffen, werden sie in der Zeitaufschreibung oder im PoC erhoben. Lücken, die oben schon geführt sind, stehen hier nur als Verweis.
+
+| Rang | # | Lücke | Warum wichtig | Zielperson |
+|---|---|---|---|---|
+| 1 | DF25 | **Wie oft gibt es Klärfälle im Bericht** (widersprüchliche Laborwerte, fehlende Unterlagen), und über welchen Kanal laufen Rückfragen an Labor und Bauherrn? (Bericht, Schritt 9) *(neu 25.11.)* | Einziger Agent-Anteil im Cluster a ([[Schwachstellen]] S50); ohne Häufigkeit ist seine Größe offen (Prüfprotokoll 24.11., Mangel S2). **Erhebung im PoC** (Testfälle BL 2B 1.5) | BL |
+| 1a | DF1 | Anzahl Standardberichte pro Jahr (Bericht, Schritt 6) | **bereits geführt** (oben, „Anzahl Standardberichte pro Jahr“); entscheidet die 400-h-Hürde von Cluster a ([[Ursachen-Cluster]]) | CFO |
+| 2 | DF5 | Wie oft braucht es eine Nachanalyse für Zusatzparameter (Abfall, Schritt 3)? | **bereits geführt** (Netz-Lücke #7, Größe von B3b) | BL |
+| 3 | DF6 | **Wer legt den Laborauftrag an** (PL, Hilfskraft oder Assistenz), und nach welcher Vorlage werden die Parameter gewählt? (Bericht, Schritt 3) *(neu)* | Dort entsteht B3b (BL 1B 1.1a, BL 1A 1.4). Ohne die Rolle ist offen, wo eine Prüfung ansetzen müsste ([[Schwachstellen]] S08) | BL |
+| 4 | DF3 | Wie teilt sich der „gut eine Arbeitstag“ je Standardbericht (BL 1B 1.2) auf Werte übertragen, Grenzwertvergleich und Text schreiben auf? (Bericht, Schritt 5) *(neu)* | Trennt Abtippen (S01) von Schreiben (S03); bestimmt, welcher Teil von B1 Regelarbeit ist | BL |
+| 5 | DF2 | Dauer der Vier-Augen-Prüfung eines Standardberichts (Bericht, Schritt 7) | **bereits geführt** (oben) | BL |
+| 6 | DF4 | Anzahl Abfallfraktionen pro Jahr (Abfall, Schritt 2) | **bereits geführt** (oben) | BL |
+| 7 | DF7 | Aktive Zeit für Preisspiegel und Vergabeempfehlung je Fraktion; steckt sie in den 12 h für 8 Fraktionen (BL 1B 1.8b)? Obergrenze: Entsorgungskonzept, Angebote und Nachweise zusammen 4 Tage aktiv (BL 1B 1.1b). (Abfall, Schritt 4) *(neu)* | Größe von B5 im Cluster Entsorgung ([[Problemkosten]], Blatt B5) | BL |
+| 7a | DF24 | **Wie oft fragt Schadinsky unbekannte Entsorger an** (5–8 Anfragen je Fraktion) statt bekannte „gezielt“ (BL 1B 1.3)? *(neu 25.11.)* | Trägt die Agent-Einstufung von [[Schwachstellen]] S10: Nur bei unbekannten Entsorgern ist der Weg offen | BL |
+| 8 | DF8 | Zeit je Begleitschein, je Mengenabgleich und für die Pflege der Fristenliste (Abfall, Schritte 8–10) *(neu)* | B11 und B6 beruhen auf Annahmen ([[Problemkosten]], Ann.11) | BL |
+| 9 | DF23 | Mit wie vielen Laboren arbeitet Schadinsky, welchen Anteil der Proben hat jedes? (Bericht, Schritt 4) | **bereits geführt** (oben, „Welche 2 Labore liefern CSV?“), hier um die Gesamtzahl erweitert | BL |
+| 10 | DF10 | Anzahl Ausschreibungsangebote und Privataufträge pro Jahr; Dauer einer CFO-Kalkulation (Angebot, Schritt 3; Weitere, Schritte 2 und 7) *(neu)* | B7 und B9 hängen an Mengen, die niemand genannt hat ([[Problemkosten]], Frage 9) | CFO (Mengen), GF (Privataufträge) |
+| 11 | DF11 | Wie viele der rund 1.600 Ausgangsrechnungen gehen an B2G? (Angebot, Schritt 7) *(neu)* | Größe von E4 („jede 10. B2G-Rechnung“, CFO 2B 1.1) | CFO |
+| 12 | DF9 | Wie lange dauert eine Annahmeentscheidung, wie viele Anfragen bespricht die Montagsrunde? (Angebot, Schritt 2) *(neu)* | D4 und W1: wie Kapazität heute entschieden wird | GF |
+| 13 | DF14 | In welchem Format und System entstehen Entsorgungskonzept und Anzeige an SenMVKU? (Abfall, Schritt 1) *(neu)* | Dokumentenfluss Entsorgung unvollständig | BL |
+| 14 | DF15 | Wer versendet den Bericht und führt die Kundenbesprechung, wie lange dauert sie? BL 1B 1.1a Schritt 7 („Interne Prüfung durch mich, Versand und Besprechung mit dem Kunden“) ist mehrdeutig. (Bericht, Schritt 8) *(neu)* | Rolle und Dauer am Ende der Berichtskette | BL |
+| 15 | DF13 | In welchem System ordnet die Assistentin Laborrechnungen zu (bauAV oder DATEV)? (Angebot, Schritt 5) *(neu)* | DATEV ist tabu (CFO 2B 1.3a) | CFO |
+| 16 | DF12 | Lehrgänge: Zahl pro Jahr, Anmeldekanal, wer bearbeitet sie? (Weitere, Schritt 1) *(neu)* | Lehrgänge sind 15 % des Umsatzes (CFO 2B 1.6), der Ablauf ist kaum bekannt | CFO |
+| 17 | DF17 | Bei wie vielen Projekten pro Jahr gibt es Fachbauleitung? (Weitere, Schritt 5) *(neu)* | Größter Stundenblock im 24-WE-Projekt (60 h, BL 1B 1.8b), laut GF nicht automatisierbar (GF 1C 1.1) | BL |
+| 18 | DF19 | Wo liegen Eigenerklärungen, Nachweise und Referenzen für Ausschreibungen? (Weitere, Schritt 2) *(neu)* | Kopfmonopol CFO (BL 1B 1.7a) | CFO |
+| 19 | DF16 | Wer geht zur Begehung (PL plus Hilfskraft?) (Bericht, Schritt 2) *(neu)* | Rolle; die Hilfskraft für die Probenahme nennt GF 1B 1.4b | BL |
+| 20 | DF22 | Wie lange dauert eine Rückfrage („Matteo, kurze Frage …“) im Schnitt? (Weitere, Schritt 6) *(neu)* | A3 beruht auf einer Annahme ([[Problemkosten]], Ann.7) | BL |
+| 21 | DF18 | Ablauf SiGeKo: Input, Output, System, Rolle, Dauer, Häufigkeit (Weitere, Schritt 4) *(neu)* | 4 % Umsatz, GF sieht dort „keine großen Baustellen“ (GF 2B 1.6), deshalb niedrig | GF |
+| 22 | DF20 | Über welchen Kanal vergibt der Bauherr (Abfall, Schritt 5)? *(neu)* | gering, externer Schritt | BL |
+| 23 | DF21 | In welchem Rhythmus gehen Unterlagen an das Steuerbüro? (Weitere, Schritt 3) *(neu)* | gering, Personaldaten tabu (CFO 2B 1.3b) | CFO |
+
+**Widersprüche:** Bei der Füllung des Dokumentenflusses ist kein neuer Widerspruch aufgefallen. Berührt werden #2 (Pilotlaufzeit), #5 (Ablehnungen) und #7 (Ablageort Berichte); sie bleiben offen, weil alle Aussagen aus Iteration 1 stammen und keine neuere Information vorliegt. Unterschiedliche Laborzeiten (rund 1 Woche im Schulprojekt, BL 2B 1.1; 1–2 Wochen im 24-WE-Projekt, BL 1B 1.1b) und Berichtsdauern (gut 1 Tag beim Standardbericht, BL 1B 1.2; 3 Tage beim 24-WE-Gutachten, BL 1B 1.1b) sind kein Widerspruch, sondern verschiedene Fälle.
+
 Siehe auch: [[Offene Fragen Iteration 2]]

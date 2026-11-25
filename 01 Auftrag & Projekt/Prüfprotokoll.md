@@ -7,6 +7,180 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 24.11.2026 – Schwachstellen-Register (`04 Probleme/Schwachstellen.md`, `02 Wissensbasis/Prozesse/Dokumentenfluss.md`, `04 Probleme/Widersprüche & Datenlücken.md` Abschnitt DF)
+
+**Prüfgegenstand:** [[Schwachstellen]] (S01–S49, Stand 24.11.2026, Analyst), [[Dokumentenfluss]] (Lücken DF1–DF23), Abschnitt „Datenlücken aus dem Dokumentenfluss“ in [[Widersprüche & Datenlücken]]. Maßstab: [[KI-Agent vs. Chatbot vs. Workflow]]. Abgleich mit den drei Volltexten der Iteration 1, [[Problemnetz]], [[Ursachen-Cluster]], [[Problemkosten]], [[Entscheidungslog]] (#6, #8). Geprüft am 24./25.11.2026 (nach Limit-Abbruch fortgesetzt).
+
+**Stichprobe: 49 Aussagen aus 31 von 49 Zeilen (63 %)**, alle drei Agent-Zeilen vollständig. Ergebnis: **41 belegt · 6 abgeleitet · 1 unbelegt · 1 falsch.** Dazu 12 Zellen im Dokumentenfluss.
+**Mängel:** 2 schwer · 3 mittel · 10 leicht. Zeilenangaben beziehen sich auf `Schwachstellen.md`, sofern nicht anders genannt.
+
+### Beleg-Prüfung
+| # | Zeile | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | 31 (S01) | PL tippt Laborwerte aus PDF in Word | GF 1A 1.1, GF 2B 1.8 | belegt | | – |
+| 2 | 31 (S01) | Vergleich mit Excel-Grenzwerttabelle | BL 1A 1.1, 1A 1.3 | belegt | | – |
+| 3 | 31 (S01) | mobiplan-Daten fließen nicht in den Bericht | GF 1A 1.1, BL 1B 1.1c | abgeleitet | Zulässig, sehr nah am Text („am Ende tippt der Projektleiter alles in einen Word-Bericht“) | – |
+| 4 | 32 (S02) | Layout je Labor, 2 Labore könnten CSV, Freitext „Romane“ | BL 1A 1.3, 1C 1.1 | belegt | | – |
+| 5 | 33 (S03) | gut ein Arbeitstag, 70 % Regelarbeit | BL 1B 1.2, 1A 1.2 | belegt | 70 % gelten für den ganzen Standardbericht, nicht nur fürs Schreiben (DF3 sagt das richtig) | – |
+| 6 | 34 (S04) | Probe 14, Raum 0.21 / 0.12 | BL 1A 1.4 | belegt | | – |
+| 7 | 35 (S05) | Kita-Gutachten, vom Kunden gefunden | BL 1A 1.4 | belegt | | – |
+| 8 | 36 (S06) | Checkliste „nur im Kopf …“ | BL 2B 1.4 | belegt | | – |
+| 9 | 37 (S07) | bis 1 Woche Liegezeit, 3 h aktiv | BL 1B 1.1b | belegt | | – |
+| 10 | 37 (S07) | „Fällt einer von beiden [Blanco oder erfahrener Prüfer] zwei Wochen aus, stauen sich die Freigaben“ | BL 1B 1.7a | **falsch** | BL meint „ich oder der Abfall-Kollege“. Der Stau der Berichtsfreigaben hängt an Blanco, der Abfall-Kollege bremst die Nachweise. Den zweiten Prüfer nennt 1B 1.7a nicht. | „Fällt Blanco zwei Wochen aus, stauen sich die Freigaben (BL 1B 1.7a)“ |
+| 11 | 38 (S08) | fehlender Parameter fällt erst beim Entsorger auf; 1 h + 2 Wochen | BL 1A 1.4, 1C 1.3 | belegt | | – |
+| 12 | 38 (S08) | Zusatzparameter der Zielanlage stehen beim Laborauftrag „oft noch nicht fest“ | BL 2B 1.1 | abgeleitet | Folgt aus der Reihenfolge (Laborauftrag vor Entsorgeranfrage), wörtlich sagt es niemand | als Annahme markieren |
+| 13 | 39 (S09) | Excel und Outlook je PL, Analyse 2 Wochen vor Entsorgung abgelaufen | BL 1B 1.6a | belegt | | – |
+| 14 | 40 (S10) | 5–8 Anfragen bei Unbekannten, gut die Hälfte sagt ab, mind. 3 vergleichbare Angebote | BL 1B 1.3 | belegt | | – |
+| 15 | 40 (S10) | 12 h für 8 Fraktionen | BL 1B 1.8b | belegt | | – |
+| 16 | 40 (S10) | zehn E-Mails, Absagen, uneinheitliche PDFs | GF 2B 1.8 | belegt | | – |
+| 17 | 40 (S10) | Pauschale deckt den Aufwand nicht | GF 1C 1.2 | belegt | | – |
+| 18 | 40 (S10) | Typ: „neue Entsorger suchen, nachfassen, bis drei vergleichbare Angebote da sind“ | BL 1B 1.3 | abgeleitet | Nachfassen belegt („oft noch ein Anruf hinterher“). Dass nach Absagen neue Entsorger gesucht werden, sagt niemand. Kennt BL den Entsorger, „kann ich gezielt anfragen“. | als Ableitung kennzeichnen |
+| 19 | 40 (S10) | „Die Methodik-Notiz nennt diesen Fall als Agent“ | Methodik Z. 30 | belegt (Verweis) | Der Verweis stimmt. Die Tabelle dort ist aber „eigene Einordnung“ des Teams, keine Vorlesungsquelle. Als Autorität taugt sie nicht (Mangel S1). | – |
+| 20 | 41 (S11) | eingescannte PDFs, Preisspiegel Excel, Vergabekriterien, Bauherr entscheidet | BL 1A 1.3, 1B 1.1c, 1B 1.3 | belegt | | – |
+| 21 | 42 (S12) | günstigster Entsorger braucht Zusatzparameter | BL 2B 1.1 | belegt | | – |
+| 22 | 43 (S13) | sechs SBB-Gründe, Nachforderung bei ca. jedem 5. | BL 1B 1.6a, 1B 1.8a | belegt | | – |
+| 23 | 43 (S13) | Gründe werden „vor der Einreichung nicht systematisch geprüft“ | BL 2B 1.4 | abgeleitet | BL 2B 1.4: Bei Nachweisen werden „Mengen, Abfallschlüssel, Anlage, Vollmacht und Fristen“ geprüft, nur ohne schriftliche Checkliste | „ohne festgeschriebene Checkliste geprüft“ |
+| 24 | 43 (S13) | „2–4 Wochen je Schleife“ | BL 1B 1.6a | abgeleitet | 2–4 Wochen ist die Bestätigungsdauer (1B 1.6a), eine Schleife kostet 2–3 Wochen (1B 1.1d) | Zahlen trennen |
+| 25 | 44 (S14) | Unterlagen neu zusammenstellen, Nachanalysen, hinterhertelefonieren | GF 2B 1.8 | belegt | | – |
+| 26 | 44 (S14) | fünf Optionen bei SBB-Nachforderung | BL 2B 1.3 | belegt | wörtlich vollständig | – |
+| 27 | 44 (S14) | „Zeit, Geld, Risiko, such dir zwei aus“ | BL 2B 1.3 | belegt | Bezieht sich auf alle drei Fallgruppen (fehlende Unterlagen, widersprüchliche Werte, SBB), nicht nur auf die SBB (wichtig für Mangel S2) | – |
+| 28 | 44 (S14) | Behördenkommunikation und Entscheidung bleiben Mensch | GF 1A 1.2, 2B 1.3 | belegt | | – |
+| 29 | 45 (S15) | Verbund, POP/HBCD, andere Bundesländer, Analysen kurz vor Ablauf | BL 2B 1.2 | belegt | | – |
+| 30 | 45 (S15) | „Die Formulare sind nicht das Problem …“ | BL 2B 1.2 | belegt | | – |
+| 31 | 45 (S15) | EPS-Fall | BL 1C 1.2 | belegt | | – |
+| 32 | 45 (S15) | Typ: „der Prüfweg steht vorher nicht fest“ | BL 2B 1.2, 2B 1.4 | abgeleitet | BL 2B 1.2 nennt fünf feste Prüfpunkte; den „Abgleich der Nachweisdaten mit Gutachten und Angeboten“ hält BL für delegierbar (2B 1.4). Offen sind nur die Sonderfall-Recherche und das fachliche Urteil. Siehe Mangel M1. | – |
+| 33 | 46 (S16) | SBB-Anmerkungen als PDF-Brief | BL 1B 1.6b | belegt | | – |
+| 34 | 49 (S19) | Waage 10–20 %, Abgleich von Hand in Excel | BL 1B 1.4b | belegt | | – |
+| 35 | 50 (S20) | 1–2 Fahrten pro Monat, 1,5 h für 30 s | BL 1B 1.5 | belegt | | – |
+| 36 | 53 (S23) | 10 % Arbeit / 90 % Warten; halbes Jahr je Fraktion; Verzögerung „eher Regel als Ausnahme“ | BL 1B 1.1b, GF 2B 1.6, GF 1B 1.1b | belegt | | – |
+| 37 | 54 (S24) | „Matteo, kurze Frage …“ zehnmal am Tag | BL 1B 1.7b | belegt | | – |
+| 38 | 56 (S26) | „Schnitzeljagd“; LfU / untere Abfallbehörde; „ein paar Stunden Klärung extra“ | GF 1C 1.2, 1C 1.4 | belegt | | – |
+| 39 | 56 (S26) | abweichende Vollzugspraxis je Landkreis ist „nirgends dokumentiert“ | GF 1C 1.4 | **unbelegt** | GF sagt nur „jeder Landkreis tickt etwas anders“ | streichen oder als Annahme markieren |
+| 40 | 59 (S29) | zwei Tage niemand signiert, seitdem mehr Karten | BL 1B 1.7a | belegt | | – |
+| 41 | 60 (S30) | ein halbes Jahr Besetzung, 1,5–2 Jahre Einarbeitung | GF 1B 1.4a/b | belegt | | – |
+| 42 | 66 (S36) | 10–15 %, 6 statt 3 Wochen, große Büros 2, Aufschlag 30–50 % | GF 1C 1.3, 1B 1.3b, CFO 2B 1.7 | belegt | | – |
+| 43 | 69 (S39) | einstelliger DB, unter 60 €/h, Privatkunden nahe null | CFO 2B 1.6, 2B 1.8 | belegt | | – |
+| 44 | 71 (S41) | 2–3 Tage, 25–30 %, 4 h/Woche, Wissen bei CFO | GF 1B 1.2c, CFO 1A 1.2, BL 1B 1.7a | belegt | | – |
+| 45 | 72 (S42) | 1.400 Angebote, 2,5–3 h, „grob“ 40–50 % | CFO 2B 1.2, 1C 1.2, GF 1C 1.1 | belegt | | – |
+| 46 | 73 (S43) | Rechnung 3–4 Wochen nach Feldarbeit, 100.000 € | CFO 2B 1.1 | belegt | | – |
+| 47 | 74 (S44) | jede 10. B2G-Rechnung, 1 h, 3–4 Wochen | CFO 2B 1.1 | belegt | | – |
+| 48 | 76 (S46) | 8 / 5 / 10 h pro Woche | CFO 1A 1.2 | belegt | | – |
+| 49 | 79 (S49) | Quote 50 → 53 %, Rendite 14 → 11 % | CFO 2B 1.5 | belegt | | – |
+
+### Typ-Prüfung
+Leitfrage: Steht der Lösungsweg vorher fest? Maßstab: [[KI-Agent vs. Chatbot vs. Workflow]].
+
+| Zeile | Typ im Register | Urteil | Begründung |
+|---|---|---|---|
+| S10 Entsorger anfragen | Agent | **haltbar mit Auflage** | Offener Teil belegt: Bei unbekannten Entsorgern ist nicht vorab klar, wer annimmt, die Hälfte sagt ab oder schweigt (BL 1B 1.3), danach muss nachgefasst werden. Aber: Bei bekannten Entsorgern fragt BL „gezielt“ an (fester Weg). Jede Anfrage verlässt das Haus mit fachlichem Inhalt (Abfallschlüssel, Analysen) und braucht Freigabe (GF 1A 1.2). Die Begründung „viele externe Akteure“ trägt deshalb nicht allein; tragen muss sie der interne Teil: Absagen und Schweigen auswerten, passende Entsorger nach Genehmigung finden, Nachfassen vorschlagen. Der Verweis auf die Methodik-Notiz ist keine Quelle (eigene Einordnung). |
+| S14 SBB-Nachforderung beantworten | Agent | **haltbar mit Auflage** | Weg hängt am Inhalt des Schreibens (freier PDF-Brief, BL 1B 1.6b), Unterlagen liegen bei Labor, Entsorger, Bauherr (GF 2B 1.8). Gegen „Agent“ spricht: Gründe (6, BL 1B 1.6a) und Optionen (5, BL 2B 1.3) sind bekannt und abzählbar, die Abwägung bleibt Mensch, Behördenkontakt ebenso (GF 1A 1.2, 2B 1.3). Die Begründung darf sich deshalb nicht auf die „Abwägung zwischen Optionen“ stützen, sondern auf das Vorbereiten: Schreiben deuten, fehlende Unterlagen bei mehreren Akteuren ermitteln, Optionen mit Folgen aufbereiten. |
+| S15 Sonderfälle beim Nachweis | Agent | **nicht haltbar in der jetzigen Begründung** | BL 2B 1.2 nennt fünf feste Prüfpunkte, BL 2B 1.4 hält den Abgleich der Nachweisdaten für delegierbar: Workflow. Was offen ist, ist entweder fachliches Urteil, das BL ausdrücklich nicht delegiert (Spiegeleinträge, Repräsentativität; BL 1A 1.2, 2B 1.4), oder Recherche mit Quelle, also nach Maßstab Chatbot/RAG wie S26. Inkonsistent: Dieselbe Tätigkeit „Annahmekriterien aus Genehmigungen anderer Bundesländer“ ist in S12 nur „Agent-Anteil möglich“. Vorschlag: auf Workflow mit „Agent-Anteil möglich“ herabstufen oder in S14 aufgehen lassen. |
+| S01 Laborwerte übertragen | Workflow, Agent-Anteil möglich | **vertretbar, aber Maßstab ungleich** (Mangel S1) | „Jedes Labor mit eigenem Layout“ (BL 1A 1.3) ist eine bekannte, endliche Menge, kein „unbekanntes Layout“: Workflow ist vertretbar. Aber die Methodik-Notiz (Z. 29) stuft genau diese Aufgabe als Agent ein, und das Register übergeht das ohne Erklärung, während es dieselbe Tabelle für S10 als Beleg nutzt. |
+| S03, S08, S11, S12, S41, S42 | Workflow, Agent-Anteil möglich | zu Recht Workflow | Die Vermerke sind vorsichtig formuliert und als „nicht belegt“ gekennzeichnet. S12: der Agent-Anteil ist hier genauso belegt wie in S15 (BL 2B 1.2), siehe oben. |
+| S26 | Workflow (Chatbot/RAG), Agent-Anteil möglich | Workflow richtig; Vermerk unbelegt | Der Vermerk stützt sich auf „nirgends dokumentiert“ (Beleg #39, unbelegt). |
+| S24, S40 | Workflow / ohne KI mit Chatbot-Vermerk | richtig | Frage → Antwort mit Quelle, keine Aktion. Dass BL von einem „Agent, der unser Wissen bündelt“ spricht (BL 1B 1.7a), ändert den Typ nicht. |
+| Workflow als Agent verkauft | – | **keiner im Register** | Im Gegenteil: Das Register ist eher zu streng als zu großzügig. Aber: Entscheidung #6 verkauft K1 als „Bericht-Agent“ mit „Agent für Klärfälle“, für den das Register keine Zeile hat (Mangel S2). |
+
+### Vollständigkeit und Cluster
+- **Alle 39 Netz-Probleme haben eine Zeile** (nachgezählt: W1–W3, A1–A4, A6, B1, B2, B3a, B3b, B4–B11, C1–C5, D1–D5, E1–E6, F1–F3), dazu A5 und D6 in S31. Keine doppelte Zeile. Nahe beieinander, aber abgegrenzt: S04/S05 (zwei Fehlerarten), S08/S12 (eigener Fehler gegen Anlagenforderung), S13/S14/S16 (vorbeugen, beantworten, lesen).
+- **Fehlende Zeile (Mangel S2):** widersprüchliche Laborwerte und fehlende Unterlagen im Bericht. Belegt in BL 1B 1.1d (Schleife 4: „Werte sind widersprüchlich“), BL 2B 1.3 (vier Optionen: beim Labor nachfragen, Rückstellprobe, ungünstigster Wert, trennen; bei fehlenden Unterlagen: beim Bauherrn nachfordern oder in Altgutachten recherchieren), BL 2B 1.5 (Testfälle „widersprüchlich“), GF 2B 1.7 („uneindeutige Laborwerte, Worst-Case-Annahme ja oder nein“). Wie oft das vorkommt, ist nicht belegt.
+- **Auszählung Typ × Cluster** (Z. 84–89): nachgezählt, alle Zahlen stimmen (3 / 19 / 27; 7 / 11 / 4 / 2 / 2 / 23).
+- **Cluster-Spalte gegen [[Ursachen-Cluster]]:** passt bei 48 von 49 Zeilen nach der Regel in Z. 26. Abweichung S21 (E5 → „keins“): begründet mit [[Problemkosten]] (zweite Begehungen im Rest des Blocks FB, keinem Cluster zugeordnet). Inhaltlich richtig, aber die Regel in Z. 26 nennt die Ausnahme nicht (leicht). S15 (E1, C3) steht unter Entsorgung, C3 gehört zu e; vertretbar, weil E1 führt.
+- **C2/C5 unter „keins“ (außer S01):** vertretbar. [[Ursachen-Cluster]] Z. 33 nennt C2/C5 nur als Bedingung („umgehen“), nicht als Ursache des Clusters. S17 (Gutachten → eANV) würde eher zu Entsorgung passen als zu „keins“, ist aber als C2 nach der Regel richtig eingeordnet.
+
+### Dokumentenfluss (Stichprobe 12 Zellen)
+| # | Zelle | Inhalt | Stufe | Befund |
+|---|---|---|---|---|
+| 1 | Bericht 1, Dauer | 4 h, 2–3 Wochen | belegt | BL 1B 1.1b |
+| 2 | Bericht 2, Rolle (DF16) | Lücke | Lücke berechtigt | BL 1B 1.1a „zwei Leute“, GF 1B 1.4b nennt eine Hilfskraft, die Besetzung sagt niemand |
+| 3 | Bericht 3, Rolle (DF6) | Lücke | Lücke berechtigt | BL 1A 1.1 und 1B 1.1a Schritt 5 nennen keine Rolle |
+| 4 | Bericht 5, Dauer (DF3) | Lücke | Lücke berechtigt | nur Gesamtwert „gut einen Arbeitstag“ |
+| 5 | Bericht 7, Rolle | BL oder erfahrener Kollege | belegt | BL 2B 1.4 |
+| 6 | Bericht 8, Rolle (DF15) | Lücke | Lücke berechtigt | BL 1B 1.1a Schritt 7 „Interne Prüfung durch mich, Versand und Besprechung“ ist mehrdeutig; Hinweis in die Lücke aufnehmen |
+| 7 | Abfall 1, System (DF14) | Lücke | Lücke berechtigt | BL 1B 1.1c nennt kein Format für das Entsorgungskonzept |
+| 8 | Abfall 2, Rolle | „PL bereitet vor (BL 2B 1.6)“ | abgeleitet | 2B 1.6 betrifft die Wahl des Entsorgungswegs, nicht die Anfrage. BL fragt laut 1B 1.3 selbst an („Ich kenne natürlich die Entsorger persönlich“). Als Annahme markieren. |
+| 9 | Abfall 4, Dauer (DF7) | Lücke | Lücke berechtigt | Obergrenze ergänzen: „Entsorgungskonzept, Angebote, Nachweise: 4 Tage“ (BL 1B 1.1b) |
+| 10 | Abfall 6, Rolle | „PL als Bevollmächtigte (BL 1B 1.5)“ | abgeleitet | BL sagt „wir“. Abfall 9 markiert dasselbe „wir“ als Annahme, Abfall 6 nicht: uneinheitlich |
+| 11 | Angebot 5, System (DF13) | Lücke | Lücke berechtigt | CFO 1C 1.2 nennt kein System |
+| 12 | Weitere 1, Anmeldekanal (DF12) | Lücke | Lücke berechtigt | CFO 2B 1.1 nennt nur „von Hand in die bauAV“ |
+
+Zählung nachgeprüft: 34 Schritte × 6 Spalten = 204 Zellen, 36 Lücken-Zellen, DF1–DF23 vollständig im Abschnitt „Datenlücken aus dem Dokumentenfluss“, jede mit Zielperson. Keine Lücke war aus dem Volltext füllbar.
+
+### Konsistenz
+- **Register gegen Methodik-Notiz:** Widerspruch bei S01 (Methodik Z. 29 „Agent“, Register „Workflow“), ohne Erklärung. Siehe Mangel S1.
+- **Register gegen [[Entscheidungslog]] #6:** K1 ist „Workflow für Extraktion, Abgleich und Vorlage plus eng begrenzter Agent für Klärfälle“. Im Register hat Cluster a keine Agent-Zeile, Muster 6 sagt das ausdrücklich. Die Klärfälle stehen nirgends im Register (Mangel S2). Das Register widerspricht der Szenario-Wahl nicht ausdrücklich, liefert ihr aber keinen Beleg für den Agent-Teil.
+- **Register gegen [[Problemnetz]]:** IDs gleich; Kette 1 nennt den Agent-Anteil des Berichts ebenfalls „nicht im Hebel“. Konsistent.
+- **Zahlen:** 70 %, 1 Arbeitstag, 12 h, 10–15 %, 100.000 €, jeder 5. Nachweis, 50 → 53 %: in Register, Dokumentenfluss, Problemnetz und Ursachen-Cluster gleich.
+- **Neueste Information:** alle Aussagen aus Iteration 1, keine neuere Quelle; Widersprüche #2, #5, #7 richtig offen gelassen.
+- **Muster 1–6 gegen S-IDs:** alle genannten IDs existieren und passen, mit vier Einschränkungen (leicht): Muster 1 „automatisch läuft nur mobiplan → bauAV“ ist ein BL-Zitat (1B 1.1c), aber S48 nennt selbst den DATEV-Export (CFO 2B 1.3a). Muster 2 zählt S09 (Frist) und S12 (Forderung der Anlage) zu „Prüfregeln im Kopf“; beides sind keine internen Prüfregeln. Muster 6 sagt „fast nur“, es sind alle drei. Muster 6 hängt an S15 und an der fehlenden Zeile aus S2.
+
+### Mängelliste
+| # | Schwere | Fundstelle | Mangel | Vorschlag |
+|---|---|---|---|---|
+| S1 | **schwer** | Z. 31 (S01), Z. 40 (S10), Z. 99 (Muster 6); Methodik Z. 29–30 | Ungleicher Maßstab. Dieselbe Tabelle der Methodik-Notiz (eigene Einordnung, keine Vorlesung) dient bei S10 als Beleg für „Agent“, bei S01 wird ihre Agent-Einstufung stillschweigend auf „möglich, nicht belegt“ gesenkt. Muster 6 („offene Lösungswege fast nur in der Entsorgung“) ist ein Ergebnis dieser Ungleichheit, nicht des Volltexts. | Einen Beleg-Maßstab für alle Zeilen: Agent nur, wenn der offene Weg im Volltext belegt ist. Methodik-Tabelle als Quelle streichen. Widerspruch S01 ↔ Methodik Z. 29 auflösen (eine der beiden Stellen ändern, mit Grund). |
+| S2 | **schwer** | Register fehlt; betrifft Muster 6 und Entscheidung #6 | Keine Zeile für widersprüchliche Laborwerte und fehlende Unterlagen im Bericht (BL 1B 1.1d, 2B 1.3, 2B 1.5; GF 2B 1.7). Genau das ist der „Klärfall“ des gewählten K1, mit offenen Optionen und mehreren Akteuren (Labor, Bauherr) wie S14. | Zeile S50 anlegen, Typ nach Maßstab begründen (Kandidat Agent für die Vorbereitung; Entscheidung bleibt Mensch, GF 2B 1.7), Häufigkeit als Lücke führen. Muster 6 danach neu formulieren. |
+| M1 | mittel | Z. 45 (S15) | Agent-Einstufung trägt nicht: feste Prüfpunkte (BL 2B 1.2) und delegierbarer Abgleich (BL 2B 1.4) sind Workflow, die offenen Teile sind Urteil oder RAG; widerspricht S12 und S26. | herabstufen oder in S14 aufgehen lassen |
+| M2 | mittel | Z. 40 (S10), Z. 44 (S14) | Begründung stützt sich auf externe Akteure und Abwägung; beides kann ein Agent hier nicht selbst tun (GF 1A 1.2, 2B 1.3). | Begründung auf die internen offenen Schritte stützen (siehe Typ-Prüfung) |
+| M3 | mittel | Z. 37 (S07) | „Fällt einer von beiden …“ gibt BL 1B 1.7a falsch wieder (Beleg #10). | korrigieren |
+| L1 | leicht | Z. 38 (S08) | Ableitung „oft noch nicht feststeht“ nicht markiert | als Annahme markieren |
+| L2 | leicht | Z. 43 (S13) | „nicht systematisch geprüft“ übergeht BL 2B 1.4; 2–4 Wochen ist Bestätigungsdauer | umformulieren, Zahlen trennen |
+| L3 | leicht | Z. 56 (S26) | „nirgends dokumentiert“ unbelegt | streichen oder markieren |
+| L4 | leicht | Z. 94 (Muster 1) | „nur mobiplan → bauAV“ gegen DATEV-Export (S48) | „außer mobiplan → bauAV und dem DATEV-Export“ |
+| L5 | leicht | Z. 95 (Muster 2) | S09, S12 passen nicht zu „Prüfregeln im Kopf“ | herausnehmen oder Muster weiter fassen |
+| L6 | leicht | Z. 99 (Muster 6) | „fast nur“, obwohl alle drei | nach S1/S2/M1 neu formulieren |
+| L7 | leicht | Z. 26 | Ausnahme S21 (E5 → keins) fehlt in der Regel | Ausnahme in Z. 26 nennen |
+| L8 | leicht | Z. 23 | „Typ bewertet die Schwachstelle so, wie sie heute abläuft“: Der Maßstab ordnet Aufgaben für eine Maschine ein; was heute ein Mensch tut, wirkt immer offen. Der Dozent wird fragen, welcher Teil offen bleibt, wenn der Mensch entscheidet. | Satz ergänzen: Typ gilt für den Teil, den eine Maschine übernehmen dürfte (Leitplanken GF 1A 1.2, 2B 1.3) |
+| L9 | leicht | Dokumentenfluss Z. 43, 47 | Rolle Abfall 2 und 6 abgeleitet, aber nicht als Annahme markiert (Abfall 9 schon) | einheitlich markieren |
+| L10 | leicht | Dokumentenfluss Z. 45, 35 | DF7 ohne die Obergrenze 4 Tage (BL 1B 1.1b); DF15 ohne Hinweis auf BL 1B 1.1a Schritt 7 | ergänzen |
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Muster 6: offene Lösungswege fast nur in der Entsorgung, Cluster a ist Workflow | „Die Gruppe hat den Bericht-Agenten gewählt (#6), aber ihr eigenes Register findet im Bericht keinen Agenten. Entweder ist die Wahl falsch oder das Register. Und widersprüchliche Laborwerte (BL 2B 1.3) haben dieselbe Struktur wie die SBB-Nachforderung.“ | S2-Zeile anlegen und einheitlich einstufen. Dann ehrlich sagen: Der Agent-Anteil von K1 ist schmal und an die Häufigkeit der Klärfälle gebunden. Häufigkeit ist offen (Fragerunde 3 voll), also im PoC erheben, nicht behaupten. |
+| S10 Entsorger anfragen ist Agent | „Jede Anfrage braucht Freigabe (GF 1A 1.2), bekannte Entsorger fragt BL gezielt an. Bleibt ein Mail-Seriendruck mit Wiedervorlage: Workflow.“ | Belegen, dass der offene Teil bei Unbekannten liegt (BL 1B 1.3: 5–8 Anfragen, Hälfte Absage) und dass der Agent intern entscheidet, wen er vorschlägt und wann nachgefasst wird. Ohne Anteil unbekannter Entsorger bleibt das schwach. |
+| S14 SBB-Nachforderung ist Agent | „Sechs bekannte Gründe, fünf bekannte Optionen: ein Entscheidungsbaum. Und abwägen darf nur der Mensch.“ | Zeigen, dass Inhalt und Kombination der Nachforderungen frei sind (PDF-Brief, BL 1B 1.6b; EPS-Fall BL 1C 1.2) und dass das Zusammentragen bei mehreren Akteuren den Weg bestimmt. Ein echtes SBB-Schreiben aus den Testfällen (BL 2B 1.5) durchspielen. |
+| S15 Sonderfälle sind Agent | „Das ist Recherche mit Quellenangabe, nach eurem eigenen Maßstab RAG, und die Entscheidung trifft BL.“ | Ohne neuen Beleg nicht zu entkräften. Herabstufen (M1). |
+
+### Urteil
+Das Register ist gründlich, die Belege sind fast durchweg sauber (41 von 49 belegt, 1 falsch, 1 unbelegt). Alle Netz-Probleme sind abgedeckt, die Auszählung stimmt, der Dokumentenfluss ist vollständig und seine Lücken sind echt. Die Schwäche liegt in der Typ-Einstufung, also genau dort, wo der Dozent prüfen wird: ungleicher Maßstab (S1) und eine fehlende Zeile für die Klärfälle des gewählten Szenarios (S2). Nachbessern: **Analyst** (S1, S2, M1–M3, L1–L10); **Projektmanager** prüft danach, ob die Begründung von #6 noch trägt.
+
+### Nachprüfung 25.11.2026
+Gegenstand: überarbeitete Fassungen von `Schwachstellen.md` (50 Zeilen) und `Dokumentenfluss.md` (35 Schritte). Geprüft: Kopfbox, Hinweis zu S01, S01, S10, S14, S15, S50, Muster 1, 2, 6, Auszählung; Stichprobe M2, M3, L1–L10. Keine Vollprüfung.
+
+| Mangel | Status | Befund |
+|---|---|---|
+| S1 ungleicher Maßstab | **behoben** | Kopfbox: ein Maßstab für alle Zeilen (interner Schritt mit offenem Weg, den eine Maschine nach GF 1A 1.2 / 2B 1.3 übernehmen darf, offener Weg im Volltext belegt). Methodik-Tabelle ausdrücklich keine Quelle, kein Verweis mehr in S10. Widerspruch S01 ↔ Methodik Z. 29 ist im Hinweis über der Tabelle begründet aufgelöst (bekannte, endliche Labore, BL 1A 1.3; offener Teil nach S50). Die Methodik-Notiz selbst sagt weiter „Agent“; wer nur sie liest, wird in die Irre geführt (siehe N4). |
+| S2 fehlende Zeile | **behoben** | S50 angelegt, nach demselben Maßstab wie S14 begründet, Häufigkeit als DF25 geführt, Dokumentenfluss Bericht Schritt 9 ergänzt. Neue Einschränkung siehe N1. |
+| M1 S15 | **behoben** | S15 jetzt Workflow mit „Agent-Anteil möglich“, Begründung mit BL 2B 1.2, 2B 1.4, 1A 1.2, gleich wie S12 und S26. |
+| M2 S10/S14 | **behoben** | Beide Begründungen stützen sich auf interne Schritte. Außenkontakt und Entscheidung „tragen den Typ nicht“. S10 benennt die Ableitung und die Lücke DF24 (Anteil unbekannter Entsorger). |
+| M3 S07 | **behoben** | BL 1B 1.7a jetzt richtig wiedergegeben. |
+| L1 S08 | behoben | als Annahme markiert |
+| L2 S13 | behoben | „ohne festgeschriebene Checkliste geprüft“, Zahlen getrennt (BL 1B 1.6a, 1B 1.1d) |
+| L3 S26 | behoben | „nirgends dokumentiert“ ersetzt durch „ob … dokumentiert ist, ist nicht belegt“ |
+| L4 Muster 1 | behoben | DATEV-Export ergänzt |
+| L5 Muster 2 | behoben | S09 und S12 ausdrücklich herausgenommen |
+| L6 Muster 6 | behoben | neu formuliert (siehe unten) |
+| L7 Cluster-Regel | behoben | Ausnahmen S21, S29, S50 in der Kopfbox |
+| L8 Typ-Satz | behoben | „Der Typ gilt für den Teil, den eine Maschine übernehmen dürfte“ |
+| L9 Rollen Abfall 2, 6 | behoben | beide als Annahme markiert |
+| L10 DF7, DF15 | behoben | Obergrenze 4 Tage (BL 1B 1.1b) und Hinweis auf BL 1B 1.1a Schritt 7 ergänzt |
+
+**Auszählung:** nachgezählt, stimmt (Agent 3: a 1, Entsorgung 2; Workflow 20; ohne KI 27; 50). Dokumentenfluss: 35 × 6 = 210 Zellen, 38 Lücken-Zellen, stimmt.
+
+**Urteil S50 (Agent): haltbar mit Auflage.** Der offene interne Schritt ist belegt: Werte „widersprüchlich“ ist eine der vier Schleifen (BL 1B 1.1d), die Wege hängen vom Fall ab (BL 2B 1.3), Laborwerte auf Plausibilität prüfen darf eine Maschine (GF 1A 1.2). Der Bericht-Bezug ist für widersprüchliche Werte belegt: „Grenzfälle in der Bewertung: uneindeutige Laborwerte“ (GF 2B 1.7), Asbest positiv/negativ in der Parallelprobe und fehlende Pläne als Testfälle (BL 2B 1.5). Auflage siehe N1. Der Agent-Anteil ist schmal und seine Größe offen (DF25); das sagt die Zeile selbst.
+
+**Muster 6 (neu):** trägt. Es beschreibt dieselbe Struktur in drei Zeilen (S10, S14, S50), nennt den Normalablauf als Workflow und sagt offen, dass der Agent-Anteil an der Häufigkeit der Abweichungsfälle hängt und nur für die SBB belegt ist (BL 1B 1.8a). Das entkräftet die Gegenposition vom 24.11. („Bericht-Agent ohne Agent-Zeile im Bericht“), solange N1 behoben wird.
+
+**Neue Mängel**
+| # | Schwere | Fundstelle | Mangel | Vorschlag |
+|---|---|---|---|---|
+| N1 | mittel | S50; Dokumentenfluss Bericht Schritt 9 | BL 2B 1.3 steht im Fragenblock zu den Entsorgungsnachweisen (2B 1.1–1.3). Zwei der übernommenen Optionen gehören zur Entsorgung („im Zweifel als gefährlich einstufen“, „Materialien trennen“). Auch das HBCD-Beispiel (BL 1C 1.2) ist ein Entsorgungsfall, gelöst über SBB und Deponiewechsel. Die Zeile stellt alles als Klärfall „im Bericht“ dar; das ist für diese Teile eine ungekennzeichnete Ableitung. | Kennzeichnen, dass BL 2B 1.3 aus dem Nachweis-Kontext stammt. Den Bericht-Bezug auf GF 2B 1.7 und BL 2B 1.5 stützen. HBCD-Beispiel streichen oder als Entsorgungsfall kennzeichnen. Die Cluster-Zuordnung a bleibt dann vertretbar. |
+| N2 | leicht | Dokumentenfluss Z. 16 | „Zellen mit gekennzeichneter Annahme (6, nur Spalte Rolle)“: gezählt sind 5 (Bericht 9, Abfall 2, 6, 9, Weitere 7) | Zahl korrigieren |
+| N3 | leicht | Widersprüche & Datenlücken, Abschnitt DF; Dokumentenfluss Z. 16 | DF24 steht in keiner Zelle des Dokumentenflusses, obwohl es heißt „die Nummer DFn steht in der Zelle“. Der Dokumentenfluss nennt DF1–DF25 als seine Lücken. | DF24 in Abfall Schritt 2 (Häufigkeit) eintragen oder als Lücke aus dem Register kennzeichnen |
+| N4 | leicht | Schwachstellen Kopfbox und Frontmatter; Dokumentenfluss Z. 16 und Frontmatter; Methodik-Notiz Z. 29 | „Stand 24.11.2026“, obwohl am 25.11. geändert. Die Methodik-Notiz verweist nicht auf die abweichende Einstufung im Register. | Stand nachziehen; in der Methodik-Notiz eine Zeile mit Verweis auf den Hinweis im Register ergänzen (wer die Notiz verantwortet, entscheidet) |
+
+**Ergebnis:** Alle 15 Mängel vom 24.11. sind behoben. Neu: 0 schwer, 1 mittel, 3 leicht. Damit ist **kein schwerer Mangel offen**. Fertig-Kriterium Phase 2: nach dieser Prüfung erfüllt, was Register und Kennzeichnung betrifft. Ob `Problemkosten.md` die neue Zeile S50 abdeckt, war nicht Gegenstand dieser Prüfung; S50 ist heute nicht bezifferbar (DF25). Nachbessern: **Analyst** (N1–N3; N4 mit dem Verantwortlichen der Methodik-Notiz).
+
 ## Prüfung 24.11.2026 – `04 Probleme/Ursachen-Cluster.md`
 
 **Prüfgegenstand:** [[Ursachen-Cluster]] (Stand 24.11.2026, Nutzer und Projektmanager). Abgleich mit den drei Volltexten der Iteration 1 (Iteration 2 hat keine Volltexte, Iteration 3 nur Fragen), [[Problemnetz]], [[Problemkosten]], [[Leitplanken für KI-Agenten]], [[Bewertungsmatrix]], [[Annahmen & Basiswerte]], [[Widersprüche & Datenlücken]], [[Fragen 1B – Fassung 1]].
