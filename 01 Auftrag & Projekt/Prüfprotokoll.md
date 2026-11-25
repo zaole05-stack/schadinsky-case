@@ -1127,3 +1127,508 @@ Maßstab: [[KI-Agent vs. Chatbot vs. Workflow]], Leitfrage „Steht der Lösungs
 | **R3 Budget-Kreis** | „Zwei der fünf Pfeile sind Schlüsse. Der Beleg für W2 → C2 begründet die Projektbremse mit dem Tagesgeschäft, also mit W1. Und die Rendite sinkt laut GF und CFO wegen der Personalkosten, nicht wegen abgelehnter Aufträge.“ | In Iteration 2 GF fragen, ob Digitalisierung am Geld oder an der Zeit scheitert. Bis dahin R3 nicht als belegten Kreis präsentieren. |
 
 ---
+
+## Prüfung Einflüsse & Blockaden, Teil A (25.11.2026)
+
+**Prüfgegenstand:** `04 Probleme/Einflüsse & Blockaden.md` (status: entwurf), nur Kurzfassung, Teil 1 und Teil 2 (Z. 19–155). Teil 3 und 4 prüft ein zweiter Prüfer. Geprüft gegen die drei Volltexte der Iteration 1 (vollständig gelesen), [[Problemnetz]] (Stand 24.11.) und [[Widersprüche & Datenlücken]]. Zeilenangaben: „Notiz Z.“ = geprüfte Notiz, „R1/R2/R3 Z.“ = Volltext Schadinsky / von Alexingen / Blanco, „Netz Z.“ = Problemnetz.
+
+**Stichprobe:** 26 von 26 Pfeilen, 8 von 8 Vorschlägen N1–N8 (alle 16 wörtlichen Zitate), 7 von 7 Einwänden aus 2.3, dazu 13 Zitate aus 1.2. Nicht geprüft: Verweise auf Merkblätter (liegen nicht in den Volltexten).
+
+**Gesamturteil: Teil 1 und 2 sind als Entscheidungsgrundlage brauchbar, aber nur mit Auflagen.** Die Zitate stimmen fast alle wörtlich. Die Schwäche liegt in der Einstufung: Sechs von 26 Kennungen sind zu hoch, ein Zitat ist falsch zugeordnet, drei Vorschläge machen Werte aus einem einzigen Beispielprojekt zum Regelfall. Korrigierte Zählung der Pfeile: **5 b, 14 a, 7 u** (Analyst: 7 b, 16 a, 3 u).
+
+### a) Neue Probleme N1–N8
+
+| ID | Zitate im Volltext | Eigenes Problem? | Befund | Urteil |
+|---|---|---|---|---|
+| **N1** Terminfindung, Zugang | wörtlich: R3 Z. 135 (BL 1B 1.1b), R3 Z. 379 (BL 1C 1.3) | nein | Die zweite Begehung steht schon im Beleg von E5 (Netz Z. 124). Das Warten auf Mieter steht in der Antwort, aus der E2 seinen Beleg hat („Das meiste Warten liegt … bei Mietern, Labor, Entsorgern und Behörden“, R3 Z. 143; Netz Z. 121). Die Begründung „E2 meint Warten in der Entsorgung“ (Notiz Z. 35) engt E2 enger ein, als das Netz es definiert. Die 2–3 Wochen gelten „für das Beispielprojekt“ (R3 Z. 132), nicht als Regel. | **in E5 und E2 aufnehmen** |
+| **N2** Kurzfristige Abrufe | wörtlich: R1 Z. 106 (GF 1B 1.2b), R2 Z. 228 (CFO 2B 1.7) | nein | Belegt ist nur, dass der GF kurzfristige Abrufe als Nachteil nennt. Eine Wirkung nennt niemand. Die Notiz schreibt „ungeplant“ (Z. 36); der GF nennt im selben Absatz den Vorteil „planbare Grundauslastung“ (R1 Z. 106) und sieht bei den „vielen Standardberichten aus den Rahmenverträgen“ den größten Hebel (R1 Z. 289). Nach dem Maßstab des Netzes (D6: keine belegte Wirkung, kein Knoten) ist das kein Knoten. | **ablehnen**, als offene Frage führen |
+| **N3** Angebote ohne Auftrag | wörtlich: R1 Z. 250 (GF 1C 1.2), R2 Z. 137 (CFO 2B 1.2), R3 Z. 134 | inhaltlich ja | Stärkster Fund. Von den sechs Zeitfressern des GF (R1 Z. 248–258) hat nur Nr. 2 „Angebote“ keinen Knoten (Nr. 1 = B9, 3 = E1, 4 = B5, 5 = E4, 6 = C3). Die CFO bestätigt: PL verbringen „viel Zeit mit Angeboten“ (R2 Z. 38). **Mangel:** „rund 400 Angebote ohne Auftrag“ (Notiz Z. 37) ist eine Rechnung des Analysten (1.400 − 1.000) und nicht als solche markiert. Sie setzt voraus, dass jeder Auftrag ein Angebot hatte. Bei Abrufen „stehen die Preise ja fest“ (R2 Z. 228); ob sie ein Angebot brauchen, sagt niemand. | **in B7 aufnehmen** (B7 auf „Angebote und Ausschreibungen“ erweitern, Pfeil B7 → B2 bleibt b). Eigener Knoten wäre vertretbar. |
+| **N4** Leistungsnachweis, Rechnungsunterlagen | wörtlich: R2 Z. 38 (CFO 1A 1.2), R3 Z. 142 (BL 1B 1.1b) | nein | Der CFO-Satz ist die Beschreibung von B2 selbst; der Beleg von B2 nennt schon „vom Angebot bis zur Rechnung 2,5–3 h“ (Netz Z. 84). **Unbelegt:** der Titel „liegen beim PL“. BL sagt „bis alle Unterlagen da sind“; von wem sie kommen, sagt er nicht, und er fasst zusammen, das meiste Warten liege nicht im Haus (R3 Z. 143). **Unbelegt:** „zusätzlich 3–4 Wochen“ (Notiz Z. 38). Die 3–4 Wochen stammen aus dem Beispielprojekt; die CFO erklärt ihre 3–4 Wochen mit dem Bericht (R2 Z. 127). Ob das zwei Zeiten sind oder eine, ist offen. | **in B2 aufnehmen** (Beleg ergänzen), Wartezeit der Schlussrechnung als Datenlücke |
+| **N5** Zusatzparameter des Entsorgers | wörtlich: R3 Z. 176 (BL 1B 1.1d), R3 Z. 409 (BL 2B 1.1) | ja | BL nennt die Vorgabe des Entsorgers und den eigenen Fehler als zwei getrennte Schleifenstellen (R3 Z. 176 und Z. 182). Das Netz führt N5 heute nur als Einschränkung in B3b (Netz Z. 26, 86). Die Trennung macht B3b sauberer und passt zur offenen Lücke „Größe von B3b“. Hinweis: BL 2B 1.1 nennt für die Nachanalyse „ein bis zwei Wochen“, BL 1B 1.1d „zwei bis drei Wochen“ je Schleife; die Notiz nennt nur die höhere Zahl. | **übernehmen** |
+| **N6** Entsorgungsweg kippt | Zitate wörtlich, aber **falsch montiert** (R3 Z. 206) | nein | Siehe Mangel S3. „doch nicht“ sagt im Volltext der billigste Entsorger, nicht der Bauherr. „Bauherr entscheidet neu“ ist unbelegt. Belegt bleiben: Absagen von gut der Hälfte, aber nur „bei gefährlichen Abfällen wie Asbest oder HBCD“ (R3 Z. 204; steht schon im Beleg von B5, Netz Z. 88), und die Vergabedauer von zwei bis drei Wochen bei öffentlichen Auftraggebern (R3 Z. 411). N6 bündelt drei verschiedene Dinge. | **in E2 aufnehmen** (Vergabedauer, Rückzieher des Entsorgers); Absagen bleiben in B5 |
+| **N7** Liegezeit vor der Freigabe | wörtlich: R3 Z. 139, R3 Z. 465 | nein | „bis zu einer Woche“ gilt für das Beispielprojekt mit 24 Wohnungen (R3 Z. 132) und ist eine Obergrenze. Die Notiz macht daraus „die Woche im Normalbetrieb“ (Z. 41). Für den Regelfall gibt es keinen Beleg; allgemein nennt BL nur 3–5 Wochen bis zum fertigen Gutachten (R3 Z. 193) und den Stau bei Ausfall (R3 Z. 289). Schritt 7 umfasst zudem „Versand und Besprechung mit dem Kunden“ (R3 Z. 117); ob die Woche intern liegt, ist offen. Richtig beobachtet: Kette 5 nennt „Blanco als Prüfer-Engpass“ ohne Knoten und ohne Beleg (Netz Z. 38). | **in B4 aufnehmen** (Beleg mit Zusatz „Beispielprojekt, bis zu“); Regelfall ist Datenlücke (Frage R3 3.1 deckt den Anteil der Prüfer ab) |
+| **N8** Zuständigkeit Brandenburg | wörtlich: R1 Z. 278 (GF 1C 1.4) | nein | Aufwand belegt („ein paar Stunden Klärung extra“). Der GF verneint in derselben Antwort eine Wirkung auf das Wachstum in der Region (R1 Z. 280). Wie viele Brandenburg-Projekte es gibt, sagt niemand. Die Notiz stuft N8 selbst als klein ein. | **ablehnen** als Knoten; höchstens Beleg-Zusatz bei C3 oder E1 |
+
+**Ergebnis a):** 1 übernehmen (N5), 5 in bestehende Knoten aufnehmen (N1, N3, N4, N6, N7), 2 ablehnen (N2, N8). Teil 1.2 (Kandidatentabelle, Notiz Z. 52–68): 13 Zitate geprüft, alle belegt, Urteile nachvollziehbar. Keine Beanstandung.
+
+### b) Die 26 neuen Pfeile
+
+| # | Pfeil | Analyst | Stufe Prüfer | Befund |
+|---|---|---|---|---|
+| 1 | C3 → B2 | a | abgeleitet | Stimmt. Zusätzliche Stütze, in der Notiz nicht genannt: „Jeder sucht für sich“ (GF 2B 1.8, R1 Z. 405). |
+| 2 | E5 → B2 | **b** | **abgeleitet** | Kennung zu hoch. Die Begründung (Notiz Z. 79) verbindet zwei Fälle, die BL mit „Oder“ trennt (R3 Z. 243): Die Fahrt von anderthalb Stunden gehört zum Fall „Wer unterschreibt hier eigentlich?“, nicht zum Bauherrn ohne Vollmacht. Für den Bauherrn-Fall nennt BL keine Fahrt und keine Zeit. Es fährt „ein Kollege“, nicht ausdrücklich ein PL. Eine Fahrt ist keine Bürozeit. |
+| 3 | E6 → B2 | a | abgeleitet | Stimmt (R3 Z. 215, Z. 383). |
+| 4 | B11 → B2 | a | abgeleitet | Stimmt (R3 Z. 224–232). |
+| 5 | E4 → B2 | a | abgeleitet | Stimmt, eher vorsichtig eingestuft (R1 Z. 256). |
+| 6 | F2 → D5 | a | abgeleitet | Stimmt (R1 Z. 104–106). Tragfähiger als D1 → D5 (u). |
+| 7 | F2 → D2 | a | abgeleitet | Stimmt (R1 Z. 90). „Nicht frei verhandelbar“ ist der Schluss. |
+| 8 | B1 → B4 | **a** | **unbelegt** | Siehe Mangel S2. Einziger genannter Grund für das Liegen: „weil die Baustellen vorgehen“ (R3 Z. 138). Die Notiz sagt in 2.3 (Z. 132) und in Brücke 2 (Z. 273) selbst, die Liegezeit komme aus der Priorität, „nicht aus der Schreibdauer“. Tragfähig ist nur: Die aktive Schreibzeit (3 Tage im Beispielprojekt) ist Teil der Zeit bis zur Rechnung. |
+| 9 | A2 → A6 | **a** | **unbelegt** | „Kosten 1,5–2 Jahre Gehalt“ (Notiz Z. 86) steht nirgends. Der GF sagt: nach drei bis sechs Monaten „in Teilen produktiv“ (R1 Z. 158). Ob 2023–2025 eingestellt wurde, sagt niemand. Das Netz führt A2 als Gegenerklärung, nicht als Ursache (Netz Z. 53). |
+| 10 | D5 → A6 | **a** | **unbelegt** | „Löhne steigen“ (Notiz Z. 87) sagt niemand; belegt ist nur das Verhältnis Personalkosten zu Umsatz (R1 Z. 189, R2 Z. 203). D5 wirkt schon über D5 → F1 → W2; ein zweiter Weg über A6 zählt dieselbe Wirkung doppelt. Die Ursache von A6 ist als Lücke geführt und nicht erfragt. |
+| 11 | E3 → W1 | a | abgeleitet (schwach) | „Laufen unsere Stunden weiter“ (R1 Z. 86) trägt den Schluss. Aber derselbe Satz belegt schon E3 → F1 (Netz Z. 184). In 2.2 lehnt die Notiz A3 → W1 mit genau diesem Argument ab („dieselbe Aussage doppelt zählen“, Z. 114). Der Maßstab ist uneinheitlich. |
+| 12 | N1 → B2 | **b** | **abgeleitet** | Aufwand belegt (zweite Begehung 3–4 h, R3 Z. 383). Zielknoten passt nicht: Eine Begehung ist Feldzeit, B2 ist Büro und Verwaltung. Tabelle 1.1 führt dieselbe Wirkung als „a“ (Notiz Z. 35), Tabelle 2.1 als „b“ (Z. 89). |
+| 13 | N1 → W1 | u | unbelegt | Stimmt, richtig als Annahme markiert. |
+| 14 | N2 → W1 | **a** | **unbelegt** | Dass Abrufe den Engpass verursachen, sagt niemand. „Planbare Grundauslastung“ (R1 Z. 106) spricht dagegen. Die CFO spricht nur von „kleinen“ Abrufen (R2 Z. 228). Die Notiz will damit D4 → W1 „stützen“ (Z. 91) und verwirft D4 → W1 als Ursache in 2.3 (Z. 135). |
+| 15 | F2 → N2 | a | abgeleitet | Zitat stimmt (R1 Z. 104). Entfällt, wenn N2 kein Knoten wird. |
+| 16 | N3 → B2 | b | belegt | Stimmt (R1 Z. 250, R2 Z. 38, R2 Z. 88). |
+| 17 | N4 → B2 | b | belegt | Stimmt (R2 Z. 38, R2 Z. 86–94). Inhaltlich aber Teil von B2, siehe a). |
+| 18 | N4 → W3 | a | abgeleitet (schwach) | Einzelprojekt; „zusätzlich“ unbelegt; Gefahr der Doppelzählung mit B4 → W3. |
+| 19 | N5 → E2 | b | belegt | Stimmt (R3 Z. 176, Z. 184, Z. 409). |
+| 20 | N5 → B2 | a | abgeleitet | Stimmt (R3 Z. 383). |
+| 21 | N6 → E2 | b | belegt, mit Einschränkung | „Fängt alles von vorne an“ ist ein Bedingungssatz über den billigsten Entsorger (R3 Z. 206), keine Häufigkeit. Vergabedauer belegt (R3 Z. 411). Zuschreibung an den Bauherrn falsch (S3). |
+| 22 | N6 → B5 | a | abgeleitet | BL nennt als Grund für mehrere Anfragen zuerst die Pflicht zu drei Angeboten und fehlende persönliche Kenntnis der Entsorger (R3 Z. 204). Die Absagen als Grund sind der Schluss. Die Begründung nennt die wörtlichen Gründe nicht. |
+| 23 | N7 → B4 | a | abgeleitet | Einzelprojekt, Obergrenze. Als „Teil von“, nicht als Ursache. |
+| 24 | A3 → N7 | u | unbelegt | Stimmt, richtig markiert. |
+| 25 | N8 → B2 | b | belegt | Stimmt (R1 Z. 278). Menge unbekannt. |
+| 26 | E6 → F1 | u | unbelegt | Stimmt. Zusätzlich spricht ein Satz dagegen, den die Notiz nicht nennt: „Die eigentlichen Entsorgungskosten zahlt der Bauherr direkt an die Entsorger“ (BL 1B 1.8b, R3 Z. 340). |
+
+**Zählung Prüfer:** belegt 5 (Nr. 16, 17, 19, 21, 25) · abgeleitet 14 (Nr. 1–7, 11, 12, 15, 18, 20, 22, 23) · unbelegt 7 (Nr. 8, 9, 10, 13, 14, 24, 26) · falsch 0. **Kennung des Analysten stimmt bei 20 von 26.** Zu hoch: Nr. 2 und 12 (b statt a), Nr. 8, 9, 10, 14 (a statt u). Von den sieben b-Pfeilen halten fünf; vier davon hängen an Knoten, die nach a) nicht als eigene Knoten kommen sollten (N3, N4, N6, N8).
+
+Rechenprüfung: 26 Pfeile, 7 + 16 + 3 stimmt rechnerisch. „B2 bis zu 17 Eingänge“ stimmt rechnerisch (7 + 10). „17 Knoten mit Passiv 0“ stimmt (nachgezählt im Netz). F2 Aktiv wäre mit Nr. 6, 7 und 15 nicht 3, sondern 5 (Notiz Z. 83).
+
+### c) Einwände gegen bestehende Pfeile (Notiz 2.3)
+
+| Einwand | Berechtigt? | Beleg |
+|---|---|---|
+| F2 → W3 und E4 → W3 doppelt gezählt | **teilweise.** Die Zahlungsdauer steckt in beiden Pfeilen. E4 → W3 hat aber einen eigenen Teil: Rückläufer verschieben den Zahlungseingang um drei bis vier Wochen (R2 Z. 124). „Zwei Eingänge, nicht drei“ stimmt deshalb nicht; es sind drei Mechanismen (Bericht, Zahlungsziel, Rückläufer), einer ist doppelt belegt. Bereinigung: E4 → W3 nur Rückläufer, F2 → W3 nur Zahlungsdauer. Nebenbefund im Netz: Die 55–60 Tage stehen in CFO 1C 1.2 (R2 Z. 98), der Pfeil E4 → W3 zitiert CFO 2B 1.1 (Netz Z. 188). Und: Die rund 100.000 € erklärt die CFO allein mit dem Bericht (R2 Z. 127), nicht mit der Zahlungsdauer. |
+| W1 → B4 ist Priorität statt Stundenmangel | **ja, als Präzisierung.** „Weil die Baustellen vorgehen“ (R3 Z. 138) beschreibt eine Reihenfolge. Art b bleibt. Aber: Der Folgesatz „Mehr freie Stunden ändern die Reihenfolge nicht von selbst“ (Notiz Z. 132) ist eine Annahme des Analysten und nicht so gekennzeichnet. BL nennt als Engpass „unser Schreibtisch“ (R3 Z. 193), das spricht für Kapazität. |
+| D1 → D5 streichen | **ja.** Das Netz nennt die andere Ursache selbst (Netz Z. 165; R1 Z. 106, Z. 90). Streichen ist auch ohne F2 → D5 richtig. Folge: D1 Aktiv 3 → 2. |
+| D4 → W1 ist Blockade statt Ursache | **zur Hälfte.** Dass fehlende Planung den Engpass verursacht, sagt niemand; das steht schon im Netz (Netz Z. 168). Nach der Definition des Netzes wäre der Pfeil dann u, nicht a. Die Ersatzdeutung „macht den Engpass unsichtbar“ sagt aber auch niemand; die CFO spricht nur von der Auftragsannahme (R2 Z. 226–231). Sie ist eine Annahme. |
+| B8 → W2 eher u | **nein.** Es gibt eine Ausgangsaussage: Die Hälfte der Routinelast sind „rund 30.000 Euro im Jahr“ (R2 Z. 38). Der Schluss auf die Rendite ist Rechnung, also a. Er erklärt das Niveau, nicht den Rückgang, genau wie F1 → W2 und F2 → W2. Wer B8 → W2 auf u setzt, muss die beiden anderen gleich behandeln. „Hält W2 künstlich erreichbar“ ist kein Belegkriterium. |
+| B3b → E1, B3b → E2: ein Teil gehört zu N5 | **nur für E1.** Für E1 steht die Einschränkung schon im Netz. Der Beleg von B3b → E2 ist wörtlich der eigene Fehler („wir haben selbst einen Parameter vergessen“, R3 Z. 182); davon wandert nichts zu N5. Dass die Nummerierung 1 bis 4 eine Rangfolge ist, sagt BL nicht. |
+| E1 → B2: 10 % gelten für vier Dinge zusammen | **ja** (R3 Z. 383). Steht sinngemäß schon bei B3a → B2 (Netz Z. 147). |
+
+### d) Stärkste Gegenposition und Minimalmenge
+
+**Gegen die Erweiterung um 8 Knoten und 26 Pfeile spricht:**
+1. **Kein Einfluss auf die Auswahl.** Nach der eigenen Einordnung des Analysten ist keiner der acht Vorschläge im Pilot erreichbar (Notiz Z. 208–215: sieben „nein“, N7 „teilweise“). Der Auftrag verlangt 2–3 Einsatzbereiche und einen PoC, kein vollständiges Unternehmensmodell.
+2. **Nur 5 von 26 Pfeilen sind belegt.** Das Netz hat heute 41 b von 58 (71 %). Mit allen Vorschlägen wären es 46 von 84 (55 %). Das Netz wird größer und im Schnitt schwächer belegt. Die Warnbox sagt schon heute, dass kein Kreis belegt ist.
+3. **Die Antworten der Iteration 2 und 3 fehlen.** Es gilt die neueste Information. Wer jetzt auf Basis der Iteration 1 umbaut, baut nach den Antworten wieder um. Für 21 a- und u-Pfeile reicht das Budget von 15 Fragen nicht.
+4. **Folgekosten.** 39 Probleme und 58 Pfeile stehen in Befunden, Ketten, Aktiv/Passiv-Werten, in `CLAUDE.md`, [[Schwachstellen]], [[Ansatzpunkte W1]], Konzept B2 Version 3 und den Folien. Beide HTML-Fassungen sind schon heute veraltet (Netz Z. 13). Abgabe ist am 16.12.
+5. **Die Zahl der Eingänge ist kein Gewicht.** „B2 hat 17 Eingänge“ entsteht zum Teil dadurch, dass Tätigkeiten aus dem Beleg von B2 (Angebot, Leistungsnachweis) als eigene Ursachen von B2 geführt werden. Das Netz warnt selbst: Reichweite misst die Lage, nicht die Stärke (Netz Z. 23).
+
+**Für eine kleine Erweiterung spricht:** Zeitfresser Nr. 2 des GF (Angebote) fehlt im Netz; das findet ein Prüfer. N5 trennt eine externe Vorgabe von einem eigenen Fehler. D1 → D5 ist eine Annahme, der der Volltext widerspricht.
+
+**Minimalmenge (Empfehlung an den Nutzer):**
+- **1 neuer Knoten:** N5 (endgültige ID vergeben), mit N5 → E2 (b) und N5 → B2 (a).
+- **3 weitere neue Pfeile:** F2 → D5 (a), C3 → B2 (a), E4 → B2 (a).
+- **1 Pfeil streichen:** D1 → D5 (u).
+- **Ohne neue Elemente:** B7 auf Angebote erweitern (N3); Belege ergänzen bei B2 (N4), B4 (N7, mit „Beispielprojekt, bis zu“), E2 und E5 (N1, N6); W1 → B4 Begründung „Priorisierung“; E4 → W3 und F2 → W3 trennen, Code berichtigen; „Blanco als Prüfer-Engpass“ in Kette 5 streichen oder als Annahme kennzeichnen.
+- **Entscheidung nötig:** D4 → W1 von a auf u (folgt aus der eigenen Begründung des Netzes).
+- **Ergebnis:** 40 Probleme, 62 Pfeile (42 b, 19 a, 1 u; mit D4 → W1 als u: 42 b, 18 a, 2 u).
+- **Alles andere** bleibt als gekennzeichnete Hypothese in [[Einflüsse & Blockaden]] und geht nicht ins Netz, bis Antworten vorliegen.
+
+### Typ-Prüfung
+Nicht einschlägig. Teil 1 und 2 stufen keine Lösung als Agent, Workflow oder ohne KI ein und schlagen keine Lösung vor.
+
+### Konsistenz
+- **Regel „Interviewzahlen sind richtig und endgültig“:** Kurzfassung Nr. 4 (Notiz Z. 23) schreibt, die Brücke von freien Bürostunden zu mehr Aufträgen beschreibe „im Volltext niemand“. Das ist **falsch**. Die Frage GF 1C 1.1 lautet genau so, der GF antwortet „Ja, eindeutig“ und rechnet: ein Viertel der Bürozeit gespart ergibt mindestens einen PL und über 120.000 € Umsatz (R1 Z. 237); ebenso GF 1B 1.2a (R1 Z. 97). Die Notiz darf Bedingungen nennen (GF 1B 1.5b, CFO 1A 1.4), aber die Aussage nicht als fehlend darstellen. Betrifft auch Teil 4, Brücke 1 (zweiter Prüfer).
+- Kurzfassung Nr. 2 und Gesamtfolge (Notiz Z. 21, 107): „Diesen Anteil kennt niemand“ ist zu stark. Teilzahlen gibt es: 24 von 150 h für Gutachten und Kataster im Beispielprojekt (R3 Z. 334), gut ein Arbeitstag je Standardbericht (R3 Z. 195), und der GF nennt die Berichte den „größten Hebel für die Kapazität“ (R1 Z. 289). Gemessen ist der Anteil nicht; unbekannt ist er nicht.
+- Werte aus dem Beispielprojekt (BL 1B 1.1b) werden bei N1, N4 und N7 ohne den Zusatz „Beispielprojekt“ verwendet.
+- Problem-IDs: N1–N8 sind Arbeits-IDs und stehen richtig nicht in `CLAUDE.md`. Bestehende IDs werden einheitlich verwendet.
+- Tabelle 1.1, Spalte W2: N3 hat „a“, die übrigen Zulieferer von B2 „–“. Uneinheitlich.
+- Abschnitt 2.4 heißt „Knoten ohne Eingang“, führt aber A6 (Passiv 1) und B4 (Passiv 2).
+
+### Mängel nach Schwere
+
+| # | Schwere | Mangel | Stelle | Zuständig |
+|---|---|---|---|---|
+| S1 | schwer | Sechs Kennungen zu hoch (Nr. 2, 12: b statt a; Nr. 8, 9, 10, 14: a statt u). Zählung 7/16/3 ist 5/14/7. | Notiz Z. 79, 85–87, 89, 91, 105 | Analyst |
+| S2 | schwer | B1 → B4 widerspricht der eigenen Notiz (2.3 und Brücke 2) und würde Kette 1 und Kette 5 über einen unbelegten Pfeil verbinden. | Notiz Z. 85 gegen Z. 132, 273 | Analyst |
+| S3 | schwer | N6: Zitatmontage ordnet „doch nicht“ dem Bauherrn zu. Im Volltext sagt es der billigste Entsorger. | Notiz Z. 40; R3 Z. 206 | Analyst |
+| S4 | schwer | Kurzfassung Nr. 4 stellt eine vorhandene GF-Aussage mit Zahl als fehlend dar (Dozentenregel). | Notiz Z. 23; R1 Z. 237 | Analyst, Formulierung mit Projektmanager |
+| S5 | schwer | Einzelwerte des Beispielprojekts als Regelfall (N1, N4, N7); bei N7 fällt „bis zu“ weg. | Notiz Z. 35, 38, 41 | Analyst |
+| M1 | mittel | E5 → B2: zwei „Oder“-Fälle zu einer Kausalaussage verbunden. | Notiz Z. 79; R3 Z. 243 | Analyst |
+| M2 | mittel | N2: „ungeplant“ gegen „planbare Grundauslastung“; Pfeil 14 stützt einen Pfeil, den 2.3 verwirft. | Notiz Z. 36, 91, 135 | Analyst |
+| M3 | mittel | N3: „rund 400 Angebote ohne Auftrag“ ist eine unmarkierte Rechnung mit unbelegter Voraussetzung. | Notiz Z. 37 | Analyst |
+| M4 | mittel | N4: „liegen beim PL“ und „zusätzlich“ unbelegt. | Notiz Z. 38 | Analyst |
+| M5 | mittel | N1: Tabelle 1.1 „a“, Tabelle 2.1 „b“; zweite Begehung ist Feldzeit und steht schon in E5. | Notiz Z. 35, 89; Netz Z. 124 | Analyst |
+| M6 | mittel | A2 → A6 und D5 → A6: „1,5–2 Jahre Gehalt“ und „Löhne steigen“ stehen in keinem Volltext. | Notiz Z. 86, 87 | Analyst |
+| M7 | mittel | Uneinheitlicher Maßstab bei Doppelzählung (A3 → W1 abgelehnt, E3 → W1 vorgeschlagen). | Notiz Z. 88, 114 | Analyst |
+| M8 | mittel | „Diesen Anteil kennt niemand“ zu stark; Zahl der Eingänge als Gewicht gelesen. | Notiz Z. 21, 107 | Analyst |
+| L1 | leicht | N6: „gut die Hälfte Absagen“ ohne „bei gefährlichen Abfällen“. | Notiz Z. 40 | Analyst |
+| L2 | leicht | 2.3: Nummerierung der vier Schleifenstellen als Rangfolge gelesen. | Notiz Z. 133 | Analyst |
+| L3 | leicht | F2 Aktiv 2 → 3, mit allen drei Pfeilen 5; Überschrift 2.4; Spalte W2 in 1.1. | Notiz Z. 83, 139, 37 | Analyst |
+| L4 | leicht | Im Netz: E4 → W3 zitiert die 55–60 Tage mit falschem Code; Kette 5 nennt „Blanco als Prüfer-Engpass“ ohne Beleg. | Netz Z. 188, 38 | Projektmanager entscheidet, Analyst ändert |
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| „Acht Probleme fehlen im Netz“ | Fünf der acht stehen schon in den Belegen bestehender Knoten (E5, E2, B5, B2, B4). Es fehlen nicht acht Probleme, sondern ein Knoten (N5) und eine Definitionserweiterung (B7). | Minimalmenge übernehmen, Rest als Beleg-Ergänzung. |
+| „B2 hat bis zu 17 Eingänge, der Anteil je Ursache ist unbekannt“ | Der GF nennt die Berichte ausdrücklich den größten Hebel für die Kapazität (GF 2B 1.1), BL nennt Stunden je Phase (BL 1B 1.8b). Mehr Eingänge ändern die Rangfolge nicht. | Im Bericht die vorhandenen Teilzahlen nennen. Baseline nach Vorschlag der CFO (CFO 1C 1.3) liefert die Anteile. |
+| N7 „Liegezeit vor der Freigabe im Normalbetrieb“ | Ein Wert aus einem Projekt mit 24 Wohnungen, als Obergrenze genannt. Für kleine Standardberichte aus Rahmenverträgen ist nichts belegt. | Antwort auf R3 3.1 abwarten (Anteil und Dauer der Prüfung bei Standardberichten). |
+| A6 bekommt zwei neue Ursachen (A2, D5) | Beide sind Vermutungen; niemand wurde gefragt, warum die Personalkosten steigen. Das Netz würde eine Lücke mit Annahmen füllen und W2 scheinbar erreichbar machen. | Frage an die CFO (alte Fassung 1B R2 2.5) oder als Annahme in der Warnbox lassen. |
+| N4 → W3 „zweite interne Ursache der Liquidität“ | Die CFO erklärt die 100.000 € allein mit dem Bericht (CFO 2B 1.1). Wessen Unterlagen bei der Schlussrechnung fehlen, sagt BL nicht; nach seiner eigenen Zusammenfassung liegt das meiste Warten außer Haus. | BL fragen, worauf die Schlussrechnung wartet. Bis dahin kein Pfeil. |
+
+## Prüfung Einflüsse & Blockaden, Teil B (25.11.2026)
+
+## Prüfung 2026-11-25 – `04 Probleme/Einflüsse & Blockaden.md` (Teil 3, Teil 4, „Was EB1 direkt betrifft“) und `02 Wissensbasis/Extern/Externe Einflüsse – Recherche 2026-11-25.md` (Stichprobe)
+
+Keine Datei geändert, kein Commit. Geprüft gegen alle drei Volltexte der Iteration 1 (vollständig gelesen), dazu `Problemnetz.md`, `Ansatzpunkte W1.md`, `Leitplanken für KI-Agenten.md` und `Widersprüche & Datenlücken.md` per Grep.
+
+**Gesamturteil: als Entscheidungsgrundlage mit Auflagen.** Die Zitate stimmen fast alle wörtlich. Die Mängel liegen in vier Deutungen, die alle gegen EB1 wirken und teils einer Volltextstelle widersprechen, die die Notiz nicht zitiert.
+
+**Stichprobe:** 95 Prüfpunkte (16 Einordnungen, 36 Brückenaussagen, 32 Matrixzellen, 11 Recherche-Aussagen); die 13 Zitate aus d) sind in den Brückenaussagen enthalten.
+
+| Bereich | geprüft | belegt / trägt | abgeleitet (teils als b geführt) | unbelegt | falsch |
+|---|---|---|---|---|---|
+| a) Einordnung 3.1 | 16 Knoten | 12 | 4 tragen eingeschränkt | 0 | 0 |
+| b) Brücken 1–8 | 36 Aussagen | 25 | 5 | 3 | 3 |
+| c) Matrix 4.3, Kennung b | 32 Zellen | 25 | 4 | 3 | 0 |
+| g) Recherche, Abgleichtabelle u. a. | 11 Aussagen | 5 | 3 Deutungen ohne Kennzeichnung | 0 | 3 |
+
+---
+
+### a) Einordnung intern / extern / gemischt (3.1) – Urteil: trägt, vier Fälle eingeschränkt
+
+Die Auszählung stimmt: 12 intern, 7 extern, 20 gemischt, zusammen 39; Pilot 7 ja, 6 teilweise, 26 nein (Z. 217–221, deckt sich mit Kurzfassung Z. 22).
+
+| # | Knoten | Zeile | Urteil | Befund |
+|---|---|---|---|---|
+| 1 | B1 | 177 | trägt eingeschränkt | Intern mit externem Anteil ist richtig (GF 1A 1.1; BL 1A 1.3: zwei Labore könnten CSV liefern, „nie konsequent genutzt“). Aber „Daten aus bauAV nur lesend (CFO 2B 1.3a)“ glättet: Laut CFO 2B 1.3a gibt es heute nur die Schnittstelle zu mobiplan und den DATEV-Export, eine Anbindung ist „mit dem Hersteller“ zu klären. Lesezugriff ist also nicht gesichert. EB1 braucht ihn nicht (mobiplan exportiert nach Excel, BL 1C 1.1). Das sollte dort stehen. |
+| 2 | B6 | 183 | trägt | BL 1B 1.6a belegt; GF 1A 1.2 erlaubt Fristüberwachung ausdrücklich. Merkblatt 4, S. 5 nicht geprüft (außerhalb meiner Quellen). |
+| 3 | D5 | 198 | trägt eingeschränkt | „Extern“ ist eine Gewichtung. Preise sind extern festgeschrieben (GF 1B 1.2b), der Vertragsabschluss ist eine interne Entscheidung. F2 und B7 sind bei gleicher Logik „gemischt“. Uneinheitlich. |
+| 4 | E4 | 202 | trägt eingeschränkt | Zahlungsdauer extern (CFO 1C 1.2). Bei Rückläufern sagt der Volltext nur „wegen Formalien“ (CFO 2B 1.1) und „wegen Kleinigkeiten“ (GF 1C 1.2). Wessen Fehler das ist, sagt niemand. E1 ist bei gleicher Struktur „gemischt“. |
+| 5 | B3b | 180 | trägt eingeschränkt | „Pilot nein“ stützt sich darauf, dass der Laborauftrag über die bauAV läuft (BL 1B 1.1a, Schritt 5). Der Auftrag geht aber als PDF per Mail hinaus (BL 1B 1.1c). Ob eine Vorprüfung dieses PDF ein „Eingriff in die bauAV“ ist (GF 2B 1.4a), ist Deutung, nicht belegt. BL selbst hält den Fehler für vorprüfbar (BL 1A 1.4). |
+| 6–16 | B3a, B10, C1, A1, E2, E3, B4, B8, B11, C5, A4 | 172–201 | tragen | Codes stimmen: BL 2B 1.4, CFO 1C 1.3, GF 1B 1.4a, BL 1B 1.1b, GF 1B 1.1b, CFO 2B 1.1, CFO 1A 1.2, BL 1B 1.4b, CFO 2B 1.3a, GF 1B 1.7a. |
+
+Kleinere Punkte in 3.3:
+- Z. 244 „Kleine Ersparnisse zählen nicht“ (GF 1A 1.4): **falsch**. Der GF unterscheidet dort, wessen Zeit gespart wird (Assistenz gegen Projektleiter), nicht groß gegen klein. Im selben Absatz steht „Jede Stunde bei meinen Projektleitern ist Gold wert“.
+- Z. 245 „laufend höchstens 1.000 € pro Monat“: Das ist nur das Dach für Lizenzen und API (CFO 1C 1.1). Gesamt tragbar sind 20.000–30.000 € pro Jahr (CFO 1A 1.1, 2B 1.4).
+- Z. 248: „17–18 Mitarbeiter“ steht nicht in GF 1B 1.8a, sondern in der Frage zu GF 1C 1.1.
+- Z. 247 „Pilotleitung“ bei Blanco: abgeleitet aus „Herr Blanco plus ein, zwei Mitarbeiter“ (GF 2B 1.4a), wörtlich steht es nicht da.
+
+### b) Brücken – Urteil: Brücke 1 und 7 mit schweren Mängeln, Brücke 6 überdehnt, Rest weitgehend belegt
+
+**Brücke 1 (vollständig, Z. 260–269)**
+
+| # | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|
+| 1 | GF nennt für sechs Wochen nur „fehlende Kapazität“ | GF 1C 1.3 | belegt | „an erster Stelle fehlende Kapazität“ | – |
+| 2 | „Kapazität und Geschwindigkeit“ | GF 1B 1.3b | belegt | wörtlich | – |
+| 3 | Brücke ist „b als Aussage, u als Größe“; Urteil „von niemandem belegt“ | GF 1B 1.2a | **falsch** | GF 1C 1.1 antwortet auf genau diese Frage: „Ja, eindeutig“, ein Viertel weniger Bürozeit ergebe „rechnerisch mindestens einen Projektleiter“ und „über 120.000 Euro zusätzlicher Umsatz“. Die Größe ist also genannt. Die Brücke zitiert GF 1C 1.1 nur für die Vor-Ort-Grenze. | Aussage und Größe als b führen (GF 1C 1.1). Offen ist nur die Messung (CFO 1A 1.4, GF 2B 1.2). Gilt auch für Kurzfassung Z. 23 und 4.4 Nr. 1 (Z. 367). |
+| 4 | Feste Grenze vor Ort | GF 1C 1.1 | belegt | wörtlich | – |
+| 5 | 60 von 150 h Fachbauleitung, 24 h Gutachten | BL 1B 1.8b | belegt | „Fachbauleitung und Begleitscheine: 60 Std.“ | – |
+| 6 | 400 h auf neun PL = rund 44 h je PL, unter 1 h pro Woche | CFO 2B 1.5, GF 1B 1.8a | abgeleitet | Rechnung stimmt (44,4 h; 0,85 h pro Woche). Siehe e). | siehe e) |
+| 7 | „Der GF sagt zu genau diesem Muster: zehn Minuten sparen …“ | GF 1A 1.4 | **falsch** | Die Aussage betrifft die Assistenz, nicht kleine Mengen bei Projektleitern. Der Zusatz „dort bezogen auf die Assistenz“ steht da, „genau diesem Muster“ kehrt den Sinn trotzdem um. | streichen |
+| 8 | Kein Mechanismus, „niemand vergibt“ freie Stunden | CFO 2B 1.7, 1C 1.3 | abgeleitet, überdehnt | Laut CFO 2B 1.7 gibt es Montagsrunde, Excel-Liste laufender Projekte und Outlook-Kalender. Es fehlt ein Werkzeug, nicht jede Vergabe. „Keine Projektzeiten“ ist zu hart: Bei Stundenaufträgen werden sie sauber erfasst (CFO 1C 1.3). | abschwächen |
+| 9 | Stunden können anders verbraucht werden | – | u, gekennzeichnet | in Ordnung | – |
+| 10 | Wirkung erst nach einem Jahr sichtbar | GF 2B 1.2 | belegt | wörtlich | – |
+| 11 | Kapazitätssicht nur, wenn Stunden in Aufträgen landen | CFO 1A 1.4 | belegt | wörtlich. Es fehlt: Die Kostensicht mit 60 €/h nennt die CFO im selben Punkt ohne diese Bedingung. | ergänzen |
+
+**Brücke 6 (vollständig, Z. 302–307)**
+
+| # | Aussage (kurz) | Code | Stufe | Befund |
+|---|---|---|---|---|
+| 1 | Verträge zur Verarbeitung durch Dritte prüfen | GF 2B 1.4b | belegt | wörtlich. Der GF sagt „bei **einzelnen** öffentlichen Auftraggebern“. |
+| 2 | „oft eigene Vertraulichkeitsklauseln“ | CFO 2B 1.3b | belegt | Bezug im Volltext: Grundrisse und Befunde „teils von sicherheitsrelevanten Bundes- und Landesobjekten“. |
+| 3 | Bundesobjekte komplett weg | BL 2B 1.5 | belegt | gilt für die Testfälle des PoC |
+| 4 | 60 % Umsatz öffentliche Auftraggeber | GF 1B 1.1a | belegt | – |
+| 5 | „fast alle Rahmenvertragsabrufe“ öffentlich | GF 1B 1.2b | belegt, verkürzt | Volltext: „öffentlichen Auftraggebern **und den landeseigenen Wohnungsbaugesellschaften**“ |
+| 6 | EB1-Berichte liegen „überwiegend bei genau diesen Auftraggebern“ | GF 2B 1.1, BL 2B 1.5 | abgeleitet, überdehnt | Dass Standardberichte überwiegend von öffentlichen Auftraggebern kommen, trägt als a. „Genau diese“ trägt nicht: Belegt sind Klauseln bei „einzelnen“ Auftraggebern und bei sicherheitsrelevanten Objekten. Standardberichte sind „Wohnungen und Treppenhäuser“ (BL 2B 1.5). Der GF nennt außerdem die Bedingung, unter der es geht: AVV und EU-Server, „schon wegen unserer öffentlichen Auftraggeber“ (GF 2B 1.4a). |
+| 7 | „Die Go-Schwelle von 400 PL-Stunden bezieht sich auf alle Berichte“ | CFO 2B 1.5 | unbelegt | Die CFO sagt „hochgerechnet“ aus dem Pilotprozess. „Alle Berichte“ steht nicht da. |
+
+**Stichproben Brücke 2, 3, 4, 5, 7, 8**
+
+| # | Zeile | Aussage (kurz) | Code | Stufe | Befund |
+|---|---|---|---|---|---|
+| 1 | 272–276 | Rechnung hängt am Bericht; 2–3 Wochen Liegezeit; 55–60 Tage; jede zehnte B2G-Rechnung zurück | CFO 2B 1.1, BL 1B 1.1b, CFO 1C 1.2 | belegt (4 Aussagen) | Codes stimmen |
+| 2 | 281–282 | Vier-Augen-Prinzip; „nachrechnen“; „Prüfen muss deutlich schneller gehen“ | BL 1A 1.5 | belegt (3) | wörtlich |
+| 3 | 283 | 30-%-Kriterium gilt für Schreiben plus Prüfen, als **b** | CFO 1A 1.4 | abgeleitet | Die 30 % stehen in CFO 2B 1.5, die Prüfzeit in CFO 1A 1.4. Die Verbindung ist ein zulässiger Schluss. Code 2B 1.5 fehlt. |
+| 4 | 284, 319, 385 | Entwurf verlagert Arbeit vom PL zu den Prüfern, „also zum Teil die Skeptiker“ | BL 2B 1.4, GF 1B 1.7b | **unbelegt** | Der Volltext sagt das Gegenteil für die erste Prüfung: „Der Projektleiter prüft und gibt frei, das Vier-Augen-Prinzip mit mir bleibt“ (BL 1A 1.5); ebenso GF 1A 1.1 und GF 2B 1.5. Die Zweitprüfung bleibt, wie sie ist. In Brücke 3 als a gekennzeichnet, in EB1 Nr. 4 (Z. 385) als Tatsache. `Ansatzpunkte W1.md` Z. 223 rechnet nur zusätzlichen Prüfaufwand. |
+| 5 | 289–291 | Laborauftrag Schritt 5, Entsorgung Schritt 8; „erst, wenn der Entsorger danach fragt“ | BL 1B 1.1a, 1A 1.4 | belegt (2) | – |
+| 6 | 295–296 | Pilotrahmen; gut 12.000 € über sechs Monate; Anonymisierung durch BL | GF 2B 1.4a, CFO 1A 1.1, BL 2B 1.5 | belegt (3) | Die CFO rechnet mit einem PL, der GF mit „je Beteiligtem“ bei zwei bis drei Personen. |
+| 7 | 297 | „Parallelbetrieb heißt: Berichte werden weiter auf dem alten Weg geschrieben“ | GF 2B 1.4a | **unbelegt** | Der GF definiert: „Parallelbetrieb: Nichts geht ungeprüft an Kunden oder Behörden.“ So steht es auch in den Leitplanken (Z. 66). Die Folge „W1 wird im Pilot größer“ trägt nur über den Tag pro Woche. Betrifft auch Z. 277 und Z. 389. |
+| 8 | 310–311 | Keine Empfehlung ohne Baseline; keine Minuten, keine Nacharbeitsquote | CFO 2B 1.2, 1C 1.3 | belegt (2) | – |
+| 9 | 311 | „Die Stundenangaben stammen aus Schätzungen“ | GF 1C 1.1, BL 1B 1.2 | relativiert | siehe e) |
+| 10 | 313, 382 | 20–30 Vorgänge gegen 15–20 Testfälle, „passen knapp nicht zusammen“ | CFO 1A 1.4, BL 2B 1.5 | **falsch** | BL sagt in derselben Antwort: „Damit kämen wir auf die 20 bis 30 Vorgänge, die Frau von Alexingen für die Messung haben möchte.“ Die Notiz lässt den Satz weg. Zusätzlich verwechselt sie Baseline (vier Wochen Zeitaufschreibung, CFO 2B 1.2) mit Testfällen. Haltbar wäre als a: Nur 15–20 der Fälle sind Standardberichte, die CFO will 20–30 „im gewählten Prozess“. |
+| 11 | 317–320 | Skepsis, Zustimmung, „dass keiner mehr nachdenkt“, GF bremst selbst | GF 1B 1.7b, 2B 1.4b, 1B 1.7a | belegt (4) | „Zustimmen“ bezieht sich auf die spätere Einführung, nicht auf den Pilot. |
+| 12 | 321 | „aufräumen“ | BL 1A 1.3 | belegt | Der Satz meint Datenformate. Die Folge „PL müssen Arbeitsweise angleichen“ ist a und so gekennzeichnet. |
+
+### c) Blockade-Matrix 4.3 – Urteil: 25 von 32 Zellen belegt
+
+Belegt sind unter anderem B1 × Prüfung (BL 1A 1.5), B1 × Vor-Ort (GF 1C 1.1), B1 und B3a × Nachweis (CFO 2B 1.2), B3b × externe Regel (BL 1B 1.1d), B5 × externe Wartezeit (BL 2B 1.1), B6 × externe Wartezeit (GF 1B 1.1b), B7 × Vor-Ort (GF 1B 1.2c), B8 × Leitplanke (CFO 2B 1.3a), E1 × Prüfung (GF 2B 1.3).
+
+| Zelle | Kennung | Stufe | Befund |
+|---|---|---|---|
+| B1 × Ein Projekt zur Zeit (und die Spalte insgesamt) | R b | abgeleitet | Die Regel ist belegt (GF 1B 1.6a). Dass sie den einen gewählten Ansatz blockiert, sagt niemand; sie sperrt nur ein zweites Projekt. B4, B7, B8 sind in der Spalte leer, ohne Grund. |
+| B3b × Leitplanke | R b | abgeleitet | siehe a) Nr. 5 |
+| C3 × Vor-Ort | X b | abgeleitet | In 4.2 steht dazu kein Code. |
+| B4 × Leitplanke | R b | abgeleitet | 4.2 nennt für B4 nur Z und X. |
+| B5 × Umwandlung in Aufträge | N b | unbelegt | Der Beleg (GF 1C 1.2) betrifft die Pauschale, nicht die Umwandlung. GF 2B 1.1 sieht den Nutzen bei der Marge. |
+| C1 × Umwandlung | N b | unbelegt | Z. 337 zitiert GF 2B 1.8 „nervt“ für die Zeitaufschreibung. Der GF meint dort die „Zeiterfassung für die Verwaltungswut des Staates“ und sagt, sie gehe „mit der App aber wenigstens schnell“. Anderer Gegenstand. |
+| B8 × externe Regel | X b | unbelegt | Kein Code in 4.2. |
+
+Lesehilfe Z. 363: **falsch gegen die eigene Matrix.** Die Spalte „Nachweis“ hat 2 b, 4 a, 6 leere Zellen, „Umwandlung“ 4 b und 3 a. „Bei fast jedem Ansatzpunkt belegt“ gilt nur für „Ein Projekt zur Zeit“, und dort nur für die Regel. 4.2 und 4.3 weichen bei B1, B4, B5, B6 und B8 in den Blockadearten voneinander ab.
+
+### d) Zitate – Urteil: Wortlaut und Codes stimmen, zwei Kontextfehler
+
+| Zitat | Code | Stufe | Befund |
+|---|---|---|---|
+| „Wenn ich jeden Wert nachrechnen muss …“ / „Prüfen muss deutlich schneller gehen …“ | BL 1A 1.5 | belegt | wörtlich |
+| „dass keiner mehr nachdenkt“ | GF 1B 1.7a | belegt | wörtlich, unter „Bedenken“ |
+| größter Hebel Standardberichte | GF 2B 1.1 | belegt | – |
+| „erst nach einem Jahr“, Pilotmaße | GF 2B 1.2 | belegt | – |
+| nie autonom | GF 2B 1.3 | belegt | – |
+| drei Monate, ein Tag pro Woche, bauAV | GF 2B 1.4a | belegt | – |
+| Parallelbetrieb | GF 2B 1.4a | Wort belegt, Deutung unbelegt | siehe b) Nr. 7 |
+| Vier-Augen, halb gepflegte Word-Datei | BL 2B 1.4 | belegt | – |
+| 15–20 Testfälle, Bundesobjekte | BL 2B 1.5 | belegt, sinnentstellend verkürzt | siehe b) Nr. 10 |
+| 12.000 €, sechs Monate | CFO 1A 1.1 | belegt | – |
+| 20–30 Vorgänge, Prüf- und Korrekturzeit | CFO 1A 1.4 | belegt | – |
+| Vertraulichkeitsklauseln, AVV, EU-Server | CFO 2B 1.3b | belegt | – |
+| Fallzahlen ja, Minuten nein; Zeitaufschreibung | CFO 1C 1.3 | belegt | „keine Projektzeiten“ (Z. 265) ist verkürzt |
+
+### e) Überschläge des Analysten – Urteil: Rechnung richtig, Rahmung einseitig, Interviewzahlen zweimal relativiert
+
+- **44 h je PL (Z. 264):** 400 ÷ 9 = 44,4, richtig. An der Stelle steht „Rechnung des Analysten, a“; die Annahme der Gleichverteilung steht erst in Z. 419. Der Überschlag nimmt die **Mindestschwelle** der CFO als erwartete Wirkung. Die Zahl des GF fehlt daneben: ein Viertel von 40–50 % Bürozeit entspricht „mindestens einem Projektleiter“ (GF 1C 1.1). Die CFO hält schon 160 abrechenbare PL-Stunden für „machbar“ und kostendeckend (CFO 1C 1.1).
+- **167 Berichte (Z. 312):** 8 h × 30 % = 2,4 h; 400 ÷ 2,4 = 166,7, richtig, deckt sich mit `Ansatzpunkte W1.md` Z. 17. Als Annahme gekennzeichnet. Zwei Einwände:
+  - Die 8 h sind keine Annahme, sondern Interviewzahl: „gut einen Arbeitstag“ (BL 1B 1.2), „heute einen Arbeitstag“ (GF 2B 1.2).
+  - Es fehlt der Rahmen: weit über 500 Abrufe pro Jahr (GF 1B 1.2b, BL 1B 1.8a) und das Ziel des GF „danach einen halben“ Tag (GF 2B 1.2). Bei 4 h Ersparnis wären es 100 Berichte (meine Rechnung). Ohne den Rahmen wirkt 167 wie eine hohe Hürde.
+- **Relativierung von Interviewzahlen, zu beanstanden:**
+  - Z. 311 nennt die Stundenangaben „Schätzungen“. Nach Vorgabe des Dozenten gelten 40–50 % und ein Arbeitstag als richtig und endgültig. Belegt ist nur, dass es keine gemessene Baseline gibt (CFO 2B 1.2). Das ist eine Lücke im Nachweis, kein Zweifel an der Zahl.
+  - Z. 261 „u als Größe“ setzt sich über die 120.000 € und das Viertel aus GF 1C 1.1 hinweg.
+
+### f) Stärkste Gegenposition gegen EB1 – Urteil: hält als Auflage, nicht als Argument gegen EB1
+
+Das stärkste Argument der Notiz ist Brücke 1 zusammen mit Brücke 7: Gesparte Bürostunden werden nicht von selbst zu Aufträgen, und ohne Baseline gibt die CFO nichts frei.
+
+Als Argument gegen EB1 hält es aus vier Gründen nicht:
+- **Es unterscheidet nicht.** Es trifft jeden Ansatzpunkt gleich, das sagt die Notiz selbst (Z. 363).
+- **Der Auftraggeber verlangt den W1-Nachweis im Pilot nicht.** Der GF nennt eigene Pilotmaße: Stunden pro Vorgang, Durchlaufzeit, Korrekturschleifen (GF 2B 1.2). Die CFO nennt 30 % und 400 h (CFO 2B 1.5).
+- **Der GF behauptet und beziffert die Brücke** (GF 1C 1.1) und setzt Schadstoffberichte auf Rang 1 (GF 2B 1.1).
+- **Die Baseline ist schon geplant.** Die CFO sieht vier Wochen Zeitaufschreibung selbst vor (CFO 2B 1.2, 1C 1.3).
+
+Was hält und EB1-spezifisch ist: Die Prüfzeit kann die Ersparnis aufzehren (BL 1A 1.5, CFO 1A 1.4). Das ist im PoC messbar und gehört in die Erfolgskriterien.
+
+### g) Recherche-Notiz – Urteil: Quellenlage sauber, Abgleichtabelle mit Auflagen
+
+- **Quellen:** durchweg Gesetze, Behörden, amtliche Statistik, als Stufe A gekennzeichnet; „gelesen“ und „Suchauszug“ sind getrennt. Zwei Einschränkungen: Die BA-Engpassanalyse wurde über eine Kopie auf einer Drittseite gelesen (Z. 95, offengelegt). Zwei Suchauszüge tragen „A, ungeprüft“ (Z. 63–64); ungelesene Quellen sollten keine Stufe tragen.
+- **Deutungen ohne Kennzeichnung:**
+  - Z. 112: „Das zeigt, wie schnell eine Regeländerung den Markt verengt.“
+  - Z. 150: „Die Fehler sind vor der Einreichung prüfbar.“ Das ist zugleich ein Lösungshinweis. „Gestützt“ ist zu stark: Die fünf Fehlerquellen der SBB sind Antragsformalien, BL nennt überwiegend inhaltliche Gründe (BL 1B 1.6a). Nur ein Punkt überschneidet sich.
+  - Z. 151: „Das Büro kann sich auf eine Rechtspflicht des Kunden berufen.“ Die Notiz stellt in Z. 56 selbst fest, dass § 5a nur vorliegende Informationen betrifft.
+- **Interviewzahlen unzulässig in Frage gestellt:**
+  - **Fachkräftemangel (Z. 154):** Die Paraphrase „Projektleiterstelle seit 6 Monaten unbesetzt“ ist falsch. Der GF sagt, eine Besetzung dauere „gern ein halbes Jahr oder länger“ (GF 1B 1.4a). „Nur teilweise gestützt“ ist unzulässig: Die Statistik weist die Nische nicht aus, kann die Aussage also weder stützen noch schwächen. Der GF sagt selbst, es fehle der Ausbildungsberuf. Richtig wäre „extern nicht prüfbar, Interviewaussage gilt“.
+  - **E-Rechnung (Z. 152):** „Teilweise in Frage gestellt“ trifft eine Behauptung, die niemand macht. Im Volltext steht nur, dass öffentliche Auftraggeber eine E-Rechnung über ihre Portale bekommen (CFO 1C 1.2) und Rechnungen „wegen Formalien“ zurückkommen (CFO 2B 1.1). Eine gesetzliche Pflicht behauptet niemand.
+  - **55–60 Tage (Z. 153):** Der Code ist falsch, die Zahl steht in CFO 1C 1.2, nicht 2B 1.1. „Rechtslage steht gegen die Praxis“ ist eine Deutung, die die Zahl als auffällig hinstellt. Der Folgesatz schränkt ein. Besser: „ergänzt: gesetzlicher Rahmen 30 bis 60 Tage“.
+  - **50 % Absagen (Z. 155):** „Quote nicht belegt“ sollte „extern nicht prüfbar“ heißen.
+- **Codes:** Z. 143 („Interview-Codes bitte im Volltext nachschlagen“) verstößt gegen die Vault-Regel. Der einzige genannte Code ist falsch.
+- **VO (EU) 2026/1744 (Z. 129–130): nicht prüfbar.** Drei Abrufe ohne Ergebnis: Firecrawl-Suche und -Abruf scheiterten an erschöpftem Tageskontingent, WebFetch auf die EUR-Lex-Adresse lieferte eine leere Seite. Der Inhalt (Hochrisiko-Pflichten ab 02.12.2027 und 02.08.2028, geänderter Art. 4) entspricht nach meinem Wissensstand dem Kommissionsvorschlag „Digitaler Omnibus KI“ vom November 2025. Nummer, Datum und Endfassung von Art. 4 kann ich nicht bestätigen (Annahme, Wissensstand Juni 2026). Die Notiz weist selbst „Auszug gelesen“ aus. Vor Verwendung im Bericht im Amtsblatt gegenlesen.
+
+### Typ-Prüfung
+Die Notiz stuft nichts als Agent oder Workflow ein. C1 „ohne KI“ (Z. 189) ist richtig. Kein Fall, in dem ein Workflow als Agent verkauft wird.
+
+### Konsistenz
+- Problem-IDs und Zählung 39: stimmen mit CLAUDE.md und Problemnetz.
+- Pilot-Laufzeit drei gegen sechs Monate (Z. 300, 389): deckt sich mit Widerspruch #2 (`Widersprüche & Datenlücken.md` Z. 22, 33).
+- 167 Berichte: deckt sich mit `Ansatzpunkte W1.md` Z. 17.
+- Parallelbetrieb: weicht von den Leitplanken Z. 66 ab.
+- „Verlagerung zu den Prüfern“: steht ähnlich als Einwand in `Ansatzpunkte W1.md` Z. 211, dort aber aufgelöst (Z. 223: nur zusätzlicher Prüfaufwand zählt). Die Notiz fällt dahinter zurück.
+- EB1 Nr. 7 (Z. 388): Überschrift „Der Weg zu W3 ist kürzer als gedacht“ widerspricht dem eigenen Inhalt (mehr Stationen, kleinerer Hebel).
+- Regel „neueste Information gilt“: kein Verstoß gefunden, alles stammt aus Iteration 1.
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Brücke 1: Bürostunden werden nicht zu Aufträgen | Der GF sagt „Ja, eindeutig“ und beziffert (GF 1C 1.1). Die Notiz ersetzt eine Interviewzahl durch eigenen Zweifel. | Brücke als b mit Größe führen. Offen nur: Messung nach einem Jahr (GF 2B 1.2). Frage 1 der Notiz (Z. 397) stellen. |
+| Brücke 7: Baseline und Testfälle reichen nicht | BL sagt selbst, man komme auf 20–30 Vorgänge (BL 2B 1.5). Die CFO plant die Zeitaufschreibung selbst (CFO 2B 1.2). | Als a umformulieren: Wie viele der 20–30 sind Standardberichte? Reihenfolge Baseline vor Pilot ins PoC-Konzept. |
+| Brücke 6: Datenschutzklauseln kürzen die Zielmenge | „Einzelne“ Auftraggeber, sicherheitsrelevante Objekte. Standardberichte sind Wohnungen und Treppenhäuser. AVV und EU-Server sind die genannte Bedingung (GF 2B 1.4a). | Frage 5 der Notiz (Z. 401) stellen. Bis dahin als u für die Größe führen, ohne „genau diese“. |
+| EB1 Nr. 4: Arbeit wandert zu Blanco und den Skeptikern | Der PL prüft seinen Entwurf selbst (BL 1A 1.5, GF 2B 1.5). Die Zweitprüfung ist unverändert. | Im PoC Prüfzeit des PL und Zweitprüfzeit getrennt messen (DF2). |
+| Brücke 3: Prüfzeit frisst die Ersparnis | Trifft zu und ist der einzige EB1-spezifische Einwand. BL nennt die Bedingungen selbst (Quelle je Wert, Ampel). | Im PoC messen. Kriterium: Schreiben plus Prüfen mindestens 30 % kürzer (CFO 2B 1.5, 1A 1.4). |
+
+### Mängel nach Schwere
+
+**Schwer**
+1. `Einflüsse & Blockaden.md` Z. 261, 269 (auch Z. 23, 367): Brücke 1 als „u als Größe“ und „von niemandem belegt“, obwohl GF 1C 1.1 sie bejaht und beziffert. Die Stelle wird selektiv zitiert. – **Analyst**
+2. Z. 313 und 382: „Mengen passen knapp nicht zusammen“ gegen den Wortlaut von BL 2B 1.5; Baseline und Testfälle verwechselt. – **Analyst**
+3. Z. 284, 319, 385: „Entwurf verlagert Arbeit zu den Prüfern/Skeptikern“ ohne Beleg und gegen BL 1A 1.5; in EB1 Nr. 4 als Tatsache. – **Analyst**
+
+**Mittel**
+4. Z. 264 und 244: GF 1A 1.4 („zehn Minuten“, Assistenz) als Aussage über kleine Ersparnisse umgedeutet. – Analyst
+5. Z. 297 (auch 277, 389): eigene Definition von „Parallelbetrieb“ mit Code GF 2B 1.4a. – Analyst
+6. Z. 305–307: Brücke 6 überdehnt („genau diese“, „alle Berichte“); landeseigene Wohnungsbaugesellschaften weggelassen. – Analyst
+7. Z. 311: Interviewzahlen als „Schätzungen“ relativiert. Z. 264 und 312: Überschläge ohne Vergleichszahlen (GF 1C 1.1, CFO 1C 1.1, über 500 Abrufe). – Analyst
+8. Z. 363: Lesehilfe widerspricht der Matrix. Z. 337: GF 2B 1.8 falsch bezogen. Drei b-Zellen ohne Beleg, vier a als b. 4.2 und 4.3 weichen ab. – Analyst
+9. Recherche Z. 152–154: E-Rechnung und Fachkräftemangel unzulässig in Frage gestellt, falsche Paraphrase von GF 1B 1.4a, falscher Code bei 55–60 Tagen. Z. 143: Codes fehlen. – **Recherche**
+10. Recherche Z. 129–130: VO (EU) 2026/1744 nicht prüfbar, vor Verwendung gegenlesen. – Recherche; Entscheidung über Verwendung: **Projektmanager**
+
+**Leicht**
+11. Z. 283: a als b, Code CFO 2B 1.5 fehlt. Z. 245: 1.000 € pro Monat ist nur Lizenz und API. Z. 248: falscher Code für 17–18 Mitarbeiter. Z. 265: „keine Projektzeiten“ verkürzt. – Analyst
+12. Z. 177, 180, 198, 202: Einordnung von B1, B3b, D5, E4 nachschärfen; D5 und E4 uneinheitlich zu F2 und E1. – Analyst
+13. Z. 388: Überschrift „kürzer als gedacht“ missverständlich. – Analyst
+14. Recherche Z. 112, 150, 151: Deutungen ohne Kennzeichnung. Z. 63–64: Stufe A für ungelesene Quellen. – Recherche
+
+### Rückmeldung an den Projektmanager
+- **Die drei schwersten Mängel:** Nr. 1 bis 3 oben. Alle drei schwächen EB1 stärker, als der Volltext es hergibt.
+- **Vor TP 1 zu entkräften:** Brücke 1 (Frage an den GF, was die sechs Wochen begrenzt), Brücke 6 (Zahl der Verträge mit Drittverarbeitungsverbot) und die Prüfzeit je Standardbericht (DF2). Fragerunde 3 ist laut Notiz voll (Z. 393). Du musst entscheiden, ob eine dieser Fragen eine andere verdrängt oder ob sie als Annahme im Bericht bleibt.
+- **Nachbessern:** Analyst (Mängel 1–8, 11–13), Recherche (9, 10, 14). Beim Projektmanager liegen die Entscheidung zu 2026/1744, die Fragenpriorität und der Abgleich mit dem Bericht des zweiten Prüfers. Meine Mängel 1, 4 und 7 berühren die Kurzfassung Z. 23, die zu dessen Teil gehört.
+- **Nicht geprüft:** Teil 1 und 2, die Merkblatt-Seitenangaben (Merkblatt 2 und 4), die externen Quellen der Recherche-Notiz im Wortlaut.
+
+Dateien:
+- `C:\Users\zaole\Documents\Shadinsky\04 Probleme\Einflüsse & Blockaden.md`
+- `C:\Users\zaole\Documents\Shadinsky\02 Wissensbasis\Extern\Externe Einflüsse – Recherche 2026-11-25.md`
+- `C:\Users\zaole\Documents\Shadinsky\03 Interviews\Iteration 1\Volltext\` (drei Dateien)
+
+## Prüfung Problemnetz V2 (25.11.2026)
+
+**Prüfgegenstand:** `04 Probleme/Problemnetz V2.md` (status: entwurf) gegen `04 Probleme/Problemnetz.md` (Stand 24.11., unverändert), gegen die Minimalmenge aus „Prüfung Einflüsse & Blockaden, Teil A“, Abschnitt d, und gegen die drei Volltexte der Iteration 1. Verglichen mit `git diff --no-index`; Zählung per Skript aus der Pfeilliste. Zeilenangaben: „V2 Z.“ = Problemnetz V2, „R1/R2/R3 Z.“ = Volltext Schadinsky / von Alexingen / Blanco.
+
+**Stichprobe:** 5 von 5 neuen Pfeilen, 1 von 1 neuem Knoten, alle 16 weiteren neuen oder geänderten Zitate und Zahlen (22 von 22 Aussagen), dazu alle 62 Pfeile und 40 Knoten für die Zählung. Nicht erneut geprüft: der Inhalt der 52 unveränderten Pfeile (Prüfungen 08.11. und 24.11.).
+
+**Gesamturteil: V2 kann das alte Netz ablösen, mit Auflagen.** Zählung, neue Pfeile, E7 und alle neuen Zitate stimmen. Kein Zitat ist falsch, keine Kennung zu hoch. Die Auflagen betreffen zwei Formulierungen, die über den Volltext hinausgehen oder ihm widersprechen, den Knotentext von E4 und die Stellen, die Interviewzahlen relativieren (zum größten Teil aus dem alten Netz geerbt).
+
+### a) Genau die Minimalmenge?
+
+**Urteil: Ja im Bestand (Knoten, Pfeile, Streichung, Zählung). Im Text geht V2 an acht Stellen darüber hinaus; sechs davon sind belegt oder reine Folgerechnung, zwei sind Mängel (M2, M3). Zwei Kleinigkeiten fehlen.**
+
+| Punkt der Minimalmenge | In V2 | Stelle |
+|---|---|---|
+| Knoten N5 mit endgültiger ID, N5 → E2 (b), N5 → B2 (a) | ja, als E7 | V2 Z. 144, 196, 168 |
+| F2 → D5 (a), C3 → B2 (a), E4 → B2 (a) | ja | V2 Z. 186, 171, 212 |
+| D1 → D5 (u) streichen | ja, D1 Aktiv 3 → 2 | V2 Z. 186, 128 |
+| B7 auf Angebote erweitern | ja im Knoten; **Pfeil B7 → B2 nicht nachgezogen** (L1) | V2 Z. 108, 169 |
+| Belege B2, B4, E2, E5 | ja | V2 Z. 102, 105, 139, 142 |
+| W1 → B4 „Priorisierung“ | ja, mit Zusatz (M2) | V2 Z. 208 |
+| E4 → W3 / F2 → W3 trennen, Code berichtigen | ja in den Pfeilen; **Knoten E4 nicht nachgezogen** (M1) | V2 Z. 210, 213, 141 |
+| Kette 5 „Blanco als Prüfer-Engpass“ | gestrichen | V2 Z. 54 |
+| D4 → W1 als Entscheidung | offen gekennzeichnet, Art a | V2 Z. 25, 75, 189 |
+| 40 / 62 / 42-19-1 | ja | V2 Z. 31 |
+
+**Fehlt:**
+- Teil A, N4: „Wartezeit der Schlussrechnung als Datenlücke“. V2 Z. 272 nennt drei offene Punkte, diesen nicht.
+- B7 → B2 (V2 Z. 169) begründet weiter nur mit „2–3 Tage je Ausschreibung“ (GF 1B 1.2c). Der Beleg für den neuen Teil „Angebote“ (GF 1C 1.2, R1 Z. 250) steht nur im Knoten.
+
+**Geht darüber hinaus:**
+
+| # | Zusatz | Stelle | Stufe | Befund |
+|---|---|---|---|---|
+| 1 | Vergabedauer Bezirksamt „gern zwei bis drei Wochen“ bei E2 | V2 Z. 139 | belegt | BL 2B 1.1, R3 Z. 411. **Kein Zusatz:** Teil A, N6 verlangt genau das („in E2 aufnehmen (Vergabedauer, Rückzieher des Entsorgers)“). Hinweis: R3 Z. 411 steht im Beispiel „für ein Bezirksamt“ (R3 Z. 401); der Halbsatz „bei öffentlichen Auftraggebern“ ist allgemein formuliert. |
+| 2 | Warnbox „Die Zahl der Eingänge ist kein Gewicht“ | V2 Z. 74 | abgeleitet | Stammt aus Teil A d), Punkt 5. Zahlen nachgezählt: B2 zehn Eingänge, F1 acht, drei neue alle a. Stimmt. |
+| 3 | GF 2B 1.8 als Stütze für C3 → B2 | V2 Z. 171 | belegt | „Vorschriften-Recherche: Jeder sucht für sich, das Wissen bleibt in einzelnen Köpfen“ (R1 Z. 405), Antwort auf die Frage nach Tätigkeiten im Büro (R1 Z. 392). Stammt aus Teil A b) Nr. 1. |
+| 4 | Nebenweg W1 → C3 → B2 → W1 bei R2, Nebenweg in Kette 2 | V2 Z. 51, 60, 67 | abgeleitet | Folgt rechnerisch aus C3 → B2. Kennungen a / a / b stimmen mit der Pfeilliste überein. Einziger neuer Kreis im Netz (E7, E4 und F2 haben keinen Eingang). Einwand: Der kurze Weg läuft nicht über A3 und A2, ist also ein eigener Kreis; V2 führt ihn unter R2 und zählt weiter „3 Teufelskreise“ (L3). |
+| 5 | „Externer Einstieg E7 →b E2“ in Kette 4, Satz im Belegstatus | V2 Z. 53, 56 | belegt | Folgerechnung, stimmt. Vom Analysten nicht als Zusatz genannt. |
+| 6 | B4 → W3: „Die CFO erklärt den Betrag allein mit diesem Mechanismus“; F2 → W3: „bei B2B rund 30“ | V2 Z. 209, 213 | belegt | R2 Z. 127 („dadurch“), R2 Z. 98. Stammt aus Teil A c). |
+| 7 | W1 → B4: „BL beschreibt eine Reihenfolge, **keinen Stundenmangel**“ | V2 Z. 208 | unbelegt (zweiter Halbsatz) | Siehe M2. |
+| 8 | B4: „Auch die 2–3 Wochen nennt BL für das Beispielprojekt“, „Für den Regelfall gibt es keinen Wert“ | V2 Z. 105 | erster Satz belegt, zweiter zu stark | Siehe M3. |
+
+### b) Fünf neue Pfeile und Knoten E7
+
+| # | Element | Code | Kennung V2 | Stufe Prüfer | Befund |
+|---|---|---|---|---|---|
+| 1 | Knoten E7 | BL 1B 1.1d, BL 2B 1.1 | – | belegt | Beide Zitate wörtlich (R3 Z. 176, Z. 409). Getrennt vom eigenen Fehler genannt (R3 Z. 182). Marker GF –, CFO – stimmen: Das Wort „Parameter“ kommt in R1 und R2 nicht vor. Schwere „offen“ ist folgerichtig, weil niemand eine Häufigkeit nennt. Aktiv 2, Passiv 0 stimmt. |
+| 2 | E7 → E2 | BL 2B 1.1, BL 1B 1.1d | b | belegt | „Schleife Nummer eins … Nachanalyse, wieder ein bis zwei Wochen“ (R3 Z. 409); „locker zwei bis drei Wochen“ (R3 Z. 184). Beide Dauern genannt, wie in Teil A verlangt. |
+| 3 | E7 → B2 | BL 1C 1.3, BL 2B 1.1 | a | abgeleitet | Eine Stunde Organisation je Nachanalyse (R3 Z. 383). Die Doppelnutzung des Belegs mit B3b → B2 ist offengelegt. |
+| 4 | F2 → D5 | GF 1B 1.2b | a | abgeleitet | Beide Zitate wörtlich (R1 Z. 104, Z. 106). Der Schluss ist als Schluss gekennzeichnet. Einschränkung, in V2 nicht genannt: Der GF nennt neben „öffentlichen Auftraggebern“ die „landeseigenen Wohnungsbaugesellschaften“; ob die zu B2G (F2) zählen, sagt er nicht. |
+| 5 | C3 → B2 | GF 1C 1.2, GF 2B 1.8, BL 1B 1.2 | a | abgeleitet | R1 Z. 258, Z. 405; R3 Z. 195. Die Kennung a ist richtig, weil niemand die fehlende Wissensbasis als Grund nennt. |
+| 6 | E4 → B2 | GF 1C 1.2 | a | abgeleitet | „Formalien bei öffentlichen Auftraggebern: … Angebote werden im Mini-Detail diskutiert“ (R1 Z. 256). Die Frage betrifft „Ihr Team“ (R1 Z. 244), nicht ausdrücklich die PL; a ist richtig. |
+
+**Urteil b): 6 von 6 Elementen stimmen in Begründung, Code und Kennung.** belegt 2, abgeleitet 4, unbelegt 0, falsch 0.
+
+Weitere geprüfte neue Zitate und Zahlen (16), alle **belegt**: CFO 1A 1.2 „viel Zeit mit Angeboten, Leistungsnachweisen …“ (R2 Z. 38); CFO 1C 1.2 Schritt 4 (R2 Z. 94); GF 1C 1.2 „Rund 1.000 Aufträge …“ (R1 Z. 250); CFO 2B 1.2 1.400 Angebote, 1.000 Einzelaufträge (R2 Z. 137); CFO 2B 1.7 „die Preise stehen ja fest“ (R2 Z. 228; V2 stellt um zu „stehen die Preise ja fest“, sinngleich); BL 1B 1.1b „bei Mietern, Labor, Entsorgern und Behörden“ (R3 Z. 143), Terminfindung 2–3 Wochen (R3 Z. 135), „bis zu einer Woche“ (R3 Z. 139), „weil die Baustellen vorgehen“ (R3 Z. 138); BL 1B 1.1a 24 Wohnungen und Schritt 7 (R3 Z. 103, Z. 117); BL 1B 1.3 „fängt alles von vorne an“ (R3 Z. 206, jetzt richtig dem billigsten Entsorger zugeordnet; Mangel S3 aus Teil A ist hier nicht wiederholt); BL 1C 1.3 zweite Begehung, 3–4 h (R3 Z. 379, Z. 383); CFO 2B 1.1 Rückläufer und 3–4 Wochen (R2 Z. 124), 100.000 € (R2 Z. 127); CFO 1C 1.2 55–60 Tage, B2B rund 30 (R2 Z. 98); GF 1B 1.1a „das Geld kommt spät“ (R1 Z. 77).
+
+### c) Zählung
+
+**Urteil: Stimmt vollständig.** Per Skript aus V2 Z. 160–221 (Pfeile) und Z. 83–152 (Knoten) gezählt.
+
+| Größe | Soll | Ist |
+|---|---|---|
+| Probleme (Zeilen in den Kategorientabellen) | 40 | 40 |
+| Pfeile (keine Dubletten) | 62 | 62 |
+| b / a / u | 42 / 19 / 1 | 42 / 19 / 1 |
+| Summe Aktiv = Summe Passiv | 62 | 62 = 62 |
+| Knoten mit abweichender Aktiv- oder Passivzahl | 0 | 0 von 40 |
+
+Auch nachgerechnet: W1 4 Eingänge, 6 Ausgänge (V2 Z. 38, 71); F1 8 Ursachen, 7 belegt (Z. 43); B2 10 Eingänge, davon 3 neu und abgeleitet (Z. 74); Reichweite C2 / C4 / C5 über belegte Pfeile 7 / 7 / 8, über alle 13 / 14 / 14 (Z. 39, 268). Alles stimmt. Die geänderten Aktiv/Passiv-Werte in V2 Z. 270 stimmen mit den Tabellen überein.
+
+### d) Trennung B4 → W3 / E4 → W3 / F2 → W3
+
+**Urteil: Die Pfeile sind sauber getrennt, kein Betrag steht doppelt. Der Knoten E4 passt nicht mehr dazu (M1).**
+
+| Pfeil | Mechanismus | Zahl | Code | Stufe |
+|---|---|---|---|---|
+| B4 → W3 | Rechnung hängt am Bericht | 3–4 Wochen nach Feldarbeit, rund 100.000 € | CFO 2B 1.1 (R2 Z. 127) | belegt |
+| E4 → W3 | Rückläufer | jede zehnte B2G-Rechnung, 3–4 Wochen später | CFO 2B 1.1 (R2 Z. 124) | belegt |
+| F2 → W3 | Zahlungsdauer | 55–60 Tage, B2B rund 30 | GF 1B 1.1a (R1 Z. 77), CFO 1C 1.2 (R2 Z. 98) | belegt |
+
+- Die 100.000 € stehen nur bei B4 → W3. Bei F2 → W3 steht ausdrücklich, dass niemand einen Betrag für die Zahlungsdauer nennt (V2 Z. 213). Kein Betrag doppelt.
+- Der Code der 55–60 Tage ist berichtigt (L4 aus Teil A behoben).
+- **Knoten E4 (V2 Z. 141) unverändert:** Titel „B2G-Formalien & Zahlungsdauer“, Beleg „die Zahlung dauert 55–60 Tage“, Quelle „CFO 2B 1.1, 1C 1.2“. Der Pfeil E4 → W3 sagt in derselben Datei, die Zahlungsdauer „gehört zu F2 → W3“ (V2 Z. 210). Die Zahlungsdauer steht damit in einem Knoten, von dem kein Pfeil mit ihr ausgeht. Spiegelbildlich nennt der Knoten F2 (V2 Z. 151) die Quelle CFO 1C 1.2 nicht, auf die sein Pfeil sich stützt.
+- Offener Rest, kein Mangel: Ob im Schnitt von 55–60 Tagen die Rückläufer schon enthalten sind, sagt die CFO nicht. Die beiden Zeiten dürfen deshalb nicht addiert werden; V2 addiert sie nicht.
+
+### e) Übrige Änderungen gegenüber dem alten Netz
+
+**Urteil: Keine unbeabsichtigte Änderung gefunden.** Der Diff zeigt 69 neue und 28 entfallene Zeilen. Jede geänderte Zeile lässt sich einem Punkt aus der Box „Was ist neu“ (V2 Z. 14–26) oder dem Abschnitt „Änderungen V2“ (Z. 256–272) zuordnen. Die 52 übrigen Pfeile, alle übrigen Knotenzeilen und die Abschnitte „Änderungen nach Prüfung (08.11.)“ und „Änderungen nach Cluster-Analyse (24.11.)“ erscheinen im Diff nicht, sind also unverändert. D1 → D5 kommt nur noch als gestrichen oder historisch vor (Z. 19, 75, 186, 229, 262).
+
+Drei Kleinigkeiten:
+- V2 Z. 194 (B3b → E1): Zusatz „seit V2 Knoten E7“. Steht nicht in der Änderungsliste, ist aber folgerichtig.
+- V2 Z. 29 (Box „Stand“): unverändert „Stand 24.11.2026“ und „Prüfungen 08.11.2026 und 24.11.2026“. Passt nicht mehr zu `stand: 2026-11-25` im Frontmatter (L2).
+- V2 Z. 15 und Z. 258: „genau die Minimalmenge“. Nach a) stimmt das für den Bestand, nicht für den Text.
+
+### f) Stellen, die Interviewzahlen relativieren
+
+Vorgabe des Dozenten: Interviewzahlen sind richtig und endgültig (`05 Lösungsansätze/2 Auswahl/Annahmen & Basiswerte.md` Z. 16). Maßstab des Prüfers: Zulässig bleibt, die Wörter der Person zu zitieren („grob“, „ich schätze“) und zu sagen, wofür eine Zahl gilt. Nicht zulässig ist eine eigene Wertung wie „nicht gemessen“. Die Einstufung ist ein Vorschlag; die Entscheidung liegt beim Projektmanager.
+
+| # | V2 Z. | Wortlaut (kurz) | Zahl, Code | Herkunft | Einstufung Prüfer |
+|---|---|---|---|---|---|
+| 1 | 72 | Schwere von W1 beruht auf „**Schätzungen einer Person**“; „**Gemessen ist davon nichts**“ | 40–50 % (GF 1C 1.1), 10–15 % (GF 1C 1.3) | alt (Netz Z. 56) | **verstößt.** Eigene Wertung, stellt beide Zahlen in Frage. „grob“ (R1 Z. 237) und „ich schätze“ (R1 Z. 265) sind wörtlich, der Rest nicht. |
+| 2 | 102 | „(**Schätzung, nicht gemessen**)“ | 40–50 % (GF 1C 1.1) | alt (Netz Z. 84) | **verstößt.** Zusatz des Teams in einer Belegspalte. |
+| 3 | 83 | „GF **schätzt** 10–15 %“ | GF 1C 1.3 | alt (Netz Z. 65) | zulässig: gibt „ich schätze“ wieder (R1 Z. 265). |
+| 4 | 73 | „warum der Business Case **wackelt**: Ohne Zeiterfassung kann kein Vorher-Nachher belegt werden“ | mittelbar alle Zeitangaben | alt (Netz Z. 57) | **grenzwertig.** Der Kern ist belegt: Minuten je Tätigkeit fehlen (R2 Z. 113), und die CFO verlangt eine gemessene Baseline („Ohne Baseline gibt es von mir keine Empfehlung für den Dauerbetrieb“, CFO 2B 1.2, R2 Z. 144). „wackelt“ und „kein Vorher-Nachher“ sind eigene Wertung; mit endgültigen Interviewzahlen gibt es ein Vorher. |
+| 5 | 233 | „B2 als Schätzung gekennzeichnet“, „W1-Beleg präzisiert (Schätzung …)“ | wie 1 und 2 | alt (Netz Z. 210) | Änderungsvermerk vom 08.11.; folgt Nr. 1 und 2. |
+| 6 | 104 | Nachforderung bei jedem 5. Einzelnachweis „ist also **nur eine Obergrenze**“ für B3b | BL 1B 1.8a | alt (Netz Z. 86) | zulässig: stellt nicht die Zahl in Frage, sondern sagt, wofür sie gilt (alle sechs SBB-Gründe). |
+| 7 | 166 | „ca. 10 % der PL-Zeit (**B3a allein weniger**)“ | BL 1C 1.3 | alt | zulässig, gleiche Begründung (R3 Z. 383: vier Dinge zusammen). |
+| 8 | 105 | „bis zu einer Woche“ sei „**ein Einzelwert und eine Obergrenze**“; „Auch die 2–3 Wochen nennt BL für das Beispielprojekt“; „**Für den Regelfall gibt es keinen Wert**“ | BL 1B 1.1b | **neu in V2** | **zu stark** (M3). BL nennt das Projekt „typisch“ (R3 Z. 103) und gibt allgemeine Werte: bis zum fertigen Gutachten „insgesamt 3 bis 5 Wochen“ (BL 1B 1.2, R3 Z. 193), Rechnung „im Schnitt drei bis vier Wochen“ nach der Feldarbeit (CFO 2B 1.1, R2 Z. 127). Belegbar wäre nur: Für die Wartezeit **vor der Freigabe** allein gibt es außerhalb des Beispielprojekts keinen Wert. |
+| 9 | 139 | Terminfindung 2–3 Wochen „(BL 1B 1.1b, **Einzelwert**)“ | BL 1B 1.1b | **neu in V2** | Die Zuordnung zum Beispielprojekt ist richtig und von Teil A verlangt (S5). „Einzelwert“ wertet; BL nennt das Projekt „typisch“ (R3 Z. 103). |
+| 10 | 139 | „(Bedingungssatz, **keine Häufigkeit**)“ | BL 1B 1.3 | **neu in V2** | zulässig: betrifft keine Zahl. |
+| 11 | 54 | „im Beispielprojekt eine Wartezeit von ‚bis zu einer Woche‘“ | BL 1B 1.1b | **neu in V2** | zulässig: wörtlich mit Bezug. |
+| 12 | 108 | „Rund 400 Angebote … **errechnet**, nicht genannt. **Annahme** …“ | CFO 2B 1.2 | **neu in V2** | zulässig: kennzeichnet eine eigene Rechnung, nicht die Interviewzahlen. |
+| 13 | 215 | B8 → W2: CFO „**relativiert selbst**“ | CFO 1A 1.2 | alt | zulässig: Die Person relativiert (R2 Z. 38). |
+| 14 | 69, 174 | W1 → A6 „schwach“, „Erst wenn der Umsatz … stagniert, trägt der Pfeil“ | CFO 2B 1.5 | alt | zulässig: betrifft den Schluss, nicht die Zahl 50 → 53 %. |
+
+**Urteil f): Zwei klare Verstöße (Nr. 1, 2), beide aus dem alten Netz geerbt; zwei grenzwertige Stellen (Nr. 4, 9); eine neue Stelle ist zu stark (Nr. 8).** Der Analyst hat die geerbten Stellen nicht verursacht, V2 würde sie aber als maßgebliche Fassung weitertragen.
+
+### Typ-Prüfung
+Die Typ-Spalte der fünf Ketten (V2 Z. 50–54) ist gegenüber dem alten Netz unverändert und wurde am 08.11. geprüft. Die neuen Nebenwege ändern keinen Hebel und keinen Typ. Kein Workflow wird als Agent geführt. Keine Beanstandung.
+
+### Konsistenz
+- **Innerhalb von V2:** V2 Z. 54 (Kette 5) schreibt „PL ausgelastet, Baustellen gehen vor“, V2 Z. 208 schreibt „keinen Stundenmangel“. Das widerspricht sich (M2).
+- **Innerhalb von V2:** Knoten E4 gegen Pfeil E4 → W3 (M1).
+- **Gegen andere Notizen:** V2 sagt selbst, dass `CLAUDE.md`, [[Widersprüche & Datenlücken]] und alle Notizen mit 39 / 58 nicht angepasst sind (Z. 271, 272). Für einen Entwurf ist das richtig. Wird V2 maßgeblich, müssen folgen: ID-Liste in `CLAUDE.md` (E7), die offenen Punkte in [[Widersprüche & Datenlücken]], der Name von B7, die Zahlen 40 / 62 in den abhängigen Notizen, N5 → E7 in [[Einflüsse & Blockaden]].
+- **Regel „neueste Information gilt“:** eingehalten. Bei E7 stehen beide Dauern (BL 1B 1.1d: 2–3 Wochen je Schleife; BL 2B 1.1: 1–2 Wochen für die Nachanalyse); sie messen Verschiedenes und widersprechen sich nicht.
+
+### Mängel nach Schwere
+
+| # | Schwere | Mangel | Stelle | Zuständig |
+|---|---|---|---|---|
+| S1 | schwer | Zwei Stellen stellen Interviewzahlen mit eigener Wertung in Frage („Schätzungen einer Person“, „Gemessen ist davon nichts“, „Schätzung, nicht gemessen“). Verstoß gegen die Vorgabe des Dozenten. Geerbt aus dem alten Netz. | V2 Z. 72, 102 (Folge: Z. 233) | Projektmanager entscheidet den Wortlaut, Analyst ändert |
+| M1 | mittel | Knoten E4 führt die Zahlungsdauer von 55–60 Tagen weiter in Titel, Beleg und Quelle; der Pfeil E4 → W3 weist sie F2 zu. Knoten F2 nennt CFO 1C 1.2 nicht. | V2 Z. 141 gegen Z. 210; Z. 151 gegen Z. 213 | Analyst (Titeländerung von E4 braucht eine Entscheidung, weil E4 in anderen Notizen so heißt) |
+| M2 | mittel | W1 → B4: „keinen Stundenmangel“ ist eine eigene Verneinung ohne Beleg und nicht als Annahme markiert. BL nennt als Engpass „unser Schreibtisch“ (BL 1B 1.2, R3 Z. 193). Der Halbsatz widerspricht Kette 5 („PL ausgelastet“) und schwächt den Pfeil, der aus dem Kapazitätsknoten W1 kommt. Teil A c) hatte genau diese Art Folgesatz beanstandet. | V2 Z. 208 gegen Z. 54 | Analyst |
+| M3 | mittel | B4: „Für den Regelfall gibt es keinen Wert“ ist zu stark; es gibt allgemeine Werte (3–5 Wochen bis zum Gutachten, im Schnitt 3–4 Wochen bis zur Rechnung), und BL nennt das Beispielprojekt „typisch“. | V2 Z. 105; R3 Z. 103, 193; R2 Z. 127 | Analyst |
+| L1 | leicht | B7 → B2 nicht an den erweiterten Knoten angeglichen (Begründung und Quelle nur Ausschreibung). | V2 Z. 169 gegen Z. 108 | Analyst |
+| L2 | leicht | Box „Stand“ nennt weiter 24.11. und nur die Prüfungen 08.11. und 24.11. | V2 Z. 29 | Analyst |
+| L3 | leicht | Kurzer Weg W1 → C3 → B2 → W1 läuft unter R2, ist aber ein eigener Kreis; „genau die Minimalmenge“ stimmt nur für den Bestand; „Einzelwert“ bei E2 wertet. | V2 Z. 60, 15, 258, 139 | Analyst |
+| L4 | leicht | Datenlücke „Wartezeit der Schlussrechnung“ (Teil A, N4) fehlt in der Liste „Offen“. F2 → D5: „landeseigene Wohnungsbaugesellschaften“ nicht als mögliche Abweichung von B2G genannt. | V2 Z. 272, 186 | Analyst |
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| E7 als eigener Knoten | Zwei Belegstellen einer Person, keine Häufigkeit, Schwere „offen“. Ein Knoten ohne Gewicht bläht das Netz auf; D6 wurde nicht aufgenommen, weil die Wirkung fehlte. | Unterschied benennen: E7 hat eine belegte Wirkung (E7 → E2, b), D6 keine. Häufigkeit in einer Frage an BL klären (Anteil E7 gegen B3b bei fehlenden Parametern). |
+| B2 mit zehn Eingängen | Drei der zehn sind neu und nur abgeleitet. Das Netz lässt B2 größer aussehen, ohne dass eine Stunde mehr belegt ist. C3 → B2 und E4 → B2 stützen sich auf dieselbe Aufzählung des GF (GF 1C 1.2), die schon B7 und B9 trägt. | Warnbox V2 Z. 74 stehen lassen. Im Bericht die Eingänge von B2 nicht zählen, sondern die belegten Stunden nennen (BL 1B 1.8b, BL 1C 1.3). |
+| F2 → W3 als eigener Mechanismus | 55–60 Tage sind das Zahlungsverhalten der Kunden. Ob die Rückläufer im Schnitt schon stecken, ist offen; dann wären E4 → W3 und F2 → W3 doch nicht unabhängig. | Frage an die CFO, falls der Liquiditätsbefund in die Auswahl eingeht. Bis dahin die beiden Zeiten nicht addieren. |
+| W1 → B4 „Priorisierung“ | Wenn es nur eine Reihenfolge ist, kommt der Pfeil nicht aus dem Kapazitätsengpass, und Kette 5 verliert ihren Anfang. | Belegt ist beides: „weil die Baustellen vorgehen“ (BL 1B 1.1b) und „unser Schreibtisch“ als Engpass (BL 1B 1.2). Die Verneinung „keinen Stundenmangel“ hat keinen Beleg. |
+| V2 löst das Netz vom 24.11. ab | Die Antworten der Iteration 2 und 3 fehlen. Wer jetzt umstellt, zieht 39 / 58 in allen Notizen nach und stellt nach den Antworten erneut um. | Entscheidung des Nutzers. Für V2 spricht: Die Änderung ist klein (+1 Knoten, +4 Pfeile netto) und entfernt einen Pfeil, dem der Volltext widerspricht (D1 → D5). |
+
+### Auflagen für die Ablösung
+1. S1 bereinigen (V2 Z. 72, 102).
+2. M1–M3 beheben (V2 Z. 141, 151, 208, 105).
+3. Nutzer entscheidet D4 → W1 (a oder u); danach Zählung 42 / 19 / 1 oder 42 / 18 / 2 festschreiben.
+4. Nach der Freigabe: `CLAUDE.md` (E7), [[Widersprüche & Datenlücken]], [[Einflüsse & Blockaden]] (N5 → E7) und die Notizen mit 39 / 58 nachziehen.
+
+Dateien:
+- `C:\Users\zaole\Documents\Shadinsky\04 Probleme\Problemnetz V2.md`
+- `C:\Users\zaole\Documents\Shadinsky\04 Probleme\Problemnetz.md`
+- `C:\Users\zaole\Documents\Shadinsky\03 Interviews\Iteration 1\Volltext\` (drei Dateien)
