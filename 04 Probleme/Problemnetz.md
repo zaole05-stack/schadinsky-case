@@ -100,7 +100,7 @@ Typ nach [[KI-Agent vs. Chatbot vs. Workflow]] (Leitfrage: Steht der Lösungsweg
 | **C1** | Keine Projekt-Zeiterfassung | hoch | ○ | ● | ○ | 2 | 0 | Crewmeister erfasst nur die Anwesenheit. Es gibt keine Minuten je Tätigkeit und keine Nacharbeitsquote. | CFO 1A 1.3, 1C 1.3, 2B 1.2 |
 | **C2** | Medienbrüche zwischen Systemen | mittel–hoch | ○ | ● | ● | 1 | 3 | Nur mobiplan → bauAV läuft automatisch. Gutachten, Analysen und eANV sind nicht verbunden. | BL 1B 1.1c, 1B 1.6b · CFO 2B 1.1 |
 | **C3** | Keine Wissensbasis | mittel–hoch | ● | ● | ● | 2 | 1 | Kein Wiki. Vorschriften-Recherche ist eine „Schnitzeljagd“, Wissen liegt in Postfächern, das CRM wird kaum gepflegt. | GF 1C 1.2 · CFO 1A 1.3 · BL 1B 1.7b |
-| **C4** | Uneinheitliche Datenformate | mittel | ○ | ● | ● | 1 | 0 | Labor-PDFs je Labor anders (CSV wäre bei zwei Laboren möglich, wird nicht genutzt). Word-Vorlagen aus vielen Jahren. | CFO 1A 1.3 · BL 1A 1.3, 1C 1.1 |
+| **C4** | Uneinheitliche Datenformate | mittel | ○ | ● | ● | 1 | 0 | Labor-PDFs je Labor anders (CSV wäre bei zwei Laboren möglich, wird nicht genutzt). Word-Vorlagen aus vielen Jahren. | CFO 1A 1.3 · BL 1A 1.3 |
 | **C5** | Offene Schnittstellen (bauAV, DATEV) | mittel–hoch | ● | ● | – | 1 | 0 | Die Anbindung der bauAV ist ungeklärt, DATEV ist tabu. | CFO 1A 1.3, 2B 1.3a · GF 1A 1.3 |
 
 ### D – Steuerung & Management

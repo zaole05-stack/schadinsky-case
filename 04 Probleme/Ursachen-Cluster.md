@@ -7,6 +7,9 @@ status: in-arbeit
 
 # Ursachen-Cluster
 
+> [!warning] Abgelöst am 25.11.2026
+> Für W1 gilt jetzt [[Ansatzpunkte W1]] (Rückwärtsanalyse, Bündelung nach Lösungsweg). Die Abschnitte zu W2, W3 und die Gegenpositionen gelten weiter.
+
 Stand 24.11.2026, erarbeitet vom Nutzer mit dem Projektmanager. Am 24.11. vom Prüfer geprüft (2 schwere, 4 mittlere, 9 leichte Mängel, siehe [[Prüfprotokoll]]) und überarbeitet. Danach Codex-Review R1 🟡 (1 schwer, 4 mittel, 1 leicht) und R2 🟡 (4 behoben, Rest Textwidersprüche). Die Reste hat der Projektmanager danach behoben, eine dritte Runde gibt es nach den Regeln nicht. Review-Dateien im selben Ordner. **In Arbeit:** W1 und W2 fertig, W3 teilweise.
 
 **Ziel:** Das [[Problemnetz]] so entschlüsseln, dass klar wird, welche Ursachen zusammenhängen und welches Cluster ein Problem wirklich löst. Vorerst lösungsneutral, also ohne Agenten. Grenzen sind die [[Leitplanken für KI-Agenten]] (Vorgaben von GF, CFO und BL). Zahlen aus [[Problemkosten]].
