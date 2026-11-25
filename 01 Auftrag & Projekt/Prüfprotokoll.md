@@ -7,6 +7,191 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 25.11.2026 – `05 Lösungsansätze/3 Konzept & PoC/Konzept B2 – Bürozeit der PL senken.md`
+
+**Prüfgegenstand:** [[Konzept B2 – Bürozeit der PL senken]] (Entwurf vom 25.11.2026, Nutzer mit Projektmanager). Abgleich mit den drei Volltexten der Iteration 1, [[Problemkosten]] (Blätter B2, B1, FB, B5, B7, Abschnitte 4, 4a, 4b), [[Annahmen & Basiswerte]] §0–§4, [[Leitplanken für KI-Agenten]], [[KI-Agent vs. Chatbot vs. Workflow]], [[Impuls 2 – KI-Agents (Bausteine & Tools)]], [[Impuls 1 – Analyse & Ansatzpunkte]], [[Widersprüche & Datenlücken]], [[Ursachen-Cluster]], [[Bewertungsmatrix]], [[Entscheidungslog]] #6, #8, #9, [[Fragen 1B – Fassung 1]].
+
+**Vollprüfung, keine Stichprobe: 67 Aussagen** (jeder Code, jedes Zitat, jede Zahl). Ergebnis: **48 belegt · 12 abgeleitet · 4 unbelegt · 3 falsch.**
+**Mängel:** 3 schwer · 8 mittel · 14 leicht. Zeilenangaben beziehen sich auf die Konzept-Datei.
+
+### Beleg-Prüfung
+
+| # | Zeile | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | 15 | Gemessen ist nichts | CFO 1C 1.3 | belegt | „Fallzahlen ja, Minuten nein“ | – |
+| 2 | 20 | In B2 münden sieben Pfeile | Problemnetz | belegt | B2 Aktiv/Passiv 1/7 (B1, B3a, B3b, E1, B5, B7, B9) | – |
+| 3 | 24 | B1: gut ein Arbeitstag, 70 % Regelarbeit, 2.000–4.000 h | BL 1B 1.2, BL 1A 1.2 | belegt | Zahl = Blatt B1 | – |
+| 4 | 25 | B3a: Probennummern, Copy-and-paste, Einheiten; 1–3 h; 294–662 h | BL 1A 1.4, BL 1C 1.3 | belegt | Beispiele und Stunden je Schleife stimmen. Die Jahresstunden beruhen auf Ann.15, das steht nicht da (L4) | „(Anteil Annahme, Ann.15)“ |
+| 5 | 26 | B3b + E1: fehlende Parameter, Behörden-Pingpong; 294–828 h | BL 1A 1.4, BL 1C 1.3, BL 1B 1.6a | belegt | wie #4, Ann.16 | „(Anteil Annahme, Ann.16)“ |
+| 6 | 27 | B5: 12 h für 8 Fraktionen; 360–750 h | BL 1B 1.8b | belegt | | – |
+| 7 | 28 | B7: 2–3 Tage, 25–30 % Zuschlag; 160–960 h | GF 1B 1.2c | belegt | Menge ist Ann.9 | – |
+| 8 | 29 | B9: Telefonate, Missverständnisse | GF 1C 1.2 | belegt | | – |
+| 9 | 31 | Freigabe (250–750 h) muss mit beschleunigt werden | [[Ursachen-Cluster]], Entscheidungslog #8 | abgeleitet | Teamschluss, korrekt hergeleitet. 250–750 h hängen an Ann.2 und Ann.17 | – |
+| 10 | 33 | 30 % „Kopf“ | BL 1A 1.2 | belegt | | – |
+| 11 | 33 | „Da steht am Ende ein Mensch mit seinem Namen drunter“ | GF 1A 1.2 | belegt | wörtlich | – |
+| 12 | 33 | A1 als Rest-Blocker | GF 1B 1.2a | belegt | | – |
+| 13 | 38 | Ziel Viertel = 1.472–2.070 h | GF 1C 1.1, Problemkosten B2 | belegt | Spanne aus Ann.1 und „grob 40 bis 50 %“ | – |
+| 14 | 39 | ≥ 30 % inkl. Prüfzeit und ≥ 400 h **je Stufe** | CFO 2B 1.5, CFO 1A 1.4 | abgeleitet | Die CFO nennt die Hürden für den Dauerbetrieb nach **einem** Pilot. „Je Stufe“ ist Teamkonstruktion | als Teamregel kennzeichnen |
+| 15 | 40 | Payback ≤ 12 (Grenze 18), lfd. Kosten ab Monat 1 | CFO 1A 1.1, CFO 2B 1.4 | belegt | | – |
+| 16 | 41 | Startzeit heute ≥ 6 Wochen, Kunde will 3 | GF 1C 1.3 | belegt | | – |
+| 17 | 42 | Zeit geht in „Baustelle und zusätzliche Aufträge“ | CFO 1A 1.4, CFO 2B 1.5 | **unbelegt** (Code) | „Baustelle“ steht in GF 1B 1.2a („fehlt uns auf der Baustelle und bei neuen Aufträgen“). Die CFO rechnet Stunden nur an, „wenn diese Stunden tatsächlich in zusätzlichen Aufträgen landen“ (CFO 1A 1.4). Siehe M4 | Code GF 1B 1.2a; Konflikt benennen |
+| 18 | 45 | „lieber drei kleine Schritte, die funktionieren, als ein großer Wurf“ | GF 2B 1.5 | belegt | wörtlich | – |
+| 19 | 45 | nur ein internes Projekt zur Zeit | GF 1B 1.6a | belegt | „es läuft immer nur ein internes Projekt zur Zeit, sonst bleibt das Tagesgeschäft liegen“. Konzept hält es nicht ein (S3) | – |
+| 20 | 47 | Entscheidungsbaum: Weg fest → Workflow oder ohne KI | Impuls 2, Folie 6 | abgeleitet | Der Baum führt bei „keine Entscheidungen“ zu „eher Workflow“. „Ohne KI“ steht nur als „nicht sinnvoll“ bei Frage 1 | „in Anlehnung an“ |
+| 21 | 56 | GF-Stufe 1 (Assistent) steckt als Baustein in unserer Stufe 1 | GF 2B 1.5 | abgeleitet | GF-Stufe 1 = „Recherche in Vorschriften mit Quellenangabe, Textbausteine, Entwürfe für E-Mails“. Übernommen sind nur die Textbausteine (L5) | „teilweise“ |
+| 22 | 56 | Bericht hat den größten Hebel, GF-Rang 1 | GF 2B 1.1 | belegt (als GF-Aussage) | „Hier ist der größte Hebel für die Kapazität“ sagt der GF. Als Teamaussage widerspricht es [[Ursachen-Cluster]] und Entscheidungslog #8 (M7) | „laut GF“ |
+| 23 | 59 | Stufe 0 „gilt nicht als IT-Projekt“ | – | **unbelegt** | Der GF spricht von einem „internen Projekt“, nicht von IT (GF 1B 1.6a). Die Umdeutung trägt die Parallelität (S3) | streichen oder GF fragen |
+| 24 | 59 | „Anfixen“ | Impuls 1 | belegt | | – |
+| 25 | 63 | Fehlender Parameter fällt erst beim Entsorger auf | BL 1A 1.4 | belegt | | – |
+| 26 | 64 | Checkliste „nur im Kopf und als halb gepflegte Word-Datei“ | BL 2B 1.4 | belegt | wörtlich | – |
+| 27 | 65 | Baujahr, Pläne, Vollmacht, Zugang fehlen oft | BL 1C 1.3 | belegt | | – |
+| 28 | 68 | B7 bei 30 % = 48–288 h | Problemkosten B7 | abgeleitet | Rechnung stimmt (160–960 × 0,3). 30 % ist die CFO-Hürde für einen KI-Pilot, keine Wirkung einer Bibliothek. Annahme nicht gekennzeichnet (L9) | `[Annahme]` |
+| 29 | 73 | „2 Labore liefern CSV“ | BL 1A 1.3 | **falsch** (Teilaussage) | „Zwei unserer Labore **könnten** auch Excel oder CSV liefern – das haben wir nur nie konsequent genutzt.“ | „könnten liefern“ |
+| 30 | 74 | Jeder Wert mit Quelle verknüpft | BL 1A 1.5 | belegt | | – |
+| 31 | 76 | Klärfall Probe 14, Raum 0.21 oder 0.12 | BL 1A 1.4 | abgeleitet | BL nennt den Fall als Fehler, den „eine automatische Vorprüfung locker abfangen“ könnte. Den Abgleich von Probennummern und Räumen zählt er zu den Regelprüfungen (BL 2B 1.4). Das spricht für Workflow, nicht für offenen Lösungsweg (S1) | Klärfall mit offenem Weg wählen oder Agent-Schritte zeigen |
+| 32 | 76 | Agent fragt nach, statt zu schätzen | Impuls 2, Folie 15 | belegt | | – |
+| 33 | 77 | Entwurf in eigener Word-Vorlage | BL 1A 1.5 | belegt | | – |
+| 34 | 78 | PL schreibt Bewertung, Prüfer gibt frei | BL 2B 1.4 | belegt | | – |
+| 35 | 78 | „Nichts geht ungeprüft raus“ | GF 2B 1.3 | **unbelegt** (Code) | Steht in GF 2B 1.4a („Nichts geht ungeprüft an Kunden oder Behörden“) und BL 1A 1.5. GF 2B 1.3 ist die Liste „keinesfalls autonom“ | GF 2B 1.4a, BL 1A 1.5 |
+| 36 | 82 | Vier-Augen „ich oder ein erfahrener Kollege“; Ausfall Blanco staut Freigaben | BL 2B 1.4, BL 1B 1.7a | belegt | Bedingung „zwei Wochen“ ist mit „ein Ausfall“ korrekt wiedergegeben | – |
+| 37 | 84 | Level 2 „Assistant“ | Impuls 2, Folie 9 | belegt | | – |
+| 38 | 86, 108 | 675–1.624 h bei 30 %; 1.153–2.774 h bei 51,25 %; ab 167 Berichten | Problemkosten 4a, 4b | abgeleitet | 30 %-Werte und 167 stimmen. 51,25 % ist in 4b und [[Annahmen & Basiswerte]] 2.1 je Standardbericht definiert (8 h × 70 % − 1,5 h Prüfung). Die Übertragung auf Freigabe und B3a ist nicht gedeckt (M2) | 51,25 % nur auf B1: 1.025–2.050 h |
+| 39 | 89 | Entsorgung „klarster Agent-Fall im Case“ | [[Bewertungsmatrix]] | belegt | Bewertungsmatrix Z. 62 | – |
+| 40 | 90 | 5–8 Anfragen je Fraktion | BL 1B 1.3 | belegt | | – |
+| 41 | 91 | Ein Schadensfall 2025 (Analyse abgelaufen) | BL 1B 1.6a | belegt | „Letztes Jahr“; Jahr aus dem Interviewzeitpunkt erschlossen | – |
+| 42 | 92 | Einstufung, AVV in Grenzfällen, Signatur, Behörde beim Menschen | GF 2B 1.3 | belegt | | – |
+| 43 | 94 | Stufe 2: 319–647 h, unklar | Problemkosten 4a | belegt | | – |
+| 44 | 97 | Kein Eingriff in bauAV im Pilot | GF 2B 1.4a | belegt | | – |
+| 45 | 105, 109 | Untergrenzen dürfen summiert werden, nur Obergrenzen nicht (Problemkosten 4a) | Problemkosten 4a | **falsch** | 4a: „Für einzelne Cluster ist das unerheblich, **eine Summe über Cluster ist nicht zulässig**.“ Die Regel gilt allgemein, nicht nur für Obergrenzen (M1) | Regel korrekt zitieren oder durch Quantifizierer ändern lassen |
+| 46 | 115 | n8n: Low-Code, Stunden bis Tage, Freigabe-Knoten, MCP, 20–50 pro Monat, Währung unlesbar | Impuls 2, Folien 28–36 | belegt | Herstellerangaben (Stufe C) korrekt gekennzeichnet | – |
+| 47 | 115 | Kein eigener Server, also kein IT-Mitarbeiter | GF 1A 1.3 | abgeleitet | GF 1A 1.3 ist die Anforderung. Dass Low-Code-Flows ohne IT-Kraft gebaut und gepflegt werden, ist ein Schluss. IT-Betreuung ist offen (Frage GF 1B 3.4) (L15) | Frage 1B 3.4 verlinken |
+| 48 | 116 | EU-Server, AV-Vertrag, kein Training | CFO 2B 1.3b | belegt | | – |
+| 49 | 116 | „Nutzungsabhängige Preise ohne Obergrenze unterschreibe ich nicht“ | CFO 1C 1.1 | belegt | wörtlich | – |
+| 50 | 117 | Lesend; schreiben nur nach Freigabe | CFO 2B 1.3a | belegt | | – |
+| 51 | 117 | „DATEV und bauAV tabu“ | GF 2B 1.4a | abgeleitet | GF 2B 1.4a: keine Eingriffe „**während des Piloten**“. Dauerhaft tabu ist nur DATEV (CFO 2B 1.3a). Stufe 3 setzt die bauAV-Anbindung selbst voraus (L3) | „bauAV im Pilot (GF 2B 1.4a), DATEV dauerhaft (CFO 2B 1.3a)“ |
+| 52 | 118 | Microsoft 365 im Einsatz | GF 1A 1.3 | belegt | Ablageort-Widerspruch #7 offen benannt | – |
+| 53 | 119 | Sechs Durchläufe, Prompt Injection, stiller Ausfall | Impuls 2, Folien 11–15 | belegt | | – |
+| 54 | 121 | Cascading Functionality | Impuls 2, Folie 38 | belegt | Anwendung siehe L8 | – |
+| 55 | 128 | Pilot extern ≤ 10 T€ **je Stufe** | CFO 1A 1.1 | **unbelegt** | Die CFO nennt 10 T€ für „ein[en] Pilot“. Ein zweites Pilotbudget für Stufe 2 nennt niemand. Widerspricht „ein Kostendach für das ganze Programm“ (Z. 124) und Entscheidungslog #9 („verworfen: Rahmen je Stufe“) (M5) | Gesamtbudget extern fürs Programm nennen |
+| 56 | 129–133 | Lizenzen ≤ 1.000 €/Monat; Betreuung ≤ 3 T€; Kontrolle ~5 T€; Schulung ≤ 5 T€; gesamt 20–30 T€ | CFO 1C 1.1, CFO 2B 1.4 | belegt | | – |
+| 57 | 131, 155 | Posten „interne Kontrolle“ = KI-Pate | CFO 2B 1.4 | abgeleitet | CFO: „Interne Kontrolle der **Ergebnisse**“. Ein Pate, der Regeln pflegt, ist etwas anderes. Lücke L9 (Kontrolle = Prüfzeit?) bleibt offen (L6) | als Umdeutung kennzeichnen, L9 nennen |
+| 58 | 136 | 716 h (≤ 12) und 576 h (≤ 18) „ungünstig gerechnet“ | [[Annahmen & Basiswerte]] §0 | **falsch** (Einstufung) | Rechnung richtig. Die Kombination ist aber weder Fall A noch Fall B, sondern ein Mischfall (S2) | „Planfall“ nennen, Fall A und B daneben |
+| 59 | 143 | „wirklich Arbeit abnehmen“, „bewährten Vorlagen“, „ist das Ding tot“ | GF 1B 1.7b, GF 2B 1.4b | belegt | wörtlich; Aussagen des GF über die PL | – |
+| 60 | 144 | PL: keine Kontrolle, keine Mehrbelastung | Impuls 1, Stakeholder-Beispiel | abgeleitet | Vorlesungsbeispiel eines anderen Büros, keine Aussage aus dem Case (L7) | als Übertragung kennzeichnen |
+| 61 | 145–146 | GF- und CFO-Wünsche | GF 2B 1.5, 1B 1.6a, 1A 1.2, 1A 1.3; CFO 1C 1.1, 2B 1.5, 2B 1.3b, 1A 1.4 | belegt | alle Codes stimmen | – |
+| 62 | 150 | Baseline an 20–30 Vorgängen inkl. Prüfzeit | CFO 1A 1.4 | belegt | | – |
+| 63 | 151 | Blanco nennt 15–20 Testberichte | BL 2B 1.5 | belegt | BL selbst kommt mit Entsorgungs- und Widerspruchsfällen auf 20–30, für Standardberichte bleiben 15–20 | – |
+| 64 | 156 | KI-Pate klärt Runde 3; Rolle einer bestehenden Stelle zuordnen | GF 1B 3.5; Impuls 1, Folie 32 | belegt | | – |
+| 65 | 161 | „GF-Wunsch: 50 %“ | GF 2B 1.2 | abgeleitet | Der GF nennt es als Zustimmungsschwelle: „Kostet der heute einen Arbeitstag und danach einen halben, bin ich dabei.“ Problemkosten 4b: „zusätzliches, strengeres Kriterium“ (M3) | „GF-Zustimmungsschwelle“ |
+| 66 | 163 | Nacharbeitsquote steigt nicht | CFO 2B 1.5 | belegt | Ausgangswert fehlt (CFO 2B 1.2, Lücke L4). GF 2B 1.2 ist strenger: Korrekturschleifen „müssen weniger werden“ (L14) | – |
+| 67 | 165 | SBB-Nachforderung bei jedem 5. Nachweis | BL 1B 1.8a | belegt | | – |
+
+### Nachrechnung (Punkt 2)
+
+| Größe | Konzept | Nachgerechnet | Urteil |
+|---|---|---|---|
+| Untergrenzen zusammen | 1.042 h | 48 + 675 + 319 = 1.042 | stimmt rechnerisch. Die Summe ist aber nach 4a nicht zulässig (M1) |
+| Lücke zum Viertel | „gut 400 h“ | 1.472 − 1.042 = 430 h | stimmt nur gegen die **untere** Zielgrenze. Gegen 2.070 h fehlen 1.028 h. Die Zielgröße selbst ist unbekannt (Ann.1, „grob 40 bis 50 %“) |
+| Payback ≤ 12 | 716 h | (20.000 + 28.720) ÷ 68 = 716,5 | stimmt |
+| Payback ≤ 18 | 576 h | (20.000 + 28.720 × 12/18) ÷ 68 = 39.147 ÷ 68 = 575,7 | stimmt |
+| Stufe 1 an der Untergrenze | 675 h | < 716, > 576 | „verfehlt 12 knapp, hält 18“ stimmt **nur** in diesem Mischfall |
+| Zum Vergleich Fall A (68 €/h, L 30 T€, I 28.720 €) | – | 864 h / 723 h ([[Annahmen & Basiswerte]] §0) | Stufe 1 an der Untergrenze (675 h) verfehlt **beide** Grenzen |
+| Zum Vergleich Fall B (76 €/h, L 20 T€, I 22.480 €) | – | 559 h / 460 h | Stufe 1 besteht beide |
+| Kostensicht (60 €/h, L 20 T€, I 28.720 €) | – | 812 h / 652 h | an der Untergrenze verfehlt 12, hält 18 knapp. Nicht im Konzept (L13) |
+| Kritische Kostengrenze | – | Bei 675 h und 68 €/h hält Payback ≤ 18 nur bis L ≤ 26,8 T€ (45.900 − 19.147) | Der Planwert 20 T€ liegt darunter, ist aber eine eigene Annahme (Z. 126–133) |
+
+**Zulässigkeit der Kombination:** [[Annahmen & Basiswerte]] §0 definiert Fall A als „ungünstige Enden **aller** Spannen“. Das Konzept nimmt w und I aus Fall A, L aus Fall B (bzw. aus dem eigenen Budgetplan). Als **Planfall** mit eigener Begründung ist das zulässig, als „ungünstig gerechnet“ nicht. Zusätzlich gelten unverändert: Payback netto ab Dauerbetrieb (Annahme L8, im Konzept nicht genannt) und 68 €/h nur bei Stunden in zusätzlichen Aufträgen (CFO 1A 1.4).
+
+### Doppelzählungen und Cluster-Summen (Punkt 3)
+- **Block FB:** zählt einmal. B3a in Stufe 1 (Untergrenze 0, wie 4a), B3b + E1 in Stufe 2, Rest (147–994 h) nicht gezählt. ✓
+- **A3:** nur die Freigabe in Stufe 1, Rückfragen (Cluster e) fehlen ganz. ✓
+- **B6:** 0 h in Stufe 2, Nacharbeit steckt in B3b + E1. ✓
+- **Stufe 0 / Stufe 2:** Die Checkliste Laborauftrag wird nur in Stufe 2 gezählt. ✓ Übersehen: Das Kunden-Merkblatt fragt die Vollmacht ab, und die fehlende Vollmacht als SBB-Grund steckt ebenfalls in B3b + E1 (Problemkosten, Blatt E5). Rechnerisch keine Doppelzählung, weil Stufe 0 nichts zählt. Aber: Laufen Stufe-0-Maßnahmen vor der Baseline von Stufe 1 oder 2, schrumpft deren messbarer Ausgangswert, und der Go/No-Go-Vergleich wird verzerrt (L10, S3).
+- **Regelaufwand Nachweise (333 h) gegen B3b + E1:** In 4a als „mögliche Doppelzählung“ markiert. Steckt unverändert in den 319 h der Stufe 2 und damit in den 1.042 h. Im Konzept nicht erwähnt (M1).
+- **E5 Unterschriftsfahrten (18–72 h):** Steckt in den 319–647 h, keine Maßnahme der Stufe 2 wirkt darauf (L10).
+- **Summe über Cluster:** **Ja, entgegen 4a.** 1.042 h addiert Cluster a, Cluster Entsorgung und B7 (Cluster d, im [[Ursachen-Cluster]] „raus“). Das Konzept gibt 4a verkürzt als „Obergrenzen dürfen nicht addiert werden“ wieder (#45). Inhaltlich ist eine Summe der Untergrenzen vertretbarer als eine der Obergrenzen; die Regel muss dann aber vom Quantifizierer ausdrücklich geändert werden, und die offene Doppelzählung (333 h) muss aus der Untergrenze heraus.
+
+### Typ-Prüfung (Punkt 4)
+
+| Stufe / Schritt | Typ im Konzept | Urteil |
+|---|---|---|
+| Stufe 0, alle vier Maßnahmen | ohne KI | haltbar |
+| Stufe 1, Schritt 1 Daten holen | Workflow | haltbar |
+| Stufe 1, Schritt 2 Werte lesen | KI-Extraktion im Workflow | haltbar als Workflow-Schritt. Aber: Genau „Laborbericht (unbekanntes Layout) lesen, Proben den mobiplan-Räumen zuordnen, Lücken erkennen und nachfragen“ ist in [[KI-Agent vs. Chatbot vs. Workflow]] der Agent-Fall. Das Konzept ordnet diesen Teil der Extraktion zu und lässt dem Agenten nur einen Rest |
+| Stufe 1, Schritt 3 Ampel | Workflow, regelbasiert | haltbar (BL 1A 1.2, BL 2B 1.4) |
+| Stufe 1, Schritt 4 Klärfälle | Agent | **angreifbar.** Das Beispiel Probe 14 ist laut BL ein Regelabgleich (#31). „Nachfragen statt schätzen“ beschreibt eine Eskalation mit festem Pfad (Abweichung → rot → Rückfrage). Die Auswahl von Textbausteinen aus Altgutachten ist ohne beschriebene Schleife (Ziel, Werkzeugaufruf, Bewertung, Korrektur) eine Suche mit Quelle, also Chatbot/RAG nach der Methodik-Notiz. Damit wird hier ein **Workflow mit Eskalation als Agent verkauft**, solange kein offener Lösungsweg gezeigt ist |
+| Stufe 1, Schritte 5–6 | Vorlage, Mensch | haltbar |
+| Stufe 2, Entsorger-Korrespondenz | Agent | haltbar mit Einschränkung. Die offenen Teile müssen benannt werden: Nachfassen bei Nicht-Antwort, neue Anfrage, wenn ein Entsorger „doch nicht“ sagt (BL 1B 1.3), Handlungsoptionen bei Nachforderungen (BL 2B 1.3). Der Einwand aus der Prüfung vom 18.11. gilt weiter: „zehn E-Mails raus … alles händisch in eine Tabelle“ (GF 2B 1.8) ist ein fester Ablauf |
+| Stufe 2, Fristen, Mengen, Vorprüfung Nachweis | Workflow | haltbar (Methodik-Notiz) |
+| Stufe 3 | Schnittstelle, ohne KI | haltbar |
+| Autonomie Level 2 | – | haltbar |
+| Architektur „ein Agent mit mehreren Werkzeugen“ | – | Stufe 1 (Klärfälle) und Stufe 2 (Entsorger-Korrespondenz) haben verschiedene Ziele, also zwei Agenten auf einer Plattform (L8) |
+
+**Reicht der Agent-Anteil für den Auftrag „KI-Agenten“?** Mit dem Entwurf nicht. Im PoC, dem einen Szenario, das der Auftrag prüft, ist der Agent-Anteil „gering, bewusst“ und nicht begründet. Der „hohe“ Agent-Anteil liegt in Stufe 2, die erst nach einem Go aus Stufe 1 kommt und deren Wirtschaftlichkeit nach eigener Rechnung nicht trägt ([[Annahmen & Basiswerte]] 2.2 und §4: Payback ≤ 12 in beiden Fällen verfehlt). Die Prüfung vom 24.11. (Typ-Prüfung), [[Ursachen-Cluster]] („Offen, Phase 3“) und [[Bewertungsmatrix]] Z. 60 („Das Team muss zeigen, wo der Lösungsweg nicht feststeht“) verlangen diese Begründung ausdrücklich. Die passende Frage 1B R3 3.5 (Klärfälle je zehn Standardberichte) und 1B R3 3.4 (Zahl der Labore) nennt das Konzept nicht.
+
+### Leitplanken (Punkt 5)
+| Leitplanke | Urteil |
+|---|---|
+| Freigabe am Ausgang | erfüllt (Z. 78, 90, 92). Gezieltes Prüfen nach Ampel deckt sich mit BL 1A 1.5. Restrisiko „Rest quer lesen“ gegen Zuverlässigkeit als K.-o. (GF 1A 1.4) siehe Gegenposition 3 |
+| Datenschutz | im Kern erfüllt (Z. 116). Es fehlen: Pilotdaten anonymisiert, Bundesobjekte raus (BL 2B 1.5, GF 2B 1.4a), Maskieren personenbezogener Daten (Impuls 2, Folie 15). n8n Cloud: EU-Hosting und AV-Vertrag offen benannt (L12) |
+| Budget | Lizenzen 600 €/Monat als Annahme gekennzeichnet. Widersprüchlich: „ein Kostendach“ gegen „Pilot extern je Stufe“. Die Reserve von 10 T€ gibt es nur, wenn die CFO 30 T€ zulässt („höchstens 20.000 bis 30.000“, CFO 2B 1.4); die „60 %“ beziehen sich nur auf die Lizenzen (M5) |
+| DATEV / bauAV | eingehalten. Code ungenau (L3) |
+| Ein internes Projekt zur Zeit | **verletzt** (S3). Stufe 0 läuft „ab sofort, neben Stufe 1“ (Z. 51). Blanco ist Pilotbeteiligter (GF 2B 1.4a) und schreibt zugleich zwei Checklisten. Die Prüf-Checkliste ist „Grundlage für die Ampel in Stufe 1“ (Z. 64), also faktisch Teil von Stufe 1 |
+| Pilot-Rahmen (ein Fall, Blanco + 1–2) | Stufe 1 ist ein Fall. Zweiter Prüfer, Skeptiker als Pilotnutzer und KI-Pate können das Team über drei Personen bringen; nicht gezählt |
+
+### Konsistenz (Punkt 6)
+- **Entscheidungslog #6:** Zuschnitt (Workflow + eng begrenzter Agent, Ampel im Zweifel rot, ohne Nachweis-Vorprüfung im PoC) ist eingehalten. Die Vorprüfung steht in Stufe 2, kein Konflikt.
+- **Entscheidungslog #8:** 30 % in der Problemphase und Planwert nur daneben ist umgesetzt. Die Freigabe wird mit beschleunigt. Aber „Bericht hat den größten Hebel“ (Z. 56) ist in #8 ausdrücklich verworfen („größter belegter Hebel … nicht haltbar“) und steht auch in der Begründung von #9 (M7).
+- **Entscheidungslog #9:** deckt sich mit dem Konzept, auch in den beiden angreifbaren Punkten (Stufe 0 parallel trotz „ein Projekt zur Zeit“; „größter Hebel“). #9 verwirft „Rahmen je Stufe“, das Konzept setzt beim Pilot extern einen Rahmen je Stufe (#55).
+- **[[Widersprüche & Datenlücken]]:** #2 und #6 (Pilotlaufzeit, interne Zeit) sind als offene Punkte 8 geführt, I = 28.720 € ist die GF-Obergrenze ✓. #7 (Ablageort) offen benannt ✓. **#5 (Ablehnungen) fehlt**, obwohl die Kapazitätssicht und damit der Payback daran hängt. Datenlücke Nacharbeitsquote fehlt bei der Kennzahl (Z. 163).
+- **[[Ursachen-Cluster]]:** Rest-Blocker der Startzeit (Terminfindung 2–3 Wochen, BL 1B 1.1b; Probenahme vor Ort, GF 1C 1.1) sind nicht übernommen, die Kennzahl „Startzeit Richtung drei Wochen“ (Z. 167) steht ohne diese Einschränkung. Cluster d (B7, B9) ist dort „raus“, B9 „kaum lösbar (Erklären gehört zur Leistung)“; das Konzept nimmt beide ohne Begründung in Stufe 0 auf (L11).
+- **[[Problemkosten]]:** 4a-Summenregel verletzt (M1). 4b: 51,25 % je Standardbericht, nicht je Cluster (M2). Alle Spannen sonst richtig übernommen.
+- **[[Annahmen & Basiswerte]]:** §0 nimmt an, der CFO-Rahmen gelte **je Agent**. Das Konzept rechnet strenger mit **einem** Rahmen für das Programm. Das ist vertretbar, muss aber als Abweichung von §0 genannt werden. §2.2 und §4 (K2 besteht den Payback nicht) fehlen bei Stufe 2 (M6).
+- **Regel „neueste Information gilt“:** kein Konflikt, es gibt nur Volltexte der Iteration 1.
+
+### Mängelliste
+
+| # | Schwere | Fundstelle | Mangel | Vorschlag |
+|---|---|---|---|---|
+| S1 | **schwer** | Z. 52, 74–76, 84, 121 | **Agent-Anteil im PoC nicht begründet.** Das einzige Agent-Beispiel (Probe 14) ist laut BL ein Regelabgleich (BL 1A 1.4, BL 2B 1.4). „Nachfragen statt schätzen“ ist eine Eskalation mit festem Pfad, Textbausteinsuche ohne Schleife ist RAG. Der Agent-Fall der eigenen Methodik-Notiz (unbekanntes Layout lesen, zuordnen, Lücken erkennen) steckt im Workflow-Schritt „KI-Extraktion“. Der hohe Agent-Anteil liegt in Stufe 2, die nicht PoC ist und sich nach [[Annahmen & Basiswerte]] 2.2 nicht trägt. Gefordert von Prüfung 24.11., [[Ursachen-Cluster]], [[Bewertungsmatrix]] | Für Schritt 4 (oder 2) konkret zeigen, welche Schritte vom Dokument abhängen: Ziel, Werkzeuge, Bewertung, Korrektur, Abbruch. Klärfälle wählen, bei denen der Weg offen ist (z. B. widersprüchliche Werte, BL 2B 1.3: nachfragen, Rückstellprobe, ungünstigsten Wert). Häufigkeit über 1B R3 3.5 und 1B R3 3.4 belegen, beide in Abschnitt 9 aufnehmen |
+| S2 | **schwer** | Z. 135–137 | **Payback als „ungünstig“ bezeichnet, ist aber ein Mischfall** (w, I aus Fall A, L aus Fall B/Plan). Im echten Fall A (L 30 T€) braucht Stufe 1 864 h bzw. 723 h; an der Untergrenze (675 h) verfehlt sie dann **auch die absolute 18-Monats-Grenze** der CFO (CFO 1A 1.1). „Hält 18 Monate“ gilt nur bis L ≤ 26,8 T€. Payback-Definition (L8, netto ab Dauerbetrieb) und Bedingung „Stunden landen in Aufträgen“ nicht genannt | Drei Zeilen zeigen: Fall A, Fall B, Planfall (L = 20 T€ als eigene Annahme). Kritische Kostengrenze 26,8 T€ nennen. L8 und Frage 1B R2 3.5 verlinken |
+| S3 | **schwer** | Z. 45, 51, 59, 64; Entscheidungslog #9 | **Stufe 0 parallel zu Stufe 1 verletzt „ein internes Projekt zur Zeit“** (GF 1B 1.6a), obwohl das Konzept die Regel als Begründung anführt. Die Umdeutung „kein IT-Projekt“ ist unbelegt (#23). Blanco ist im Pilot (GF 2B 1.4a, ≤ 1 Tag/Woche je Beteiligtem) und schreibt zugleich zwei Checklisten. Zusätzlich verzerrt eine vor oder neben der Baseline eingeführte Prüf-Checkliste die Vorher-Nachher-Messung, die die CFO verlangt (CFO 1A 1.4) **(Annahme des Prüfers, als Risiko)** | Prüf-Checkliste und Pflichtfeld-Checkliste als Vorarbeit **in** Stufe 1 einplanen und vor der Baseline abschließen, oder Baseline vorher messen. Merkblatt und Ausschreibungs-Bibliothek nach Stufe 1 oder den GF fragen, ob Kleinmaßnahmen als „internes Projekt“ zählen |
+| M1 | mittel | Z. 100–110 | **Summe über Cluster entgegen [[Problemkosten]] 4a**, Regel verkürzt zitiert (#45). Die Untergrenze 1.042 h enthält die offene Doppelzählung Regelaufwand Nachweise / B3b + E1 (4a) und B7 aus Cluster d mit einem unbelegten Ersparnissatz von 30 %. Die Lücke „gut 400 h“ gilt nur gegen die untere Zielgrenze (gegen 2.070 h: 1.028 h) | Quantifizierer: Regel für Untergrenzen klären und 4a anpassen. Bis dahin je Stufe einzeln gegen das Viertel stellen. Lücke als 430–1.028 h nennen |
+| M2 | mittel | Z. 86, 108 | **51,25 % auf das ganze Cluster a übertragen** (1.153–2.774 h). Der Planwert ist je Standardbericht definiert und zieht die Prüfzeit schon ab ([[Annahmen & Basiswerte]] 2.1, [[Problemkosten]] 4b). Auf die Freigabezeit angewandt zählt die Prüfung doppelt | Planwert nur auf B1: 1.025–2.050 h. Freigabe und B3a getrennt und nur mit 30 % |
+| M3 | mittel | Z. 39, 161 | **GF-Kriterium 50 % fehlt im Maßstab** und ist zum „Wunsch“ abgewertet. Der GF stimmt ab „einen Arbeitstag und danach einen halben“ zu (GF 2B 1.2), und er entscheidet (GF 2B 1.4b). [[Annahmen & Basiswerte]] §3: Den GF-Test besteht K1 nur bei einer Prüfzeit unter 1,6 h | 50 % als GF-Zustimmungsschwelle in Abschnitt 2 aufnehmen, Schwelle Prüfzeit ≤ 1,6 h nennen (Frage 1B R3 3.1) |
+| M4 | mittel | Z. 42, 136 | **„Baustelle“ gegen Kapazitätssicht.** Die CFO zählt freigesetzte Stunden nur in zusätzlichen Aufträgen (CFO 1A 1.4). Stunden, die auf bestehende Baustellen gehen, tragen den Payback mit 68 €/h nicht. Code falsch (#17). Widerspruch #5 (Ablehnungen) fehlt als Beleg für die Nachfrage | Code GF 1B 1.2a. Klarstellen: Payback nur mit Stunden in zusätzlichen Aufträgen; sonst Kostensicht 60 €/h. Frage 1B R2 3.4 verlinken |
+| M5 | mittel | Z. 124–133 | **Budget widersprüchlich.** „Ein Kostendach fürs Programm“ gegen „Pilot extern je Stufe“ (#55) und gegen #9 („verworfen: Rahmen je Stufe“). „60 %“ gilt nur für Lizenzen; laufend gesamt nutzt das Programm 20 T€ = 67–100 % des CFO-Rahmens, die Reserve von 10 T€ gibt es nur bei 30 T€. Abweichung von [[Annahmen & Basiswerte]] §0 („je Agent“) nicht genannt | Externes Gesamtbudget fürs Programm nennen. Reserve als „nur bei CFO-Obergrenze 30 T€“ kennzeichnen. Abweichung von §0 benennen |
+| M6 | mittel | Z. 53, 94 | **Stufe 2: bekanntes negatives Ergebnis fehlt.** [[Annahmen & Basiswerte]] 2.2/§4: K2 verfehlt Payback ≤ 12 in beiden Fällen (Fall A gar kein Payback). Das Konzept nennt nur „400 h unklar“. Gerade diese Stufe trägt den hohen Agent-Anteil (S1) | Ergebnis nennen und sagen, was sich durch die gemeinsame Plattform ändert (z. B. kein zweites I, Grenzkosten statt voller L); als Annahme kennzeichnen |
+| M7 | mittel | Z. 56; Entscheidungslog #9 | **„größter Hebel“ als Teamtatsache.** In [[Ursachen-Cluster]] (W2-Bewertung) und Entscheidungslog #8 verworfen. Belegt ist nur die GF-Meinung (GF 2B 1.1) und der „am besten begründete Vorrang“ | „Der GF sieht hier den größten Hebel (GF 2B 1.1); im Team: am besten begründeter Vorrang“. #9 angleichen |
+| M8 | mittel | Z. 38, 41, 150, 167 | **Ziel nicht messbar.** Das Viertel bezieht sich auf die Bürozeit insgesamt, die niemand gemessen hat. Gemessen wird nur an Pilotvorgängen. Die von der CFO verlangte vierwöchige Zeitaufschreibung (CFO 1C 1.3, 2B 1.2: „Ohne Baseline gibt es von mir keine Empfehlung“) fehlt. Startzeit-Kennzahl ohne die Rest-Blocker aus [[Ursachen-Cluster]] (BL 1B 1.1b) | Zeitaufschreibung vor Stufe 1 als Baseline der Bürozeit einplanen. Ziel zusätzlich in PL-h je Stufe. Startzeit nur als Nebenwirkung führen |
+| L1 | leicht | Z. 73 | „2 Labore liefern CSV“ (#29) | „könnten liefern, bisher nicht genutzt“ |
+| L2 | leicht | Z. 78 | Code GF 2B 1.3 für „nichts ungeprüft raus“ (#35) | GF 2B 1.4a, BL 1A 1.5 |
+| L3 | leicht | Z. 117 | „DATEV und bauAV tabu (GF 2B 1.4a)“ (#51) | bauAV nur im Pilot; DATEV CFO 2B 1.3a |
+| L4 | leicht | Z. 25–26 | B3a- und B3b+E1-Stunden ohne Hinweis auf Ann.15/16 | „Anteil Annahme“ |
+| L5 | leicht | Z. 56 | GF-Assistent nur teilweise übernommen (#21); Vorschriften-Recherche (C3, A3-Wissen) fehlt | „teilweise“; Rest begründet zurückstellen |
+| L6 | leicht | Z. 131, 155 | KI-Pate als „interne Kontrolle der Ergebnisse“ umgedeutet (#57), L9 offen | Umdeutung kennzeichnen, L9 nennen |
+| L7 | leicht | Z. 144 | PL-Wunsch aus Vorlesungsbeispiel (#60) | „übertragen aus Impuls 1“ |
+| L8 | leicht | Z. 121 | „Ein Agent“, aber zwei Agenten mit verschiedenen Zielen | „ein Agent je Stufe auf einer Plattform“ |
+| L9 | leicht | Z. 66, 68 | Ausschreibungs-Bibliothek: Referenzen und Nachweise sind laut CFO 1A 1.2 Verwaltungsarbeit (4 h/Woche, steckt in B8), nicht PL-Zeit aus B7. 30 % Wirkung unbelegt (#28). Zudem bietet der GF heute „nur noch gezielt“ an (GF 1B 1.2c); frei werdende Zeit kann in mehr Angebote statt in weniger Stunden gehen | Wirkung als Annahme kennzeichnen, Anteil PL vs. Verwaltung offen nennen |
+| L10 | leicht | Z. 63, 65, 94 | Stufe 2 enthält E5 (keine Maßnahme) und den Regelaufwand Nachweise. Merkblatt (Vollmacht) und Checkliste wirken auf B3b + E1 und senken den Ausgangswert von Stufe 2. Die Pflichtfeld-Checkliste fängt nur eigene Fehler: Der Entsorger fordert teils laut Genehmigung zusätzliche Parameter (BL 1B 1.1d, BL 2B 1.1; Prüfung 24.11., #7) | in Abschnitt 4 nennen; Baseline Stufe 2 vor Stufe-0-Wirkung |
+| L11 | leicht | Z. 51, 65 | Cluster d (B7, B9) ist im [[Ursachen-Cluster]] „raus“, B9 „kaum lösbar“; Aufnahme in Stufe 0 nicht begründet | kurz begründen (ohne KI, kaum Kosten) |
+| L12 | leicht | Z. 119; Abschnitt 9 | Fehlende Leitplanken: Anonymisierung und Bundesobjekte raus (BL 2B 1.5), Maskierung (Impuls 2, Folie 15). Fehlende offene Punkte: 1B R3 3.5, 1B R3 3.4, 1B R2 3.5 (L8), 1B 3.2 (interne Zeit), 1B R2 3.4 (Ablehnungen) | ergänzen |
+| L13 | leicht | Z. 135–137 | Kostensicht nicht gezeigt (812 h / 652 h bei 60 €/h) | Zeile ergänzen, wie in [[Annahmen & Basiswerte]] §0 |
+| L14 | leicht | Z. 59, 115, 163 | Stufe-0-Aufwand (rund 5–8 Personentage plus Pflege) nicht im Budget („kosten kaum Geld“). Wer n8n-Flows baut und pflegt, ist offen (Frage GF 1B 3.4) (#47). Nacharbeitsquote ohne Ausgangswert (CFO 2B 1.2), GF verlangt „weniger“ (GF 2B 1.2) | als interne Kosten bzw. offene Punkte führen |
+
+### Gegenpositionen (Punkt 7)
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Stufe 1 ist der PoC für einen **KI-Agenten** (Dozent) | „Ihr PoC ist ein Workflow mit KI-Extraktion. Ihr einziger Agent-Fall ist eine Rückfrage, wenn Raum und Probe nicht passen, und das nennt Blanco selbst eine Vorprüfung. Den echten Agent-Fall schiebt ihr in Stufe 2, die sich nach eurer eigenen Rechnung nicht trägt. Wo entscheidet euer Agent im PoC?“ | S1: offene Wege im Bericht konkret zeigen (unbekannte Layouts, widersprüchliche Werte mit Handlungsoptionen BL 2B 1.3). Häufigkeit über 1B R3 3.4 und 3.5 belegen. Im PoC-Durchstich mindestens einen solchen Fall mit Agent-Schleife vorführen |
+| Payback Stufe 1 (CFO) | „Das ist nicht mein ungünstiger Fall. Mit 30.000 € laufend reichen Ihnen 675 Stunden nicht einmal für 18 Monate. Und die 68 € je Stunde gibt es nur, wenn die Stunden in zusätzlichen Aufträgen landen. Sie schreiben selbst ‚Baustelle‘. Woher wissen Sie, dass aus vier Stunden je Bericht, verteilt auf neun Projektleiter, neue Aufträge werden?“ | S2, M4: Fall A, B und Planfall nebeneinander, kritische Grenze 26,8 T€. Abgelehnte Anfragen 2025 (1B R2 3.4), Berichtsmenge (1B R2 3.1), Payback-Definition (1B R2 3.5). Für die Baustellen-Stunden nur Kostensicht |
+| Stufenplan „ein Projekt zur Zeit“ (GF) | „Ich habe gesagt, ein internes Projekt zur Zeit, und einen halben Tag statt einem, dann bin ich dabei. Sie starten vier Sofortmaßnahmen neben dem Piloten, Herr Blanco steckt in beidem, und Ihr Maßstab sind 30 %.“ | S3, M3: Stufe 0 sequenzieren oder in Stufe 1 einbauen; 50 % als GF-Schwelle führen, Prüfzeit-Schwelle 1,6 h nennen (1B R3 3.1) |
+| Ziel „ein Viertel der Bürozeit“ (Dozent) | „Die Bürozeit hat niemand gemessen, und Sie messen nur Pilotvorgänge. Woran sieht der GF in einem Jahr, ob das Viertel erreicht ist, und warum sollte die Startzeit sinken, wenn sie an Terminfindung und Probenahme hängt?“ | M8: vierwöchige Zeitaufschreibung (CFO 1C 1.3) vor Stufe 1; Ziel in PL-h je Stufe; Startzeit als Nebenwirkung, Ursache des Starttermins mit erfassen |
+
+### Gesamturteil
+Der Entwurf ist sorgfältig belegt: 48 von 67 Aussagen stimmen, Zitate sind wörtlich, Block FB, A3 und B6 sind nicht doppelt gezählt, und die ehrliche Aussage „erreichbar, aber nicht gesichert“ ist richtig. **Nicht tragfähig** sind drei Punkte: Der Agent-Anteil des PoC ist nicht begründet (S1), die Payback-Aussage steht auf einem Mischfall (S2), und die parallele Stufe 0 widerspricht der GF-Vorgabe, die das Konzept selbst als Grundlage nennt (S3). Alle drei müssen vor der Persona-Prüfung behoben werden.
+**Nachbessern:** **Projektmanager/Nutzer** (Konzept, Entscheidungslog #9: „größter Hebel“, „Rahmen je Stufe“). **Quantifizierer:** Regel 4a für Untergrenzen klären, Payback-Tabelle Fall A / Fall B / Planfall mit Kostensicht, Planwert 51,25 % nur auf B1.
+
 ## Prüfung 24.11.2026 – Schwachstellen-Register (`04 Probleme/Schwachstellen.md`, `02 Wissensbasis/Prozesse/Dokumentenfluss.md`, `04 Probleme/Widersprüche & Datenlücken.md` Abschnitt DF)
 
 **Prüfgegenstand:** [[Schwachstellen]] (S01–S49, Stand 24.11.2026, Analyst), [[Dokumentenfluss]] (Lücken DF1–DF23), Abschnitt „Datenlücken aus dem Dokumentenfluss“ in [[Widersprüche & Datenlücken]]. Maßstab: [[KI-Agent vs. Chatbot vs. Workflow]]. Abgleich mit den drei Volltexten der Iteration 1, [[Problemnetz]], [[Ursachen-Cluster]], [[Problemkosten]], [[Entscheidungslog]] (#6, #8). Geprüft am 24./25.11.2026 (nach Limit-Abbruch fortgesetzt).

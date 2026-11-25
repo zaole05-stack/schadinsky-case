@@ -43,7 +43,7 @@ Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mita
 
 **04 Probleme:** [[Schwachstellen]] · [[Problemnetz]] · [[Widersprüche & Datenlücken]] · [[Offene Fragen Iteration 2]]
 
-**05 Lösungsansätze:** 1 Ideen: [[Kandidaten Einsatzbereiche]] · 2 Auswahl: [[Leitplanken für KI-Agenten]] · [[Bewertungsmatrix]] · [[Annahme Standardberichte pro Jahr]] · 3 Konzept & PoC: *noch leer* · 4 Dauerbetrieb: *noch leer*
+**05 Lösungsansätze:** 1 Ideen: [[Kandidaten Einsatzbereiche]] · 2 Auswahl: [[Leitplanken für KI-Agenten]] · [[Bewertungsmatrix]] · [[Annahme Standardberichte pro Jahr]] · 3 Konzept & PoC: [[Konzept B2 – Bürozeit der PL senken]] (Entwurf) · 4 Dauerbetrieb: *noch leer*
 
 **06 Abgabe:** Bericht · Folien TP 1 · Vorbereitung TP 2 (*noch leer*)
 
