@@ -15,7 +15,7 @@ quelldateien:
 > [!warning] Entwurf, Version 2 (geprüft und überarbeitet)
 > Version 1 erarbeitet am 25.11.2026 vom Nutzer mit dem Projektmanager (grill-me, [[Entscheidungslog]] #9). Am selben Tag vom Prüfer geprüft (3 schwere, 8 mittlere, 14 leichte Mängel, siehe [[Prüfprotokoll]]) und von den Personas GF, CFO und BL kommentiert (alle drei: „Zustimmung unter Bedingungen“, simuliert, **keine Quelle**). Version 2 setzt die Mängel um. Zwei Änderungen an früheren Entscheidungen (Abschnitt 3, Stufe 0, und Abschnitt 8, Baseline) hat der Nutzer am 25.11.2026 bestätigt.
 >
-> Alle Stunden sind Hochrechnungen aus [[Problemkosten]], gemessen ist nichts (CFO 1C 1.3). Tool-Preise sind Herstellerangaben (Stufe C, Impuls 2). **Phase 2 ist formal nicht abgeschlossen** ([Issue #5](https://github.com/zaole05-stack/schadinsky-case/issues/5)), das Konzept greift auf die Lösungsphase vor.
+> Alle Stunden sind Hochrechnungen aus [[Problemkosten]], gemessen ist nichts (CFO 1C 1.3). Tool-Preise sind Herstellerangaben (Stufe C, Impuls 2). **Phase 2 ist abgeschlossen**, was Register und Kennzeichnung betrifft: Schwachstellen-Register S01–S50 und Dokumentenfluss sind geprüft, kein schwerer Mangel offen ([[Prüfprotokoll]], Prüfung des Schwachstellen-Registers; [Issue #5](https://github.com/zaole05-stack/schadinsky-case/issues/5)). Offen ist nur, ob [[Problemkosten]] die neue Zeile S50 abdeckt. Die Problem-IDs im Konzept stammen aus dem [[Problemnetz]]; der Abgleich mit den S-Nummern des Registers steht noch aus.
 
 ## 1. Worum es geht
 **B2 „PL-Zeit in Büro & Verwaltung“** ist der Rahmen, über den viele kleine Probleme auf den Kapazitätsengpass **W1** wirken. In B2 münden sieben Pfeile ([[Problemnetz]]):
