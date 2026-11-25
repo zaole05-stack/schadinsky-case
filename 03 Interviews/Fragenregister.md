@@ -141,7 +141,7 @@ Fassung 1: [[Fragen 1B – Fassung 1]] (Stand 21.11.2026, Versand der Endfassung
 | CFO 1B 3.3 | CFO | Verträge öffentlicher AG zur Verarbeitung durch Dritte | CFO 1B 2.5 | entwurf |
 | CFO 1B 3.4 | CFO | Abgelehnte, verschobene oder mit Abwehrangebot beantwortete Anfragen 2025 (Widerspruch #5) | neu | entwurf |
 | CFO 1B 3.5 | CFO | Laufende Kosten in der Payback-Rechnung | neu | entwurf |
-| BL 1B 3.1 | BL | Dauer der Vier-Augen-Prüfung eines Standardberichts | BL 1B 2.1 (Teil) | entwurf |
+| BL 1B 3.1 | BL | Dauer der Vier-Augen-Prüfung eines Standardberichts; Anteil, den BL selbst prüft (ergänzt 25.11.) | BL 1B 2.1 (Teil) | entwurf |
 | BL 1B 3.2 | BL | Anteil Standardberichte mit Korrekturen nach Prüfung | BL 1B 2.7 | entwurf |
 | BL 1B 3.3 | BL | Probenanteil der Labore mit Excel/CSV | BL 1B 2.2 | entwurf |
 | BL 1B 3.4 | BL | Zahl der Labore 2025 | neu | entwurf |

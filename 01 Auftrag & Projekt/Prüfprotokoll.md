@@ -90,6 +90,205 @@ Gegen `KI-Agent vs. Chatbot vs. Workflow` („Steht der Lösungsweg vorher fest?
 - Nachbessern: Konzeptverantwortlicher (Projektmanager mit Analyst), Mängel 1 bis 4 vor Tor 2.
 
 ---
+## Nachprüfung und Vergleich 25.11.2026 – Konzept B2 V2 und Ansatzpunkte W1
+
+**Prüfgegenstand:** [[Konzept B2 – Bürozeit der PL senken]] V2 (im Folgenden „B2“) und [[Ansatzpunkte W1]] (im Folgenden „AP“, Einsatzbereiche EB1–EB3). Geprüft gegen die Volltexte der Iterationen 1 und 2, [[Problemnetz]] (Pfeiltabelle), [[Problemkosten]], [[Annahmen & Basiswerte]], [[Schwachstellen]] (Kopfbox, Register S01/S10/S14/S50), [[Widersprüche & Datenlücken]], [[Entscheidungslog]] #8–#11 und `03 Interviews/Iteration 3/Fragen 1B – Fassung 1.md`. Simulierte Rollenaussagen (Tor 1, #11) zählen nicht als Quelle. Zeilenangaben beziehen sich auf die jeweilige Datei. Bewertungen, die von einer offenen Frage der Runde 3 abhängen, tragen die Fragennummer in eckigen Klammern, z. B. [R3 3.5].
+
+**Stichprobe:** 60 Aussagen (B2: 35, AP: 25), Vorrang für Aussagen, auf denen Zahlen, Agenteneinstufung und Pflichtziel aufbauen.
+
+| Stufe | B2 | AP | Summe |
+|---|---|---|---|
+| belegt | 27 | 20 | 47 |
+| abgeleitet | 4 | 4 | 8 |
+| unbelegt | 4 | 1 | 5 |
+| falsch | 0 | 0 | 0 |
+
+Drei Zitate sind inhaltlich belegt, stehen aber als Paraphrase in Anführungszeichen (B2 Z. 105, Z. 201; AP Z. 223). Sie sind als „belegt“ gezählt und unten als leichte Mängel geführt.
+
+### Teil 1a – Nachprüfung Konzept B2 V2
+
+**Alte Mängel**
+
+| Mangel (Prüfung vorher) | Status | Befund |
+|---|---|---|
+| S1 Agent im PoC nicht belegt | **teilweise behoben** | Drei Klärfälle (Z. 70–73). Nur „widersprüchliche Werte oder fehlende Unterlagen“ (Z. 72) entspricht einem belegten offenen Weg (S50: GF 2B 1.7, BL 2B 1.5, BL 1B 1.1d, BL 2B 1.3). „Unbekanntes oder abweichendes Laborlayout“ (Z. 71) widerspricht der Register-Einstufung S01 = Workflow (Labore bekannt und endlich, BL 1A 1.3; kein unbekanntes Layout belegt). Textbausteine (Z. 73) sind RAG, also Workflow. Häufigkeit der Klärfälle offen, in der Box Z. 77–78 ehrlich benannt [R3 3.4, R3 3.5]. Herabgestuft auf mittel. |
+| S2 Payback-Rechnung | behoben | Nachgerechnet: Fall A 864/723 h, Planfall 719/579 h, Fall B 559/460 h, Kostensicht 815/656 h; bindende Berichtsmengen 320/268, 266/214, 207/170. Drei Beteiligte: I = 47.440 € → 995 h ≈ 368 Berichte. L8 genannt [R2 3.5]. |
+| S3 Stufe 0 / Checkliste | behoben | Prüf-Checkliste ist Vorarbeit, fertig vor der Baseline (Z. 65). |
+| M1 Summenregel | **teilweise** | Regel korrekt (Z. 113), aber Z. 121 „Mit Stufe 2 ist es möglich“ setzt genau die Summe voraus, die Z. 113 verbietet. |
+| M2 Planwert | behoben | 1.025–2.050 h, nachgerechnet. |
+| M3 Prüfzeit | weitgehend | 50 % aufgenommen; die Schwelle, ab der Prüfzeit den Gewinn aufzehrt, fehlt. |
+| M4 Soft Benefit | behoben | |
+| M5 Budget | weitgehend | „Spielraum, kein freies Budget“; je Pilot eigene Freigabe. |
+| M6, M7 | behoben | |
+| M8 Baseline | behoben | 4 Wochen Aufschreibung (CFO 1C 1.3). |
+| L1–L4, L7, L8, L10, L11, L13 | behoben | L10 jetzt BL 1B 1.1d. |
+| L5 Assistent | behoben | In Stufe 3, Abweichung von GF 2B 1.5 (dort Stufe 1) begründet. |
+| L6, L9 | behoben / weitgehend | Umdeutung bei L6 nicht ausdrücklich gekennzeichnet. |
+| L12 Datenschutz | weitgehend | Anonymisierung (GF 2B 1.4a) und Bundesobjekte ergänzt [R2 3.3]. |
+| L14 Nacharbeit | teilweise | Z. 208 „steigen nicht“ ist schwächer als GF 2B 1.2 („müssen weniger werden“) [R3 3.2]. |
+| Kennzeichnung „≥ 30 % / ≥ 400 je Stufe“ als Teamregel | **nicht behoben** | Z. 41 nennt CFO 2B 1.5 als Quelle. Die CFO spricht vom Pilotprozess, nicht von Stufen; „je Stufe“ ist Teamregel. |
+
+**Beleg-Stichprobe B2 (Auszug, tragende Aussagen)**
+
+| # | Zeile | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | 32, 54, 90 | Freigabe 250–750 h gehört zur Wirkung | Ann.17, A3 | **unbelegt** (als Wirkung auf W1) | Kein Pfeil A3 → B2 im Netz; Prüfer ist BL „oder ein erfahrener Kollege“ (BL 2B 1.4), BL ist Fachkoordinator, kein reiner PL (GF 1B 1.8a); #10 schließt Freigabestunden ohne B2-Pfeil aus. Dass die Freigabe um 30 % sinkt, steht nirgends. | Freigabe getrennt ausweisen, nur netto zählen (wie AP Z. 223) [R3 3.1] |
+| 2 | 154 | 2,7 h je Bericht bei 30 % | Ann.2, Ann.17 | abgeleitet | Rechnung 30 % × 9 h = 2,7 h stimmt, Wortlaut „30 % von 8 h + 1 h Freigabe“ liest sich wie 3,4 h. Ohne Freigabe 2,4 h; bindende Menge dann 241–360 Berichte statt 214–320. | Formel eindeutig schreiben, Variante ohne Freigabe zeigen |
+| 3 | 71 | Klärfall unbekanntes Laborlayout (Agent) | BL 1A 1.3 | **unbelegt** (als offener Weg) | Volltext: jedes Labor eigenes Layout, aber bekannte Labore; Register S01 = Workflow | Streichen oder als Workflow führen [R3 3.4] |
+| 4 | 72 | Klärfall widersprüchliche Werte / fehlende Unterlagen | BL 2B 1.3, BL 1B 1.1d, GF 2B 1.7 | belegt / abgeleitet | Offener Weg belegt (Altgutachten recherchieren, BL 2B 1.3); Übertragung aus dem Nachweisblock auf den Bericht ist Ableitung | Als Übertragung kennzeichnen; Häufigkeit [R3 3.5] |
+| 5 | 41 | ≥ 30 % / ≥ 400 PL-h „je Stufe“ | CFO 2B 1.5 | abgeleitet | CFO: „im Pilotprozess“; „je Stufe“ ist Teamregel | als Teamregel kennzeichnen |
+| 6 | 65 | „eine einzige Grenzwerttabelle mit Datum“ | BL 1A 1.3 | abgeleitet | Volltext: BL pflegt Grenzwerttabellen (Plural) selbst; „eine einzige“ ist Teamvorschlag | kennzeichnen |
+| 7 | 105 | „sucht jeder für sich“ | GF 2B 1.8 | belegt | Wortlaut „Jeder sucht für sich“ | Zitat angleichen |
+| 8 | 121 | Viertel „mit Stufe 2 möglich“ | – | **unbelegt** | Setzt Summe voraus, die Z. 113 ausschließt; Untergrenze verfehlt auch mit Summe (siehe Pflichtziel) | Satz streichen oder als nachrichtliche Summe kennzeichnen |
+| 9 | 201 | „der Laden soll nicht an mir hängen“ | GF 1B 1.5a | belegt | Wortlaut „dass der Laden nicht mehr an mir hängt“ | Zitat angleichen |
+| 10 | 208 | Nacharbeit „steigen nicht“ | CFO 2B 1.5 | belegt | CFO: keine höhere Fehlerquote; GF 2B 1.2 strenger | GF-Ziel ergänzen [R3 3.2] |
+| 11 | 212 | Rest-Blocker Terminfindung | Ursachen-Cluster | **unbelegt** (als Blocker der Startzeit) | BL 1B 1.1b nennt 2–3 Wochen Warten bei der Terminfindung, ein Zusammenhang mit der Startzeit (GF 1C 1.3) ist nicht ausgesagt | als Annahme kennzeichnen |
+| 12 | 62 | GF-Persona als Mitbegründung | – | – | als Persona gekennzeichnet, vertretbar; zählt nicht als Beleg | – |
+| 13 | Pilotrahmen | Blanco + 1–2, ≤ 3 Monate, 10 T€, 1 Tag/Woche, anonymisiert, Parallelbetrieb | GF 2B 1.4a | belegt | stimmt | – |
+| 14 | Pilotrahmen | 6 Monate, 12 T€ intern, Payback 12/18 | CFO 1A 1.1 | belegt | stimmt; Widerspruch #2 offen [GF 1B 3.1] | – |
+| 15 | Messung | 20–30 echte Vorgänge, inkl. Prüfzeit, 60 €/h | CFO 1A 1.4 | belegt | stimmt | – |
+| 16 | Baseline | Fallzahlen ja, Minuten nein; 4 Wochen | CFO 1C 1.3 | belegt | stimmt | – |
+| 17 | Datenschutz | EU-Server, AV-Vertrag, kein Training; DATEV tabu | CFO 2B 1.3a/b | belegt | stimmt | – |
+| 18 | Kosten | 20–30 T€ Dauerbetrieb | CFO 2B 1.4 | belegt | stimmt | – |
+| 19 | Fehler | Fehlerklassiker, „automatische Vorprüfung“ | BL 1A 1.4 | belegt | stimmt | – |
+| 20 | Anforderungen | Quelle je Wert, Ampel, Word, Vier-Augen | BL 1A 1.5 | belegt | stimmt | – |
+
+Zeile 12 ist in der Zählung als belegt geführt, weil die Persona korrekt als Persona gekennzeichnet ist. Die übrigen 15 geprüften B2-Aussagen (u. a. GF 1A 1.1, 1A 1.4, 1B 1.2b/c, 1B 1.4b, 2B 1.4b, 2B 1.5; BL 1B 1.1b, 1B 1.2, 1C 1.3, 2B 1.4, 2B 1.5; CFO 1C 1.1, 2B 1.2, 2B 1.5) sind belegt.
+
+**Neue Mängel B2 V2**
+- **Mittel:** Freigabe als PL-h in der Wirkung (Z. 32, 54, 90, 154). Ohne Netzpfeil, gegen #10, Prüfer nicht zwingend PL. Ohne Freigabe steigt die bindende Berichtsmenge um rund 12 % (Planfall 214 → 241, Fall A 268 → 301 bzw. 320 → 360).
+- **Mittel:** Pflichtziel bei 30 % nicht erfüllt, Darstellung Z. 121 („nur im oberen Bereich“, „mit Stufe 2 möglich“) verdeckt das.
+- **Mittel:** Laborlayout als Agent-Klärfall (Z. 71) gegen Register S01 = Workflow.
+- **Leicht:** Z. 154 Formelwortlaut; Z. 65 Teamvorschlag ungekennzeichnet; Z. 105 und Z. 201 Paraphrase in Anführungszeichen; Z. 212 Terminfindung ungekennzeichnet; Z. 41 Teamregel ungekennzeichnet.
+- **Hinweis, kein Mangel:** Bis 16.12.2026 ist eine CFO-gerechte Messung (20 Berichte Baseline, 1–3 Monate, Z. 191) nicht möglich. Machbar ist ein technischer Durchstich mit Testdaten (BL 2B 1.5). Das Konzept sagt das nicht ausdrücklich.
+
+### Teil 1b – Nachprüfung Ansatzpunkte W1
+
+**Alte Mängel 1–15:** alle behoben. Stichworte: 1 AP2 aufgelöst, gleiche Regel für alle · 2 C3 → B2 als Vorschlag gekennzeichnet, Messbarkeit geteilt (Z. 61) · 3 600 h · 4 BL 1A 1.3 · 5 Z. 61, 200 · 6 Z. 105, 165, 171, 213 · 7 Z. 161–162 · 8 Z. 164 · 9 Z. 70 · 10 Z. 50 · 11 Z. 49, netzkonform · 12 Z. 44–45 · 13 Z. 68 · 14 Z. 124, 184 · 15 werkzeugneutral, AP5 getrennt. Die Altfehler in [[Problemnetz]] (C4) und [[Entscheidungslog]] #9 sind nicht mehr vorhanden.
+
+**Schwerpunkte des Auftrags**
+- **EB2 und Pfad C3 → B2:** Der Pfad ist als Vorschlag gekennzeichnet (kein Netzpfeil), die Messbarkeit geteilt. Aber Z. 18 schreibt in der Übersicht nur „neu C3 → B2“ neben belegten Pfeilen; die Recherchezeit ist „nicht beziffert“. Belegte B2-Stunden für EB2: **0**. Rückfragen (383–767 h, Ann.7 nachgerechnet) und Einarbeitung wirken über A3 → A2, nicht über B2. Z. 142: RAG, „Agenteneignung offen“. Nach Kopfbox ist RAG Workflow. EB2 erfüllt damit das eigene Kriterium (3) „plausibler Agentenanteil“ nicht.
+- **Zahlen Abschnitt 6:** stimmen. 294–828 + 58–175 + 18–72 = 370–1.075 h, 30 % = 111–323 h; B7 48–288 h; Ann.7 10 × 230 × 5–10 min × 2 = 383–767 h; EB3 240–500 × 1,5 h = 360–750 h, 30 % = 108–225 h.
+- **Abschnitt 10:** Kein Simuliertes als Fakt. Alle Codes geprüft (GF 1A 1.4, CFO 2B 1.5, CFO 1A 1.4, GF 2B 1.1, GF 1B 1.2b, BL 1B 1.6a, GF 2B 1.4a, GF 2B 1.5), Übertragungen gekennzeichnet, Rechenbeispiel 750 h × 60 % = 450 h korrekt.
+
+**Beleg-Stichprobe AP (Auszug)**
+
+| # | Zeile | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | 18 | EB2-Pfad „belegt“ | Netz | abgeleitet | C3 → B2 ist Vorschlag, im Text Z. 61 korrekt, in der Übersicht nicht | Übersicht angleichen |
+| 2 | 121 | „Ein Widerspruch ist das nicht“ (Pilotlaufzeit) | GF 2B 1.4a, CFO 1A 1.1 | abgeleitet | [[Widersprüche & Datenlücken]] #2 führt die Laufzeit als offenen Widerspruch | angleichen [GF 1B 3.1] |
+| 3 | 142 | EB2 RAG, Agenteneignung offen | Kopfbox | belegt (Selbstauskunft) | nach Kopfbox Workflow | siehe Mängel |
+| 4 | 223 | „inklusive Prüf- und Korrekturzeit“ | CFO 1A 1.4 | belegt | Wortlaut „inklusive der Zeit, die jemand braucht, um die Ergebnisse der KI zu prüfen und zu korrigieren“ | Zitat angleichen |
+| 5 | 228 | Fallzahl-Auszug aus bauAV | CFO 1A 1.4 | **unbelegt** (Code) | Fallzahlen aus bauAV stehen in CFO 1C 1.3 | Code ändern [R2 3.1] |
+| 6 | 228 | „Weit über die Hälfte …“ Abrufe | GF 1B 1.2b | belegt | stimmt | – |
+| 7 | 229 | Anlagengenehmigung „nicht prüfbar, extern“ | BL 1B 1.6a | abgeleitet | BL 2B 1.2 nennt die Genehmigung als Prüfschritt; Einstufung „nicht prüfbar“ ist Teamschluss | als Ableitung kennzeichnen |
+| 8 | 229 | Spiegeleinträge fachliches Urteil | BL 2B 1.4 | belegt | stimmt | – |
+| 9 | 230 | Excel und Outlook je PL, kein Warnsystem | BL 1B 1.6a | belegt | stimmt für B6/E1; für B11 (Mengenbilanz) gilt BL 1B 1.4b/1.6b | Code für B11 ergänzen |
+| 10 | 233 | Sonderfälle (vertauschte Nummern, widersprüchliche Werte) gehen an den Menschen | BL | abgeleitet | als offene Frage gemeint, liest sich als Fakt; vertauschte Nummern sind nach BL 2B 1.4 ein delegierbarer Abgleich | als Frage formulieren [R3 3.5] |
+| 11–25 | div. | Rahmen, Hürden, Mengen | GF 2B 1.4a/b, 2B 1.5, 1C 1.1, 1B 1.8a; CFO 2B 1.5, 1A 1.1, 2B 1.2; BL 1B 1.3, 1B 1.6a, 2B 1.4, 2B 1.6, 1A 1.2 | belegt | stimmen | – |
+
+**Neue Mängel AP**
+- **Mittel:** EB2 ohne Agentenanteil (Z. 142) und ohne belegte B2-Stunden (Z. 18). Nach Auftrag (KI-Agenten) und eigenem Kriterium (3) angreifbar.
+- **Leicht:** Z. 18 Pfad als belegt dargestellt; Z. 121 gegen Widerspruch #2; Z. 223 Paraphrase in Anführungszeichen; Z. 228 Code; Z. 229 Ableitung ungekennzeichnet; Z. 230 B11-Code; Z. 233 Fakt oder Frage unklar.
+
+### Teil 2 – Kriterientabellen
+
+Kennzeichnung in Spalte „Engpässe/Effekte“: [belegt: Code] · [abgeleitet: aus Codes] · [Annahme]. Annahmen und Ableitungen zusätzlich als Frage mit Adressat.
+
+**Konzept B2 (Stufe 1 = PoC Bericht; Stufe 2 Entsorgung; Stufe 3 Assistent)**
+
+| Kriterium | Befund | Bewertung |
+|---|---|---|
+| 1 Wirkung auf W1 (nur Netzpfeile) | Stufe 1: B1 + B3a über B2 → W1 = 600–1.399 h bei 30 %. Mit Freigabe (kein Pfeil) 675–1.624 h. Stufe 2: 319–647 h. Doppelzählung: Summe nach Z. 113 unzulässig, Z. 121 nutzt sie trotzdem; Freigabe in Cluster a, Rückfragen in Cluster e, keine Doppelung zwischen a und e. | teilweise; Freigabe als Netz-fremde Wirkung abziehen |
+| 2 CFO-Hürden | ≥ 30 % inkl. Prüfzeit: Messdesign vorhanden. ≥ 400 PL-h: Stufe 1 erreicht 400 ab 167 Berichten (mit Freigabe 148), Ann.2 250–500. Payback ≤ 12: bindende Menge 214–320 (ohne Freigabe 241–360) [R2 3.1, R2 3.5, GF 1B 3.2] | erreichbar im Planfall, nicht gesichert |
+| 3 Leitplanken | Probenahme und Fachbauleitung beim Menschen (GF 1C 1.1); Vier-Augen bleibt (BL 1A 1.5); nichts ungeprüft (GF 2B 1.4a); EU, AV, kein Training (CFO 2B 1.3b); bauAV/DATEV unberührt | erfüllt [R2 3.3] |
+| 4 Agent-Anteil | Ein belegter offener Weg (Klärfall Z. 72, S50). Layout-Fall (Z. 71) Workflow, Textbausteine RAG. Kern des PoC ist Workflow. | knapp erfüllt, abhängig von Häufigkeit [R3 3.5] |
+| 5 Belegdichte | hoch; 4 unbelegte Stellen von 35, alle in tragenden Aussagen (Freigabe, Layout, Z. 121, Z. 212) | gut, mit gezielten Lücken |
+| 6 PoC bis 16.12.2026 | Technischer Durchstich mit Testdaten (BL 2B 1.5) möglich; Baseline 4 Wochen und 20–30 echte Vorgänge nicht möglich | teilweise |
+| 7 Engpässe und Effekte | siehe Liste unten | – |
+
+**Ansatzpunkte W1 (EB1, EB2, EB3 und als Ganzes)**
+
+| Kriterium | EB1 Berichtsentwurf | EB2 Recherche | EB3 Entsorgung/Nachweise | Ganzes |
+|---|---|---|---|---|
+| 1 Wirkung W1 | 600–1.399 h bei 30 % (B1 + B3a), Freigabe nur netto (Z. 223) – netzkonform | 0 belegte h über B2; Rückfragen/Einarbeitung über A3 → A2 | 108–225 h bei 30 % (B5) | nachrichtlich 708–1.624 h; keine Summe mit EB2 |
+| 2 CFO-Hürden | 400 h ab 167 Berichten; Payback wie B2 ohne Freigabe [R2 3.1, R2 3.5] | nicht prüfbar (unbeziffert) | 400 h nicht erreichbar (max. 225 h) | 400-Hürde nach #10 erst Go-Kriterium Dauerbetrieb |
+| 3 Leitplanken | erfüllt | erfüllt (Quelle je Antwort) | erfüllt, Entscheidung beim Bauherrn (BL 1B 1.3) | erfüllt [R2 3.3] |
+| 4 Agent-Anteil | Klärfälle wie B2 (S50) [R3 3.5] | **nicht erfüllt** (RAG = Workflow) | Entsorgeranfragen bei unbekannten Entsorgern (S10), SBB-Nachforderung (S14): belegt | 2 von 3 Bereichen |
+| 5 Belegdichte | hoch | Pfad nur Vorschlag | hoch | gut |
+| 6 PoC bis 16.12. | wie B2 (Durchstich) | Durchstich technisch leicht, Nutzen nicht messbar | nicht als PoC vorgesehen | EB1 einziger PoC-Kandidat |
+| 7 Engpässe | siehe Liste | | | |
+
+**Pflichtziel: GF-Viertel 1.472–2.070 PL-h (GF 1C 1.1)**
+
+| Fassung | bei 30 % | Planwert 51,25 % (nur B1, 4,1 h/Bericht) | erfüllt? |
+|---|---|---|---|
+| B2 Stufe 1 | 675–1.624 h (mit Freigabe); 600–1.399 h netzkonform. 1.472 h nur mit allen Obergrenzen ab ≈ 453 Berichten; 2.070 h innerhalb Ann.2 nicht erreichbar | 1.025–2.050 h; Untergrenze ab 359, Obergrenze ab 505 Berichten (über Ann.2) | **nein** |
+| B2 Stufe 1 + 2 (nachrichtlich, Summe nach Z. 113 unzulässig) | 994–2.271 h; Untergrenze verfehlt | nicht definiert | nein |
+| EB1 | 600–1.399 h; verfehlt auch die untere Zielgrenze | 1.025–2.050 h | **nein** |
+| EB1 + EB3 (nachrichtlich) | 708–1.624 h | nicht definiert | nein |
+| EB2 | 0 belegte h | nicht definiert | nein |
+
+Hinweis zur Rechnung: Mit 2,7 h je Bericht wären 545 bzw. 767 Berichte nötig, mit 2,4 h 613 bzw. 863. Beides liegt über Ann.2 (höchstens 500). Alle Zahlen hängen an Ann.2 [R2 3.1].
+
+**Zielkonflikt mit #10 (benannt, nicht aufgelöst):** Das Pflichtziel wirkt wie eine Schwelle von rund 1.472 h, das 3,7-Fache der 400-h-Hürde. #10 hat die 400-h-Schwelle beim Finden ausdrücklich ausgesetzt. Das Pflichtziel schließt dagegen jeden Einzelbereich beider Fassungen aus und setzt eine Summe voraus, die beide Fassungen selbst für unzulässig halten.
+
+### Teil 3 – Widersprüche zwischen den Fassungen
+
+| | Volltext | Netz | näher dran |
+|---|---|---|---|
+| **(a) Freigabe-Stunden** | Prüfer ist BL „oder ein erfahrener Kollege“ (BL 2B 1.4), also teils PL-Zeit ([[Problemkosten]] Z. 426). CFO misst „inklusive“ Prüf- und Korrekturzeit (CFO 1A 1.4). Eine Senkung der Freigabe um 30 % sagt niemand. | kein Pfeil A3 → B2; #10 schließt Freigabestunden aus | **AP** (Nettologik Z. 223 ist netz- und CFO-konform). B2 rechnet eine unbelegte Ersparnis. Zusätzlich inkonsistent: Problemkosten Z. 426 zählt Freigabe als PL-Zeit, #10 nicht. Frage, wer mit welchem Anteil prüft, fehlt in Runde 3 (R3 3.1 fragt nur die Dauer). |
+| **(b) Zuschnitt** | GF 2B 1.5 bündelt in Stufe 3 Entsorgeranfragen, Angebotsvergleich und Nachweise; GF 1A 1.1 nennt Bericht und Abfallmanagement. Assistent steht beim GF in Stufe 1, bei B2 in Stufe 3. | B5 eigener Knoten, kein Pfeil B5 → E1 | Volltext eher **B2**, Netz eher **AP**. Für den Bericht (EB1 = Stufe 1) gleich. Offen. |
+| **(c) Stufe 0, Checklisten, Baseline** | Checkliste „nur im Kopf und als halb gepflegte Word-Datei“ (BL 2B 1.4); Baseline-Pflicht (CFO 2B 1.2) | B10 → B2 | Kein Widerspruch mehr zu Stufe 0 (in B2 V2 aufgelöst). Verbleibend: B2 setzt die Checkliste **vor** die Baseline (Wirkung nicht dem PoC zugerechnet), AP zählt sie **zum** Bereich EB1. Unterschiedliche Messlogik, beide vertretbar; muss im Bericht einheitlich sein. |
+| **(d) #8 gegen #10** | CFO 2B 1.5: 400 PL-h für den Dauerbetrieb | – | #10 weicht offen und begründet von #8 ab; AP setzt #10 um. B2 zitiert #8 (Z. 59) und rechnet „≥ 400 je Stufe“ als Go-Kriterium; mit #10 vereinbar, weil Dauerbetrieb gemeint ist, aber nicht als Teamregel gekennzeichnet. Kein Sachkonflikt mehr, nur Kennzeichnung. |
+
+### Engpässe, Neben- und Folgeeffekte
+
+| Effekt | Kennzeichnung | Frage (Adressat) |
+|---|---|---|
+| BL ist zugleich Prüfer, Pilotbeteiligter, Checklistenautor und Ansprechpartner für Rückfragen | [belegt: BL 2B 1.4, GF 2B 1.4a, BL 1B 1.7a/b] | – |
+| Engpass wandert vom Schreiben in die Freigabe | [abgeleitet: BL 1A 1.5, BL 1B 1.1b, BL 1B 1.7a] | Wie viele Berichte warten heute auf Ihre Freigabe, und wie lange? (BL; teilweise R3 3.1) |
+| Fester zweiter Prüfer entzieht einem PL Kapazität | [abgeleitet: BL 2B 1.4, GF 1B 1.8a] | Wer prüft wie viele Berichte, Sie oder Kollegen? (BL) |
+| Probenahme und Fachbauleitung bleiben beim Menschen | [belegt: GF 1C 1.1, GF 1A 1.1] | – |
+| Mehr Aufträge erzeugen mehr Probenahme, Labor- und Berichtsarbeit; Gewinn teils aufgezehrt | [abgeleitet: GF 1B 1.5a, GF 1C 1.1] | Wie viel zusätzliche Außendienstzeit kann das Team aufnehmen? (GF) |
+| Liegezeit am „Schreibtisch“ statt im Labor | [belegt: BL 1B 1.2] | – |
+| Terminfindung 2–3 Wochen begrenzt die Startzeit | [Annahme; BL 1B 1.1b, GF 1C 1.3] | Was verzögert heute den Start eines Auftrags am meisten? (GF/BL; nicht in Runde 3) |
+| A1 Personalengpass als Rest-Blocker | [belegt: GF 1B 1.2a, GF 1B 1.4a] | – |
+| Nur ein internes Projekt zur Zeit | [belegt: GF 1B 1.6a] | – |
+| Drittverarbeitung von Gebäudedaten | [belegt: GF 2B 1.4b, CFO 2B 1.3b] | [R2 3.3] |
+| Kapazitätssicht zählt nur bei zusätzlichen Aufträgen | [belegt: CFO 1A 1.4; Widerspruch #5] | [R2 3.4] |
+| Labor-CSV senkt den Extraktionsaufwand | [belegt: BL 1A 1.3] | [R3 3.3] |
+| Pilotlaufzeit 3 gegen 6 Monate | [belegt: Widerspruch #2] | [GF 1B 3.1] |
+| Recherchezeit (EB2) unbeziffert | [Annahme] | Wie viel Zeit kostet die Vorschriftensuche je Bericht? (BL; nicht in Runde 3) |
+| Termin 16.12. erlaubt nur Durchstich, keine Messung | [abgeleitet: CFO 1C 1.3, CFO 1A 1.4, BL 2B 1.5] | – |
+
+### Mängelliste mit Schwere und Verantwortlichem
+
+| # | Datei, Zeile | Mangel | Schwere | Wer |
+|---|---|---|---|---|
+| 1 | B2 Z. 32, 54, 90, 154 | Freigabe als PL-h in der Wirkung, ohne Netzpfeil, gegen #10 | mittel | Jumikage/Team |
+| 2 | B2 Z. 71 | Laborlayout als Agent-Klärfall gegen S01 = Workflow | mittel (Rest von S1) | Jumikage/Team |
+| 3 | B2 Z. 121 | „Mit Stufe 2 möglich“ trotz Summenverbot Z. 113; Pflichtziel als erreichbar dargestellt | mittel | Jumikage/Team |
+| 4 | AP Z. 18, 142 | EB2 ohne Agentenanteil und ohne belegte B2-Stunden | mittel | Elouan/Analyst |
+| 5 | [[Problemkosten]] Z. 426 gegen #10 | Freigabe einmal PL-Zeit, einmal ausgeschlossen | leicht | Quantifizierer |
+| 6 | B2 Z. 41, 65, 105, 154, 201, 208, 212 | Teamregel/-vorschlag ungekennzeichnet, Zitate paraphrasiert, Formelwortlaut, Terminfindung | leicht | Jumikage/Team |
+| 7 | AP Z. 121, 223, 228, 229, 230, 233 | Widerspruch #2, Paraphrase, zwei Codes, Ableitung, Fakt/Frage | leicht | Elouan/Analyst |
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| PoC Bericht enthält einen Agenten | „Euer PoC ist ein Workflow mit Etikett: Labore bekannt, Ablauf fest. Wo ist der offene Weg?“ | Klärfall widersprüchliche Werte / fehlende Unterlagen als einzigen Agent-Teil führen und seine Häufigkeit belegen [R3 3.5]; Layout-Fall streichen |
+| Beitrag zum GF-Viertel | „Bei der von euch selbst gesetzten 30-%-Regel erreicht keine Fassung 1.472 h. Warum soll der GF zustimmen?“ | Lücke offen ausweisen, nicht über Summen oder den Planwert verdecken; Zielkonflikt #10 dem GF vorlegen |
+| Freigabe-Stunden | „Ihr rechnet BL-Prüfzeit als PL-Entlastung und nehmt eine Senkung an, die niemand gesagt hat.“ | Prüferanteil und Prüfdauer erfragen [R3 3.1 plus fehlende Frage zum Prüferanteil]; bis dahin nur netto zählen |
+| EB2 als Einsatzbereich | „Das ist ein Chatbot mit Quellen, kein Agent, und ihr könnt keine Stunde über B2 nennen.“ | Agentenanteil im Volltext belegen oder EB2 als Workflow-Begleitmaßnahme führen; Recherchezeit erfragen (nicht in Runde 3) |
+| Berichtsmenge | „250–500 Standardberichte sind eure Annahme. Alles hängt daran.“ | Zahl über R2 3.1 und bauAV-Fallzahlen (CFO 1C 1.3) belegen |
+
+### Urteil
+
+- **Konzept B2 V2: schwerer Mangel offen – nein.** S1 nur teilweise behoben (auf mittel herabgestuft, weil ein belegter Agent-Klärfall vorliegt). Drei mittlere Mängel offen (Freigabe, Layout-Agent, Z. 121).
+- **Ansatzpunkte W1: schwerer Mangel offen – nein.** Alte Mängel 1–15 behoben. Ein mittlerer Mangel (EB2).
+- **Pflichtziel:** bei 30 % für keine Fassung erfüllt.
 
 ## Prüfung 25.11.2026 – Ansatzpunkte W1 (`04 Probleme/Ansatzpunkte W1.md`)
 
