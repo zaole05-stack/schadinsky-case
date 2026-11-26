@@ -12,9 +12,9 @@ quelle: "Schwachstellen S01–S50, Problemkosten 1b, Tool-Screening Impuls 2, To
 Stand 26.11.2026, Projektmanager, Version 2. Gleicht die Schwachstellen aus [[Schwachstellen]] mit den Werkzeugen aus [[Tool-Screening Impuls 2]] und [[Tool-Marktscan außerhalb Impuls 2]] ab. Bezug: Auftragsschritt 3 (PoC technisch prüfen) und 4 (Dauerbetrieb), [Issue #6](https://github.com/zaole05-stack/schadinsky-case/issues/6).
 
 > [!warning] Status
-> Entwurf, Version 2. Vom Prüfer am 26.11.2026 geprüft ([[Prüfprotokoll]]: 3 schwere, 7 mittlere, 9 leichte Mängel). Diese Fassung arbeitet die Mängel ein, **eine Nachprüfung steht aus**. `berater-ki` nicht befragt. Kein Stack wurde gebaut oder getestet.
+> Entwurf, Version 2. Vom Prüfer am 26.11.2026 geprüft ([[Prüfprotokoll]]: 3 schwere, 7 mittlere, 9 leichte Mängel). Diese Fassung arbeitet die Mängel ein. **Nachprüfung am 26.11.2026:** kein schwerer Mangel mehr, 4 mittlere, 16 leichte; die mittleren und die wichtigsten leichten sind hier eingearbeitet, noch nicht erneut geprüft. `berater-ki` nicht befragt. Kein Stack wurde gebaut oder getestet.
 > - Tool-Merkmale sind Herstellerangaben (Stufe C) aus den beiden Recherche-Notizen.
-> - `[PM, nicht belegt]` = eigene Einschätzung ohne Quelle.
+> - `[PM, nicht belegt]` und `[PM]` = eigene Einschätzung des Projektmanagers ohne Quelle. `[E]` = errechnet. `[Annahme]` = gesetzter Wert.
 > - Word-Ausgabe, Wissenssuche und Zahlweise stammen aus [[Recherche Word-Ausgabe und Wissenssuche je Stack]] (26.11., Kürzel R1–R36, alles Stufe C). Stichprobe des PM an den Herstellerseiten: R1 (Premium, MFA, 10 MB, Rich-Text) und R14 (7 MB, 25 URLs) stimmen. „Dokumentiert“ heißt nicht „getestet“.
 
 ## 0 Vier Ebenen: Entwicklung, Test, Pilot, Zielprodukt
@@ -99,7 +99,7 @@ Stack A und Copilot Studio (Stack B) haben das K.-o.-Screening bestanden (K1 ohn
 | Plattform | n8n Pro 60 € bei monatlicher Zahlung, 50 € bei jährlicher [R28] | Kapazitätspaket 173,30 €, vorab bezahlt [R15, R33] | 3 × 29 € = 87 € bei monatlicher Zahlung [R35] |
 | dazu | Modell mit Limit ≤ 500 €. Vektorspeicher für F4, z. B. Supabase Pro ab 25 $ [R20] | 1 × Power Automate Premium 13,00 €, nur mit jährlicher Abrechnung gelistet [R30] | Modell mit Limit `[E]` |
 | nicht eingerechnet | Langfuse (ab 29 $), Weg für die Word-Ausgabe | M365-Copilot-Lizenz, falls für F4 nötig | – |
-| Vorauszahlung | nein bei monatlicher Zahlung | ja beim Paket. Ohne Vorauszahlung nur Pay-as-you-go (0,01 $ je Credit, braucht Azure-Abo) [R15] | nein |
+| Vorauszahlung | nein bei monatlicher Zahlung | ja beim Paket. Ohne Vorauszahlung nur Pay-as-you-go (0,01 $ je Credit, braucht Azure-Abo) [R15, R32] | nein |
 
 Alle drei liegen im Pilot unter dem Planwert von 600 €/Monat, wenn das Modell-Limit passend gesetzt wird `[E]`. Der Planwert stammt aus Konzept B2 Abschnitt 6 und meint den Dauerbetrieb.
 
@@ -112,10 +112,10 @@ Alle drei liegen im Pilot unter dem Planwert von 600 €/Monat, wenn das Modell-
 |---|---|---|---|
 | F1 PDF lesen | Modellaufruf; Qualität an Labortabellen ungetestet | AI Builder im Flow oder Document Intelligence; ungetestet | unklar `[PM, nicht belegt]` |
 | F2 Regeln | ja `[PM, nicht belegt]` | ja `[PM, nicht belegt]` | ja `[PM, nicht belegt]` |
-| **F3 Word-Vorlage** | **Lücke belegt.** Kein Word-Knoten [R2]. Im Code-Knoten der Cloud keine externen Bibliotheken [R4]. Ein dokumentierter Weg in n8n Cloud: nicht gefunden | **dokumentiert, nicht getestet.** Aktion „Populate a Microsoft Word template“ füllt benannte Felder nach festen Regeln, auch Tabellen mit variabler Zeilenzahl. Konnektor ist Premium. Grenzen: Vorlage muss in SharePoint Online oder OneDrive liegen, 10 MB, kein Rich-Text-Feld, **nicht nutzbar bei aktiver MFA-Richtlinie für bedingten Zugriff** [R1] | **nur über das Sprachmodell.** Es schreibt das Dokument nach der Vorlage neu. Laut Hersteller können zwei Läufe abweichen und Platzhalter stehen bleiben [R7, R8]. In Workflows kein Knoten zur Dateierzeugung [R11] |
-| **F4 RAG** | **externer Baustein nötig.** Der eingebaute Speicher ist flüchtig und laut n8n nur für die Entwicklung [R16]. Supabase: Region Frankfurt, AV-Vertrag veröffentlicht [R21, R22]. Eingebaute Fundstelle: nicht gefunden | **eingebaut, mit Zitaten** [R12, R13]. Ohne M365-Copilot-Lizenz im Mandanten nur Dateien unter 7 MB, höchstens 25 SharePoint-URLs [R14]. Zitate lassen sich nicht an andere Aktionen weitergeben [R13] | **eingebaut, mit Quellenverweis** [R27]. Ordner-Abgleich mit SharePoint einmal täglich, höchstens 5 Ordner je Agent [R25]. Ob der Abgleich nur liest, steht nicht ausdrücklich da. Genauigkeit der Fundstelle: nicht gefunden |
+| **F3 Word-Vorlage** | **kein dokumentierter Weg gefunden.** Kein Word-Knoten [R2]. Im Code-Knoten der Cloud keine externen Bibliotheken [R4]. Offen bleiben drei Wege `[Annahme der Recherche]`: verifizierter Community-Knoten [R5], externer Dienst über HTTP [R6], Aufruf eines Power-Automate-Flows (dann fällt die Premium-Lizenz aus B an) | **dokumentiert, nicht getestet.** Aktion „Populate a Microsoft Word template“ füllt benannte Felder nach festen Regeln, auch Tabellen mit variabler Zeilenzahl. Konnektor ist Premium. Grenzen: Vorlage muss in SharePoint Online oder OneDrive liegen, 10 MB, kein Rich-Text-Feld, **nicht nutzbar bei aktiver MFA-Richtlinie für bedingten Zugriff**. Die Felder im erzeugten Dokument sind in Word Desktop gesperrt, eine Umgehung ist beschrieben; das zählt, weil der PL den Entwurf bearbeiten soll [R1] | **nur über das Sprachmodell.** Es schreibt das Dokument nach der Vorlage neu. Laut Hersteller können zwei Läufe abweichen und Platzhalter stehen bleiben [R7, R8]. In Workflows kein Knoten zur Dateierzeugung [R11] |
+| **F4 RAG** | **externer Baustein nötig.** Der eingebaute Speicher ist flüchtig und laut n8n nur für die Entwicklung [R16]. Supabase: Region Frankfurt, AV-Vertrag veröffentlicht [R21, R22]. Eingebaute Fundstelle: nicht gefunden | **eingebaut, mit Zitaten** [R12, R13]. Ohne M365-Copilot-Lizenz im Mandanten nur Dateien unter 7 MB, höchstens 25 SharePoint-URLs [R14]. Zweiter Weg „Dateien hochladen > SharePoint“: bis 512 MB je Datei, 1.000 Dateien, Abgleich alle 4 bis 6 Stunden [R14]; ob dieser Weg eine M365-Copilot-Lizenz braucht, ist nicht geklärt. Zitate lassen sich nicht an andere Aktionen weitergeben [R13] | **eingebaut, mit Quellenverweis** [R27]. Ordner-Abgleich mit SharePoint einmal täglich, höchstens 5 Ordner je Agent [R25]. Ob der Abgleich nur liest, steht nicht ausdrücklich da. Genauigkeit der Fundstelle: nicht gefunden |
 | F5 Agent | KI-Agent-Knoten | generative Orchestrierung | Agenten |
-| F6 Freigabe | ausgereift, auch per Outlook/Teams | Konnektor noch **Preview** | nur aus Suchauszug belegt |
+| F6 Freigabe | ausgereift, auch per Outlook/Teams | Konnektor noch **Preview** | Freigabe-Knoten in Workflows dokumentiert [R11] |
 | F7 Fristen | ja `[PM, nicht belegt]` | ja `[PM, nicht belegt]` | ja `[PM, nicht belegt]` |
 | F8 Kostendach | hart über Mistral-Limit; n8n Festpreis | hart: Sperre bei 125 % ohne Pay-as-you-go | hart in € je Workspace, Workflow, Agent |
 | F8 Protokoll je Lauf | nicht bewertet; Langfuse als Ergänzung möglich | nicht bewertet | eigene Protokolle laut Marktscan |
@@ -123,7 +123,7 @@ Alle drei liegen im Pilot unter dem Planwert von 600 €/Monat, wenn das Modell-
 | „Keine neue Insel“ (GF 1A 1.3) | neue Plattform | im Tenant | neue Plattform |
 | EU-Auflagen | n8n in Frankfurt, Mistral standardmäßig EU. Sub-Prozessoren von n8n nicht geprüft | Flex Routing aus, Bing aus, kein Claude; Power Platform braucht EU-Region **und** EU-Rechnungsadresse | „die meisten Modelle“ in der EU, je Modell prüfen |
 
-F3 und F4 tragen die Wahl für Stufe 1. Nach der Recherche ist beides nur bei Stack B dokumentiert. Getestet ist nichts.
+F3 und F4 tragen die Wahl für Stufe 1 `[PM]`. Nach der Recherche ist F3 (Stufe 1b) als feste, regelbasierte Funktion nur bei Stack B dokumentiert. F4 (Stufe 1a) ist bei B und C eingebaut. Getestet ist nichts.
 
 ## 5 Welcher Stack zu welchem Problembereich
 | Bereich | Kritische Fähigkeit | Stand | Grund |
@@ -151,18 +151,18 @@ F3 und F4 tragen die Wahl für Stufe 1. Nach der Recherche ist beides nur bei St
 - **Power Automate + Modell per HTTP ohne Agent-Plattform:** deckt die Workflow-Zeilen ohne Agent-Baustein, vermutlich am billigsten `[PM, nicht belegt, kein Kostenvergleich]`. Erfüllt den Auftrag nicht: Prüffrage 2 des Projektmanagers verlangt einen Agenten ([[KI-Agent vs. Chatbot vs. Workflow]]).
 
 ## 7 Bewertung
-- **Nach der Dokumentation liegt Stack B bei Stufe 1 vorn, entschieden ist es nicht.** Word-Vorlage und Wissenssuche sind nur dort als feste Funktion dokumentiert. Bei Stack A fehlt ein dokumentierter Word-Weg in der Cloud. Getestet ist keiner der drei.
-- **Stack B hat dafür drei Hürden, die nur die Firma klären kann:** aktive MFA-Richtlinie (sperrt die Word-Aktion), M365-Copilot-Lizenz (sonst 7-MB-Grenze bei der Suche), Ablageort der Vorlagen (lokaler Server geht nicht). Dazu ein Zielkonflikt bei der CFO: ohne Vorauszahlung kein hartes Kostendach.
+- **Nach der Dokumentation liegt Stack B bei Stufe 1b vorn, bei Stufe 1a gleichauf mit Stack C. Entschieden ist nichts.** Die Word-Vorlage ist nur bei B als feste Funktion dokumentiert. Die Wissenssuche ist bei B und C eingebaut. Bei Stack A ist kein dokumentierter Word-Weg in der Cloud gefunden, drei Wege sind offen (Abschnitt 4). Der Vergleich misst die Tiefe der Hersteller-Dokumentation, nicht die Eignung. Getestet ist keiner der drei.
+- **Stack B hat dafür drei Hürden, die nur die Firma klären kann:** aktive MFA-Richtlinie (sperrt die Word-Aktion), M365-Copilot-Lizenz (sonst 7-MB-Grenze bei der Suche über SharePoint-URL; der Weg über hochgeladene Dateien ist ungeklärt), Ablageort der Vorlagen (lokaler Server geht nicht). Dazu ein Zielkonflikt bei der CFO: ohne Vorauszahlung kein hartes Kostendach.
 - **Was das Screening für Stack A anführt:** EU-Speicherung ausdrücklich genannt, Preis klar, HITL-Freigabe ausgereift, passt zum Plan in Konzept B2. Nur die Freigabe ist ein funktionaler Grund. Die Word-Lücke nennt das Screening selbst als Bedingung, und es führt Copilot Studio als gleichwertige Alternative.
 - **Stack A ist deshalb eine Vorgabe, kein Ergebnis dieses Abgleichs** ([[Entscheidungslog]] #9: „n8n Cloud + EU-Modell“). In Abschnitt 5 liegt A in keinem Bereich allein vorn.
-- **Für Stack B fehlen Angaben aus der Firma:** M365-Plan, Tenant-Standort, Copilot-Lizenzen, Azure-Abo. **Danach fragt bisher niemand** (Abschnitt 8, Zeile 2). Dazu der Ablageort (1B R2 3.2) und die Vorauszahlung, die im Pilot gegen CFO 2B 1.5 steht.
+- **Für Stack B fehlen Angaben aus der Firma:** M365-Plan, Tenant-Standort, Copilot-Lizenzen, Azure-Abo. Dafür gibt es den Entwurf 1B R2 3.7, er ist nicht freigegeben und fragt nicht nach dem Tenant-Standort (Abschnitt 8, Zeile 2). Dazu der Ablageort (1B R2 3.2) und die Vorauszahlung, die im Pilot gegen CFO 2B 1.5 steht.
 - **Stack C passt zu Stufe 1a, nicht zu Stufe 1b** `[PM]`. Wissenssuche mit Quellenverweis ist eingebaut, Zahlung monatlich. Die Word-Ausgabe läuft aber über das Sprachmodell und ist laut Hersteller nicht wiederholgenau. Nicht gescreent, EU je Modell offen.
-- **Stack A erfüllt die Pilotbedingung der CFO jetzt belegt** (60 € monatlich). Seine Stärke bleibt die Freigabe, seine Schwäche Stufe 1.
+- **Stack A erfüllt die Pilotbedingung der CFO beim Preis** (60 € monatlich [R28]). Die monatliche Kündigung für Pro ist Annahme. Seine Stärke bleibt die Freigabe, seine Schwäche Stufe 1.
 - **Der Ablageort ist für den PoC weniger kritisch als für den Dauerbetrieb** `[PM, nicht belegt]`. Pilotdaten müssen ohnehin anonymisiert und Bundesobjekte entfernt werden (BL 2B 1.5). Die 20–30 Vorgänge könnten in eine eigene Pilot-Bibliothek. Im Dauerbetrieb braucht jeder Cloud-Stack einen Weg zum lokalen Server.
 
 **Empfehlung** `[PM]`:
 1. Fokus auf zwei Kombinationen: n8n + Mistral und den Microsoft-Stack. Langdock bleibt als dritte offen, bis seine drei Punkte geklärt sind.
-2. Erster technischer Test, bevor irgendetwas gebaut wird: eine Word-Vorlage mit Tabelle füllen, einmal in n8n Cloud, einmal in Power Automate. Scheitert n8n, fällt Stack A für Stufe 1b weg.
+2. Zwei technische Tests, bevor irgendetwas gebaut wird. Zuerst für Stufe 1a (kommt laut #12 zuerst): dieselben Fragen an dieselben Dokumente, Fundstelle prüfen, in Copilot Studio und Langdock. Dann für Stufe 1b: eine Word-Vorlage mit Tabelle füllen, in Power Automate und in n8n Cloud über die drei offenen Wege. Findet sich in n8n kein Weg, fällt Stack A für Stufe 1b weg.
 3. Die Firmenangaben für Stack B in Runde 3 erfragen: M365-Plan, MFA-Richtlinie, Copilot-Lizenzen, Azure-Abo. Ohne sie bleibt B eine Vermutung.
 4. PoC-Werkzeug und Zielprodukt gleichsetzen, soweit es um die werkzeugabhängigen Punkte aus Abschnitt 0 geht. Wird doch auf einem anderen Werkzeug getestet, gilt der Gegenlauf mit 5–10 Testfällen als feste Bedingung.
 5. Bis Punkt 2 und 3 geklärt sind, bleibt Stack A die Arbeitsvorgabe aus #9. Ein PoC auf A belegt nichts für B.

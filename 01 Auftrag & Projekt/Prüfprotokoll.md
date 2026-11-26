@@ -7,6 +7,129 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Nachprüfung 26.11.2026 – Abgleich Probleme – Tool-Stacks V2
+
+**Prüfgegenstand:** (1) [[Abgleich Probleme – Tool-Stacks]] Version 2, ganz. (2) [[Recherche Word-Ausgabe und Wissenssuche je Stack]], ganz. (3) [[Fragen 1B – Fassung 1]], nur Zeile 1B R2 3.7. (4) [[Entscheidungslog]], nur #14 und der neue Punkt unter „Offene Entscheidungen“. Geprüft gegen die Prüfung vom 26.11. (unten), die Volltexte der Iteration 1, [[Tool-Screening Impuls 2]], [[Schwachstellen]] und, als Stichprobe, gegen elf Herstellerseiten im Netz (Abruf 26.11.2026). Zeilen (Z) beziehen sich auf die jeweils geprüfte Notiz, ohne Zusatz auf den Abgleich.
+
+**Stichprobe:** 36 Aussagen. **27 belegt · 5 abgeleitet · 3 unbelegt · 1 falsch.**
+
+**Kurzurteil:** Die drei schweren Mängel sind behoben oder entschärft, kein neuer schwerer Mangel. Die Recherche-Notiz ist sauber: Alle elf nachgelesenen Herstellerseiten bestätigen sie. Der Abgleich gibt die Recherche aber an drei Stellen schärfer wieder, als sie ist, und jedes Mal zugunsten von Stack B. „B nach Dokumentation vorn“ ist für **Stufe 1b** gedeckt, für **Stufe 1 insgesamt** überzogen: Die Wissenssuche (1a) ist laut eigener Tabelle auch bei Stack C eingebaut. Die Frage 1B R2 3.7 ist belegt und regelkonform, aber überladen. Entscheidungslog #14 stimmt.
+
+### Status der alten Mängel
+| Alt | Status | Befund in V2 |
+|---|---|---|
+| S1 Kernaussage „A hat Lücken, B nicht“ | **behoben** | Z154–157: B „vorn, entschieden ist es nicht“, Hürden von B genannt, alle vier Screening-Gründe für A samt HITL-Freigabe (Z156) |
+| S2 Zusatzfrage zu M365 existiert nicht | **behoben** | 1B R2 3.7 liegt als Entwurf vor, Z176 sagt „noch nicht freigegeben“. Rest: Z158 „Danach fragt bisher niemand“ passt nicht mehr dazu (leicht, N14) |
+| S3 Empfehlung widerspricht Abschnitt 0 | **teilweise** | Vorgabe offengelegt (Z157), Empfehlung 4 und 5 passen zu Abschnitt 0. Offen: Empfehlung 2 (Z165) nennt als ersten Test nur die Word-Ausgabe. Stufe 1a kommt laut #12 zuerst (Z131), und dort hat A die größere Lücke (Z116). Der Test der Fundstelle steht nur in Abschnitt 8, Zeile 6 |
+| M1 „23 von 50“ | **behoben** | 20 + 3 = 23, zugeordnet 18 (nachgezählt: 3 + 7 + 1 + 3 + 3 + 1), fünf Restzeilen mit Grund |
+| M2 Screening-Satz | **behoben** | Z85 trennt gescreent / nicht gescreent |
+| M3 Kostenzeile | **behoben** | Z95–108, Rechnungen stimmen (siehe unten) |
+| M4 Kennzeichnung PM-Einschätzungen | **teilweise** | Legende Z17 vorhanden. Offen: N5, N6, N7 |
+| M5 Abschnitt 0 zu grob | **behoben** | vier Ebenen, Übertragbarkeit, zwei Risiken, feste Bedingung Z47 |
+| M6 S14 | **behoben** | Z77, Z134: außerhalb der Stufen und EB1–EB3 |
+| M7 „nicht lösbar“ | **behoben** | Z135: „im Pilot keiner, im Dauerbetrieb offen“ |
+| L1–L5, L7–L9 | **behoben** | – |
+| L6 Entscheidungslog | **teilweise** | #14 und offener Punkt eingetragen. „Mistral“ als Festlegung des EU-Modells steht weiter nicht im Log |
+
+### Beleg-Prüfung
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Abgleich Z26–27 | AV-Vertrag, EU-Server, keine Eingriffe in bauAV und DATEV im Pilot | GF 2B 1.4a | belegt | – | – |
+| 2 | Z27, Z44 | monatlich kündbar, keine Vorauszahlung; ≥ 30 % | CFO 2B 1.5 | belegt | – | – |
+| 3 | Z27 | 20–30 echte Vorgänge | CFO 1A 1.4 | belegt | – | – |
+| 4 | Z27, Z161 | Bundesobjekte bleiben draußen | BL 2B 1.5 | belegt | – | – |
+| 5 | Z28 | kein Training | CFO 2B 1.3b | belegt | – | – |
+| 6 | Z28, Z80 | festes Kostendach | CFO 1C 1.1 | belegt | „Ich will ein festes Kostendach.“ | – |
+| 7 | Z28, Z123 | kein IT-Personal, keine neue Insel | GF 1A 1.3 | belegt | – | – |
+| 8 | Z35, Z75 | Ampel bei Unsicherheit, Wert mit Quelle | BL 1A 1.5 | belegt | – | – |
+| 9 | Z63 | Schnittstelle hängt am bauAV-Hersteller | CFO 1A 1.3 | belegt | – | – |
+| 10 | Z82 | DATEV tabu | CFO 2B 1.3a | belegt | – | – |
+| 11 | Z142 | zwei Labore liefern CSV | BL 1A 1.3 | belegt | – | – |
+| 12 | Fragen Z39 | Einleitung: M365 „am einfachsten anzubinden“ | CFO 2B 1.3a | belegt | wörtlich, Volltext CFO Z153 | – |
+| 13 | Fragen Z39 | Plan, MFA, Copilot-Lizenz, Azure-Abo „in keinem Interview“ | – | belegt | in allen drei Volltexten gesucht, kein Treffer | – |
+| 14 | Log #14 | echte Vorgänge nur mit AV und EU | GF 2B 1.4a | belegt | – | – |
+| 15 | Log, offener Punkt | Copilot Studio „gleichwertige Alternative“ | Screening Abschn. 5 | belegt | – | – |
+| 16 | Z58 | 23 / 18 / 5 | Register | abgeleitet | richtig gezählt | – |
+| 17 | Z107 | 5–10 Nutzer × 29 € = 145–290 € | R35 | abgeleitet | richtig, `[E]` gesetzt | – |
+| 18 | Z108 | 75.000–250.000 Credits/Jahr = 6.250–20.833/Monat | Screening | abgeleitet | richtig, Annahme gekennzeichnet | – |
+| 19 | Z150 | 208–417 Seiten je Monat | – | abgeleitet | richtig, Annahme gekennzeichnet | – |
+| 20 | Z115 A | Code-Knoten Cloud ohne externe Bibliotheken | R4 | belegt | Netz: keine externen npm-Module in der Cloud | – |
+| 21 | Z115 B | Tabellen mit variabler Zeilenzahl | R1 | belegt | Netz: „Repeating Section Content Control“ wiederholt Tabellenzeilen | – |
+| 22 | Z115 C | zwei Läufe können abweichen, Platzhalter bleiben stehen | R8 | belegt | Netz bestätigt. Hersteller schreibt „differ slightly“ (N10) | – |
+| 23 | Z115 C | kein Knoten zur Dateierzeugung | R11 | belegt | Netz bestätigt | – |
+| 24 | Z116 B | Zitate nicht an andere Aktionen weitergebbar | R13 | belegt | Netz bestätigt | – |
+| 25 | Z116 A | eingebauter Speicher flüchtig, nur Entwicklung | R16 | belegt | Netz bestätigt | – |
+| 26 | Z116 C | Abgleich einmal täglich, höchstens 5 Ordner | R25 | belegt | Netz bestätigt. „nur lesend“ steht dort nicht, im Abgleich richtig als offen | – |
+| 27 | Z102, Z122 | Pay-as-you-go ohne Vorauszahlung | R15 | belegt | Netz bestätigt | – |
+| 28 | Recherche Z88, Z90 | 0,01 $ je Credit; 0,60 $ je Flow-Lauf, Vorschau | R32 | belegt | Netz bestätigt | – |
+| 29 | Z99 | Langdock 29 € monatlich je Nutzer | R35 | belegt | Netz bestätigt | – |
+| 30 | Z100 | Power Automate Premium 13,00 €, nur jährlich gelistet | R30 | belegt | Netz bestätigt | – |
+| 31 | Z115 A | „Lücke belegt“ | R2, R4 | **unbelegt** | Recherche Z41 sagt „nicht gefunden“ und nennt drei offene Wege. Nicht gefunden ist nicht belegt | N2 |
+| 32 | Z126, Z154 | Wissenssuche „nur bei Stack B“ dokumentiert | Recherche | **falsch** | Recherche R27 und die eigene Zeile Z116: bei C eingebaut, mit Quellenverweis | N1 |
+| 33 | Z116, Z155 | ohne Copilot-Lizenz nur Dateien unter 7 MB | R14 | belegt | stimmt, aber der zweite Weg aus Recherche Z60 fehlt | N3 |
+| 34 | Z160 | A erfüllt die Pilotbedingung „jetzt belegt“ | R28 | **unbelegt** (zur Hälfte) | Zahlung monatlich ist belegt. „Monatlich kündbar“ für Pro ist laut Z122 und Recherche Z82 `[Annahme]` | N12 |
+| 35 | Z102 | 0,01 $ je Credit | R15 | **unbelegt** | Code zeigt auf die falsche Seite. Der Preis steht auf R32, nicht auf R15 | N9 |
+| 36 | Z122 B | bei Pay-as-you-go greift die 125-%-Sperre nicht | R15, Q7 | abgeleitet | als Annahme gekennzeichnet. R15 nennt für Überschreitung nur „technical enforcement“ | – |
+
+**Netz-Stichprobe (elf Seiten):** R1, R4, R8, R11, R13, R15, R16, R25, R30, R32, R35. Keine Aussage der Recherche war falsch. Nebenbefunde stehen unter N15.
+
+### Neue Mängel
+**Schwer:** keine.
+
+**Mittel**
+| Nr. | Zeile | Mangel | Beleg | Korrektur |
+|---|---|---|---|---|
+| N1 | Abgleich Z126, Z154 | „F3 und F4 … beides nur bei Stack B dokumentiert“ und „bei Stufe 1 vorn“. Für F4 falsch | Z116 und Z131 derselben Notiz: C „eingebaut, mit Quellenverweis“, Stand 1a „B oder C“. Recherche R27 | Aussage auf Stufe 1b begrenzen. Für 1a: B und C gleichauf nach Dokumentation |
+| N2 | Abgleich Z115 (Stack A) | „Lücke belegt“ verschärft die Recherche. Die drei offenen Wege fehlen | Recherche Z39–41: verifizierter Community-Knoten (R5), externer Dienst über HTTP (R6), Aufruf eines Power-Automate-Flows, alle `[Annahme]` | „kein dokumentierter Weg gefunden“ schreiben und die drei Wege als ungeprüft nennen |
+| N3 | Abgleich Z116, Z155; Fragen Z39 (Zweck) | Die 7-MB-Grenze steht als Hürde ohne den zweiten Weg | Recherche Z60 [R14]: „Dateien hochladen > SharePoint“, bis 512 MB je Datei, 1.000 Dateien, Abgleich alle 4–6 Stunden | Zweiten Weg nennen. Klären, ob er eine Copilot-Lizenz braucht. Sonst ist „Copilot-Lizenz“ keine der drei Hürden |
+| N4 | Fragen Z39 (1B R2 3.7) | Überladen: drei Sätze, vier Sachverhalte (Plan, zweiter Faktor, Copilot-Lizenz, Azure-Abo). Der MFA-Teil beantwortet die tragende Frage nicht | Die Word-Aktion sperrt eine „Richtlinie für bedingten Zugriff“ (R1, Punkt 13). Gefragt wird nach dem zweiten Faktor bei der Anmeldung. Der PM nennt die Schwäche selbst in der Zweck-Spalte | Auf zwei Sachverhalte kürzen oder teilen. Adressat prüfen: Die IT-Betreuung erfragt 1B 3.4 beim GF |
+
+**Leicht**
+| Nr. | Zeile | Mangel | Korrektur |
+|---|---|---|---|
+| N5 | Abgleich Z159, Z163 | Kürzel `[PM]` steht nicht in der Legende (Z17 kennt nur `[PM, nicht belegt]`) | Legende ergänzen oder vereinheitlichen |
+| N6 | Z126, Z133 | Einschätzungen ohne Kennzeichen: „tragen die Wahl“, „kein klarer Unterschied“, „reifere Freigabe“ | kennzeichnen |
+| N7 | Z131 | „führt die Fundstelle selbst mit“ ohne `[Annahme]`. Recherche Z66 kennzeichnet es | Kennzeichen übernehmen |
+| N8 | Z164 gegen Z181 | „seine drei Punkte“, Abschnitt 8 Zeile 7 nennt vier | angleichen |
+| N9 | Z102 | Quelle für 0,01 $ ist R32, nicht R15 | [R15, R32] |
+| N10 | Z115 C, Z159 | „können abweichen“, „nicht wiederholgenau“ ohne das „leicht“ des Herstellers (R8: „differ slightly“) | Wortlaut übernehmen |
+| N11 | Z132 gegen Z155 | Hürdenlisten für B uneinheitlich: einmal mit Preview und Vorauszahlung, einmal mit Copilot-Lizenz | eine Liste |
+| N12 | Z160 | „jetzt belegt“, obwohl die Kündigung für Pro Annahme ist | „Zahlung belegt, Kündigung Annahme“ |
+| N13 | Z118 C | Freigabe „nur aus Suchauszug belegt“ ist überholt | Recherche Z46 [R11]: Freigabe-Knoten dokumentiert. Im Netz bestätigt (Knoten „User input“, Typ Approval) |
+| N14 | Z158 gegen Z176 | „Danach fragt bisher niemand“ gegen „Entwurf 1B R2 3.7“. Tenant-Standort wird weiter nicht gefragt | Z158 anpassen |
+| N15 | Z115 B | Grenze fehlt: Steuerelemente im erzeugten Dokument sind in Word Desktop gesperrt (Recherche Z34, R1 Punkt 16, Umgehung beschrieben). Der Entwurf soll vom PL bearbeitet werden | aufnehmen |
+| N16 | Z104 | „alle drei unter 600 €“: bei A nur ohne Langfuse und knapp (60 € + ≤ 500 € + 25 $) | Rechnung dazuschreiben |
+| N17 | Z122 B | Power-Automate-Zähler Pay-as-you-go fehlt (0,60 $ je Lauf, Vorschau, R32). Er mildert „Premium nur jährlich“ | ergänzen |
+| N18 | Log #14 | Die feste Bedingung „Gegenlauf mit 5–10 Testfällen auf dem Zielprodukt“ (Abgleich Z47) steht nicht in #14 | ergänzen |
+| N19 | Fragen, Tabelle „Prüfung der Einleitungs-Tatsachen“ | keine Zeile für 1B R2 3.6 und 3.7 | Zeilen nachtragen |
+| N20 | Recherche, Quellenliste und Z-Tabellen | R15: Seitentitel lautet heute „Standard harness licensing“. 7 MB steht nur auf R14, nicht auf R13. Z40 „Damit ist … möglich“ ist eine Folgerung ohne `[Annahme]`. R13 nennt zusätzlich, dass Antworten zeitweise zurückgehalten werden, wenn das Modell kein Zitat setzt. Das fehlt | nachtragen |
+
+### Urteil je Prüfgegenstand
+1. **Abgleich V2:** brauchbar als Arbeitsstand, nicht als Begründung einer Rangfolge. Abschnitt 7 folgt aus den Abschnitten 0, 4 und 5, bis auf N1. Die Empfehlung ist als `[PM]` gekennzeichnet und entscheidet nichts vor. Drei mittlere Mängel, alle in dieselbe Richtung.
+2. **Recherche:** besteht. Annahmen gekennzeichnet, kein Nutzen behauptet, R1–R36 in Tabellen und Quellenliste stimmig. Nur N20.
+3. **Frage 1B R2 3.7:** Einleitung belegt, Auswahlregel erfüllt (fehlt ganz), nicht suggestiv. Überladen (N4).
+4. **Entscheidungslog #14 und offener Punkt:** stimmen mit Abschnitt 0 und dem Screening überein. Nur N18.
+
+### Typ-Prüfung
+Kein Workflow wird als Agent verkauft. Z115 beschreibt die Word-Aktion von B richtig als „nach festen Regeln“. Z151 schließt „Power Automate + Modell ohne Agent-Plattform“ richtig mit Prüffrage 2 aus. Z170 hält fest, dass für 20 der 23 Zeilen ein Workflow reicht. Agent-Zeilen unverändert S50, S10, S14.
+
+### Konsistenz
+- Cluster in [[Schwachstellen]] gegengelesen: S21 und S42 „keins“, S15 „Entsorgung“ mit C3. Stimmt mit Z64, Z66, Z76.
+- Regel „neueste Information gilt“: nicht berührt.
+- Widerspruch #7 (Ablageort) ist an allen betroffenen Stellen genannt.
+- Innerer Widerspruch: N1 (Z126, Z154 gegen Z116, Z131), N14, N8, N11.
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| „B nach Dokumentation vorn“ (Z154) | Verglichen wird, wie viel der Hersteller dokumentiert, nicht, was das Werkzeug kann. Alles Stufe C, nichts getestet, Freigabe bei B in Preview, Word-Aktion bei MFA-Richtlinie gesperrt | Test aus Empfehlung 2 durchführen. Antwort auf 1B R2 3.7 |
+| A bleibt Arbeitsvorgabe (Z168) | Warum auf dem Werkzeug bauen, das in keinem Bereich allein vorn liegt und für Word keinen dokumentierten Weg hat? | Die drei offenen Wege aus N2 prüfen, bevor gebaut wird. Sonst #9 ändern |
+| Erster Test ist Word (Z165) | Stufe 1a kommt zuerst (#12). Der erste Test müsste die Fundstelle sein, nicht die Vorlage | Fundstellen-Test (Abschnitt 8, Zeile 6) in die Empfehlung ziehen |
+| Stack C nur „dritte, offen“ (Z164) | C erfüllt die Pilotbedingung und hat 1a eingebaut. Für die erste Stufe ist C nach Dokumentation so gut wie B und ohne dessen Hürden | Screening K1–K7 für Langdock nachholen, EU je Modell klären |
+| 1B R2 3.7 entscheidet über Stack B | Die CFO kann „zweiter Faktor“ bejahen, ohne dass eine Richtlinie für bedingten Zugriff aktiv ist, und umgekehrt. Die Antwort entscheidet die Word-Hürde nicht | Frage schärfen (N4) oder Hürde im Pilot-Tenant technisch testen |
+
+**Nachbessern:** Projektmanager (Abgleich N1–N3, N5–N17; Frage 3.7 N4, N19; Log N18). Rechercheur der Notiz (N20).
+
 ## Prüfung 26.11.2026 – Abgleich Probleme – Tool-Stacks (`05 Lösungsansätze/3 Konzept & PoC/Abgleich Probleme – Tool-Stacks.md`)
 
 **Prüfgegenstand:** Entwurf des Projektmanagers vom 26.11.2026, ganz. Geprüft gegen [[Schwachstellen]] (S01–S50), [[Problemkosten]] (Rangliste), [[Tool-Screening Impuls 2]], [[Tool-Marktscan außerhalb Impuls 2]], [[Leitplanken für KI-Agenten]], [[Konzept B2 – Bürozeit der PL senken]] (Abschnitte 3, 5, 6), [[Agent oder Workflow je Einsatzbereich]], [[Entscheidungslog]] #9 und #12, [[Widersprüche & Datenlücken]], [[Fragen 1B – Fassung 1]] und die Volltexte der Iteration 1. Tool-Merkmale und Preise nur gegen die beiden Recherche-Notizen, nicht gegen das Netz. Zeilen (Z) beziehen sich auf die geprüfte Notiz.

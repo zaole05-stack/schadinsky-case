@@ -99,6 +99,7 @@ Eingetragen am 26.11.2026 auf Wunsch des Nutzers. Diese Fragen kann nur der Anbi
 | R3 3.4 | Laborberichte meist PDF, jedes Labor mit eigenem Layout | wörtlich | BL 1A 1.3 |
 | R3 3.5 | fachliche Beurteilung (Grenzfälle) vs. nach Regeln prüfbar | stimmt | BL 1A 1.2 |
 | R3 3.5 | Probennummern passen nicht zum Raum; fehlender Parameter im Laborauftrag | stimmt | BL 1A 1.4 |
+| R2 3.7 | M365 mit Outlook, SharePoint/OneDrive und Teams am einfachsten anzubinden | wörtlich, vom Prüfer am 26.11. bestätigt | CFO 2B 1.3a (R2 Z. 153) |
 
 **Ergebnis:** Alle Tatsachen belegt. Keine Annahme in einem Versandtext.
 
