@@ -7,6 +7,163 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 26.11.2026 – Abgleich Probleme – Tool-Stacks (`05 Lösungsansätze/3 Konzept & PoC/Abgleich Probleme – Tool-Stacks.md`)
+
+**Prüfgegenstand:** Entwurf des Projektmanagers vom 26.11.2026, ganz. Geprüft gegen [[Schwachstellen]] (S01–S50), [[Problemkosten]] (Rangliste), [[Tool-Screening Impuls 2]], [[Tool-Marktscan außerhalb Impuls 2]], [[Leitplanken für KI-Agenten]], [[Konzept B2 – Bürozeit der PL senken]] (Abschnitte 3, 5, 6), [[Agent oder Workflow je Einsatzbereich]], [[Entscheidungslog]] #9 und #12, [[Widersprüche & Datenlücken]], [[Fragen 1B – Fassung 1]] und die Volltexte der Iteration 1. Tool-Merkmale und Preise nur gegen die beiden Recherche-Notizen, nicht gegen das Netz. Zeilen (Z) beziehen sich auf die geprüfte Notiz.
+
+**Stichprobe: 50 von 50 Tatsachenaussagen** (alle Interview-Codes, alle Zahlen, alle Zellen der Tabelle in Abschnitt 4).
+Ergebnis: **30 belegt · 9 abgeleitet · 9 unbelegt · 2 falsch.** Mängel: **3 schwer · 7 mittel · 9 leicht.**
+**Kurzurteil:** Die Interview-Codes stimmen alle. Preise und Rechnungen stimmen mit den Recherche-Notizen überein. Nicht haltbar sind drei Dinge: der Satz „Stack A hat die Lücken, Stack B nicht“ (die eigene Tabelle führt B als ungeprüft), der Verweis auf eine Zusatzfrage zu M365, die es nicht gibt, und die Empfehlung, die der eigenen Übertragbarkeitsregel aus Abschnitt 0 widerspricht.
+
+### Beleg-Prüfung
+| # | Zeile | Aussage (kurz) | Code / Quelle | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | 24 | EU, AV-Vertrag, kein Training | CFO 2B 1.3b | belegt | „nur Anbieter mit Auftragsverarbeitungsvertrag und Servern in der EU, und keine Nutzung unserer Daten zum Training“ | – |
+| 2 | 24, 65 | festes Kostendach | CFO 1C 1.1 | belegt | wörtlich, für den Dauerbetrieb | – |
+| 3 | 24, 94 | kein IT-Personal, keine neue Insel | GF 1A 1.3 | belegt | wörtlich („keinen eigenen IT-Mann“, „Keine neue Insel“) | – |
+| 4 | 22–24 | EU und AV gelten erst für das Zielprodukt, Test „frei“ | – | unbelegt | GF 2B 1.4a nennt die Bedingung für den **Pilot**: „Keine Kundendaten in Tools ohne Auftragsverarbeitungsvertrag und EU-Server“. CFO 2B 1.5: „Datenschutz geklärt, bevor echte Daten fließen.“ Die Zeile „Test“ hat keine Datenbedingung. Siehe Mangel M5 | Datenbedingung in die Zeile „Test“, Ebene „Pilot“ ergänzen |
+| 5 | 36 | ≥ 30 % an echten Vorgängen | CFO 2B 1.5 | belegt | wörtlich, Bedingung für den Dauerbetrieb, gemessen im Pilotprozess | – |
+| 6 | 26–34 | übertragbar / nicht übertragbar | `[PM, nicht belegt]` | abgeleitet | gekennzeichnet. Inhaltlich zu grob, siehe M5 | – |
+| 7 | 49–51 | 27 / 20 / 3 | Schwachstellen, Auszählung | belegt | nachgezählt: Workflow S01, S03, S04, S05, S08, S09, S11, S12, S13, S15, S16, S17, S19, S21, S24, S26, S41, S42, S44, S46 = 20; Agent S10, S14, S50 = 3; Rest 27 | – |
+| 8 | 53 | „Toolwahl entscheidet über 23 von 50“ | – | abgeleitet | 20 + 3 = 23 stimmt rechnerisch. Abschnitt 2 ordnet aber nur 18 zu, siehe M1 | Zahl korrigieren |
+| 9 | 53 | S06 ist Voraussetzung für S04, S05, Ampel | Schwachstellen S06; Konzept B2 Abschnitt 3 | belegt | Register: „Erst eine festgeschriebene Liste macht S04 und S05 als Workflow prüfbar“ | – |
+| 10 | 51 | Häufigkeit offen (DF24, DF25) | Widersprüche & Datenlücken | belegt | DF24 (unbekannte Entsorger), DF25 (Klärfälle) | – |
+| 11 | 58 | F1: S01, S11, S16 → B1, C4, B5, E1 | Schwachstellen | belegt | stimmt; C2 (S01) fehlt | – |
+| 12 | 59 | F2: S04, S05, S08, S12, S13, S19, S44 → B3a, B3b, E1, B11, E4 | Schwachstellen | belegt | IDs stimmen (E2 bei S12 fehlt). S44 (E4) steht in keiner Stufe von Konzept B2 | L5 |
+| 13 | 60 | Word-Vorlage, Wert mit Quelle | BL 1A 1.5 | belegt | wörtlich | – |
+| 14 | 61 | F4: S24, S26, S15 → Stufe 1a | Schwachstellen; Konzept B2 | abgeleitet | S15 liegt im Cluster Entsorgung (E1, C3). Dass es zu Stufe 1a gehört, ist Schluss des PM | kennzeichnen |
+| 15 | 62, 102 | F5: S14 in Stufe 2 | Konzept B2 Abschnitt 3; Agent oder Workflow | unbelegt | Konzept B2 Stufe 2 führt als Agent nur die Entsorger-Korrespondenz (S10), die Nachweis-Vorprüfung als Workflow. [[Agent oder Workflow je Einsatzbereich]]: S14 „liegt außerhalb von EB1–EB3“. Siehe M6 | S14 als „außerhalb der Stufen“ führen |
+| 16 | 64 | F7: S09, Nachfassen in S10 → B6, B5, Stufe 2 | Schwachstellen; Konzept B2 | belegt | stimmt | – |
+| 17 | 65 | Messung | CFO 1A 1.4 | belegt | Vorher-Nachher an 20–30 Vorgängen | – |
+| 18 | 67 | S17, S18: keine öffentliche Schnittstelle gefunden | Marktscan Feld 6 | abgeleitet | Marktscan: „Öffentliche API-Dokumentation nicht gefunden“. „Nicht lösbar“ geht weiter: Der XML-Import nach BMU-Schnittstelle ist eine offene Datenlücke, kein Nein. Siehe M7 | „offen“ statt „nicht lösbar“ |
+| 19 | 67 | S46, S48: bauAV im Pilot tabu | GF 2B 1.4a | abgeleitet | Code stimmt („während des Piloten“). Die Notiz bewertet aber das Zielprodukt (Z18). Siehe M7 | Ebene angleichen |
+| 20 | 67 | S47: DATEV tabu | CFO 2B 1.3a | belegt | „Da fasst kein Agent etwas an“ | – |
+| 21 | 70 | „Nur Werkzeuge, die das K.-o.-Screening überstanden haben“ | Tool-Screening | unbelegt | Langdock und Power Automate standen nicht im Screening. Siehe M2 | Satz ändern |
+| 22 | 78 | n8n Pro 50 €, nur Jahrespreis gelistet | Screening Q1 | belegt | stimmt. Neuerer Stand in [[Fragen 1B – Fassung 1]], A 3.1, siehe L2 | – |
+| 23 | 78 | 173,30 € Paket + Premium 15 $ | Screening Q6; Marktscan Feld 1 | belegt | Preise stimmen. Premium gilt laut Marktscan „bei Jahreszahlung“; das fehlt. Siehe M3 | – |
+| 24 | 78 | 3 × 29 € = 87 € | Marktscan Top-Liste | belegt | stimmt, gilt für 3 Nutzer im Pilot | – |
+| 25 | 80 | „Alle drei liegen unter 600 €/Monat“ | – | abgeleitet | gilt nur für den Pilot und nur, wenn das Modell-Limit passend gesetzt wird. Nicht gekennzeichnet. Siehe M3 | `[E]`, Bedingungen nennen |
+| 26 | 80 | 6.250–15.000 Credits/Monat | Screening (Annahme 300–500) | abgeleitet | Rechnung stimmt: 75.000–180.000 je Jahr ÷ 12. Mengengerüst uneinheitlich, siehe M3 und L1 | – |
+| 27 | 85 | Stack C: „Modell liest PDF“ | – | unbelegt | steht in keiner der beiden Recherche-Notizen. Nicht gekennzeichnet | kennzeichnen |
+| 28 | 86, 91 | F2 und F7: „ja“ bei Stack A und B | – | unbelegt | steht in keiner Recherche-Notiz. Bei Stack C ist dieselbe Aussage als `[PM, nicht belegt]` markiert, bei A und B nicht | kennzeichnen |
+| 29 | 87 | F3: A kein Word-Node; B „vermutlich, nicht geprüft“ | Screening Q5; Screening 2.2 | abgeleitet | A belegt. B ist im Screening eine Annahme, hier korrekt als ungeprüft geführt | – |
+| 30 | 88 | F4: B „SharePoint als Wissensquelle eingebaut“; C „Wissensablage vorhanden“ | – | unbelegt | Screening belegt für Copilot Studio nur „native Konnektoren für Outlook und SharePoint“. Die Wissensquelle steht dort beim **Copilot Agent Builder**. Für Langdock nennt der Marktscan keine Wissensablage (die „Wissensdatenbank“ steht bei nele.ai). Nicht gekennzeichnet. Siehe S1, M4 | kennzeichnen oder nachrecherchieren |
+| 31 | 89 | F5: Agent-Knoten, generative Orchestrierung, Agenten | Screening 2.2; Marktscan Feld 2 | belegt | stimmt | – |
+| 32 | 90 | F6: A per Outlook/Teams, B Preview, C nur Suchauszug | Screening Q4, Q11; Marktscan Belegtabelle | belegt | stimmt | – |
+| 33 | 92 | F8: Mistral-Limit, Sperre bei 125 %, Langdock-Limit | Screening Q40, Q7; Marktscan | belegt | stimmt. Der zweite Teil von F8 („Protokoll je Lauf“) wird in der Tabelle nicht bewertet | Zeile ergänzen |
+| 34 | 93 | keine Vorauszahlung im Pilot | CFO 2B 1.5 | belegt | „monatlich kündbar, keine Vorauszahlung für Lizenzen“, für den Pilotbetrieb | – |
+| 35 | 95 | EU-Auflagen je Stack | Screening Q1, Q8, Q10; Marktscan | belegt | stimmt. „Frankfurt, klar“ ist überzogen, siehe L3 | – |
+| 36 | 100, 101 | B1 Rang 1, 2.000–4.000 h; A3 + C3 Rang 4 | Problemkosten Rangliste | belegt | stimmt | – |
+| 37 | 101 | M365 Copilot Business 21,84 €/Nutzer monatlich | Marktscan Feld 1 | belegt | stimmt | – |
+| 38 | 117 | Langfuse bei B und C doppelt, „Protokolle reichen vermutlich“ | Marktscan | unbelegt | Marktscan: „Langdock und Foundry bringen eigene Protokolle mit“, verzichtbar bei Langdock nur als `[Annahme]`. Zu Copilot Studio (Stack B) steht dort nichts. Nicht gekennzeichnet | kennzeichnen |
+| 39 | 118 | 208–417 Seiten/Monat, 500 frei | Marktscan Feld 3 | belegt | 2.500 ÷ 12 = 208, 5.000 ÷ 12 = 417; Freigrenze stimmt | – |
+| 40 | 119, 126 | Power Automate + Modell per HTTP ist „billigster Weg“ | – | unbelegt | kein Kostenvergleich in den Recherche-Notizen. Marktscan: HTTP-Aufruf als Premium-Connector nur `[Annahme]`, Kostendach für das Modell „offen“. Nicht gekennzeichnet | kennzeichnen |
+| 41 | 110 | zwei Labore könnten CSV liefern | BL 1A 1.3 | belegt | „könnten auch Excel oder CSV liefern – das haben wir nur nie konsequent genutzt“ | – |
+| 42 | 115 | Claude außerhalb der EU Data Boundary | Screening Q10 | belegt | stimmt, siehe L8 | – |
+| 43 | 122 | Gründe des Screenings: Datenstandort, Preis-Klarheit, „passt zum Plan“ | Screening Abschnitt 5 | falsch | Das Screening nennt vier Gründe. Der vierte fehlt: „die HITL-Freigabe ist ausgereift“. Das ist der einzige funktionale Grund. Siehe S1 | vollständig wiedergeben |
+| 44 | 122 | „hat Stack A die Lücken, Stack B nicht“ | Abschnitt 4 der Notiz | unbelegt | widerspricht Z87 („nicht geprüft“) und Z131 (Word in Power Automate offen). Siehe S1 | umformulieren |
+| 45 | 124 | Pilotdaten anonymisiert, Bundesobjekte raus | BL 2B 1.5 | belegt | „Bundesobjekte lassen wir komplett weg“ | – |
+| 46 | 123 | M365-Plan, Tenant, Ablageort sind nicht bekannt | Screening Abschnitt 6; Marktscan „Unklar geblieben“; Widerspruch #7 | belegt | stimmt | – |
+| 47 | 132 | Zusatzfrage zu M365-Plan, Tenant, Copilot, Azure steht im Entwurf Runde 3 | Fragen 1B – Fassung 1 | falsch | Die Datei enthält keine solche Frage. Siehe S2 | korrigieren |
+| 48 | 133 | Ablageort wird mit 1B R2 3.2 geklärt | Fragen 1B – Fassung 1 | belegt | Frage steht dort | – |
+| 49 | 125 | „wie geplant (Entscheidungslog #9)“ | Entscheidungslog #9 | belegt | #9: „n8n Cloud + EU-Modell“. „Mistral“ ist die Präzisierung aus dem Screening und noch nicht im Log | L6 |
+| 50 | 108 | n8n + Mistral einzige belegte Kombination mit hartem Modell-Limit | Screening 2.5, Abschnitt 5 | abgeleitet | gilt innerhalb der Impuls-2-Werkzeuge | – |
+
+### Zahlen nachgerechnet
+| Wert | Rechnung | Ergebnis |
+|---|---|---|
+| 27 / 20 / 3 | Auszählung Register | stimmt |
+| 23 von 50 | 20 + 3 | stimmt rechnerisch, als Aussage zu hoch (M1) |
+| 6.250–15.000 Credits/Monat | 250 × 300 = 75.000; 360 × 500 = 180.000; je ÷ 12 | stimmt. Mit 500 Berichten (Z118, Problemkosten Ann.2): 250.000 ÷ 12 = 20.833 `[E]`, Rest 4.167 von 25.000 |
+| 208–417 Seiten/Monat | 2.500 ÷ 12; 5.000 ÷ 12 | stimmt |
+| 87 € | 3 × 29 | stimmt |
+| Stack A 550 € | 50 + 500 | stimmt, ohne Vektorspeicher und Langfuse |
+| Stack B | 173,30 € + 15 $ | nicht addierbar ohne Kurs; Größenordnung unter 200 € |
+
+### Mängel
+**Schwer (3)**
+
+- **S1. Kernaussage der Bewertung ist von der eigenen Tabelle nicht gedeckt (Abschnitt 7, Z122).**
+  - Z122: „hat Stack A die Lücken, Stack B nicht.“ Z87 führt Word bei Stack B als „vermutlich …, **nicht geprüft**“. Z131 führt „Word-Vorlage füllen in n8n **und in Power Automate**“ als offen. Das Screening nennt die Word-Ausgabe bei **beiden** Kandidaten als nicht belegt (Abschnitt 6).
+  - RAG bei Stack B (Z88) ist in keiner Recherche-Notiz belegt (#30) und hängt am Ablageort (Widerspruch #7). Die RAG-Lücke bei Stack A ist selbst `[PM, nicht belegt]`.
+  - „Funktional schwächer begründet als dort dargestellt“: Das Screening stellt die Word-Lücke selbst als Nachteil und als Bedingung dar und nennt Copilot Studio „gleichwertige Alternative“. Neu ist in der Notiz nur die RAG-Lücke, und die ist unbelegt. Die Notiz lässt außerdem den funktionalen Grund des Screenings weg (HITL ausgereift, #43).
+  - **Beleg:** Notiz Z87, Z88, Z131; [[Tool-Screening Impuls 2]] Abschnitt 4.1, 5, 6.
+  - **Korrektur:** „Bei Stack A ist die Word-Lücke belegt, bei Stack B ist die Word-Ausgabe nicht geprüft. Die RAG-Frage ist bei beiden offen.“ Den Satz „schwächer begründet als dort dargestellt“ streichen oder auf die RAG-Frage begrenzen und als Einschätzung kennzeichnen.
+
+- **S2. Die genannte Zusatzfrage gibt es nicht (Abschnitt 8, Z132).**
+  - Z132: M365-Plan, Tenant-Standort, Copilot-Lizenzen, Azure-Abo würden über eine „Zusatzfrage im Entwurf Runde 3“ geklärt.
+  - [[Fragen 1B – Fassung 1]] enthält dazu keine Frage. Die einzige Zusatzfrage vom 26.11. ist 1B R2 3.6 (Vorauszahlung im Dauerbetrieb). 1B 3.4 fragt, **wer** die IT betreut, nicht nach Plan oder Tenant. Die Anbieterfrage A 3.1 betrifft n8n.
+  - Die Runde ist die letzte, sie hat 15 Fragen plus R2 3.6 über der Grenze, Versand bis 28.11.
+  - Folge: Z123 nennt diese Angaben als Bedingung, ohne die Stack B „nicht wählbar“ ist. Nach heutigem Stand wird niemand danach gefragt.
+  - **Beleg:** `03 Interviews/Iteration 3/Fragen 1B – Fassung 1.md`, Fragentabelle und Abschnitt „Anbieterfragen“.
+  - **Korrektur:** Z132 berichtigen („nicht gestellt“). Der PM muss bis 28.11. entscheiden, ob die Frage gegen eine andere getauscht wird oder ob die Lücke dokumentiert bleibt.
+
+- **S3. Empfehlung widerspricht Abschnitt 0 und folgt nicht aus Abschnitt 4 und 5 (Abschnitt 7, Z125).**
+  - Abschnitt 0 (Z28–36): Lesequalität, Zuverlässigkeit des Agent-Bausteins, Kosten je Bericht, Word-Ausgabe und Zeitersparnis sind **nicht** von einem Werkzeug auf das andere übertragbar. Z125 empfiehlt den PoC auf Stack A und Stack B als Variante für den Dauerbetrieb. Nach der eigenen Regel belegt der PoC dann für B nichts von dem, was Auftragsschritt 3 prüfen soll.
+  - Abschnitt 5: Stack A ist in keinem Bereich allein vorn (1b „offen zwischen A und B“, 1a „B oder C“, Stufe 2 „A oder B“). Die Empfehlung stützt sich auf „wie geplant“ und auf fehlende Firmenangaben zu B, nicht auf die Tabelle. Das steht nicht da.
+  - Die Bedingung nennt nur den Word-Test. Stufe 1a (Assistent, RAG) kommt laut [[Entscheidungslog]] #12 **zuerst**, und dort führt die Notiz Stack A mit Lücke (Z88, Z101).
+  - Rückfall Stack C „falls Word in A scheitert“: Word ist bei C „unklar“ (Z87, Z137).
+  - **Beleg:** Notiz Z28–36, Z87–88, Z100–102, Z125; Entscheidungslog #12; Konzept B2 Abschnitt 3 („1a Wissensspeicher und Assistent“).
+  - **Korrektur:** Begründung offenlegen (Stack A als Vorgabe, weil B und C nicht entscheidbar sind). Bedingung um den RAG-Test erweitern. Sagen, was der PoC auf A für B belegt und was nicht. Rückfall C an die Klärung der Word-Ausgabe binden.
+
+**Mittel (7)**
+
+- **M1. „23 von 50“ ist zu hoch (Abschnitt 1, Z53; Z119).** Abschnitt 2 ordnet F1–F8 nur 18 Zeilen zu (S01, S03, S04, S05, S08, S09, S10, S11, S12, S13, S14, S15, S16, S19, S24, S26, S44, S50). S17 und S46 erklärt Z67 für nicht lösbar. S21, S41 und S42 (Workflow) kommen nirgends vor. Dieselbe Unschärfe steckt in „die 20 Workflow-Zeilen“ (Z119). **Beleg:** [[Schwachstellen]] Register. **Korrektur:** „höchstens 23, zugeordnet 18“; S21, S41, S42 nennen und begründen.
+- **M2. „Nur Werkzeuge, die das K.-o.-Screening überstanden haben“ (Abschnitt 3, Z70).** Langdock und Power Automate stammen aus dem Marktscan und sind nicht gegen K1–K7 geprüft. Für Langdock ist K2 nur als „die meisten Modelle“ in der EU belegt. Das Screening sagt: „Kein weiteres Werkzeug erfüllt K1 und K2 belegt“ (Abschnitt 4.3). **Korrektur:** Stack C als „nicht gescreent, K2 offen“ führen.
+- **M3. Kostenzeile mischt Ebenen und Mengen (Abschnitt 3, Z78, Z80).**
+  - Z18 sagt: alle Bewertungen gelten für das Zielprodukt. Z78 zeigt Pilotkosten, Z80 vergleicht sie mit dem Planwert für den Dauerbetrieb (Konzept B2 Abschnitt 6).
+  - Stack C rechnet je Nutzer: Bei 5–10 Nutzern (Screening K3) sind es 145–290 € `[E]` vor Modellkosten.
+  - Stack A: ohne Vektorspeicher (Z88) und Langfuse (Z117, 29 $). Stack B: Premium nur „bei Jahreszahlung“ (Marktscan), also eine zweite Vorauszahlung, die Z93 nicht nennt.
+  - Mengengerüst: Z80 rechnet mit 250–360 Berichten, Z118 mit 250–500. 360 ist in Konzept B2 die für den Payback **nötige** Menge, keine Annahme zur Menge.
+  - „Alle drei liegen unter 600 €“ trägt kein `[E]`.
+  - **Korrektur:** Pilot- und Dauerbetriebskosten trennen, eine Menge verwenden, Aussage kennzeichnen.
+- **M4. Kennzeichnung `[PM, nicht belegt]` ist unvollständig (Abschnitt 4 und 6).** Ohne Kennzeichnung und ohne Beleg in den Recherche-Notizen: Z85 Stack C („Modell liest PDF“), Z86 und Z91 Stack A und B („ja“, bei C markiert), Z88 Stack B und C, Z116 („kein Zusatznutzen“), Z117 („Protokolle reichen vermutlich“), Z119 und Z126 („billigster Weg“), Z124 („eigene Pilot-Bibliothek“). Richtig gekennzeichnet sind Vektorspeicher (Z88) und Weg zum lokalen Server (Z124). **Korrektur:** nachkennzeichnen; Z88 trägt die Bewertung und sollte belegt werden.
+- **M5. Abschnitt 0 ist zu grob (Z20–36).**
+  - Die Ebene **Pilot** fehlt. Die Notiz führt Pilotbedingungen (Z78, Z93) unter „Zielprodukt“. GF 2B 1.4a und CFO 2B 1.5 stellen eigene Bedingungen an den Pilot.
+  - Zeile „Test“ hat keine Datenbedingung (#4). Mit echten, anonymisierten Vorgängen gilt GF 2B 1.4a.
+  - Linke Spalte: „Prompts …, wenn modellneutral geschrieben“ ist nicht prüfbar; dasselbe Prompt verhält sich je Modell anders. „Ampellogik“ ist nur im regelbasierten Teil unabhängig. BL will Gelb und Rot auch dort, wo der Agent „unsicher ist“ (BL 1A 1.5), und das hängt am Modell.
+  - Rechte Spalte, es fehlen: Qualität der Fundstellen im Assistenten (Go-Kriterium für 1a in Konzept B2), Aufbau ohne Entwickler (K1 und K7 des Screenings; Entwicklung mit Claude, Codex und Skripten ist Pro-Code, den das Screening wegen GF 1A 1.3 ausschließt).
+  - **Korrektur:** vierte Ebene, Datenbedingung, beide Spalten nachschärfen.
+- **M6. S14 als Agent-Fall in Stufe 2 (Abschnitt 2, Z62; Abschnitt 5, Z102).** Siehe #15. Die Notiz erweitert damit den Agent-Umfang über EB1–EB3 hinaus, ohne es zu sagen. **Korrektur:** S14 als „außerhalb der Stufen von Konzept B2“ führen.
+- **M7. „Nicht lösbar“ mit falscher Ebene begründet (Abschnitt 2, Z67).** S46 und S48: GF 2B 1.4a gilt „während des Piloten“; Konzept B2 plant die bauAV-Anbindung als Stufe 4. Offen ist die Schnittstelle des Herstellers (CFO 1A 1.3). S17: Der XML-Import ist eine offene Datenlücke ([[Widersprüche & Datenlücken]], ergänzt 21.11.). S18, S47 und S48 sind im Register „ohne KI“ und stecken schon in den 27. **Korrektur:** „im Pilot ausgeschlossen, im Dauerbetrieb offen“; nur S17 und S46 als Workflow-Zeilen ohne Anbindung nennen.
+
+**Leicht (9)**
+- **L1 (Z80):** Schreibweise „250–360 Berichte × 300–500 Credits = 6.250–15.000 Credits/Monat“ lässt „je Jahr, ÷ 12“ weg.
+- **L2 (Z78, Z93):** [[Fragen 1B – Fassung 1]], A 3.1, hat einen neueren Stand: monatliche Zahlung bei n8n möglich, jährlich 17 % günstiger, Monatspreis in € offen. Daraus rund 60 €/Monat `[E: 50 ÷ 0,83]`.
+- **L3 (Z95):** „Frankfurt, klar“ gilt nur für n8n. Mistral ist „standardmäßig EU“; Sub-Prozessoren von n8n sind laut Screening nicht geprüft.
+- **L4 (Z107, Z118):** Document Intelligence ist bei Stack B „ohne neuen Vertrag“, bei A und C „eigenes Azure-Abo als dritter Vertrag“. Ob ein Azure-Abo besteht, ist offen (Z132).
+- **L5 (Z58–61):** S44 hat keine Stufe in Konzept B2; S15 in Stufe 1a ist abgeleitet; C2 und E2 fehlen bei den Problem-IDs.
+- **L6 (Z18, Z125):** „Absprache mit dem Nutzer, 26.11.2026“ und die Änderung an #9 (Copilot Studio nicht mehr verworfen, Mistral statt „EU-Modell“) stehen nicht im [[Entscheidungslog]].
+- **L7 (Z76):** „Gedächtnis: SharePoint/OneDrive“ steht bei allen drei Stacks ohne Vorbehalt. Der Vorbehalt (Widerspruch #7) kommt erst in Abschnitt 7.
+- **L8 (Z115):** Zu Claude in Copilot Studio ist eine Änderung zum 09.12.2026 angekündigt (Screening Q10), also vor der Abgabe.
+- **L9 (Z119):** „Prüffrage 2“ ohne Verweis.
+
+### Typ-Prüfung
+- Die Notiz hält die Einstufungen des Registers ein: 27 ohne KI, 20 Workflow, 3 Agent (S10, S14, S50).
+- **Kein Workflow wird als Agent verkauft.** F1–F4 und F7 sind als Extraktion, Regeln, Entwurf, RAG und Fristen geführt, F5 allein als Agent-Baustein. Stufe 1a ist ausdrücklich „kein Agent“ (Z101), passend zu EB2 in [[Agent oder Workflow je Einsatzbereich]].
+- „Nachfassen in S10“ unter F7 (Erinnerung) passt zur engeren Lesart in [[Agent oder Workflow je Einsatzbereich]].
+- Einzige Abweichung: S14 in Stufe 2 (M6).
+- Z119 und Z126 benennen richtig, dass ein reiner Workflow den Auftrag nicht erfüllt und der Agent-Baustein seinen Zusatznutzen erst zeigen muss.
+
+### Konsistenz
+- **Widerspruch #7 (Ablageort):** kein Verstoß. Die Notiz führt ihn als offen (Z123, Z133) und verweist auf 1B R2 3.2. Schwäche nur L7.
+- **Widerspruch #2 (Pilotlaufzeit):** nicht berührt. Die Pilotkosten in Z78 sind je Monat angegeben.
+- **Regel „neueste Information gilt“:** eingehalten. Alle Interview-Aussagen stammen aus Iteration 1. Einziger neuerer Stand innerhalb des Vaults: L2.
+- **CFO 2B 1.5 gegen CFO 1C 1.1:** richtig getrennt (Pilot ohne Vorauszahlung, Dauerbetrieb mit Kostendach), wie im Screening berichtigt.
+- **Konzept B2 Abschnitt 5 und 6:** n8n ≤ 50 €, Modell ≤ 500 €, Planwert 600 € stimmen überein.
+- **Problem-IDs:** stimmen mit dem Register, bis auf L5.
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Empfehlung: PoC mit Stack A, Stack B für den Dauerbetrieb (Z125) | „Sie testen auf dem Werkzeug, das Sie selbst für schwächer halten, und empfehlen für den Betrieb ein anderes. Nach Ihrem Abschnitt 0 ist das Ergebnis dann nicht übertragbar. Was prüft Ihr PoC technisch?“ | Vor der Festlegung Word-Ausgabe und Suche mit Fundstelle auf A **und** B prüfen (Z131, Z136). Oder PoC-Werkzeug und Zielprodukt gleichsetzen und das begründen. Mindestens: dieselben 5–10 Testfälle auf dem Zielprodukt (Z40) als feste Bedingung, nicht als „falls Zeit bleibt“. |
+| Stack B „nicht wählbar“, weil Firmenangaben fehlen (Z123) | „Sie schließen die Variante, die Sie funktional vorn sehen, aus, weil Sie nicht gefragt haben. Die letzte Fragerunde ist noch nicht verschickt.“ | Antwort auf M365-Plan, Tenant-Standort und Ablageort (1B R2 3.2) in Runde 3. Die Frage zum Plan steht nicht im Entwurf (S2). |
+| Agent-Baustein F5 in jedem Stack (Z62, Z119) | „Für 20 von 23 Zeilen reicht ein Workflow. Die Häufigkeit der drei Agent-Fälle kennen Sie nicht. Warum eine Agenten-Plattform bezahlen?“ | DF25 und DF24 erheben (1B R3 3.5). Im PoC an denselben Klärfällen „Workflow + Mensch klärt“ gegen „Workflow + Agent“ messen ([[Agent oder Workflow je Einsatzbereich]], Bedingung 3). |
+| Stack C nur als Rückfall (Z125) | „Langdock erfüllt als einziger die Pilotbedingung der CFO (monatlich, keine Vorauszahlung) und hat Limit, Freigabe und Modell in einem Vertrag. Warum steht er hinten?“ | Die drei offenen Punkte aus Z137 beim Anbieter klären (SharePoint nur lesend, Word-Ausgabe, EU je Modell). Solange sie offen sind, ist weder „Rückfall“ noch „hinten“ begründet. |
+| „Toolwahl entscheidet über 23 von 50“ (Z53) | „Ihre Werkzeuge decken 18 Zeilen, und die Wirkung hängt an S06, einer Zeile ohne KI. Wie groß ist der Anteil, den das Werkzeug wirklich trägt?“ | Zuordnung in Abschnitt 2 vervollständigen (S21, S41, S42) und die Stunden aus [[Problemkosten]] je Fähigkeit danebenstellen. |
+
+**Nachbessern:** Projektmanager (Verfasser der Notiz). Für #30 und Z131, Z136, Z137 braucht er die `recherche`.
+
 ## Prüfung 25.11.2026 – Konzept B2 Version 3 (`05 Lösungsansätze/3 Konzept & PoC/Konzept B2 – Bürozeit der PL senken.md`)
 
 **Prüfgegenstand:** nur die Änderungen von Version 2 zu 3 (`git diff HEAD~1`), gegen [[Ansatzpunkte W1]], [[Abgleich Konzept B2 – EB1–EB3]], [[Entscheidungslog]] #10–#12, [[Schwachstellen]] (S01, S10, S50) und die Volltexte der Iteration 1. Zeilen beziehen sich auf die Konzeptdatei.

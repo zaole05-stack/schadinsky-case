@@ -3,4 +3,5 @@
 - [Präsentationen](feedback_praesentationen.md) — Stichpunkte rein, Empfehlung geben, Outfit + Nunito
 - [Projektstand](project_stand.md) — Phase, Fragerunden, Frist ~25.11. für Szenario-Auswahl
 - [Zahlen endgültig](feedback_zahlen_endgueltig.md) — Interviewzahlen laut Dozent richtig, nicht relativieren
+- [Fragen sammeln](feedback_fragen_sammeln.md) — Fragen-Entwurf darf über 15 wachsen, nichts löschen/tauschen, später kürzen
 - [Erst Teamstand](feedback_erst_teamstand.md) — vor Arbeit pullen; Fragen-Entwurf direkt als Text liefern
