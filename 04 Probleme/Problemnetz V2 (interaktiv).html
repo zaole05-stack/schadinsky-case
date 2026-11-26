@@ -1,3 +1,4 @@
+<!-- Nur visuelle Anzeige fürs Team (Problemnetz V2, übersichtliches Layout). Keine Datenquelle für Claude-Anfragen: maßgeblich sind "Problemnetz V2.md" bzw. bis zur Freigabe "Problemnetz.md". -->
 <title>Problemnetz V2</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -8,7 +9,7 @@
   --bg:#f4f6f5; --surface:#ffffff; --fg:#1c2321; --muted:#5b6662; --line:#d3dad7;
   --accent:#0e6a87; --edge-b:#3a4542; --edge-a:#7d8a86; --edge-u:#cf3a1f;
   --cW:#8f2c40; --cA:#a8620c; --cB:#2a66a6; --cC:#6a4ba3; --cD:#2b7a57; --cE:#a04677; --cF:#4c5a63;
-  --warn-bg:#fbefe9; --warn-fg:#8a2a14;
+  --warn-bg:#fbefe9; --warn-fg:#8a2a14; --lane:#f1f4f3; --edge-back:#9a4fc9;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
@@ -16,12 +17,12 @@
   --bg:#111615; --surface:#192120; --fg:#e3eae7; --muted:#97a5a0; --line:#2e3936;
   --accent:#53b6d6; --edge-b:#c4cfcb; --edge-a:#7f8d89; --edge-u:#ff7a5c;
   --cW:#e5798b; --cA:#e3a24d; --cB:#71a9e6; --cC:#ab8de2; --cD:#5ec196; --cE:#d98bb6; --cF:#a2b2bc;
-  --warn-bg:#2d1a15; --warn-fg:#ffb39f; color-scheme:dark}}
+  --warn-bg:#2d1a15; --warn-fg:#ffb39f; --lane:#1e2726; --edge-back:#c99cf0; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#111615; --surface:#192120; --fg:#e3eae7; --muted:#97a5a0; --line:#2e3936;
   --accent:#53b6d6; --edge-b:#c4cfcb; --edge-a:#7f8d89; --edge-u:#ff7a5c;
   --cW:#e5798b; --cA:#e3a24d; --cB:#71a9e6; --cC:#ab8de2; --cD:#5ec196; --cE:#d98bb6; --cF:#a2b2bc;
-  --warn-bg:#2d1a15; --warn-fg:#ffb39f; color-scheme:dark}
+  --warn-bg:#2d1a15; --warn-fg:#ffb39f; --lane:#1e2726; --edge-back:#c99cf0; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px;max-width:1720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
@@ -42,7 +43,7 @@ label.tf svg{display:block}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
 @media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
 .graph{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
-.graph svg{display:block;width:100%;min-width:980px;height:auto}
+.graph svg{display:block;width:100%;min-width:1100px;height:auto}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
 @media (max-width:1000px){.panel{position:static;max-height:none}}
 .panel h2{font-size:1.1rem;margin:0;font-weight:600;text-wrap:balance}
@@ -69,6 +70,13 @@ ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .edge.hl{stroke:var(--accent);stroke-width:2.6}
 .edge.dim,.node.dim{opacity:.12}
 .edge.off{display:none}
+.edge.b{stroke-width:1.7}
+.edge.a{stroke-opacity:.8}
+.edge.back{stroke:var(--edge-back)}
+.edge.back.u{stroke:var(--edge-u)}
+.edge.back.hl,.edge.hl{stroke:var(--accent);stroke-opacity:1}
+.mk-back{fill:var(--edge-back)}
+.lane-bg{fill:transparent}.lane-bg.alt{fill:var(--lane)}
 .hit{fill:none;stroke:transparent;stroke-width:10;cursor:pointer}
 .hit.off{display:none}
 .mk-b{fill:var(--edge-b)}.mk-a{fill:var(--edge-a)}.mk-u{fill:var(--edge-u)}.mk-hl{fill:var(--accent)}
@@ -216,14 +224,17 @@ const EDGES=[
 ["A6","W2","b","Gewinn gesunken, „weil die Personalkosten schneller steigen als der Umsatz“; Quote 50 → 53 %","GF 1B 1.6a · CFO 2B 1.5"]
 ].map(([f,t,k,r,q,tag])=>({f,t,k,r,q,tag,key:f+">"+t}));
 
-const POS={
-C5:[90,70],C4:[90,160],C2:[260,70],B1:[430,110],B10:[430,200],B7:[600,50],B3a:[600,170],B9:[600,265],B2:[780,170],
-W1:[960,330],F3:[1140,230],A6:[1140,330],W2:[1250,430],
-D3:[90,320],C3:[260,330],A4:[260,430],A3:[430,330],A1:[600,470],A2:[780,385],
-B4:[1140,470],W3:[1250,570],B8:[1140,630],E4:[960,660],F2:[960,550],
-C1:[90,560],D1:[260,560],D4:[430,520],D2:[430,620],D5:[780,560],
-E3:[90,700],B6:[90,790],E5:[90,880],B11:[260,880],B3b:[260,720],E1:[430,780],E7:[430,885],E6:[600,885],E2:[600,780],B5:[780,670],F1:[960,790]
-};
+// Startreihenfolge für die Sortierung (nach Ketten gruppiert); Spalten und Lage berechnet die Seite aus den Pfeilen
+const LANES=[
+ {name:"K1 · Bericht & Bürozeit",nodes:["C5","C4","C2","B1","B10","B3a","B7","B2"]},
+ {name:"K2 · Wissen & Personal",nodes:["D3","C3","A4","A3","A1","A2","W1","F3","A6"]},
+ {name:"K3 · Steuerung & Marge",nodes:["C1","D1","D4","D2","F2","D5","B9","W2"]},
+ {name:"K4 · Entsorgung",nodes:["E3","B6","E5","B11","B3b","E7","E6","E1","E2","B5","F1"]},
+ {name:"K5 · Liquidität",nodes:["E4","B8","B4","W3"]}
+];
+// Rückpfeile: laufen gegen die Ursache-Wirkungs-Richtung und schließen die Kreise
+const BACK_LIST=["W1>B3a","W1>C3","W1>C2","W2>C2","A2>A3"];
+const BACK=new Set(BACK_LIST);
 
 const CHAINS=[
 {id:"K1",name:"1 Bürozeit",path:"C2 →b B1 →b B3a →b B2 →b W1 →a A6 →b W2",keys:["C2>B1","B1>B3a","B3a>B2","B2>W1","W1>A6","A6>W2"],typ:"Workflow (mit KI-Extraktion/Textgenerierung)",hebel:"B1, B3a: Bericht aus Daten erzeugen und automatisch vorprüfen (GF-Priorität 1)",note:"Erreicht W2 nur über den abgeleiteten Pfeil W1 → A6."},
@@ -241,7 +252,7 @@ const LOOPS=[
 ];
 const TYPES={b:"belegt",a:"abgeleitet",u:"unbelegt"};
 
-const NS="http://www.w3.org/2000/svg", BW=150, BH=42;
+const NS="http://www.w3.org/2000/svg", BW=150;
 const svg=document.getElementById("net"), panel=document.getElementById("panel");
 const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
 const act={},pas={};NODES.forEach(n=>{act[n.id]=0;pas[n.id]=0});
@@ -253,21 +264,83 @@ document.getElementById("stats").innerHTML=
 
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
 const defs=el("defs",{},svg);
-["b","a","u","hl"].forEach(k=>{const m=el("marker",{id:"m-"+k,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"9",markerHeight:"9",markerUnits:"userSpaceOnUse",orient:"auto"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",class:"mk-"+k},m)});
-const gE=el("g",{},svg), gH=el("g",{},svg), gN=el("g",{},svg);
+["b","a","u","hl","back"].forEach(k=>{const m=el("marker",{id:"m-"+k,viewBox:"0 0 10 10",refX:"9",refY:"5",markerWidth:"9",markerHeight:"9",markerUnits:"userSpaceOnUse",orient:"auto"},defs);el("path",{d:"M0,0 L10,5 L0,10 z",class:"mk-"+k},m)});
+const gL=el("g",{},svg), gE=el("g",{},svg), gH=el("g",{},svg), gN=el("g",{},svg);
 
-function clip(cx,cy,dx,dy,pad){const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const s=Math.min(dx?(BW/2)/Math.abs(dx):1e9,dy?(BH/2)/Math.abs(dy):1e9);return[cx+dx*(s+pad),cy+dy*(s+pad)]}
-function geom(e){const a=POS[e.f],b=POS[e.t],dx=b[0]-a[0],dy=b[1]-a[1];const cx=(a[0]+b[0])/2-dy*.12,cy=(a[1]+b[1])/2+dx*.12;
- const s=clip(a[0],a[1],cx-a[0],cy-a[1],1),t=clip(b[0],b[1],cx-b[0],cy-b[1],2);return`M${s[0].toFixed(1)},${s[1].toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${t[0].toFixed(1)},${t[1].toFixed(1)}`}
+// ---- Layout (Schichten wie bei Sugiyama: Spalten nach Ursachentiefe, Reihenfolge auf wenige Kreuzungen optimiert) ----
+EDGES.forEach(e=>{e.back=BACK.has(e.key);e.u=e.back?e.t:e.f;e.v=e.back?e.f:e.t});
+const outs={},ins={};NODES.forEach(n=>{outs[n.id]=[];ins[n.id]=[]});
+EDGES.forEach(e=>{outs[e.u].push(e.v);ins[e.v].push(e.u)});
+const hgt={};
+function H(id,st){if(hgt[id]!=null)return hgt[id];if(st.has(id))throw new Error("Zyklus bei "+id);st.add(id);let h=0;outs[id].forEach(t=>{h=Math.max(h,H(t,st)+1)});st.delete(id);return hgt[id]=h}
+NODES.forEach(n=>H(n.id,new Set()));
+const maxC=Math.max(...Object.values(hgt));
+const col={};NODES.forEach(n=>col[n.id]=maxC-hgt[n.id]);           // Ursachen so nah wie möglich an ihre Wirkung
+NODES.forEach(n=>{if(!outs[n.id].length&&n.cat!=="W"&&ins[n.id].length)col[n.id]=Math.max(...ins[n.id].map(u=>col[u]))+1}); // Endpunkte (außer W) direkt hinter die Ursache
+// Spalten mit Hilfspunkten für Pfeile, die Spalten überspringen
+const layers=[];for(let c=0;c<=maxC;c++)layers.push([]);
+const isD={},colOf={},up={},dn={},segs=[];
+const laneIdx={};LANES.forEach((L,i)=>L.nodes.forEach((id,j)=>laneIdx[id]=i*100+j));
+NODES.slice().sort((a,b)=>laneIdx[a.id]-laneIdx[b.id]).forEach(n=>{layers[col[n.id]].push(n.id);colOf[n.id]=col[n.id]});
+EDGES.forEach(e=>{e.chain=[e.u];for(let c=col[e.u]+1;c<col[e.v];c++){const d="~"+e.key+"~"+c;isD[d]=1;colOf[d]=c;e.chain.push(d);layers[c].push(d)}e.chain.push(e.v);
+ for(let i=0;i<e.chain.length-1;i++){const a=e.chain[i],b=e.chain[i+1];segs.push([a,b]);(dn[a]=dn[a]||[]).push(b);(up[b]=up[b]||[]).push(a)}});
+const segAt=[];for(let c=0;c<maxC;c++)segAt.push(segs.filter(([a])=>colOf[a]===c));
+let pos={};const setPos=()=>layers.forEach(L=>L.forEach((id,i)=>pos[id]=i));setPos();
+const crossAt=c=>{if(c<0||c>=maxC)return 0;const s=segAt[c];let n=0;for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++)if((pos[s[i][0]]-pos[s[j][0]])*(pos[s[i][1]]-pos[s[j][1]])<0)n++;return n};
+const crossAll=()=>{let n=0;for(let c=0;c<maxC;c++)n+=crossAt(c);return n};
+function sweep(c,nb){const L=layers[c],k={};L.forEach(id=>{const l=nb[id];k[id]=l&&l.length?l.reduce((s,x)=>s+pos[x],0)/l.length:pos[id]});
+ L.sort((a,b)=>k[a]-k[b]||pos[a]-pos[b]);L.forEach((id,i)=>pos[id]=i)}
+function transpose(){let better=true,g=0;while(better&&g++<20){better=false;for(let c=0;c<=maxC;c++){const L=layers[c];for(let i=0;i<L.length-1;i++){
+ const b0=crossAt(c-1)+crossAt(c);[L[i],L[i+1]]=[L[i+1],L[i]];pos[L[i]]=i;pos[L[i+1]]=i+1;
+ if(crossAt(c-1)+crossAt(c)<b0)better=true;else{[L[i],L[i+1]]=[L[i+1],L[i]];pos[L[i]]=i;pos[L[i+1]]=i+1}}}}}
+let best=crossAll(),bestL=layers.map(l=>l.slice());
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647; // fester Startwert: gleiche Grafik bei jedem Laden
+for(let run=0;run<40;run++){if(run){layers.forEach(L=>{for(let i=L.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[L[i],L[j]]=[L[j],L[i]]}});setPos()}
+ for(let it=0;it<32;it++){if(it%2===0)for(let c=1;c<=maxC;c++)sweep(c,up);else for(let c=maxC-1;c>=0;c--)sweep(c,dn);
+  transpose();const t=crossAll();if(t<best){best=t;bestL=layers.map(l=>l.slice())}}}
+bestL.forEach((l,c)=>layers[c]=l);setPos();
+// Höhen und senkrechte Lage
+const nodeH={};NODES.forEach(n=>nodeH[n.id]=Math.max(44,11*Math.max((up[n.id]||[]).length,(dn[n.id]||[]).length)+18));
+const DH=6,hOf=id=>isD[id]?DH:nodeH[id],gapOf=(a,b)=>(isD[a]||isD[b])?7:16;
+const colH=L=>L.reduce((s,id,i)=>s+hOf(id)+(i?gapOf(L[i-1],id):0),0);
+const TOP=24,TH=Math.ceil(Math.max(...layers.map(colH))*1.08);
+const Y={};layers.forEach(L=>{let y=TOP+(TH-colH(L))/2;L.forEach((id,i)=>{if(i)y+=gapOf(L[i-1],id);Y[id]=y+hOf(id)/2;y+=hOf(id)})});
+function place(L,want){const top={};let prev=null;L.forEach(id=>{const t=prev==null?Math.max(TOP,want[id]-hOf(id)/2):Math.max(want[id]-hOf(id)/2,top[prev]+hOf(prev)+gapOf(prev,id));top[id]=t;prev=id});
+ let next=null;for(let k=L.length-1;k>=0;k--){const id=L[k];const lim=next==null?TOP+TH-hOf(id):top[next]-gapOf(id,next)-hOf(id);top[id]=Math.min(top[id],lim);next=id}
+ L.forEach(id=>Y[id]=top[id]+hOf(id)/2)}
+for(let it=0;it<40;it++){const order=it%2?layers.slice().reverse():layers;order.forEach(L=>{const want={};
+ L.forEach(id=>{const nb=(up[id]||[]).concat(dn[id]||[]);want[id]=nb.length?nb.reduce((s,x)=>s+Y[x],0)/nb.length:Y[id]});place(L,want)})}
+const GX=235,X0=24,colX=c=>X0+c*GX+BW/2;
+const X={};NODES.forEach(n=>X[n.id]=colX(col[n.id]));
+const SVG_W=X0*2+maxC*GX+BW, SVG_H=TOP*2+TH;
+svg.setAttribute("viewBox",`0 0 ${SVG_W} ${SVG_H}`);
+// Andockpunkte: rechts gehen Pfeile ab, links kommen sie an (in Layout-Richtung), sortiert nach Lage des Nachbarn
+const rList={},lList={};NODES.forEach(n=>{rList[n.id]=[];lList[n.id]=[]});
+EDGES.forEach(e=>{rList[e.u].push(e);lList[e.v].push(e)});
+NODES.forEach(n=>{rList[n.id].sort((a,b)=>Y[a.chain[1]]-Y[b.chain[1]]);lList[n.id].sort((a,b)=>Y[a.chain[a.chain.length-2]]-Y[b.chain[b.chain.length-2]])});
+const port=(id,list,e)=>Y[id]-nodeH[id]/2+nodeH[id]*(list.indexOf(e)+1)/(list.length+1);
+const f1=v=>v.toFixed(1);
+function geom(e){
+ const p=[[X[e.u]+BW/2,port(e.u,rList[e.u],e),0]];
+ e.chain.slice(1,-1).forEach(d=>{const x=colX(colOf[d]);p.push([x-BW/2,Y[d],0],[x+BW/2,Y[d],1])});
+ p.push([X[e.v]-BW/2,port(e.v,lList[e.v],e),0]);
+ let s=[];for(let i=1;i<p.length;i++){const[a,b]=[p[i-1],p[i]];
+  if(b[2])s.push([a,b,"L"]);else{const c=Math.max(30,(b[0]-a[0])*.5);s.push([a,b,"C",c])}}
+ if(e.back){s=s.reverse().map(([a,b,t,c])=>[b,a,t,c?-c:c])}
+ const last=s[s.length-1];last[1]=[last[1][0]+(e.back?1:-1),last[1][1]];
+ let d=`M${f1(s[0][0][0])},${f1(s[0][0][1])}`;
+ s.forEach(([a,b,t,c])=>{d+=t==="L"?` L${f1(b[0])},${f1(b[1])}`:` C${f1(a[0]+c)},${f1(a[1])} ${f1(b[0]-c)},${f1(b[1])} ${f1(b[0])},${f1(b[1])}`});
+ return d}
+const mkOf=e=>e.back&&e.k!=="u"?"back":e.k;
 
 EDGES.forEach(e=>{const d=geom(e);
- e.el=el("path",{d,class:"edge "+e.k,"marker-end":`url(#m-${e.k})`},gE);
+ e.el=el("path",{d,class:"edge "+e.k+(e.back?" back":""),"marker-end":`url(#m-${mkOf(e)})`},gE);
  e.hit=el("path",{d,class:"hit"},gH);const tt=el("title",{},e.hit);tt.textContent=`${e.f} → ${e.t} (${TYPES[e.k]}): ${e.r}`;
  e.hit.addEventListener("click",ev=>{ev.stopPropagation();state.node=null;state.path=null;state.v2=false;syncChips();showEdge(e);apply()})});
 
-NODES.forEach(n=>{const[x,y]=POS[n.id];const g=el("g",{class:"node",transform:`translate(${x-BW/2},${y-BH/2})`,tabindex:"0",role:"button","aria-label":`${n.id} ${n.title}`},gN);
+NODES.forEach(n=>{const g=el("g",{class:"node",transform:`translate(${X[n.id]-BW/2},${f1(Y[n.id]-nodeH[n.id]/2)})`,tabindex:"0",role:"button","aria-label":`${n.id} ${n.title}`},gN);
  const col=`var(--c${n.cat})`;
- el("rect",{width:BW,height:BH,rx:6,style:`fill:color-mix(in srgb, ${col} 13%, var(--surface));stroke:${col}`},g);
+ el("rect",{width:BW,height:nodeH[n.id],rx:6,style:`fill:color-mix(in srgb, ${col} 13%, var(--surface));stroke:${col}`},g);
  const t1=el("text",{x:9,y:17,class:"id",style:`fill:${col}`},g);t1.textContent=n.id;
  const t2=el("text",{x:9,y:33,class:"lb"},g);t2.textContent=n.short;
  if(n.v2){const t3=el("text",{x:BW-7,y:14,class:"v2","text-anchor":"end"},g);t3.textContent="V2"}
@@ -289,8 +362,8 @@ function focusSet(){
  return null}
 function apply(){const fs=focusSet();
  EDGES.forEach(e=>{const off=!state.types[e.k];const inF=fs&&fs.keys.has(e.key);
-  e.el.setAttribute("class",`edge ${e.k}${off?" off":""}${fs?(inF?" hl":" dim"):""}`);
-  e.el.setAttribute("marker-end",`url(#m-${fs&&inF?"hl":e.k})`);
+  e.el.setAttribute("class",`edge ${e.k}${e.back?" back":""}${off?" off":""}${fs?(inF?" hl":" dim"):""}`);
+  e.el.setAttribute("marker-end",`url(#m-${fs&&inF?"hl":mkOf(e)})`);
   e.hit.setAttribute("class","hit"+(off?" off":""))});
  NODES.forEach(n=>{n.el.setAttribute("class","node"+(fs&&!fs.nodes.has(n.id)?" dim":"")+(state.node===n.id?" sel":""))});
 }
@@ -303,7 +376,9 @@ function bindLinks(){panel.querySelectorAll(".lnk").forEach(b=>b.addEventListene
 
 function showDefault(){panel.innerHTML=`
  <h2>So liest du das Netz</h2>
- <p>Links stehen eher Ursachen, rechts die Wirkungen W1–W3. Klick auf ein Problem zeigt Beleg, Quelle, Ursachen und Wirkungen. Klick auf einen Pfeil zeigt seine Begründung. Ketten und Kreise oben heben einen Pfad hervor.</p>
+ <p>Die Spalten folgen der Ursachentiefe: Jedes Problem steht links von dem, was es verursacht, ganz rechts die Wirkungen W2 und W3. Pfeile laufen immer aus dem rechten Rand eines Kastens in den linken Rand des nächsten.</p>
+ <p>Die fünf lila Pfeile sind <b>Rückpfeile</b>: Sie laufen von rechts nach links zurück und schließen die Kreise R1–R3 und den Nebenkreis. Hohe Kästen haben viele Pfeile (B2, F1, W1).</p>
+ <p>Klick auf ein Problem zeigt Beleg, Quelle, Ursachen und Wirkungen. Klick auf einen Pfeil zeigt seine Begründung.</p>
  <div class="note"><b>Kein Teufelskreis ist belegt.</b> W2 (Rendite) erreicht über belegte Pfeile nur A6. Abgeleitete Pfeile sollen in Iteration 2 bestätigt werden.</div>
  <h3>Neu in V2</h3>
  <ul class="plain">
@@ -360,7 +435,7 @@ Object.entries(TYPES).forEach(([k,name])=>{const l=document.createElement("label
  l.innerHTML=`<input type="checkbox" id="tf-${k}" checked><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" stroke="var(--edge-${k})" stroke-width="2" ${dash}/></svg>${name} (${cnt[k]})`;
  l.querySelector("input").addEventListener("change",ev=>{state.types[k]=ev.target.checked;apply()});gT.appendChild(l)});
 
-document.getElementById("legend").innerHTML=Object.entries(CATS).map(([k,v])=>`<span><i style="background:var(--c${k})"></i>${k} ${v}</span>`).join("");
+document.getElementById("legend").innerHTML=Object.entries(CATS).map(([k,v])=>`<span><i style="background:var(--c${k})"></i>${k} ${v}</span>`).join("")+`<span><i style="background:var(--edge-back)"></i>Rückpfeil, schließt einen Kreis</span>`;
 
 showDefault();apply();
 </script>
