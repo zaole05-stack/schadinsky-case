@@ -14,7 +14,7 @@ quelle: "Im Volltext geprüft am 26.11. (Projektmanager und Prüfer): BL 1A 1.2,
 > Version 2 wurde vom Prüfer nachgeprüft: 62 Aussagen geprüft, 0 falsch, alle Rechnungen richtig, aber 2 schwere, 9 mittlere und 15 leichte Mängel ([[Prüfprotokoll]], „Nachprüfung 26.11.2026 – Benchmarks PoC Version 2“). Urteil: als Bauvorgabe noch nicht geeignet. Version 3 arbeitet die Mängel ein. **Version 3 ist selbst nicht nachgeprüft.**
 > - `[Vorschlag]` = vom Projektmanager gesetzt, nicht aus dem Case belegt.
 > - `[Entscheidung Nutzer offen]` = gilt als Arbeitsstand, bis der Nutzer entscheidet (Abschnitt 11).
-> - Gebaut und getestet ist nichts. Entscheidungen: [[Entscheidungslog]] #15, #16, #17.
+> - Gebaut und getestet ist nichts. Entscheidungen: [[Entscheidungslog]] #15, #16, #17, #18.
 
 Bezug: Auftragsschritt 3 (PoC technisch und betriebswirtschaftlich prüfen). Grundlage: [[Konzept B2 – Bürozeit der PL senken]] Stufe 1b, [[Agent oder Workflow je Einsatzbereich]], [[Leitplanken für KI-Agenten]], [[Abgleich Probleme – Tool-Stacks]].
 
@@ -60,8 +60,8 @@ Wie viele im Team bauen, ist eine Annahme des Nutzers und nicht zugesagt ([Issue
 
 V0, V0+ und V1 nutzen dieselbe Extraktion, dieselben Regeln, dieselbe Ampel und dasselbe Modell. V0+ ist seit 26.11. Pflicht (Entscheidung Nutzer, Log #16). Leistet V0+ dasselbe wie V1, steht der Lösungsweg fest und Stufe 1b ist ein Workflow ([[KI-Agent vs. Chatbot vs. Workflow]]).
 
-### Festlegung von V0+ `[Vorschlag, Entscheidung Nutzer offen]`
-Der Prüfer hat recht: Ohne diese Festlegung gewinnt, wen die Bauweise bevorzugt. Eine lange Liste findet immer. Eine einstufige Suche scheitert an jedem Ketten-Fall nach Bauplan.
+### Festlegung von V0+ (vom Nutzer bestätigt am 26.11., Log #18)
+Die Werte sind gesetzt, nicht aus dem Case belegt. Der Prüfer hat recht: Ohne diese Festlegung gewinnt, wen die Bauweise bevorzugt. Eine lange Liste findet immer. Eine einstufige Suche scheitert an jedem Ketten-Fall nach Bauplan.
 
 | Punkt | Festlegung |
 |---|---|
@@ -332,7 +332,7 @@ Ergebnistabelle: Zeile je Benchmark, Spalte je Lösung, dazu n, Zahl der Läufe,
 | 1 | Nachprüfung von Version 3 | Prüfer | 30.11. |
 | 2 | Rollen besetzen: Autorin, zwei Bewerter, Bauende; V0+ und V1 getrennt | Team, [Issue #7](https://github.com/zaole05-stack/schadinsky-case/issues/7), [Issue #1](https://github.com/zaole05-stack/schadinsky-case/issues/1) | 28.11. |
 | 3 | Echte, anonymisierte Unterlagen bei Blanco anfragen (BL 2B 1.5) oder den Verzicht in der Abgabe begründen (Zeit, Freigabe durch GF und CFO, Datenschutz vor echten Daten nach CFO 2B 1.5) | **Nutzer** | 28.11. |
-| 4 | Festlegung von V0+ bestätigen: zweistufig, Zeichenfolge, k = 5 (Abschnitt 3) | **Nutzer** | 28.11. |
+| 4 | ~~Festlegung von V0+ bestätigen~~ – **erledigt 26.11.:** zweistufig, Zeichenfolge, k = 5 (Log #18) | Nutzer | – |
 | 5 | Verdeckter Teil bestätigen: 8 Fälle, alle klärbaren K-Fälle verdeckt, Übungsfall K0 | **Nutzer** | 28.11. |
 | 6 | K.-o.-Schwellen bestätigen: T2 alle, T5 100 %, T13 alle, A1 0, A2 alle, A6 100 %. Alternative: ein Verstoß erlaubt | **Nutzer**, Team | 30.11. |
 | 7 | Übrige `[Vorschlag]`: drei Läufe, Rangfolge, Streichreihenfolge, Faktor 10 für „große Spanne“, Regel bei abweichendem Bewerter-Urteil, Notbesetzung | Nutzer, Team | 30.11. |
