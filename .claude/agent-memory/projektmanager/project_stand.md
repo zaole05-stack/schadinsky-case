@@ -5,6 +5,10 @@ metadata:
   type: project
 ---
 
+Stand 2026-11-26 (Tools): `05 Lösungsansätze/3 Konzept & PoC/Abgleich Probleme – Tool-Stacks.md` (Entwurf, ungeprüft). Drei Stacks: A n8n+Mistral, B Copilot Studio+Power Automate, C Langdock. Befund: A hat Lücken bei Word-Vorlage und RAG, B fehlen Firmenangaben (M365-Plan, Tenant, Ablageort). Empfehlung PoC mit A, wenn Word-Test besteht. Offen: Prüfer und berater-ki noch nicht drüber.
+
+Absprache Nutzer 2026-11-26: **Entwicklungs- und Testwerkzeuge ≠ Zielprodukt.** Zum Bauen und Testen darf anderes genutzt werden (z. B. Claude). Leitplanken (EU, AV, Kostendach) gelten für das Zielprodukt. Bei Tool-Aussagen immer sagen, welche Ebene gemeint ist; Messwerte aus dem Test nur dann aufs Zielprodukt übertragen, wenn sie dort gegengeprüft sind.
+
 Stand 2026-11-26: **Phase 3 läuft.** Agent-Frage geklärt (`05 Lösungsansätze/3 Konzept & PoC/Agent oder Workflow je Einsatzbereich.md`): EB1 und EB3 Workflow mit Agent-Baustein, EB2 RAG ohne Agent. K1 nur haltbar als „Workflow + Agent-Baustein“ mit A/B-Messung im PoC („Workflow + Mensch klärt“ gegen „Workflow + Agent“). Offene Nutzerfrage: K1 mit Messung oder EB3 prüfen? Konzept B2 Version 3 (Entscheidungslog #12): Assistent zuerst als Stufe 1a, Bericht 1b = PoC; bindende Berichtsmenge 242–360.
 
 Stand 2026-11-25 (nachts, Team): **Einflüsse & Blockaden analysiert und geprüft** (`04 Probleme/Einflüsse & Blockaden.md`, Prüfprotokoll Teil A + B, Recherche `02 Wissensbasis/Extern/Externe Einflüsse – Recherche 2026-11-25.md`). **`04 Probleme/Problemnetz V2.md`** erstellt (N5 heißt dort **E7**), altes `Problemnetz.md` bis zur Freigabe maßgeblich. **Wartet auf Nutzer:** V2 maßgeblich ja/nein (dann E7 in CLAUDE.md, 39/58 überall nachziehen), D4→W1 auf u, Fragentausch Runde 3 (E7-Anteil gegen B3b). Lehre: Deutungen von Agenten erst nach dem Prüfer melden, nicht nur Zitate gegenlesen.
