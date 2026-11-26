@@ -50,7 +50,7 @@ Stand 25.11.2026. Technische Einordnung von EB1–EB3 aus [[Ansatzpunkte W1]] du
 - **Stärkste Gegenposition:** Die Klärfälle sind bei K1 nicht gezählt (DF25), die schweren sind „immer rot“ und gehen an den Menschen. Übrig bleibt ein Rechercheassistent mit Optionsliste, dessen Gewinn gegenüber „rot, PL klärt“ nicht belegt ist.
 
 ## Offen
-- Klärfälle je 20 Standardberichte, davon intern recherchierbar (DF25): BL. Früher Stresstest an den Testfällen (BL 2B 1.5).
+- Klärfälle je 20 Standardberichte, davon intern recherchierbar (DF25): BL. Die erfundenen Testfälle im PoC liefern diese Häufigkeit nicht ([[Benchmarks PoC]] Abschnitt 5, Stand 26.11.); sie kommt nur aus Frage 1B R3 3.5 oder aus echten Vorgängen (BL 2B 1.5).
 - Anteil unbekannter Entsorger und Strategiewechsel je Fraktion (DF24): BL.
 - Zahl der Labore (1B R3 3.4), Berichtsmenge (bauAV-Auszug, CFO).
 - Methodik-Zeile „unbekannte Laborlayouts = Agent“ nicht in die Abgabe (nicht belegt, BL 1A 1.3).

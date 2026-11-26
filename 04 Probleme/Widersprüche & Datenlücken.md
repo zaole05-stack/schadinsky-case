@@ -83,7 +83,7 @@ Offene Zellen aus [[Dokumentenfluss]] (Stand 25.11.2026: 172 von 210 Zellen bele
 
 | Rang | # | Lücke | Warum wichtig | Zielperson |
 |---|---|---|---|---|
-| 1 | DF25 | **Wie oft gibt es Klärfälle im Bericht** (widersprüchliche Laborwerte, fehlende Unterlagen), und über welchen Kanal laufen Rückfragen an Labor und Bauherrn? (Bericht, Schritt 9) *(neu 25.11.)* | Einziger Agent-Anteil im Cluster a ([[Schwachstellen]] S50); ohne Häufigkeit ist seine Größe offen (Prüfprotokoll 24.11., Mangel S2). **Erhebung im PoC** (Testfälle BL 2B 1.5) | BL |
+| 1 | DF25 | **Wie oft gibt es Klärfälle im Bericht** (widersprüchliche Laborwerte, fehlende Unterlagen), und über welchen Kanal laufen Rückfragen an Labor und Bauherrn? (Bericht, Schritt 9) *(neu 25.11.)* | Einziger Agent-Anteil im Cluster a ([[Schwachstellen]] S50); ohne Häufigkeit ist seine Größe offen (Prüfprotokoll 24.11., Mangel S2). **Nicht im PoC erhebbar:** Der Testsatz ist erfunden, der Anteil der Klärfälle dort gesetzt ([[Benchmarks PoC]] Abschnitt 5, Stand 26.11.). Die Häufigkeit kommt nur aus Frage 1B R3 3.5 oder aus echten Vorgängen (BL 2B 1.5) | BL |
 | 1a | DF1 | Anzahl Standardberichte pro Jahr (Bericht, Schritt 6) | **bereits geführt** (oben, „Anzahl Standardberichte pro Jahr“); entscheidet die 400-h-Hürde von Cluster a ([[Ursachen-Cluster]]) | CFO |
 | 2 | DF5 | Wie oft braucht es eine Nachanalyse für Zusatzparameter (Abfall, Schritt 3)? | **bereits geführt** (Netz-Lücke #7, Größe von B3b) | BL |
 | 3 | DF6 | **Wer legt den Laborauftrag an** (PL, Hilfskraft oder Assistenz), und nach welcher Vorlage werden die Parameter gewählt? (Bericht, Schritt 3) *(neu)* | Dort entsteht B3b (BL 1B 1.1a, BL 1A 1.4). Ohne die Rolle ist offen, wo eine Prüfung ansetzen müsste ([[Schwachstellen]] S08) | BL |
