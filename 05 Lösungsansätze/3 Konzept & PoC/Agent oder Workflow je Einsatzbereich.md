@@ -26,7 +26,7 @@ Stand 25.11.2026. Technische Einordnung von EB1–EB3 aus [[Ansatzpunkte W1]] du
 | Checkliste B10 und Grenzwerttabelle pflegen | ohne KI | BL 2B 1.4 |
 | Textbausteine und Altgutachten finden, Passung prüfen | RAG | heute Windows-Suche, „meistens fragt man dann doch einen Kollegen“ (BL 1B 1.2) |
 | Entwurf in der Word-Vorlage, jeder Wert mit Quelle | Workflow | BL 1A 1.5 |
-| **Klärfälle:** widersprüchliche Parallelproben, fehlende Pläne oder Parameter | **Agent, bedingt** | Testfälle BL 2B 1.5; Grenzfälle „uneindeutige Laborwerte, Worst-Case-Annahme ja oder nein“ (GF 2B 1.7). Optionen nennt BL für Entsorgungsnachweise (BL 2B 1.3), **Übertragung auf den Bericht abgeleitet**. Materialtrennung gehört nicht zur Berichtsklärung |
+| **Klärfälle:** widersprüchliche Parallelproben. Fehlende Pläne oder Parameter erkennt eine feste Regel; im PoC sind sie Regelfehler, kein Agent-Fall ([[Benchmarks PoC]] Abschnitt 5, Stand 26.11.) | **Agent, bedingt** | Testfälle BL 2B 1.5; Grenzfälle „uneindeutige Laborwerte, Worst-Case-Annahme ja oder nein“ (GF 2B 1.7). Optionen nennt BL für Entsorgungsnachweise (BL 2B 1.3), **Übertragung auf den Bericht abgeleitet**. Materialtrennung gehört nicht zur Berichtsklärung |
 | Bewertung, Einstufung, Empfehlung, Freigabe, Signatur | Mensch | GF 2B 1.3, BL 2B 1.4 |
 
 **Agent-Baustein:** Die Regelstufe setzt das Flag. Der Agent sucht intern nach einer Erklärung (Probenzuordnung, mobiplan-Notizen, Pläne, Altgutachten); welche Quelle er als Nächstes öffnet, hängt vom letzten Fund ab. Er legt dem PL Optionen mit Belegen vor. Abbruch nach höchstens sechs Durchläufen, bei fehlendem Fortschritt oder nötiger Einstufung; nichts verlässt das Haus ohne Freigabe (GF 1A 1.2, CFO 2B 1.3a).
@@ -46,7 +46,7 @@ Stand 25.11.2026. Technische Einordnung von EB1–EB3 aus [[Ansatzpunkte W1]] du
 ## Gesamtfrage: K1 oder EB3 als PoC?
 - **EB3 hat den klareren Agent-Fall, K1 den Business Case.** EB3 allein (B5) bräuchte 53–111 % Ersparnis für 400 h ([[Konzept B2 – Bürozeit der PL senken]], Stufe 2); der GF setzt Berichte vor Abfallmanagement (GF 2B 1.1).
 - **K1 als reines Agent-Szenario ist nicht haltbar**, als „Workflow plus Agent-Baustein, dessen Zusatznutzen der PoC misst“ schon (berater-ki und Codex einig).
-- **Bedingungen dafür:** (1) Workflow ehrlich als Workflow benennen, (2) Agent auf Klärfälle begrenzen mit Limit und Übergabe, (3) im PoC an denselben Klärfällen **„Workflow + Mensch klärt“ gegen „Workflow + Agent“** messen (Gesamtzeit, Fehler, Prüfaufwand, CFO 1A 1.4), (4) Zuverlässigkeit als K.-o. (GF 1A 1.4).
+- **Bedingungen dafür:** (1) Workflow ehrlich als Workflow benennen, (2) Agent auf Klärfälle begrenzen mit Limit und Übergabe, (3) im PoC an denselben Klärfällen **„Workflow + Mensch klärt“ gegen „Workflow + Agent“** messen (Gesamtzeit, Fehler, Prüfaufwand, CFO 1A 1.4). **Seit 26.11. überholt:** Dazu kommt als dritte Variante „Workflow mit fester Suche“ (V0+). Erst der Vergleich V0+ gegen Agent beantwortet die Agent-Frage, und Zeit misst der PoC nicht ([[Benchmarks PoC]] Abschnitt 3 und 7, Log #16, #17), (4) Zuverlässigkeit als K.-o. (GF 1A 1.4).
 - **Stärkste Gegenposition:** Die Klärfälle sind bei K1 nicht gezählt (DF25), die schweren sind „immer rot“ und gehen an den Menschen. Übrig bleibt ein Rechercheassistent mit Optionsliste, dessen Gewinn gegenüber „rot, PL klärt“ nicht belegt ist.
 
 ## Offen
