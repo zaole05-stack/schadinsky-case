@@ -60,23 +60,31 @@ Wegen der Freigabepflicht (GF 2B 1.3) ist bei Schadinsky höchstens **Level 2–
 
 **Modelloffenheit** (Folien 22–26): Closed-weight (GPT, Claude, Gemini; Daten verlassen das Haus) · Open-weight (Llama, Mistral, Qwen, gpt-oss; eigener Betrieb, Datenhoheit, eigene Hardware nötig) · Open Source nach OSI (OLMo, Apertus; meist unter Frontier-Niveau).
 
+**Lernmaterial, Tipp auf Folie 2:** deeplearning.ai (teilweise gratis) und zwei YouTube-Beispiele für Agenten mit n8n. Das ist kein Werkzeug, aber nützlich für den PoC-Aufbau.
+
+**Werkzeuge für Baustein B** (Folie 13): MCP als herstellerunabhängiger Standard. Eigene Funktionen: LangGraph, LlamaIndex, Pydantic AI, OpenAI Agents SDK, FastAPI, OpenAPI. Low-/No-Code: n8n, Langflow, Make, Zapier.
+
+**Tool-Kategorien** (Folie 17): KI-Modelle · Prozesssteuerung · Gedächtnis · Leitplanken · Test und Beobachtung · Betrieb · Konversion. Steckbriefe gibt es nur für Prozesssteuerung und Gedächtnis.
+
+**Modellwahl, Tipp der Folien 20–21:** Arena.ai (Vergleichsranking von Modellen). Modelllisten Folie 24 (closed: GPT, Claude, Gemini, Grok, Muse Spark, Nova), Folie 25 (open-weight: Llama, DeepSeek, Qwen, Mistral, Gemma, gpt-oss, Kimi, GLM), Folie 26 (Open Source: OLMo, Pythia, Amber, Apertus, SmolLM, Nemotron als Grenzfall).
+
 **Coding-Tiefe** (Folien 28–31):
 | Ansatz | Beispiele | Einstieg | Anbieterbindung |
 |---|---|---|---|
-| Pro-Code | LangGraph, OpenAI Agents SDK, Claude Agent SDK, Google ADK, CrewAI | Tage bis Wochen | gering |
+| Pro-Code | LangGraph, OpenAI Agents SDK, Claude Agent SDK, Google ADK, Microsoft Agent Framework, CrewAI | Tage bis Wochen | gering |
 | Low-Code | n8n, Copilot Studio, Dify, Langflow, Flowise | Stunden bis Tage | mittel |
-| No-Code | Zapier Agents, Make, Copilot Agent Builder, GPTs | sehr schnell | hoch |
+| No-Code | Zapier Agents, Make AI Agents, Lindy, Gemini Enterprise, Copilot Agent Builder, GPTs | sehr schnell | hoch |
 
 **Tool-Steckbriefe** (Folien 33–36, Stand 11/2026, **Herstellerangaben = Stufe C**):
 | Tool | Rolle | Kosten laut Folie |
 |---|---|---|
-| n8n (Berlin) | Orchestrierung, KI-Agent-Knoten, MCP, Freigabe durch Menschen | Community Edition kostenlos (selbst gehostet). Cloud Starter 20, Pro 50 pro Monat. Business 667/Monat (Self-Hosting) |
+| n8n (Berlin) | Orchestrierung, KI-Agent-Knoten, MCP, Freigabe durch Menschen | Community Edition kostenlos (selbst gehostet). Cloud Starter 20 €, Pro 50 € pro Monat. Business 667 €/Monat (Self-Hosting). Preise bei jährlicher Zahlung, Abrechnung je Workflow-Ausführung |
 | Langflow (IBM) | Agentenlogik modellieren, als API oder MCP-Server | Open Source (MIT), kostenlos |
 | Obsidian | lokales Langzeitgedächtnis in Markdown | App kostenlos, Commercial-Lizenz 50 $/Jahr |
 | Notion | Team-Gedächtnis in der Cloud, API und MCP | Business 20 $ pro Person/Monat |
 
 > [!note] Abgleich mit dem Budget [Deutung]
-> Lizenzgrenze ≤ 1.000 €/Monat (→ [[Leitplanken für KI-Agenten]]). n8n Business mit 667/Monat läge darunter, ließe aber wenig Spielraum für Modellkosten. Die Community Edition kostet nichts, braucht aber eigenen Betrieb, und Schadinsky ist ein „Büro ohne IT-Abteilung“ (GF 1A 1.4). Die Währung der n8n-Preise ist auf der Folie nicht lesbar.
+> Lizenzgrenze ≤ 1.000 €/Monat (→ [[Leitplanken für KI-Agenten]]). n8n Business mit 667 €/Monat läge darunter, ließe aber wenig Spielraum für Modellkosten. Die Community Edition kostet nichts, braucht aber eigenen Betrieb, und Schadinsky ist ein „Büro ohne IT-Abteilung“ (GF 1A 1.4). Die Preise sind in Euro (Folie 33, per Textauszug aus dem PDF geprüft am 26.11.2026).
 
 ## Architekturfrage (Folie 38)
 **Cascading Functionality** (ein Agent, viele Funktionen) gegen **Multi-Agent** (Orchestrator verteilt an Spezialagenten). Für einen PoC mit 10 T€ spricht vieles für einen Agenten mit mehreren Werkzeugen [Deutung].
