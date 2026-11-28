@@ -3,7 +3,7 @@ typ: baustein
 tags: [baustein, dynamisch, konzept, wissensbasis, eb2, stufe-1a, pflege-agent, entwurf]
 besitzer: Elouan
 stand: 2026-11-28
-status: entwurf, Codex R1 🟡 eingearbeitet, R2 offen
+status: entwurf, Codex R1 🟡 → R2 🟡, Rest dokumentiert (keine 3. Runde)
 herkunft: "[[Arbeitsplatz Elouan]], übernommen 28.11.2026"
 einordnung: "Ausarbeitung von EB2 (Entscheidungslog #10) und Stufe 1a im Konzept B2 (#12). PoC bleibt K1. Übernahme: #20."
 ---
@@ -80,7 +80,7 @@ Die Verantwortung bleibt bei dem Menschen, der freigibt und unterschreibt (GF 1A
 **Was den Pflege-Agenten agentisch macht** (Vorschlag, noch nicht gezeigt):
 - **Ziel:** aus einer neuen Quelle richtige, richtig gekennzeichnete Einträge machen, ohne bestehende zu beschädigen.
 - **Werkzeuge, frei gewählt:** Einträge suchen, Quelle und Vorschrift nachlesen, verwandte Einträge über ihre IDs öffnen, Widerspruch markieren, Prüfauftrag anlegen.
-- **Ergebnisprüfung:** Steht jede Aussage wörtlich in der Quelle? Stützt sich jede Interpretation nur auf Originale, Vorschriften oder grüne Einträge?
+- **Ergebnisprüfung:** Steht der Originalteil wörtlich in der Quelle? Hat jede Interpretation eine nachvollziehbare Herleitung, und stützt sie sich nur auf Originale, Vorschriften oder grüne Einträge?
 - **Nachsuche:** Bei Widerspruch oder unklarem Geltungsbereich sucht er weiter, bevor er schreibt.
 - **Abbruch:** Nach einer festen Zahl Schritte oder bei Unsicherheit schreibt er nichts und legt einen Prüfauftrag an.
 
@@ -93,7 +93,7 @@ Ob ein neuer Grenzwert eine Einstufung ändert, ist eine fachliche Bewertung. Di
 |---|---|---|
 | Server in der EU, AV-Vertrag, kein Training (CFO 2B 1.3b) | Modell: AWS Bedrock mit `eu.`-Profil, nicht Claude Team. **Der gesamte Datenweg** (Speicher, Runner, Protokolle, Sicherung, Rechte) muss ebenso festgelegt sein; das EU-Profil deckt nur das Modell | [[Claude Team – AVV und Datenstandort]], ungeprüft · Datenweg **offen** |
 | Personalthemen tabu (CFO 2B 1.3b), Bundesobjekte raus (BL 2B 1.5) | fester Filter vor der KI für alle Eingänge, Freigabeliste der Projekte, Stopp bei unklarer Zuordnung | Projektnummer im Betreff: **offen**; Wirksamkeit des Filters nicht nachgewiesen |
-| Keine Eingriffe in bauAV (GF 2B 1.4a) | nur Microsoft 365; bauAV höchstens später über CSV/Excel-Export | [[bauAV – Schnittstellen für KI]] |
+| Keine Eingriffe in bauAV (GF 2B 1.4a) | nur Microsoft 365; bauAV höchstens später, Weg **ungeklärt** (ein CSV/Excel-Export ist nur für das gleichnamige Handwerksprodukt genannt, für die Case-bauAV unbelegt) | [[bauAV – Schnittstellen für KI]] |
 | Fehlerquote darf nicht steigen (CFO 2B 1.5) | Ampel, Regeln-Schicht zuerst, grün nur nach ausdrücklicher Bestätigung | Messung offen |
 | Lizenzen ≤ 1.000 €/Monat (CFO 1C 1.1) | Kosten pro Lauf | **offen** (Mengen fehlen) |
 
@@ -140,7 +140,7 @@ Im PoC ist jedes Werkzeug erlaubt, auch außerhalb der Vorgaben (siehe Haltung u
 - Teil **Interpretation (KI):** klar markiert, mit Begründung und den Einträgen, auf die sie sich stützt
 - YAML, Pflichtfelder: **feste ID**, Version, Art (Regel/Erfahrung), Quelle, Vorschrift, Status, zuletzt geprüft, stützt sich auf (IDs), widerspricht (IDs), **gültig ab / bis**, **Region** (z. B. Berlin), **Material / Bauteil**, **Projektbindung** (nur Projekt X oder allgemein), **ersetzt** (ID der älteren Fassung)
 - **Projektbindung schützt vor Verallgemeinerung:** Eine Absprache aus einem Projekt wird nur dann allgemein, wenn Blanco das ausdrücklich bestätigt.
-- **Eine Interpretation stützt sich nur auf Originale, Vorschriften und von Blanco bestätigte Einträge**, nie auf ungeprüfte Interpretationen. Sonst entstehen Fehlerketten.
+- **Eine Interpretation stützt sich nur auf Originale, Vorschriften und grüne Einträge** (bestätigt von Blanco oder einem benannten erfahrenen Kollegen), nie auf ungeprüfte Interpretationen. Sonst entstehen Fehlerketten.
 
 ### Testsatz für den PoC
 - Echte Daten von Schadinsky haben wir nicht. **20–30 erfundene Quellen**, angelehnt an Fälle aus den Interviews, schwierige Fälle eingebaut (veralteter Grenzwert, Widerspruch, projektgebundener Hinweis, Dublette, Bundesobjekt für den Filter).
@@ -218,11 +218,20 @@ Im PoC ist jedes Werkzeug erlaubt, auch außerhalb der Vorgaben (siehe Haltung u
 ## Gegenposition (Codex-Review 28.11.2026)
 Schadinsky braucht zunächst eine kleine, fachlich gepflegte Sammlung aus Regeln und Prüfkriterien. Dafür reichen eine feste Suche und ein klarer Rückfrageweg. Der Pflege-Agent schafft zusätzliche Prüfaufträge bei genau der Person, die schon der Engpass ist. Seit #19 muss das Team keine Agentik erzwingen. **Der Agent lohnt sich erst, wenn er gegenüber dem einfachen Ablauf nachweislich mehr brauchbares Wissen liefert und insgesamt weniger Prüfzeit verursacht.** → Test Punkt 4.
 
+## Offene Punkte nach Codex R2 (vom Projektmanager entschieden, 28.11.2026)
+R2 urteilt 🟡: zentrale Fehlannahmen behoben, alle Mängel „teilweise“. Zwei neue Fehler (Prüferregel, Wörtlichkeit der Interpretation) und die bauAV-Exportstelle sind korrigiert. Der Rest lässt sich auf dem Papier nicht schließen, nur durch einen Test oder durch das Team:
+- **Nachweis fehlt** (nur im Test): funktionierender Rückkanal Word → Eintrag, Agentik im Vergleich zum festen Workflow, Absicherung übersehener Abhängigkeiten
+- **Noch zu klären:** Rechte, Anonymisierung und gesamter Datenweg; Postgres-Betriebsregeln; Einführungs- und Gesamtkosten, Payback
+- **Entscheidung beim Team:** ob und wann der Baustein getestet wird (Codex nennt den Vergleich bis 05.12. wie bei K1, #15)
+
+Review-Dateien: [[Codex-Review-Baustein-Wissensbasis-20261128-152456]] (R1) · [[Codex-Review-Baustein-Wissensbasis-R2-20261128-163423]] (R2)
+
 ## Einbindungen und Änderungen
 | Datum | Wer | Was |
 |---|---|---|
 | 28.11.2026 | Elouan | angelegt auf dem Arbeitsplatz, ins Projekt übernommen |
 | 28.11.2026 | Projektmanager | Codex R1 🟡 eingearbeitet ([[Codex-Review-Baustein-Wissensbasis-20261128-152456]]): grün nur nach ausdrücklicher Bestätigung, Filter erweitert, Pflichtfelder, Nutzenrechnung korrigiert, Testplan, Agentik als Nachweisfrage |
+| 28.11.2026 | Projektmanager | Codex R2 🟡: Prüferregel vereinheitlicht, Wörtlichkeit nur für den Originalteil, bauAV-Export als ungeklärt markiert; Rest als offene Punkte dokumentiert |
 
 ## Offen
 **Fragen für die nächste Runde** (an den Fragen-Agenten, Regel: nur Fehlendes oder Widersprüche):
