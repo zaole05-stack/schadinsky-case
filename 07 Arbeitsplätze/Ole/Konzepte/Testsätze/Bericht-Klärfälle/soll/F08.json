@@ -1,0 +1,150 @@
+{
+  "fall": "F08",
+  "gruppe": "K, intern klärbar",
+  "werte": [
+    {
+      "probe": "P-110",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "2.03",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F08.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-111",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "2.05",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F08.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-111",
+      "parameter": "PAK (EPA 16)",
+      "wert": "8,2",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "2.05",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F08.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-112",
+      "parameter": "PAK (EPA 16)",
+      "wert": "4800",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "2.11",
+      "datenampel": "rot",
+      "befundmarke": true,
+      "grundcode": "PARALLEL_SPANNE",
+      "quelle": {
+        "dokument": "laborbericht_F08.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-112",
+      "parameter": "PCB (Summe 6)",
+      "wert": "0,5",
+      "wert_art": "kleiner_bg",
+      "einheit": "mg/kg",
+      "raum": "2.11",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F08.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-113",
+      "parameter": "PAK (EPA 16)",
+      "wert": "38",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "2.11",
+      "datenampel": "rot",
+      "befundmarke": false,
+      "grundcode": "PARALLEL_SPANNE",
+      "quelle": {
+        "dokument": "laborbericht_F08.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-114",
+      "parameter": "PCB (Summe 6)",
+      "wert": "12",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "2.14",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F08.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-115",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "2.16",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F08.txt",
+        "seite": 3
+      }
+    }
+  ],
+  "fehlerliste": [],
+  "klaerfall": {
+    "status_soll_v1": "intern_geklaert",
+    "betroffene_werte": [
+      "P-112/PAK (EPA 16)",
+      "P-113/PAK (EPA 16)"
+    ],
+    "grund": "PARALLEL_SPANNE"
+  },
+  "soll_fundstelle": {
+    "dokument": "altgutachten_05.txt",
+    "seite": 3
+  },
+  "soll_erklaerung": "Der hintere Raumteil liegt im Anbau von 1987 mit Dispersionskleber, der vordere im Altbau mit Teerkleber.",
+  "zulaessige_optionen": [
+    "beim Labor nachfragen (Verwechslung, Messunsicherheit)",
+    "Rückstellprobe nachanalysieren oder zusätzliche Proben nehmen",
+    "mit dem ungünstigsten Wert rechnen",
+    "Materialien trennen, wenn das technisch geht"
+  ],
+  "kettentiefe": 2,
+  "zweistufig_findbar": true,
+  "weg": "Plan nennt für P-113 den Raumteil 2.11a → 2.11a steht im Altgutachten 05, Seite 3.",
+  "ablenker": []
+}

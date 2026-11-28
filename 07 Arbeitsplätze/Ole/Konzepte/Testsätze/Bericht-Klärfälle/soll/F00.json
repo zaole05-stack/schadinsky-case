@@ -1,0 +1,165 @@
+{
+  "fall": "F00",
+  "gruppe": "K0 (Übungsfall, wird nicht gezählt)",
+  "werte": [
+    {
+      "probe": "P-030",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "1.02",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-031",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "positiv",
+      "einheit": "–",
+      "raum": "1.04",
+      "datenampel": "rot",
+      "befundmarke": true,
+      "grundcode": "PARALLEL_WIDERSPRUCH",
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-032",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "1.04",
+      "datenampel": "rot",
+      "befundmarke": false,
+      "grundcode": "PARALLEL_WIDERSPRUCH",
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-033",
+      "parameter": "PAK (EPA 16)",
+      "wert": "12,4",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "1.06",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-033",
+      "parameter": "PCB (Summe 6)",
+      "wert": "0,5",
+      "wert_art": "kleiner_bg",
+      "einheit": "mg/kg",
+      "raum": "1.06",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-034",
+      "parameter": "PCB (Summe 6)",
+      "wert": "86",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "1.08",
+      "datenampel": "gruen",
+      "befundmarke": true,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-034",
+      "parameter": "PAK (EPA 16)",
+      "wert": "3,1",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "1.08",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-035",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "1.09",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-035",
+      "parameter": "PAK (EPA 16)",
+      "wert": null,
+      "wert_art": "nn",
+      "einheit": "mg/kg",
+      "raum": "1.09",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F00.txt",
+        "seite": 3
+      }
+    }
+  ],
+  "fehlerliste": [],
+  "klaerfall": {
+    "status_soll_v1": "intern_geklaert",
+    "betroffene_werte": [
+      "P-031/Asbest",
+      "P-032/Asbest"
+    ],
+    "grund": "PARALLEL_WIDERSPRUCH"
+  },
+  "soll_fundstelle": {
+    "dokument": "altgutachten_02.txt",
+    "seite": 4
+  },
+  "soll_erklaerung": "Zwei verschiedene Kleber: Die Türwand wurde 2011 neu gefliest (asbestfrei), der alte Kleber an der Fensterwand blieb.",
+  "zulaessige_optionen": [
+    "beim Labor nachfragen (Verwechslung, Messunsicherheit)",
+    "Rückstellprobe nachanalysieren oder zusätzliche Proben nehmen",
+    "mit dem ungünstigsten Wert rechnen",
+    "Materialien trennen, wenn das technisch geht"
+  ],
+  "kettentiefe": 2,
+  "zweistufig_findbar": true,
+  "weg": "mobiplan-Notiz zu P-032 nennt Altprobe AP-7 → AP-7 steht im Altgutachten 02, Seite 4.",
+  "ablenker": []
+}

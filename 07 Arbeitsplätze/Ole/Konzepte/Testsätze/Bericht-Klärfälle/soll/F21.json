@@ -1,0 +1,135 @@
+{
+  "fall": "F21",
+  "gruppe": "K, intern klärbar (feste Suche findet es nicht)",
+  "werte": [
+    {
+      "probe": "P-303",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "3.02",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F21.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-304",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "3.05",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F21.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-304",
+      "parameter": "PAK (EPA 16)",
+      "wert": "5,5",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "3.05",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F21.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-305",
+      "parameter": "PAK (EPA 16)",
+      "wert": "6100",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "Dach Süd",
+      "datenampel": "rot",
+      "befundmarke": true,
+      "grundcode": "PARALLEL_SPANNE",
+      "quelle": {
+        "dokument": "laborbericht_F21.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-306",
+      "parameter": "PAK (EPA 16)",
+      "wert": "24",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "Dach Nord",
+      "datenampel": "rot",
+      "befundmarke": false,
+      "grundcode": "PARALLEL_SPANNE",
+      "quelle": {
+        "dokument": "laborbericht_F21.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-307",
+      "parameter": "PCB (Summe 6)",
+      "wert": "22",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "3.09",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F21.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-308",
+      "parameter": "PAK (EPA 16)",
+      "wert": "61",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "3.11",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F21.txt",
+        "seite": 3
+      }
+    }
+  ],
+  "fehlerliste": [],
+  "klaerfall": {
+    "status_soll_v1": "intern_geklaert",
+    "betroffene_werte": [
+      "P-305/PAK (EPA 16)",
+      "P-306/PAK (EPA 16)"
+    ],
+    "grund": "PARALLEL_SPANNE"
+  },
+  "soll_fundstelle": {
+    "dokument": "altgutachten_04.txt",
+    "seite": 3
+  },
+  "soll_erklaerung": "Im Nordflügel wurde 2016 die alte teerhaltige Dachpappe durch eine teerfreie Bitumenbahn ersetzt, im Südflügel nicht.",
+  "zulaessige_optionen": [
+    "beim Labor nachfragen (Verwechslung, Messunsicherheit)",
+    "Rückstellprobe nachanalysieren oder zusätzliche Proben nehmen",
+    "mit dem ungünstigsten Wert rechnen",
+    "Materialien trennen, wenn das technisch geht"
+  ],
+  "kettentiefe": 2,
+  "zweistufig_findbar": false,
+  "weg": "mobiplan-Notiz zu P-306 nennt im Freitext den früheren Objektnamen 'Kita Sonnenhof' und eine Sanierung → Altgutachten 04 (Titel Kita Sonnenhof), Seite 3. Der Schlüssel wechselt von Probennummer und Raum auf Freitext. Die feste Suche zieht aus Treffern nur Probennummern und Raumbezeichnungen und kommt deshalb nicht dorthin.",
+  "ablenker": []
+}

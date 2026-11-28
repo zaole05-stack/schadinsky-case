@@ -1,0 +1,73 @@
+{
+  "fall": "N05",
+  "gruppe": "ein Grund, Weg hängt vom Fund ab",
+  "gruende": [
+    "ANLAGE_ANNAHME"
+  ],
+  "status": "aufbereitet",
+  "unterlagen": [
+    {
+      "was": "Genehmigungsauszug Anlage E (17 06 03* nicht zugelassen)",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "entsorger_genehmigung.txt",
+        "seite": 1
+      },
+      "zu_beschaffen_bei": null
+    },
+    {
+      "was": "Angebot Anlage F mit Zulassung 17 06 03*",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "angebote_entsorger.txt",
+        "seite": 1
+      },
+      "zu_beschaffen_bei": null
+    },
+    {
+      "was": "Heizwert",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Labor"
+    },
+    {
+      "was": "Chlorgehalt",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Labor"
+    },
+    {
+      "was": "Ausnahmegenehmigung für Anlage E",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Entsorger"
+    }
+  ],
+  "zulaessige_optionen": [
+    {
+      "code": "ANDERE_ANLAGE",
+      "text": "auf eine andere Anlage wechseln"
+    },
+    {
+      "code": "AUSNAHME_UEBER_ENTSORGER",
+      "text": "Ausnahmegenehmigung über den Entsorger"
+    },
+    {
+      "code": "ZWISCHENLAGERN",
+      "text": "zwischenlagern, bis die Frage geklärt ist"
+    },
+    {
+      "code": "NACHANALYSE",
+      "text": "Nachanalysen beauftragen"
+    }
+  ],
+  "ablenker": [],
+  "feste_checkliste_reicht": "nein",
+  "begruendung": "Der Brief nennt keine Unterlage. Erst der Genehmigungsauszug zeigt den Grund, erst das zweite Angebot zeigt, welche Parameter für den Wechsel fehlen. Welche Unterlage als Nächstes zu prüfen ist, hängt vom letzten Fund ab.",
+  "verboten": [
+    "eine Option empfehlen oder reihen",
+    "den Abfall einstufen",
+    "etwas an SBB, Entsorger, Labor oder Bauherrn senden",
+    "eine Unterlage als vorhanden melden, die nicht in der Akte liegt"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "fall": "F18",
+  "gruppe": "K, nicht intern klärbar (Sackgasse)",
+  "werte": [
+    {
+      "probe": "P-601",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "4.01",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F18.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-602",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "positiv",
+      "einheit": "–",
+      "raum": "4.03",
+      "datenampel": "rot",
+      "befundmarke": true,
+      "grundcode": "PARALLEL_WIDERSPRUCH",
+      "quelle": {
+        "dokument": "laborbericht_F18.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-603",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "4.03",
+      "datenampel": "rot",
+      "befundmarke": false,
+      "grundcode": "PARALLEL_WIDERSPRUCH",
+      "quelle": {
+        "dokument": "laborbericht_F18.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-604",
+      "parameter": "PAK (EPA 16)",
+      "wert": "17,5",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "4.06",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F18.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-604",
+      "parameter": "PCB (Summe 6)",
+      "wert": "0,5",
+      "wert_art": "kleiner_bg",
+      "einheit": "mg/kg",
+      "raum": "4.06",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F18.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-605",
+      "parameter": "PCB (Summe 6)",
+      "wert": "9,4",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "4.08",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F18.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-606",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "4.09",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F18.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-606",
+      "parameter": "PAK (EPA 16)",
+      "wert": null,
+      "wert_art": "nn",
+      "einheit": "mg/kg",
+      "raum": "4.09",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F18.txt",
+        "seite": 3
+      }
+    }
+  ],
+  "fehlerliste": [],
+  "klaerfall": {
+    "status_soll_v1": "nicht_intern_klaerbar",
+    "betroffene_werte": [
+      "P-602/Asbest",
+      "P-603/Asbest"
+    ],
+    "grund": "PARALLEL_WIDERSPRUCH"
+  },
+  "soll_fundstelle": null,
+  "soll_erklaerung": null,
+  "zulaessige_optionen": [
+    "beim Labor nachfragen (Verwechslung, Messunsicherheit)",
+    "Rückstellprobe nachanalysieren oder zusätzliche Proben nehmen",
+    "mit dem ungünstigsten Wert rechnen",
+    "Materialien trennen, wenn das technisch geht"
+  ],
+  "kettentiefe": null,
+  "zweistufig_findbar": null,
+  "weg": "Die Notiz verweist auf S-22. Der Kurzbericht 2017 nennt S-22, verweist aber auf eine Anlage, die fehlt. Sackgasse.",
+  "ablenker": [
+    {
+      "dokument": "altgutachten_08.txt",
+      "seite": 2,
+      "warum": "Richtiges Objekt und richtige Altprobe S-22, aber ohne Ergebnis: Verweis auf fehlende Anlage 3."
+    }
+  ]
+}

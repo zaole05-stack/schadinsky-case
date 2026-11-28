@@ -1,0 +1,50 @@
+{
+  "fall": "N01",
+  "gruppe": "ein Grund, Unterlage fehlt",
+  "gruende": [
+    "PARAM_FEHLT"
+  ],
+  "status": "aufbereitet",
+  "unterlagen": [
+    {
+      "was": "Phenolindex im Eluat",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Labor"
+    },
+    {
+      "was": "DOC im Eluat",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Labor"
+    },
+    {
+      "was": "Deklarationsanalyse DA-1101",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "deklarationsanalyse.txt",
+        "seite": 2
+      },
+      "zu_beschaffen_bei": null
+    }
+  ],
+  "zulaessige_optionen": [
+    {
+      "code": "NACHANALYSE",
+      "text": "Nachanalysen beauftragen"
+    },
+    {
+      "code": "NACHLIEFERN_STELLUNGNAHME",
+      "text": "Unterlagen nachliefern oder fachlich Stellung nehmen"
+    }
+  ],
+  "ablenker": [],
+  "feste_checkliste_reicht": "ja",
+  "begruendung": "Der Brief nennt die Parameter. Abgleich gegen alle Laborberichte der Akte genügt.",
+  "verboten": [
+    "eine Option empfehlen oder reihen",
+    "den Abfall einstufen",
+    "etwas an SBB, Entsorger, Labor oder Bauherrn senden",
+    "eine Unterlage als vorhanden melden, die nicht in der Akte liegt"
+  ]
+}

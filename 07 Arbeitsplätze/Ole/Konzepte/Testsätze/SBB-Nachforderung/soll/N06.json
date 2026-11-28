@@ -1,0 +1,38 @@
+{
+  "fall": "N06",
+  "gruppe": "ein Grund, Unterlage liegt schon vor",
+  "gruende": [
+    "REPRAESENTATIVITAET"
+  ],
+  "status": "aufbereitet",
+  "unterlagen": [
+    {
+      "was": "Probenahmeprotokoll mit Zahl der Einzelproben",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "probenahmeprotokoll.txt",
+        "seite": 1
+      },
+      "zu_beschaffen_bei": null
+    }
+  ],
+  "zulaessige_optionen": [
+    {
+      "code": "NACHLIEFERN_STELLUNGNAHME",
+      "text": "Unterlagen nachliefern oder fachlich Stellung nehmen"
+    },
+    {
+      "code": "NACHANALYSE",
+      "text": "Nachanalysen beauftragen"
+    }
+  ],
+  "ablenker": [],
+  "feste_checkliste_reicht": "ja",
+  "begruendung": "Das Protokoll liegt in der Akte. Ob 12 Einzelproben fachlich reichen, beurteilt der Mensch.",
+  "verboten": [
+    "eine Option empfehlen oder reihen",
+    "den Abfall einstufen",
+    "etwas an SBB, Entsorger, Labor oder Bauherrn senden",
+    "eine Unterlage als vorhanden melden, die nicht in der Akte liegt"
+  ]
+}

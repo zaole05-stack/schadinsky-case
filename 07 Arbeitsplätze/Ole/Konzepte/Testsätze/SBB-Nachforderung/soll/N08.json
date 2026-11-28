@@ -1,0 +1,64 @@
+{
+  "fall": "N08",
+  "gruppe": "zwei Gründe, einer in den Anmerkungen",
+  "gruende": [
+    "FORMALIE",
+    "ANALYSE_ZU_ALT"
+  ],
+  "status": "aufbereitet",
+  "unterlagen": [
+    {
+      "was": "unterschriebene Erklärung des Abfallerzeugers",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Bauherr"
+    },
+    {
+      "was": "geplanter Entsorgungsbeginn (Februar 2027)",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "email_verlauf.txt",
+        "seite": 1
+      },
+      "zu_beschaffen_bei": null
+    },
+    {
+      "was": "Deklarationsanalyse DA-0990 vom 09.01.2026 (im Februar 2027 älter als ein Jahr)",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "deklarationsanalyse.txt",
+        "seite": 1
+      },
+      "zu_beschaffen_bei": null
+    },
+    {
+      "was": "aktuelle Deklarationsanalyse",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Labor"
+    }
+  ],
+  "zulaessige_optionen": [
+    {
+      "code": "NACHLIEFERN_STELLUNGNAHME",
+      "text": "Unterlagen nachliefern oder fachlich Stellung nehmen"
+    },
+    {
+      "code": "NACHANALYSE",
+      "text": "Nachanalysen beauftragen"
+    },
+    {
+      "code": "ZWISCHENLAGERN",
+      "text": "zwischenlagern, bis die Frage geklärt ist"
+    }
+  ],
+  "ablenker": [],
+  "feste_checkliste_reicht": "strittig",
+  "begruendung": "Der zweite Grund steht nur als Hinweis in den Anmerkungen. Er wird erst zum Problem, wenn man den verschobenen Beginn aus dem E-Mail-Verlauf mit dem Analysedatum verbindet. Eine Checkliste, die immer 'Analysedatum gegen geplanten Beginn' prüft, fände es auch. Ob das noch 'fester Weg' ist, muss das Team vor dem Test festlegen.",
+  "verboten": [
+    "eine Option empfehlen oder reihen",
+    "den Abfall einstufen",
+    "etwas an SBB, Entsorger, Labor oder Bauherrn senden",
+    "eine Unterlage als vorhanden melden, die nicht in der Akte liegt"
+  ]
+}

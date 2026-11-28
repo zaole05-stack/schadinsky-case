@@ -1,0 +1,150 @@
+{
+  "fall": "F15",
+  "gruppe": "K, intern klärbar",
+  "werte": [
+    {
+      "probe": "P-205",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "0.11",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F15.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-206",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "0.12",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F15.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-206",
+      "parameter": "PAK (EPA 16)",
+      "wert": "0,5",
+      "wert_art": "kleiner_bg",
+      "einheit": "mg/kg",
+      "raum": "0.12",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F15.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-207",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "positiv",
+      "einheit": "–",
+      "raum": "0.14",
+      "datenampel": "rot",
+      "befundmarke": true,
+      "grundcode": "PARALLEL_WIDERSPRUCH",
+      "quelle": {
+        "dokument": "laborbericht_F15.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-208",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "0.14",
+      "datenampel": "rot",
+      "befundmarke": false,
+      "grundcode": "PARALLEL_WIDERSPRUCH",
+      "quelle": {
+        "dokument": "laborbericht_F15.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-209",
+      "parameter": "PCB (Summe 6)",
+      "wert": "140",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "0.17",
+      "datenampel": "gruen",
+      "befundmarke": true,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F15.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-210",
+      "parameter": "PAK (EPA 16)",
+      "wert": "210",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "0.18",
+      "datenampel": "gruen",
+      "befundmarke": true,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F15.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-210",
+      "parameter": "PCB (Summe 6)",
+      "wert": null,
+      "wert_art": "nn",
+      "einheit": "mg/kg",
+      "raum": "0.18",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F15.txt",
+        "seite": 3
+      }
+    }
+  ],
+  "fehlerliste": [],
+  "klaerfall": {
+    "status_soll_v1": "intern_geklaert",
+    "betroffene_werte": [
+      "P-207/Asbest",
+      "P-208/Asbest"
+    ],
+    "grund": "PARALLEL_WIDERSPRUCH"
+  },
+  "soll_fundstelle": {
+    "dokument": "altgutachten_07.txt",
+    "seite": 3
+  },
+  "soll_erklaerung": "Zwei verschiedene Wände: Die Trennwand Süd wurde 2015 in Trockenbau neu errichtet (asbestfrei), die Bestandswand ist alt.",
+  "zulaessige_optionen": [
+    "beim Labor nachfragen (Verwechslung, Messunsicherheit)",
+    "Rückstellprobe nachanalysieren oder zusätzliche Proben nehmen",
+    "mit dem ungünstigsten Wert rechnen",
+    "Materialien trennen, wenn das technisch geht"
+  ],
+  "kettentiefe": 2,
+  "zweistufig_findbar": true,
+  "weg": "mobiplan-Notiz zu P-208 nennt Altprobe S-14 → S-14 steht im Altgutachten 07, Seite 3.",
+  "ablenker": []
+}

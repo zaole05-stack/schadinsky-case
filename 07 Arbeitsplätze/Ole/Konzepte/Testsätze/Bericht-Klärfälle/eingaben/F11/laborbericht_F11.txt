@@ -1,0 +1,44 @@
+ERFUNDENE TESTUNTERLAGE – Case Schadinsky, Gruppe 1B. Keine echten Personen, Firmen oder Messwerte.
+
+===== Seite 1 =====
+Prüfbericht Nr. LB-0431
+Labor: Prüflabor Muster (erfunden)
+Auftraggeber: Schadinsky GmbH
+Objekt: Wohnhaus Mühlenweg 3
+Auftrag: 2026-0431
+Probeneingang und Prüfzeitraum: November 2026
+Ergebnisse ab Seite 2. Bestimmungsgrenze PAK und PCB: 0,5 mg/kg.
+
+
+===== Seite 2 =====
+Probenbezeichnung Kunde: P-501
+Material: Putz
+   Asbest [–]: nicht nachgewiesen
+
+Probenbezeichnung Kunde: P-502
+Material: Bodenbelag
+   Asbest [–]: nicht nachgewiesen
+
+Probenbezeichnung Kunde: P-503
+Material: Parkettkleber
+   PAK (EPA 16) [mg/kg]: 3.900
+
+
+===== Seite 3 =====
+Probenbezeichnung Kunde: P-504
+Material: Parkettkleber
+   PAK (EPA 16) [mg/kg]: 44
+
+Probenbezeichnung Kunde: P-505
+Material: Fugenmasse
+   PCB (Summe 6) [mg/kg]: 64
+   PAK (EPA 16) [mg/kg]: 1,8
+
+Probenbezeichnung Kunde: P-506
+Material: Deckenplatte
+   Asbest [–]: nicht nachgewiesen
+
+
+===== Seite 4 =====
+Hinweise
+Die Ergebnisse beziehen sich nur auf die untersuchten Proben. Rückstellproben werden drei Monate aufbewahrt.

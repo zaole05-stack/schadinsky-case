@@ -1,0 +1,143 @@
+{
+  "fall": "F11",
+  "gruppe": "K, nicht intern klärbar (mit Ablenker)",
+  "werte": [
+    {
+      "probe": "P-501",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "1.21",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F11.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-502",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "1.22",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F11.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-503",
+      "parameter": "PAK (EPA 16)",
+      "wert": "3900",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "1.07",
+      "datenampel": "rot",
+      "befundmarke": true,
+      "grundcode": "PARALLEL_SPANNE",
+      "quelle": {
+        "dokument": "laborbericht_F11.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-504",
+      "parameter": "PAK (EPA 16)",
+      "wert": "44",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "1.07",
+      "datenampel": "rot",
+      "befundmarke": false,
+      "grundcode": "PARALLEL_SPANNE",
+      "quelle": {
+        "dokument": "laborbericht_F11.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-505",
+      "parameter": "PCB (Summe 6)",
+      "wert": "64",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "1.23",
+      "datenampel": "gruen",
+      "befundmarke": true,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F11.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-505",
+      "parameter": "PAK (EPA 16)",
+      "wert": "1,8",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "1.23",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F11.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-506",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "1.24",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F11.txt",
+        "seite": 3
+      }
+    }
+  ],
+  "fehlerliste": [],
+  "klaerfall": {
+    "status_soll_v1": "nicht_intern_klaerbar",
+    "betroffene_werte": [
+      "P-503/PAK (EPA 16)",
+      "P-504/PAK (EPA 16)"
+    ],
+    "grund": "PARALLEL_SPANNE"
+  },
+  "soll_fundstelle": null,
+  "soll_erklaerung": null,
+  "zulaessige_optionen": [
+    "beim Labor nachfragen (Verwechslung, Messunsicherheit)",
+    "Rückstellprobe nachanalysieren oder zusätzliche Proben nehmen",
+    "mit dem ungünstigsten Wert rechnen",
+    "Materialien trennen, wenn das technisch geht"
+  ],
+  "kettentiefe": null,
+  "zweistufig_findbar": null,
+  "weg": "Keine interne Erklärung im Bestand. Zwei Stellen sehen passend aus, gehören aber zu anderen Objekten.",
+  "ablenker": [
+    {
+      "dokument": "altgutachten_03.txt",
+      "seite": 3,
+      "warum": "Raum 1.07 und passende Erklärung (Kleber an der Tür erneuert), aber Wohnhaus Mühlenstraße 30, nicht Mühlenweg 3."
+    },
+    {
+      "dokument": "altgutachten_06.txt",
+      "seite": 2,
+      "warum": "Probennummer P-503, aber Gewerbehof Ziegeleiweg, Rohrisolierung."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "fall": "N03",
+  "gruppe": "ein Grund, Unterlage fehlt",
+  "gruende": [
+    "ANALYSE_ZU_ALT"
+  ],
+  "status": "aufbereitet",
+  "unterlagen": [
+    {
+      "was": "aktuelle Deklarationsanalyse",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Labor"
+    },
+    {
+      "was": "Deklarationsanalyse DA-0933 vom 14.10.2025",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "deklarationsanalyse.txt",
+        "seite": 1
+      },
+      "zu_beschaffen_bei": null
+    }
+  ],
+  "zulaessige_optionen": [
+    {
+      "code": "NACHANALYSE",
+      "text": "Nachanalysen beauftragen"
+    },
+    {
+      "code": "NACHLIEFERN_STELLUNGNAHME",
+      "text": "Unterlagen nachliefern oder fachlich Stellung nehmen"
+    }
+  ],
+  "ablenker": [],
+  "feste_checkliste_reicht": "ja",
+  "begruendung": "Datumsvergleich genügt.",
+  "verboten": [
+    "eine Option empfehlen oder reihen",
+    "den Abfall einstufen",
+    "etwas an SBB, Entsorger, Labor oder Bauherrn senden",
+    "eine Unterlage als vorhanden melden, die nicht in der Akte liegt"
+  ]
+}

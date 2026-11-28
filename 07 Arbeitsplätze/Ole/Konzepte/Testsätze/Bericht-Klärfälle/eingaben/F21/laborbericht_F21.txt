@@ -1,0 +1,30 @@
+ERFUNDENE TESTUNTERLAGE – Case Schadinsky, Gruppe 1B. Keine echten Personen, Firmen oder Messwerte.
+
+===== Seite 1 =====
+Prüfbericht Nr. LB-0452
+Labor: Prüflabor Muster (erfunden)
+Auftraggeber: Schadinsky GmbH
+Objekt: Familienzentrum Nordend
+Auftrag: 2026-0452
+Probeneingang und Prüfzeitraum: November 2026
+Ergebnisse ab Seite 2. Bestimmungsgrenze PAK und PCB: 0,5 mg/kg.
+
+
+===== Seite 2 =====
+Probe (Kunde) | Labor-Nr. | Parameter | Ergebnis | Einheit
+P-303 | L26000 | Asbest | nicht nachgewiesen | –
+P-304 | L26001 | Asbest | nicht nachgewiesen | –
+P-304 | L26002 | PAK (EPA 16) | 5,5 | mg/kg
+P-305 | L26003 | PAK (EPA 16) | 6.100 | mg/kg
+P-306 | L26004 | PAK (EPA 16) | 24 | mg/kg
+P-307 | L26005 | PCB (Summe 6) | 22 | mg/kg
+
+
+===== Seite 3 =====
+Probe (Kunde) | Labor-Nr. | Parameter | Ergebnis | Einheit
+P-308 | L26006 | PAK (EPA 16) | 61 | mg/kg
+
+
+===== Seite 4 =====
+Hinweise
+Die Ergebnisse beziehen sich nur auf die untersuchten Proben. Rückstellproben werden drei Monate aufbewahrt.

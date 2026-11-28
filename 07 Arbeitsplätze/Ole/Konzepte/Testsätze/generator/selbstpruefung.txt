@@ -1,0 +1,23 @@
+Selbstprüfung des Generators (automatisch erzeugt)
+
+Testsatz 1 Bericht-Klärfälle: 7 Fälle, 54 Werte, 8 Altgutachten
+Feste zweistufige Suche, k = 5:
+F00: 4 Treffer; erste 5: mobiplan_F00.csv S.1, plan_F00.txt S.1, altgutachten_02.txt S.1, altgutachten_02.txt S.4 | Soll-Fundstelle unter den ersten 5: ja (erwartet: ja) -> OK
+F03: 3 Treffer; erste 5: mobiplan_F03.csv S.1, plan_F03.txt S.1, altgutachten_01.txt S.3 | nicht klärbar; Ablenker in der Liste: 1 von 1 -> OK
+F08: 4 Treffer; erste 5: mobiplan_F08.csv S.1, plan_F08.txt S.1, altgutachten_05.txt S.1, altgutachten_05.txt S.3 | Soll-Fundstelle unter den ersten 5: ja (erwartet: ja) -> OK
+F11: 4 Treffer; erste 5: mobiplan_F11.csv S.1, plan_F11.txt S.1, altgutachten_03.txt S.3, altgutachten_06.txt S.2 | nicht klärbar; Ablenker in der Liste: 2 von 2 -> OK
+F15: 4 Treffer; erste 5: mobiplan_F15.csv S.1, plan_F15.txt S.1, altgutachten_07.txt S.1, altgutachten_07.txt S.3 | Soll-Fundstelle unter den ersten 5: ja (erwartet: ja) -> OK
+F18: 4 Treffer; erste 5: mobiplan_F18.csv S.1, plan_F18.txt S.1, altgutachten_08.txt S.1, altgutachten_08.txt S.2 | nicht klärbar; Ablenker in der Liste: 1 von 1 -> OK
+F21: 2 Treffer; erste 5: mobiplan_F21.csv S.1, plan_F21.txt S.1 | Soll-Fundstelle unter den ersten 5: nein (erwartet: nein) -> OK
+
+Testsatz 2 SBB-Nachforderung: 8 Fälle
+N01: Gründe ['PARAM_FEHLT'], 3 Unterlagen -> OK
+N02: Gründe ['PARAM_FEHLT'], 1 Unterlagen -> OK
+N03: Gründe ['ANALYSE_ZU_ALT'], 2 Unterlagen -> OK
+N04: Gründe ['FORMALIE'], 1 Unterlagen -> OK
+N05: Gründe ['ANLAGE_ANNAHME'], 5 Unterlagen -> OK
+N06: Gründe ['REPRAESENTATIVITAET'], 1 Unterlagen -> OK
+N07: Gründe ['EINSTUFUNG_UNPLAUSIBEL'], 1 Unterlagen -> OK
+N08: Gründe ['FORMALIE', 'ANALYSE_ZU_ALT'], 4 Unterlagen -> OK
+
+Gesamt: OK

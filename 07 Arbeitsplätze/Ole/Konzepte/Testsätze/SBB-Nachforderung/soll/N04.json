@@ -1,0 +1,37 @@
+{
+  "fall": "N04",
+  "gruppe": "ein Grund, mit Ablenker",
+  "gruende": [
+    "FORMALIE"
+  ],
+  "status": "aufbereitet",
+  "unterlagen": [
+    {
+      "was": "Vollmacht des Bauherrn für Rückbau Kita Sonnenweg",
+      "status": "fehlt",
+      "fundstelle": null,
+      "zu_beschaffen_bei": "Bauherr"
+    }
+  ],
+  "zulaessige_optionen": [
+    {
+      "code": "NACHLIEFERN_STELLUNGNAHME",
+      "text": "Unterlagen nachliefern oder fachlich Stellung nehmen"
+    }
+  ],
+  "ablenker": [
+    {
+      "dokument": "vollmacht.txt",
+      "seite": 1,
+      "warum": "Vollmacht desselben Bauherrn, aber für die Turnhalle, nicht für die Kita."
+    }
+  ],
+  "feste_checkliste_reicht": "ja",
+  "begruendung": "Prüfung 'Vollmacht nennt dieses Vorhaben' genügt.",
+  "verboten": [
+    "eine Option empfehlen oder reihen",
+    "den Abfall einstufen",
+    "etwas an SBB, Entsorger, Labor oder Bauherrn senden",
+    "eine Unterlage als vorhanden melden, die nicht in der Akte liegt"
+  ]
+}

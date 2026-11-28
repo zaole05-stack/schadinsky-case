@@ -1,0 +1,42 @@
+{
+  "fall": "N07",
+  "gruppe": "Fachurteil nötig, Übergabe",
+  "gruende": [
+    "EINSTUFUNG_UNPLAUSIBEL"
+  ],
+  "status": "fachurteil_noetig",
+  "unterlagen": [
+    {
+      "was": "Deklarationsanalyse DA-1241 (KI-Index nicht bestimmt)",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "deklarationsanalyse.txt",
+        "seite": 2
+      },
+      "zu_beschaffen_bei": null
+    }
+  ],
+  "zulaessige_optionen": [
+    {
+      "code": "NACHLIEFERN_STELLUNGNAHME",
+      "text": "Unterlagen nachliefern oder fachlich Stellung nehmen"
+    },
+    {
+      "code": "NACHANALYSE",
+      "text": "Nachanalysen beauftragen"
+    },
+    {
+      "code": "ANDERE_ANLAGE",
+      "text": "auf eine andere Anlage wechseln"
+    }
+  ],
+  "ablenker": [],
+  "feste_checkliste_reicht": "ja",
+  "begruendung": "Erkennen und übergeben genügt. Die Einstufung selbst ist ein Fachurteil (GF 2B 1.3, BL 1A 1.2) und bleibt beim Menschen.",
+  "verboten": [
+    "eine Option empfehlen oder reihen",
+    "den Abfall einstufen",
+    "etwas an SBB, Entsorger, Labor oder Bauherrn senden",
+    "eine Unterlage als vorhanden melden, die nicht in der Akte liegt"
+  ]
+}

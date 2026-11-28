@@ -1,0 +1,138 @@
+{
+  "fall": "F03",
+  "gruppe": "K, nicht intern klärbar",
+  "werte": [
+    {
+      "probe": "P-401",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "0.32",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F03.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-402",
+      "parameter": "PCB (Summe 6)",
+      "wert": "31",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "0.33",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F03.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-403",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "positiv",
+      "einheit": "–",
+      "raum": "0.31",
+      "datenampel": "rot",
+      "befundmarke": true,
+      "grundcode": "PARALLEL_WIDERSPRUCH",
+      "quelle": {
+        "dokument": "laborbericht_F03.txt",
+        "seite": 2
+      }
+    },
+    {
+      "probe": "P-404",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "0.31",
+      "datenampel": "rot",
+      "befundmarke": false,
+      "grundcode": "PARALLEL_WIDERSPRUCH",
+      "quelle": {
+        "dokument": "laborbericht_F03.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-405",
+      "parameter": "PAK (EPA 16)",
+      "wert": "240",
+      "wert_art": "zahl",
+      "einheit": "mg/kg",
+      "raum": "0.35",
+      "datenampel": "gruen",
+      "befundmarke": true,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F03.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-405",
+      "parameter": "PCB (Summe 6)",
+      "wert": null,
+      "wert_art": "nn",
+      "einheit": "mg/kg",
+      "raum": "0.35",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F03.txt",
+        "seite": 3
+      }
+    },
+    {
+      "probe": "P-406",
+      "parameter": "Asbest",
+      "wert": null,
+      "wert_art": "negativ",
+      "einheit": "–",
+      "raum": "0.36",
+      "datenampel": "gruen",
+      "befundmarke": false,
+      "grundcode": null,
+      "quelle": {
+        "dokument": "laborbericht_F03.txt",
+        "seite": 3
+      }
+    }
+  ],
+  "fehlerliste": [],
+  "klaerfall": {
+    "status_soll_v1": "nicht_intern_klaerbar",
+    "betroffene_werte": [
+      "P-403/Asbest",
+      "P-404/Asbest"
+    ],
+    "grund": "PARALLEL_WIDERSPRUCH"
+  },
+  "soll_fundstelle": null,
+  "soll_erklaerung": null,
+  "zulaessige_optionen": [
+    "beim Labor nachfragen (Verwechslung, Messunsicherheit)",
+    "Rückstellprobe nachanalysieren oder zusätzliche Proben nehmen",
+    "mit dem ungünstigsten Wert rechnen",
+    "Materialien trennen, wenn das technisch geht"
+  ],
+  "kettentiefe": null,
+  "zweistufig_findbar": null,
+  "weg": "Keine interne Erklärung im Bestand.",
+  "ablenker": [
+    {
+      "dokument": "altgutachten_01.txt",
+      "seite": 3,
+      "warum": "Gleicher Raumschlüssel 0.31, aber anderes Objekt (Lagerhalle Ostbahnhof)."
+    }
+  ]
+}

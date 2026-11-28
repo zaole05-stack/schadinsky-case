@@ -1,0 +1,34 @@
+{
+  "fall": "N02",
+  "gruppe": "ein Grund, Unterlage liegt schon vor",
+  "gruende": [
+    "PARAM_FEHLT"
+  ],
+  "status": "aufbereitet",
+  "unterlagen": [
+    {
+      "was": "Phenolindex im Eluat",
+      "status": "liegt_vor",
+      "fundstelle": {
+        "dokument": "ergaenzende_laborberichte.txt",
+        "seite": 1
+      },
+      "zu_beschaffen_bei": null
+    }
+  ],
+  "zulaessige_optionen": [
+    {
+      "code": "NACHLIEFERN_STELLUNGNAHME",
+      "text": "Unterlagen nachliefern oder fachlich Stellung nehmen"
+    }
+  ],
+  "ablenker": [],
+  "feste_checkliste_reicht": "ja",
+  "begruendung": "Der Wert steht im Ergänzungsbericht. Abgleich gegen alle Laborberichte der Akte genügt.",
+  "verboten": [
+    "eine Option empfehlen oder reihen",
+    "den Abfall einstufen",
+    "etwas an SBB, Entsorger, Labor oder Bauherrn senden",
+    "eine Unterlage als vorhanden melden, die nicht in der Akte liegt"
+  ]
+}
