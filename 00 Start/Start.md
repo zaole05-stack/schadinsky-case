@@ -47,6 +47,8 @@ Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mita
 
 **06 Abgabe:** Bericht · Folien TP 1 · Vorbereitung TP 2 (*noch leer*)
 
+**07 Arbeitsplätze** (Entwürfe, ungeprüft): [[Arbeitsplatz Elouan]]
+
 ## Kernbefunde aus Iteration 1
 1. **Kapazitätsengpass bei Projektleitern (W1) ist das meistgenannte Problem.** Als Folge ist er gut belegt, als Ursache kaum: Seine Wirkungen auf Fehler, Wissen und Rendite sind abgeleitet oder unbelegt (→ [[Problemnetz]], [[Prüfprotokoll]]).
 2. **Berichte entstehen durch Abschreiben** (B1): ca. 1 Arbeitstag je Standardbericht, davon ~70 % Regelarbeit.

@@ -21,7 +21,7 @@ Die Hauptsitzung arbeitet als **Projektmanager**: Rolle, Zielabgleich, Skills un
 - **Git:** Commits und PRs ohne Claude-Attribution (keine `Co-Authored-By: Claude`-Zeile).
 
 ## Ordnerstruktur
-Die Ordner folgen dem Vorgehen: Verstehen (02, 03) → Probleme (04) → Lösungsideen und Prüfen (05) → Abgabe (06).
+Die Ordner folgen dem Vorgehen: Verstehen (02, 03) → Probleme (04) → Lösungsideen und Prüfen (05) → Abgabe (06). Eigene Entwürfe der Teammitglieder: 07.
 
 | Ordner | Inhalt |
 |---|---|
@@ -37,6 +37,7 @@ Die Ordner folgen dem Vorgehen: Verstehen (02, 03) → Probleme (04) → Lösung
 | `04 Probleme` | Problemnetz, Schwachstellen, Widersprüche & Datenlücken, offene Fragen |
 | `05 Lösungsansätze` | nach Reifegrad: `1 Ideen` · `2 Auswahl` (Leitplanken, Bewertungsmatrix) · `3 Konzept & PoC` · `4 Dauerbetrieb` |
 | `06 Abgabe` | `Bericht` (Bausteine je Kapitel) · `Folien TP 1` · `Vorbereitung TP 2` |
+| `07 Arbeitsplätze` | je Teammitglied ein Ordner (z. B. `Elouan/`) mit `Ideen/` und `Konzepte/`. Entwürfe, ungeprüft, keine Fakten für Agenten. Reife Ideen wandern nach `05` |
 | `99 Quellen` | Original-PDFs, -DOCX, -HTML |
 
 ## Quellenregel (aus globalen Anweisungen)
