@@ -8,7 +8,7 @@ status: rohidee
 
 # Idee – Wissensbasis aus Outlook
 
-Zurück: [[Arbeitsplatz Elouan]] · Weiter: [[Konzept – Wissensbasis mit Pflege-Agent]]
+Zurück: [[Arbeitsplatz Elouan]] · Weiter: [[Baustein – Wissensbasis mit Pflege-Agent]]
 
 ## Idee
 Aus den Outlook-Postfächern entsteht mit Claude eine Wissensbasis. Die PL finden Antworten selbst und fragen seltener bei Ernie und Blanco nach.

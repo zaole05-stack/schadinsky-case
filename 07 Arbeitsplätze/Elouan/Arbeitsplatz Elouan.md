@@ -24,9 +24,9 @@ Hier entwickle ich Ideen und Konzepte, bevor sie ins gemeinsame Projekt gehen. D
 | [[Idee – Wissensbasis aus Outlook]] | Problem geklärt (28.11.) | weiter im Konzept |
 
 ## Konzepte
-| Konzept | Stand | Nächster Schritt |
-|---|---|---|
-| [[Konzept – Wissensbasis mit Pflege-Agent]] | Entwurf, EB2 / Stufe 1a | Fragen in die Runde, Prüfer |
+*keine offenen*
 
 ## Übernommen ins Projekt
-*noch nichts*
+| Baustein | Wohin | Datum |
+|---|---|---|
+| [[Baustein – Wissensbasis mit Pflege-Agent]] | `05 Lösungsansätze/3 Konzept & PoC`, dynamischer Baustein | 28.11.2026 |

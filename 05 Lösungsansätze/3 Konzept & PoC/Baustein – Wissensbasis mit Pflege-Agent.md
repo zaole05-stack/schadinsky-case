@@ -1,18 +1,22 @@
 ---
-typ: konzept
-tags: [arbeitsplatz, elouan, konzept, wissensbasis, eb2, stufe-1a, pflege-agent, entwurf]
+typ: baustein
+tags: [baustein, dynamisch, konzept, wissensbasis, eb2, stufe-1a, pflege-agent, entwurf]
 besitzer: Elouan
 stand: 2026-11-28
-status: entwurf, ungeprüft
-einordnung: "Ausarbeitung von EB2 (Entscheidungslog #10) und Stufe 1a im Konzept B2 (#12). PoC bleibt K1."
+status: entwurf, Prüfer offen
+herkunft: "[[Arbeitsplatz Elouan]], übernommen 28.11.2026"
+einordnung: "Ausarbeitung von EB2 (Entscheidungslog #10) und Stufe 1a im Konzept B2 (#12). PoC bleibt K1. Übernahme: #20."
 ---
 
-# Konzept – Wissensbasis mit Pflege-Agent
+# Baustein – Wissensbasis mit Pflege-Agent
 
-Zurück: [[Arbeitsplatz Elouan]] · Problem: [[Idee – Wissensbasis aus Outlook]]
+Herkunft: [[Arbeitsplatz Elouan]] · Problem: [[Idee – Wissensbasis aus Outlook]]
+
+> [!abstract] Dynamischer Baustein
+> Dieser Baustein ist **kein fertiges Einzelprojekt**. Er kann in andere Workflows eingebunden werden, zum Beispiel in den Bericht-Agenten K1 oder in die Entsorgeranfragen (EB3), und er darf verändert werden: Abläufe, Werkzeuge, Felder und Regeln sind anpassbar. Fest sind nur die Grundsätze: Original und Interpretation getrennt, Ampel mit Quelle, Interpretation nur auf Originalen, Vorschriften und bestätigten Einträgen, Grenzfälle immer an einen Menschen. Wer ihn einbindet oder ändert, trägt das unten unter „Einbindungen und Änderungen“ ein.
 
 > [!warning] Entwurf aus dem Grill-Gespräch vom 28.11.2026
-> Nicht vom Prüfer gelesen. Simulierte Aussagen gibt es hier keine. Was nicht belegt ist, steht als *Annahme* oder *offen* da.
+> Vom Arbeitsplatz Elouan ins Projekt übernommen am 28.11.2026. **Nicht vom Prüfer gelesen**, gilt deshalb noch nicht als geprüftes Teamergebnis. Simulierte Aussagen gibt es hier keine. Was nicht belegt ist, steht als *Annahme* oder *offen* da.
 
 ## Einordnung
 - Arbeitet **EB2 Vorschriften- und Wissensrecherche** aus ([[Entscheidungslog]] #10) und ist **Stufe 1a** im [[Konzept B2 – Bürozeit der PL senken]] (#12).
@@ -75,6 +79,34 @@ Ob ein neuer Grenzwert eine Einstufung ändert, ist eine fachliche Bewertung. Di
 | Fehlerquote darf nicht steigen (CFO 2B 1.5) | Ampel, Regeln-Schicht zuerst, Bestätigung über die Freigabe | Messung offen |
 | Lizenzen ≤ 1.000 €/Monat (CFO 1C 1.1) | Kosten pro Lauf | **offen** (Mengen fehlen) |
 
+## Schnittstellen (für die Einbindung in andere Workflows)
+| Richtung | Was | Beispiel |
+|---|---|---|
+| **Eingang** | neue Quelle (Mail, Bericht, Korrektur, Antwort von Blanco) | Bericht-Agent K1 legt den freigegebenen Bericht ab |
+| **Eingang** | Frage mit Kontext (Projekt, Material, Thema) | PL im Teams-Bot; K1 fragt nach Prüfkriterien für ein Material |
+| **Ausgang** | Antwort: Zitat aus dem Original, markierte Interpretation, Ampel, Link zur Quelle | K1 übernimmt den Grenzwert mit Quelle in den Entwurf |
+| **Ausgang** | Prüfauftrag an einen Menschen (`offen/`) | Grenzfall oder nichts gefunden → Blanco |
+| **Rückmeldung** | Welche Einträge wurden genutzt, und wurden sie bei der Freigabe korrigiert? | K1 meldet nach der Freigabe zurück → Status grün oder prüfen |
+
+## Ablauf auf einen Blick
+```mermaid
+flowchart TD
+  Q1[Mails, Filter vor der KI] --> PA
+  Q2[Berichte, freigegeben] --> PA
+  Q3[Korrekturen Blanco, Word] --> PA
+  Q4[Vorschriften TRGS, LAGA, SBB] --> RP
+  PA[Pflege-Agent: Wissen erkennen, prüfen]:::agent --> WB
+  RP[Regel-Prüfung: wöchentlich, Folgen abschätzen]:::agent --> WB
+  WB[(Wissensbasis: Original + Interpretation, Ampel, Quelle)] --> PL
+  WB --> BL
+  PL[PL oder anderer Workflow fragt]:::wf -->|Grenzfall, nur grau auf Wunsch, nichts gefunden| BL
+  BL[Blanco: Grenzfälle, 10 Einträge pro Woche]:::mensch -->|Antworten und Korrekturen werden neue Quellen| PA
+  classDef agent fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  classDef wf fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef mensch fill:#FAECE7,stroke:#993C1D,color:#712B13
+```
+Lila = Agent · grün = Workflow · orange = Mensch
+
 ## Arbeitsabläufe und Werkzeuge (Grill-Gespräch 28.11.2026)
 Im PoC ist jedes Werkzeug erlaubt, auch außerhalb der Vorgaben (siehe Haltung unten). Gewählt wird je Ablauf das beste Werkzeug, am Ende muss es auf eine Plattform passen (#9).
 
@@ -132,6 +164,22 @@ Im PoC ist jedes Werkzeug erlaubt, auch außerhalb der Vorgaben (siehe Haltung u
 | Wartezeit der PL | keine Arbeitszeit, nicht gezählt | abgeleitet, Gegenerklärung Aufgabenwechsel |
 
 **Allein erreicht das Konzept die 400 h nicht.** Darum ist es ein Baustein und kein PoC.
+
+## Abgleich mit den Prüffragen (Projektmanager, 28.11.2026)
+| # | Prüffrage | Stand |
+|---|---|---|
+| 1 | Auftragsschritt | erfüllt: EB2 (Schritt 1) und Eckpunkte Dauerbetrieb (Schritt 4) |
+| 2 | Agent statt Workflow | erfüllt für Pflege und Folgenabschätzung, Suche und Antwort sind Workflow. Seit #19 ist ein Workflow-Anteil zulässig (mündliche Vorgabe des Dozenten). Prüfer offen |
+| 3 | Leitplanken | teilweise: Filter vor der KI, Grenzfälle beim Menschen. EU nur über Bedrock geklärt, Haltung zu Werkzeugen siehe oben |
+| 4 | CFO-Kriterien | **nicht erfüllt** allein (115–230 h). Deshalb Baustein, kein PoC |
+| 5 | Belege | erfüllt mit markierten Annahmen; Recherche-Notizen ungeprüft |
+| 6 | Widersprüche | offen: Ablage auf Server oder SharePoint (CFO Z. 50 gegen Z. 153) |
+| 7 | Zeitplan | PoC bleibt K1. Ein eigener Test dieses Bausteins bis 16.12. ist nicht eingeplant |
+
+## Einbindungen und Änderungen
+| Datum | Wer | Was |
+|---|---|---|
+| 28.11.2026 | Elouan | angelegt auf dem Arbeitsplatz, ins Projekt übernommen |
 
 ## Offen
 **Fragen für die nächste Runde** (an den Fragen-Agenten, Regel: nur Fehlendes oder Widersprüche):
