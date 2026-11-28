@@ -21,10 +21,12 @@ Hier entwickle ich Ideen und Konzepte, bevor sie ins gemeinsame Projekt gehen. D
 ## Ideen
 | Idee | Stand | Nächster Schritt |
 |---|---|---|
-| [[Idee – Wissensbasis aus Outlook]] | Rohidee, Datenschutz recherchiert | Agentischen Schritt finden, Mengen klären |
+| [[Idee – Wissensbasis aus Outlook]] | Problem geklärt (28.11.) | weiter im Konzept |
 
 ## Konzepte
-*noch keine*
+| Konzept | Stand | Nächster Schritt |
+|---|---|---|
+| [[Konzept – Wissensbasis mit Pflege-Agent]] | Entwurf, EB2 / Stufe 1a | Fragen in die Runde, Prüfer |
 
 ## Übernommen ins Projekt
 *noch nichts*
