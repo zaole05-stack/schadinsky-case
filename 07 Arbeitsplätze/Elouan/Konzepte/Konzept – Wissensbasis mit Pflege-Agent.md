@@ -75,6 +75,54 @@ Ob ein neuer Grenzwert eine Einstufung ändert, ist eine fachliche Bewertung. Di
 | Fehlerquote darf nicht steigen (CFO 2B 1.5) | Ampel, Regeln-Schicht zuerst, Bestätigung über die Freigabe | Messung offen |
 | Lizenzen ≤ 1.000 €/Monat (CFO 1C 1.1) | Kosten pro Lauf | **offen** (Mengen fehlen) |
 
+## Arbeitsabläufe und Werkzeuge (Grill-Gespräch 28.11.2026)
+Im PoC ist jedes Werkzeug erlaubt, auch außerhalb der Vorgaben (siehe Haltung unten). Gewählt wird je Ablauf das beste Werkzeug, am Ende muss es auf eine Plattform passen (#9).
+
+### Speicher
+- **PoC: Git-Repo mit Markdown-Dateien. Zielprodukt: Postgres mit Vektorsuche (pgvector).** Der Aufbau eines Eintrags ist in beiden gleich.
+- Der Speicher ist **für die KI gebaut** (sie schreibt, bearbeitet und liest ihn), menschliche Lesbarkeit ist zweitrangig.
+- Verworfen: fertige Wissenssuche (Copilot Studio, Langdock). Sie löst die Suche, aber nicht die Pflege. Verworfen fürs Zielprodukt: lokale Vaults (kein Zugriff von der Baustelle, Kopie auf jedem Gerät).
+- Ordner: `quellen/` (ganzer Originaltext, unverändert) · `eintraege/` (eine Datei je Eintrag) · `offen/` (Fragen und Prüfaufträge für Blanco)
+
+### Aufbau eines Eintrags
+- Teil **Original:** wörtlicher Ausschnitt aus der Quelle, mit Link
+- Teil **Interpretation (KI):** klar markiert, mit Begründung und den Einträgen, auf die sie sich stützt
+- YAML: Art (Regel/Erfahrung), Quelle, Vorschrift, Status, zuletzt geprüft, stützt sich auf, widerspricht
+- **Eine Interpretation stützt sich nur auf Originale, Vorschriften und von Blanco bestätigte Einträge**, nie auf ungeprüfte Interpretationen. Sonst entstehen Fehlerketten.
+
+### Testsatz für den PoC
+- Echte Daten von Schadinsky haben wir nicht. **20–30 erfundene Quellen**, angelehnt an Fälle aus den Interviews, schwierige Fälle eingebaut (veralteter Grenzwert, Widerspruch, projektgebundener Hinweis, Bundesobjekt für den Filter).
+- **Mindestens 5 Korrekturen als echte Word-Dateien** mit Kommentaren und Änderungsverfolgung.
+- Ein Agent erzeugt den Satz, Elouan prüft ihn, festgelegt **vor** dem Bau (wie #15).
+- Die Regeln-Schicht ist echt (öffentliche Vorschriften).
+
+### Die fünf Abläufe
+| # | Ablauf | PoC | Zielprodukt | Agent? |
+|---|---|---|---|---|
+| 1 | **Grundstock:** Quellen filtern und einlesen | Test-Mails liegen als Markdown vor, keine Outlook-Anbindung nötig | Microsoft Graph / Power Automate / n8n, Regelfilter vor der KI | Filter: Workflow · Wissen erkennen: Agent |
+| 2 | **Pflege** aus Berichten und Korrekturen | Pandoc `--track-changes=all`, python-docx/docx2python für Kommentare, Claude als Agent, jede Änderung als Commit | gleich, Speicher Postgres | **Agent** |
+| 3 | **Frage und Antwort** | Chat mit Claude über das Repo, Volltextsuche (ripgrep) reicht bei 20–30 Quellen | Teams-Bot, pgvector | Workflow (RAG) |
+| 4 | **Regel-Prüfung**, wöchentlich | GitHub Actions (Cron), Prüfsumme und Textvergleich; Änderung simuliert mit alter und neuer Fassung eines Merkblatts | n8n-Zeitplan oder Cron | Erkennen: Workflow · Folgen abschätzen: **Agent** |
+| 5 | **Bestätigung** durch Blanco | wöchentliche Seite „Zur Prüfung“ | Teams-Karte: bestätigen / korrigieren / verwerfen | Workflow |
+
+### Regeln in den Abläufen
+- **Rückmeldung aus dem Bericht:** Der Agent muss wissen, welcher Eintrag in einem Bericht genutzt wurde. Korrigiert Blanco diese Stelle, wird der Eintrag geprüft. Freigabe ohne Korrektur an dieser Stelle → grün.
+- **Weiterleitung:** Nichts gefunden → an Blanco. Nur graue Einträge → Antwort mit grauem Eintrag, **der PL entscheidet** („Reicht mir“ / „An Blanco weiterleiten“). **Einstufungen und Grenzfälle gehen immer an Blanco** (Leitplanken, Abschnitt 1).
+- **Geänderte Vorschrift:** Betroffene Einträge bekommen sofort „Vorschrift geändert – prüfen“, jede Antwort damit zeigt eine Warnung. Gelöscht wird nichts.
+- **Prüfzeit Blanco:** höchstens 10 Einträge pro Woche, etwa 15 min (*Annahme* 1–2 min je Eintrag), also rund 12 h im Jahr gegen 192–383 h Ersparnis auf der Antwortseite. Reihenfolge: erst „Vorschrift geändert“, dann die meistgenutzten grauen Einträge. Selten Gefragtes darf grau bleiben.
+
+## Haltung zu Werkzeugen (Elouan, 28.11.2026)
+> [!note] Position Elouan
+> Es gibt Werkzeug-Vorgaben des Teams (#9: n8n Cloud + Mistral) und Vorgaben von Schadinsky (EU-Server, GF 1A 1.3, CFO 2B 1.3b). **Sie schließen andere Werkzeuge nicht aus.** Im PoC dürfen auch Ansätze erarbeitet werden, die nicht in den Vorgaben stehen, auch solche, die gegen Aussagen des GF laufen, z. B. Server in den USA. Stimmen PoC und Kosten-Nutzen-Rechnung, kann man den GF und andere überzeugen.
+
+**Einordnung durch den Projektmanager:**
+- **Gedeckt:** Andere Werkzeuge als die Team-Vorgabe sind jederzeit erlaubt. Entwicklung und Test mit erfundenen Daten dürfen auf jedem Werkzeug laufen, auch mit Servern in den USA ([[Entscheidungslog]] #14).
+- **Nicht gedeckt:** echte Vorgänge auf Servern außerhalb der EU, auch anonymisiert (#14, GF 2B 1.4a, CFO 2B 1.5).
+- **Gegen die Position spricht:**
+  1. Die EU-Regel ist nicht nur Ernies Vorliebe. Sie soll „auch gegenüber unseren öffentlichen Auftraggebern vertretbar“ sein (Volltext GF It. 1 Z. 49), und deren Verträge zur Drittverarbeitung sind zu prüfen (GF 2B 1.4b). Eine gute Kosten-Nutzen-Rechnung ändert keinen Vertrag mit einem Dritten.
+  2. Für Claude gibt es eine EU-Variante (Bedrock, `eu.`-Profil). Ein Vorteil der US-Server ist nicht benannt.
+- **Wenn eine Abweichung vorgeschlagen wird,** dann nur als bewusste Abweichung mit benanntem Vorteil, mit gerechneter EU-Alternative daneben und mit Prüfung der Auftraggeber-Verträge.
+
 ## Nutzen
 | Posten | Stunden pro Jahr | Stand |
 |---|---|---|
@@ -94,6 +142,9 @@ Ob ein neuer Grenzwert eine Einstufung ändert, ist eine fachliche Bewertung. Di
 5. CFO/BL: Hersteller, Version und Zusatzmodule der bauAV?
 
 **Weitere offene Punkte:**
+- Gibt es ältere Fassungen der Berliner Merkblätter (SBB) für die simulierte Änderung in Ablauf 4? (Recherche, nicht geprüft)
+- Erfolgskriterien des PoC: Wann ist ein Eintrag „richtig“, wann richtig gekennzeichnet? (Benchmarks wie bei K1, #15)
+- Kosten pro Lauf für Ablauf 2 und 4
 - Recherche: Was kostet eine Unterbrechung, inklusive Wiedereinstieg? (nur wissenschaftliche Quellen)
 - Kosten pro Lauf auf Bedrock EU, sobald Mengen bekannt sind
 - Liegen die Berichte auf einem lokalen Server oder in SharePoint? (CFO Z. 50 gegen Z. 153)
