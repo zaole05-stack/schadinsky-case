@@ -11,7 +11,7 @@ tags: [interview, iteration-3, fragen, versand]
 
 Grundlage: Word-Fassung des Teams `Fragen_Runde_3_Gruppe_1B.docx` (26 Fragen). Ergänzt um die **notwendigen** Fragen aus [[Fragen 1B – Gesamtliste]], Stand 29.11.2026. **Nicht versendet, vom Team nicht geprüft.**
 
-Änderungen: **[geändert]** = Teamfrage ergänzt · **[neu]** = hinzugefügt. Alle anderen Fragen unverändert. 31 Fragen: GF 10 · CFO 10 · BL 11.
+Änderungen: **[geändert]** = Teamfrage ergänzt · **[neu]** = hinzugefügt. Alle anderen Fragen unverändert. 32 Fragen: GF 10 · CFO 10 · BL 12.
 
 ## Ernie Schadinsky (Geschäftsführer)
 
@@ -52,6 +52,7 @@ Grundlage: Word-Fassung des Teams `Fragen_Runde_3_Gruppe_1B.docx` (26 Fragen). E
 9. **[neu]** Wenn Laborwerte widersprüchlich sind, nennen Sie als ersten Weg die Nachfrage beim Labor. Bei wie vielen von zehn solchen Fällen finden Sie die Erklärung schon in eigenen Unterlagen, etwa in mobiplan-Notizen oder Altgutachten? Eine grobe Zahl reicht.
 10. **[neu]** Für einen Standardbericht sitzt man laut Ihnen gut einen Arbeitstag. Sind darin die Korrekturschleifen nach Ihrer Prüfung schon enthalten?
 11. **[neu]** *Bitte:* Die Prüf-Checkliste gibt es laut Ihnen als halb gepflegte Word-Datei, die Grenzwerttabellen pflegen Sie in Excel, und beim Schreiben nutzen Sie eine Word-Vorlage. Können Sie uns alle drei ohne Kundendaten für unseren Test schicken?
+12. **[neu]** Ab welcher Abweichung zwischen einer Probe und ihrer Parallelprobe gilt ein Ergebnis für Sie als widersprüchlich und muss geklärt werden?
 
 ## Warum genau diese Ergänzungen
 | Nr | Grund | Beleg |
@@ -61,6 +62,7 @@ Grundlage: Word-Fassung des Teams `Fragen_Runde_3_Gruppe_1B.docx` (26 Fragen). E
 | CFO 6 | L8 hat zwei Teile: Zählbeginn und netto/brutto. Die Teamfassung fragt nur den ersten | CFO 1A 1.1; CFO 2B 1.4 |
 | CFO 10 | L9: sonst zählt der Business Case die Prüfzeit doppelt | CFO 2B 1.4 (Z. 182) |
 | BL 9 | Entscheidet die Agent-Frage A9. BL 6 fragt nach Zuordnung, nicht nach der Erklärung widersprüchlicher Werte | BL 2B 1.3 (Z. 449) |
+| BL 12 | Regel „Klärfall erkennen“ im Workflow braucht eine Schwelle; bisher „Faktor 10“ gesetzt (Benchmarks #7, Carlos Bauplan WF1). Abgleich mit Carlos Plänen 30.11. | BL 2B 1.3; BL 2B 1.5 |
 | BL 10 | B3a liegt je nach Antwort bei 0 oder bis 662 h ([[Problemkosten]], Frage 2) | BL 1B 1.2 (Z. 195); BL 1C 1.3 |
 
 **Nicht übernommen** (nicht notwendig für PoC oder Business Case): Probennummer Labor/mobiplan (im PoC als Annahme setzbar), Korrekturen festhalten, Dauer und Themen der Rückfragen, Nachrichten-Filter, bauAV-Version (nur Wissensbasis); Pilot-Frage zu Oles Stufe A (Plan mit der Gruppe nicht abgestimmt); Vorauszahlung (R2 3.6).
