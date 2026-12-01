@@ -3,6 +3,10 @@
 - [Präsentationen](feedback_praesentationen.md) — Stichpunkte rein, Empfehlung geben, Outfit + Nunito
 - [Projektstand](project_stand.md) — Phase, Fragerunden, Frist ~25.11. für Szenario-Auswahl
 - [Zahlen endgültig](feedback_zahlen_endgueltig.md) — Interviewzahlen laut Dozent richtig, nicht relativieren
-- [Fragen sammeln](feedback_fragen_sammeln.md) — Fragen-Entwurf darf über 15 wachsen, nichts löschen/tauschen, später kürzen
+- [Fragen sammeln](feedback_fragen_sammeln.md) — Abgabe: 15 Fragen (5 je Person) in Dozentenvorlage, bündeln mit a/b/c, Microsoft-Fragen bleiben
 - [Workflow erlaubt?](project_workflow_erlaubt.md) — laut Ole sagt der Dozent mündlich: Workflow ist ok; unbelegt, Bestätigung offen
 - [Erst Teamstand](feedback_erst_teamstand.md) — vor Arbeit pullen; Fragen-Entwurf direkt als Text liefern
+- [Direkt antworten](feedback_direkt_antworten.md) — Sachfrage zuerst beantworten, Einwände danach kurz
+- [Arbeitsplatz](project_arbeitsplatz.md) — Elouans eigener Ordner 07 Arbeitsplätze/Elouan/ für Ideen und Konzepte, ungeprüft
+- [Werkzeug-Haltung](project_werkzeug_haltung.md) — Elouan: andere Tools im PoC offen, auch US-Server; Grenze echte Daten nur EU (#14)
+- [Entscheidung akzeptieren](feedback_entscheidung_akzeptieren.md) — nach endgültiger Entscheidung nicht erneut widersprechen, Einwand einmal notieren

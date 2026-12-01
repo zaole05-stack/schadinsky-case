@@ -1,12 +1,12 @@
 ---
 name: fragen-sammeln
-description: Fragen-Entwürfe dürfen vorübergehend über 15 Fragen haben; nichts löschen oder tauschen, Kürzen erst später
+description: Für die Abgabe gilt die Dozentenvorlage – 15 Fragen, 5 je Person; Fragen thematisch bündeln (a/b/c), Microsoft-Fragen immer drin
 metadata:
   type: feedback
 ---
 
-Neue Fragen in eine laufende Fragerunde aufnehmen, auch wenn die Grenze von 15 schon erreicht ist. Nichts löschen und nichts tauschen, das Team kürzt später gemeinsam.
+Abgabe der Fragen erfolgt in der Dozentenvorlage (Runde 3: `Template Fragen Runde 3.docx`) mit genau 5 Fragen je Ansprechperson. Priorisieren, verwandte Fragen zu einer Frage mit Teilen a), b), c) bündeln. Fragen zur Microsoft-Umgebung bleiben immer drin.
 
-**Why:** Nutzer am 26.11.2026: „lass erstmal mehr fragen drin lösche tausche nichts wir passen es später an“. Er will erst sammeln, dann auswählen.
+**Why:** Nutzer am 01.12.2026: „wir dürfen nur 15 Fragen stellen (5 an jede)“, Bündeln ausdrücklich gewünscht. Das ersetzt die Regel vom 26./29.11. („mehr als 15 erlaubt, nichts löschen“), die nur für Arbeitsentwürfe galt.
 
-**How to apply:** Zusatzfragen als „über der Grenze von 15, vor Versand kürzen“ kennzeichnen. Die Word-Datei erst beim Kürzen anpassen. Bedenken (Dozentenregel, kein Widerspruch) weiter in der Zweck-Spalte vermerken, aber nicht deswegen weglassen. Vor dem Versand an die Grenze von 15 erinnern. Siehe [[projekt-stand]].
+**How to apply:** In Sammelentwürfen weiter alles aufnehmen; für die Versandfassung auf 5/5/5 kürzen und bündeln, Gestrichenes sichtbar auflisten. Risiko beim Bündeln nennen: lange Fragen werden oft nur teilweise beantwortet. Siehe [[projekt-stand]].
