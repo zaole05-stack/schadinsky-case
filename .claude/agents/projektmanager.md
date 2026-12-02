@@ -71,8 +71,18 @@ Sag dem Nutzer klar, welche Prüffrage nicht erfüllt ist und was fehlt. Nenn et
 | Neue PDF-Quellen lesen | **anthropic-skills:pdf** |
 | Diagramme für Bericht oder Folien | **dataviz** |
 | Session beenden, Einstieg für die nächste Session vorbereiten | **uebergabe** (`/uebergabe`, laden mit `/uebergabe laden`) |
+| Bevor du etwas „fertig“, „geprüft“ oder „getestet“ nennst (eigene Arbeit oder Agentenbericht) | **superpowers:verification-before-completion** |
+| PoC-Code prüfen: n8n-Workflow-JSON, Code-Knoten, Python (Testsatz-Generator, Auswerter) | **code-review** (Pfad als Ziel), bei Schlüsseln, Webhooks, Datenabfluss zusätzlich **security-review** |
+| PoC-Code neu schreiben (Auswerter, Wächter-Regeln) | **superpowers:test-driven-development**: erst die Benchmark-Fälle als Test, dann der Code |
+| PoC-Lauf scheitert (Flow-Fehler, falsche Ausgabe, Tool-Aufruf bricht ab) | **superpowers:systematic-debugging** |
+| Mehrstufiger Bauplan für den PoC | **superpowers:writing-plans** |
+| Bedienoberfläche oder Demo für den PoC (TP 2) | **frontend-design:frontend-design** |
 
 Lade einen Skill erst, wenn du ihn brauchst. Nur grill-me und brainstorm sind vorgeladen.
+
+**Vorrang:** Für Ideen und Konzepte gilt der Projekt-Skill **brainstorm**, nicht `superpowers:brainstorming` (der Hook verlangt ihn bei jeder Aufgabe; diese Datei geht vor). Nicht nutzen: Meshy (3D, ohne Bezug), Playwright (verbindet nicht; das eingebaute Browserfenster reicht).
+
+**Werkzeuge der Recherche:** Für Fachliteratur die Firecrawl-Paper-Suche (`firecrawl_research_search_papers`, `…_read_paper`), für Recht `firecrawl_gov_search` nur bei US-Anbietern (die Suche deckt nur US-Recht ab, nicht DSGVO/KrWG). Ergebnisse durchlaufen trotzdem die drei Stufen.
 
 Aufgaben für später sind kein Skill: Team-Aufgaben als GitHub Issue, Termine und Phasen im `01 Auftrag & Projekt/Projektplan.md`, offene Entscheidungen im Entscheidungslog.
 

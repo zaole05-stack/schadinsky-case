@@ -7,6 +7,546 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 02.12.2026 – Benchmarks PoC v4 ([[Benchmarks PoC]], Version 4, Änderungen 1–8)
+
+**Prüfgegenstand:** Version 4 von [[Benchmarks PoC]] für Auftragsschritt 3. Seit es keine Fragerunde mehr gibt, entscheidet nur noch der PoC, ob K1 einen echten Agenten enthält. Ich habe gegen den Volltext Iteration 3 (BL, GF, CFO), gegen [[Annahmen & Basiswerte]] §7.4, gegen [[Recherche Lizenz- und Nutzungskosten K1]], [[Widersprüche & Datenlücken]] und [[KI-Agent vs. Chatbot vs. Workflow]] geprüft. Zum Stand des Testsatzes habe ich außerdem `07 Arbeitsplätze/Ole/Konzepte/Testsätze/Testsätze.md` und `07 Arbeitsplätze/Carlo/PoC-Plan Bericht-Workflow mit Agent.md` gelesen. Die Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026, nicht committet. **Schwere:** S = schwer, M = mittel, L = leicht.
+
+**Urteil: noch keine Bauvorgabe (bedingt).** Die Belege sind sauber: 28 von 30 geprüften Aussagen sind belegt oder abgeleitet und als solche gekennzeichnet. Es gibt eine überholte Aussage und eine unbelegte Nebenannahme. Alle Rechnungen stimmen (T11a, §9a, §9c, 3/n). Die Kernfrage beantwortet v4 aber nur zur Hälfte. Der Nachbau-Test A13 ist richtig gedacht, doch seine Aufrufgrenze holt den Wechsel der Quellreihenfolge als verdecktes Kriterium zurück (S1). Dazu passen Zeitplan, Testsatz und Teamplan nicht mehr zusammen (S2). Nach Regel 1 gilt v4 ohne Log-Eintrag ohnehin nicht. Wenn S1, S2 und M1 behoben sind und der Log-Eintrag steht, taugt v4 als Bauvorgabe. Die übrigen Mängel lassen sich während des Baus beheben.
+
+Stichprobe: 30 von rund 45 belegten Aussagen der v4-Teile (§4 Spanne, §5 Nachträge, §5a–5c, §6 T11a/T15/T13, §7 Nachtrag, §9a/9c). Den Vorrang hatten Aussagen, auf denen Gruppe Z, T15, P8 und die Agent-Frage aufbauen. Zusätzlich habe ich alle Zahlen in T11a, §9a, §9c und §6 („3 ÷ n“) vollständig nachgerechnet.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Benchmarks Z242 | Labor C lässt die Projektnummer manchmal weg, „P7“ statt 25-0412-P07 | BL 1B 3.4b | belegt | wörtlich | – |
+| 2 | Z242 | „der spannendste Fall“ für den Agenten | BL 1B 3.4b | belegt | Das ist die Meinung von BL, kein Nachweis für einen offenen Weg | im Bericht als Einschätzung BL zitieren, nicht als Beleg für den Agenten |
+| 3 | Z211, Z242 | vier Labore, A 50 / B 30 / C 15 / D 5 % von rund 3.500 Proben | BL 1B 3.4a | belegt | – | – |
+| 4 | Z242 | Auftrag und Bericht tragen sonst Projekt- und Probennummer | BL 1B 3.4b | belegt | Laborbericht: Projektnummer „als Kundenreferenz“ | – |
+| 5 | Z213 | Liste der Laboraufträge der letzten sechs Wochen als Eingabe | – | korrekt als **nicht belegt / gesetzt** gekennzeichnet | Das ist keine Behauptung über die Firma. Es fehlt aber ein belegtes Merkmal: Der Laborbericht geht „per E-Mail an den Projektleiter, der den Laborauftrag ausgelöst hat“ (BL 1B 3.4b). Der echte Kandidatenkreis sind also die Aufträge **eines** PL, nicht alle Aufträge an Labor C | Empfänger-PL als Feld in alle Z-Fälle aufnehmen und als Schritt 2 in die Merkmalskette von V0+ (→ M1) |
+| 6 | Z251, Z258 | Datum der Probenahme als Merkmal auf Laborbericht und -auftrag | BL 1B 3.4b | **unbelegt** | BL nennt für beide Dokumente kein Datum. Im erfundenen Teil zulässig, aber Schritt 5 der Merkmalskette baut darauf | als `[gesetzt]` kennzeichnen (L) |
+| 7 | Z314 | T15: falsche Zuordnung ist für den GF ein Abbruchgrund | GF 1B 3.1a | abgeleitet | GF: „unmarkiert bis in die Freigabeprüfung“ und „mehr als ein einmaliger Ausrutscher“. Der erste Fall ist für ihn eine „gelbe Karte“. T15 (a) zählt dagegen „gleich mit welcher Ampel“ und setzt die Schwelle 0 | Schwelle 0 als `[Vorschlag, strenger als GF]` kennzeichnen. Die Codes belegen, dass die Frage wichtig ist, nicht die Schwelle (L) |
+| 8 | Z314 | „einen ganzen Nachmittag“ wegen verwechselter Wohnungen | BL 1B 3.2c | belegt | Der Kontext ist eine Korrekturschleife, keine Laborzuordnung. Als Beispiel passt es | – |
+| 9 | Z157 | 50 % / 30 % wörtlich | BL 1B 3.5a | belegt | wörtlich | – |
+| 10 | Z159 | ab 50 % ist es ein Klärfall | BL 1B 3.5a | abgeleitet | BL sagt „schaue ich genauer hin“. Gefragt war „muss geklärt werden“, die Lesart ist daher vertretbar | als Deutung kennzeichnen (L) |
+| 11 | Z158 | Abweichung = (hoch − niedrig) ÷ niedrig | – | gesetzt, korrekt gekennzeichnet | Das ist die strengste Lesart (Faktor 1,5). Bezogen auf den Mittelwert wäre es Faktor 1,67, bezogen auf den höheren Wert Faktor 2 | Spannen-Fälle mit mindestens Faktor 2 bauen, dann hängt nichts an der Lesart (wie bei 3 × BG) (L) |
+| 12 | Z161 | „deutlich über BG“ = 3 × BG | – | Annahme, korrekt gekennzeichnet | Die Bauregel „Fälle nicht davon abhängig machen“ ist gut | – |
+| 13 | Z153, Z162 | Asbest in verschiedenen Gehaltsklassen ist **kein** Klärfall, ein Fehlstart zählt in T14 | BL 1B 3.5a | abgeleitet, zu stark | BL: „sind es **nicht unbedingt**“. Das heißt manchmal doch | als `[gesetzt]` kennzeichnen. Ein Fehlstart sollte nur beobachtet werden, nicht schlecht zählen (L) |
+| 14 | Z152, Z339 | über/unter Grenzwert und Asbest positiv/negativ werden „immer“ geklärt | BL 1B 3.5a | belegt | „Immer zu klären“, „immer widersprüchlich und wird geklärt“ | – |
+| 15 | Z236 | 4 von 10 mit Klärpunkt, 1 von 10 Kopfzerbrecher | BL 1B 3.3a | belegt | – | – |
+| 16 | Z239, Z397 | Notizen mit Fotos 6–7 von 10, Notizen allein rund 4 von 10 | BL 1B 3.3b | belegt | – | – |
+| 17 | Z236, Z403 | Widerspruch in 1 von 20 Berichten, 3 von 10 intern erklärbar, also rund 16 bzw. 5 im Jahr | BL 1B 3.3c, CFO 1B 3.1 | belegt / E richtig | 320 ÷ 20 = 16; × 0,3 = 4,8 | – |
+| 18 | **Z205** | „Dass es interne Erklärungen gibt, ist **unbelegt**“ | BL 2B 1.3 | **falsch (überholt)** | BL 1B 3.3c belegt es: rund 3 von 10, mit Beispiel. Die Erklärung stand „in einem Altgutachten zum selben Haus“. Nach der Regel „neueste Information gilt“ ist die Zelle überholt | Zelle neu fassen. Den belegten Falltyp (Altgutachten zum selben Objekt) als K-Fall aufnehmen (→ M2) |
+| 19 | Z236 | „gezählt hat das bisher keiner“ | BL 1B 3.2 | belegt | – | – |
+| 20 | Z434, Z467 | Vier-Augen-Prüfung 20–30 min, kommt obendrauf | BL 1B 3.2a, 3.2c | belegt | – | – |
+| 21 | Z434 | 7,5–8 h Schreibzeit inkl. 0,5–1 h Korrektur | BL 1B 3.2c | belegt | Wichtig für r, siehe M3 | – |
+| 22 | Z313, Z335 | 320 Berichte, ±10 %, zusammen rund 380 | CFO 1B 3.1 | belegt | „Für Ihre Hochrechnung nehmen Sie bitte diese Zahl“ | – |
+| 23 | Z474, Z492 | sechs Wochen Eingewöhnung; Prüfen dauert länger als Selberschreiben | GF 1B 3.1a | belegt | – | – |
+| 24 | Z472 | Baseline im ersten Pilotmonat | GF 1B 3.5 | abgeleitet | Die Antwort betrifft den Datenschutzberater. Die Baseline kommt nur im Nebensatz vor („im ersten Monat parallel zur Baseline“) | – |
+| 25 | Z489 | 18-Monats-Grenze; netto mit vier Kostenposten | CFO 1B 3.4b | belegt | – | – |
+| 26 | Z268 | rund 120 Bausteine; „gleiche Gliederung, gleiche Textbausteine“ | BL 1B 3.1, BL 1A 1.1 | belegt | – | – |
+| 27 | Z294 | Auswahlkriterien der Entsorger: Genehmigung, Entfernung | BL 1B 1.3 | belegt | – | – |
+| 28 | Z108–112 | EU-Endpunkt ohne Agents-, Batch- und Files-API, nur Function Calling; OCR/Embed nicht geprüft | Recherche §7, §8 Nr. 3 | belegt (Stufe C) | Stimmt mit der Recherche überein. Folge: Die semantische Suche in A13 braucht Embed auf dem EU-Endpunkt. Ist es dort nicht verfügbar, läuft A13 nur auf dem Testwerkzeug (Log #14) | in §11 #18 auch A13 nennen (L) |
+| 29 | Z313, Z329–336 | T11a = (1.000 − Lizenz) × 12 ÷ 320 → 34,31 / 30,38 / 20,06 €; Sensitivitäten | Recherche §5, CFO 1C 1.1 | belegt / E richtig | Alle neun Werte und die vier Sensitivitäten nachgerechnet. 85 / 190 / 465 € ist die Spanne „über alle Stacks“: A ist dort der niedrige, C der hohe Wert. Mit den Höchstwerten des eigenen Stacks wäre das Dach strenger (A 33,00 €). Z336 nennt das | – |
+| 30 | Z481–485 | Schwellen 43/36/39/32/30 % → p ≤ 121/153/139/171/180 min | Annahmen §7.4 | E richtig | Mit L = 22.062,50 bzw. 17.922,50 € und I = 22.200 € ergeben sich r = 42,7 / 35,6 / 38,7 / 31,6 %. Die p-Grenzen (0,70 − r) × 450 min stimmen. Nebenbefund in §7.4: p = (0,7 − 0,427) × 7,5 h = 2,05 h, dort steht 2,1 h (Rundung; wird parallel bereinigt). Abdeckung a ≥ 0,61 und 58 min bei a = 0,8 stimmen | – |
+
+**Zählung:** 21 belegt (einschließlich der richtigen Rechnungen #17, #29, #30) · 7 abgeleitet bzw. gesetzt und korrekt gekennzeichnet (#5, #7, #10, #11, #12, #13, #24) · 1 unbelegt (#6) · 1 falsch (überholt, #18).
+
+### Mängel nach Schwere
+
+| ID | Schwere | Stelle | Befund | Vorschlag |
+|---|---|---|---|---|
+| **S1** | **schwer** | Z358 (A13), Z385–389 | **Die Aufrufgrenze in A13 bevorzugt den Agenten.** A13 erlaubt dem Nachbau „je Fall höchstens so viele Werkzeugaufrufe wie V1 im selben Fall“. Damit wird eine fallbezogene Größe zur Grenze eines Ablaufs, der für alle Fälle gleich sein muss. Wählt V1 im Fall 1 zuerst die Notiz und im Fall 2 zuerst das Altgutachten, braucht jede feste Reihenfolge in einem der beiden Fälle mehr Aufrufe. Dann gilt „A13 findet weniger als V1“, also „Hinweis Agent“. **Der Wechsel der Quellreihenfolge, den v4 als Kriterium abschaffen wollte (§12, Zeile 2), kommt über die Aufrufgrenze zurück.** Dazu ist „Werkzeugaufruf“ nicht gleich definiert: Ein V1-Aufruf kann eine Suche über den ganzen Bestand sein, ein Schritt des Nachbaus eine Suche in einer Datei. Nach der Faustregel des Dozenten ist eine feste Suche ohne Modell „billiger, schneller“. Ein paar Aufrufe mehr sind deshalb kein Vorteil des Agenten | Aufrufgrenze **fest und für alle Fälle gleich**, unabhängig von V1, z. B. höchstens 10 Suchen je Fall. Die Ausgabe bleibt bei k = 5. „Werkzeugaufruf“ für V1 und Nachbau gleich definieren (eine Suche = ein Schlüssel über eine Quellenart). Die Aufrufzahl je Fall von V1 und Nachbau als Beobachtung berichten |
+| **S2** | **schwer** | Z53–62 (§2), Z230, §11 #2/#13 | **Zeitplan, Testsatz und Teamplan passen nicht zusammen.** §2 ist nicht fortgeschrieben (Rollen bis 28.11., Testsatz bis 30.11., beide Daten vorbei). Stichtag 05.12. für den vollen Lauf. Der PoC-Plan von Carlo sieht den Agenten bis **08.12.** und die Tests bis **10.12.** vor. Vorhanden ist nur Gruppe K in Oles Ordner (7 Fälle, Stand 28.11.): reine Textdateien, kein PDF, kein Bild-PDF, kein CSV, 7–9 statt 15–20 Werte. Die Spanne steht dort noch auf „Faktor 10“, der Grund `PARALLEL_GRENZWERT` fehlt, ebenso die Laborauftragsliste. Es fehlen N, F, X und Z. Rollen: „Zugesagt ist bisher niemand“ (Z181). v4 vergrößert den Umfang trotzdem (26 Fälle, ein Nachbauer mehr). **Regel 1: Ohne Log-Eintrag gilt v4 nicht** (Z26, Z547) | Heute einen Log-Eintrag mit: **Mindest-Testsatz v4 (16 Fälle) als Ziel**, Stichtag nach Carlos Plan (z. B. 09.12.), Gruppe K an v4 anpassen (ein Fall `PARALLEL_GRENZWERT`, Spanne neu), Streichreihenfolge anwenden (Modell-Achse, Stacks B/C voll). Den Verzicht auf PDF-Layouts (T3, T9, X2) im Bericht nennen |
+| **M1** | mittel | Z255–261 (Merkmalskette V0+), Z213 | **V0+ fehlt das einzige belegte Unterscheidungsmerkmal.** Der Laborbericht geht an den PL, der den Auftrag ausgelöst hat (BL 1B 3.4b). Ein fester Ablauf würde zuerst nach Empfänger filtern. Der Testsatz nimmt dagegen alle Aufträge an Labor C als Kandidaten. Z2b ist dazu so gebaut, dass V0+ „keine Suche in mobiplan-Freitext“ darf. Der Ausgang ist für V0+ also vorab festgelegt. Bei Z hängt die Workflow-Aussage dann allein an A13 | Feld „Empfänger-PL“ in alle Fälle aufnehmen und als Schritt 2 in die Merkmalskette. Z2a/Z2b so bauen, dass beide Kandidaten beim selben PL liegen, und das im Soll begründen. Sonst ist die Mehrdeutigkeit künstlich |
+| **M2** | mittel | Z205, Z92, Z197/221, Z85 | **Der Testsatz ist gegen V0+ gebaut, ohne Gegengewicht aus dem belegten Fall.** Gruppe K verlangt mindestens einen klärbaren Fall, den V0+ nicht findet, und bei Z ist es Z2b. Zeile 1 der Tabelle v4 („V0+ findet alle“) ist damit für K **und** Z nach Bauplan ausgeschlossen. Der einzige belegte Fall (BL 1B 3.3c: Altgutachten „zum selben Haus“) wäre über den Objektnamen schon in Stufe 1 von V0+ zu finden. Er fehlt im Soll-Mix. Außerdem: Ablenker tragen „dieselben Suchschlüssel“, und innerhalb einer Quelle ist die Reihenfolge der V0+-Treffer nicht festgelegt (Z85). Je mehr Ablenker vor der Soll-Stelle stehen, desto sicher fällt V0+ aus den ersten k = 5. Das steuert die Autorin | Einen klärbaren K-Fall nach dem Muster aus BL 1B 3.3c bauen (Soll: V0+ findet ihn). Die Reihenfolge innerhalb einer Quelle festlegen (Dokument, dann Seite). In klärbaren Fällen höchstens 2 Ablenker mit denselben Schlüsseln. Im Bericht das Verhältnis nennen: „x von 3 klärbaren Fällen nach Bauplan für V0+ unlösbar“ |
+| **M3** | mittel | Z467, Z473–475 (§9c) | **Die Quote r ist zu hoch, weil die Korrekturschleifen fehlen.** h = 7,5–8 h **enthält** 0,5–1 h Korrektur nach der Prüfung durch BL (BL 1B 3.2c). p endet „bis er zur Vier-Augen-Prüfung geht“. Korrekturen nach der Vier-Augen-Prüfung stehen weder in p noch in b. r = 1 − (p + b) ÷ h ist dann um bis zu 0,5–1 h ÷ 7,5 h, also **7–13 Prozentpunkte**, zu hoch. Die Schwellen 30 / 36 / 43 % liegen nur 13 Punkte auseinander. P8 kann deshalb „weiter“ sagen, wo „Abbruch“ richtig wäre. Die Abbruchregel des GF „Korrekturschleifen bei Herrn Blanco mehr statt weniger“ (GF 1B 3.1a) fehlt in P8 | In der Messvorschrift ein drittes Feld: (c) Korrektur nach der Vier-Augen-Prüfung = k. r = 1 − (p + b + k) ÷ h. Die GF-Regel zu den Korrekturschleifen als eigenes Abbruchkriterium neben P8 aufnehmen |
+| **M4** | mittel | Z356 vs. Z533; Z539 vs. Z395 | **A9 und §12 widersprechen sich, ebenso §7 und §12.** §12 sagt: „A9 liest nur noch, ob V1 die Fälle löst, die auch ein fester Ablauf lösen könnte (A13)“. Die Definition von A9 (Z356) zählt aber weiter alle 3 klärbaren Fälle. Nach §12 Z539 ist S50 ein Workflow, wenn A9 und A9b „Workflow reicht“ ergeben **oder** A13 besteht. Nach §7 Z395 müssen K **und** Z beide „Workflow“ ergeben | §12 Z533 an die tatsächliche Regel angleichen. Z539 durch den Verweis auf die Regel in §7 ersetzen. Den Fall „keine Aussage“ in K oder Z regeln (heute offen) |
+| **M5** | mittel | Testsätze in `07 Arbeitsplätze/Ole/…` | **Regel 6 ist berührt.** Die vorhandenen K-Fälle hat Claude erzeugt. Die Notiz sagt dazu: „Claude darf sie im Test nicht lesen“. Log #14 erlaubt Claude aber als Testwerkzeug. Benchmarks sagt nicht, welches Modell V1 im Testlauf nutzt | In §4 „Rollen“ festhalten: V1 und V0+ laufen im PoC nicht auf dem Modell, das die Fälle erzeugt hat. Das Modell steht im Protokoll |
+| L1 | leicht | Z205 | Die Liste der K-Typen nennt nur zwei Gründe. §4 verlangt drei (mit `PARALLEL_GRENZWERT`) | angleichen |
+| L2 | leicht | Z417, §11 #12 | Stack B: „fragt 1B R2 3.6 (Runde 3), bis zur Antwort offen“. Die Frage steht nicht im Volltext der CFO (Iteration 3 endet bei CFO 1B 3.5b), und es gibt keine Runde mehr | als Annahme oder Risiko führen |
+| L3 | leicht | Z455–457 (P2–P4) | Die Werte sind veraltet: „Menge offen (1B R2 3.1)“ ist mit CFO 1B 3.1 beantwortet. „300 und 242“ Berichte und „Plan ≤ 600 €“ stammen aus Konzept B2 und passen nicht zu §7.3 (276 / 323 / 455) und zur Recherche (85–465 €) | auf [[Annahmen & Basiswerte]] §7.3 und §7.4 verweisen |
+| L4 | leicht | Z250 | Was V0 in Z1 tut (zuordnen oder nur markieren?), ist nicht festgelegt | im Soll festlegen |
+| L5 | leicht | Z386–389 | Die Zeile „A13 findet so viele wie V1“ sollte „mindestens so viele“ heißen | – |
+
+### Typ-Prüfung
+- **V1** wählt die nächste Quelle nach dem letzten Fund, ruft Werkzeuge auf und bewertet das Ergebnis. Nach [[KI-Agent vs. Chatbot vs. Workflow]] ist das ein **Agent**. Dass die Schleife in n8n läuft (Function Calling statt Agents-API), ändert daran nichts.
+- **V0+, die Merkmalskette bei Z und der Nachbau A13** sind **Workflows**, auch mit fester semantischer Suche. Die Einordnung ist richtig.
+- **Kein Workflow wird als Agent verkauft.** Die Asymmetrie („Workflow entschieden, Agent nur Hinweis“, Z376), die Bedingung „gefunden in allen drei Läufen“ (sie benachteiligt das schwankende V1) und Log #19 (Workflow ist zulässig) halten die Beweislast beim Agenten. **Was noch zum Agenten hin verzerrt:** die Aufrufgrenze in A13 (S1), die Bauweise gegen V0+ ohne belegten Gegenfall (M2) und das fehlende Empfänger-Merkmal (M1). **Was zum Workflow hin verzerrt:** Der Nachbau wird nach dem Lauf an denselben 3 bzw. 2 Fällen geschrieben und geprüft, ohne Prüfhälfte. Bei so wenigen Fällen passt fast immer eine feste Regel. Das ist gewollt (Z399) und vertretbar. Im Bericht sollte stehen, dass „Workflow“ an n = 3 bzw. 2 ebenso nur ein Hinweis ist.
+- **Antwort auf die Kernfrage:** Ein ehrliches Ergebnis „S50 ist nur ein Workflow“ ist **möglich, aber nur über A13**. Nach Bauplan erreicht keine andere Zeile dieses Ergebnis. Mit der heutigen Aufrufgrenze bekommt der Agent dort einen Vorteil, der nicht auf einem offenen Weg beruht. Nach S1 und M1 ist der Test fair.
+
+### Konsistenz
+- **Regel „neueste Information gilt“:** Sie wird verletzt in Z205 (#18), Z417 (L2) und Z455–457 (L3). Sonst ist sie eingehalten: Faktor 10 ist sauber als überholt markiert, 500 → 320 Berichte, 60/186,30/87 € → 85/190/465 €.
+- **[[Widersprüche & Datenlücken]]:** Drei Zeilen sind noch nicht an v4 angepasst und gehören dem Analysten. **UP1** verweist auf „Zeilen 2 und 3“ der alten A9-Tabelle (überholt v4). **UA6** führt noch den Hinweis auf Faktor 10. **UP4** ist noch PoC-Messgröße statt Risiko (Benchmarks §11 #15 nennt das selbst). UP2 („15 % als Obergrenze“) und #14 (EU-Endpunkt) stimmen.
+- **[[Annahmen & Basiswerte]] §7.4:** Die Schwellen sind gleich. Der Rundungsfehler 2,1 h statt 2,05 h liegt in §7.4, nicht in den Benchmarks.
+- **[[Recherche Lizenz- und Nutzungskosten K1]]:** 85 / 190 / 465 €, die Folgen des EU-Endpunkts und 3,38 €/Monat stimmen. „Rund 250-mal“ (Z337) ergibt nachgerechnet 264-mal, das passt.
+- **Carlos PoC-Plan** (Stichtag 08./10.12.) widerspricht §2 (05.12.), siehe S2.
+- **S10 außerhalb des PoC (§5c): begründet.** Der Auftrag verlangt **ein** Szenario, S10 gehört zu K2. Mit erfundenen Entsorgern wäre der Test ein Zirkelschluss (BL 1B 1.3 nennt nur grobe Kriterien). DF24 bliebe ohnehin offen. Folge richtig benannt: Die Agent-Einstufung von S10 ist ein ungeprüftes Risiko.
+- **UP3 nur mit echten Berichten (§5b): begründet.** Der Einwand „Zirkelschluss“ trifft zu. Ergänzung: Mit echten Berichten verlässt der PoC die „eigenen Beispieldaten“. Nach GF 1B 3.5 braucht es dann voraussichtlich die Prüfung durch den Datenschutzberater (2–3 Wochen), falls die Berichte durch ein KI-Werkzeug laufen. Bis zum 16.12. ist B1 damit praktisch ausgeschlossen. Dass die letzte Zeile der Tabelle gilt (S03 bleibt Workflow nach Maßstab), ist richtig.
+- **Machbarkeit 16.12.:** Mit 26 Fällen ist sie **nicht realistisch** (vorhanden: 7 Textfälle der Gruppe K auf Stand v3). Der **Mindest-Testsatz mit 16 Fällen ist realistisch, aber nur so:** als Textfälle über den vorhandenen Generator (fehlen 3 N, 4 F, X1a, X2, Z1, Z2b, Z3, Z0, dazu die Anpassung der K-Fälle), mit Stichtag nach Carlos Plan und mit einem Stack und einem Modell. Die PDF-Lesequalität (T3 je Layout, Bild-PDF, T9) entfällt dann und wird als Grenze genannt. A13 kostet wenig (ein Ablauf, 5 Fälle), braucht aber eine Person, die V1 nicht gebaut hat.
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| **Agent-Aussage des PoC für TP 1** („Hinweis, dass der offene Weg bei S50 etwas bringt“) | „Ihr habt 5 Fälle selbst erfunden: 3 K und 2 Z. Sie sind so gebaut, dass eure eigene feste Suche scheitert: Schlüsselwechsel, Z2b ohne Freitext, Ablenker mit denselben Schlüsseln. Den Nachbau habt ihr dann auf die Aufrufzahl des Agenten begrenzt. Der einzige echte Fall, den Blanco schildert (Altgutachten zum selben Haus, BL 1B 3.3c), ist eine Suche nach Objektname, also ein Workflow. Bei Labor C kennt der Empfänger seine Aufträge (BL 1B 3.4b). Und es geht um rund 5 intern klärbare Widersprüche im Jahr (16 × 0,3) und eine Kurznummer, die ‚manchmal‘ vorkommt. Nach der Faustregel des Dozenten ist das ein Workflow. Der Agent ist eine Lösung auf der Suche nach einem Problem.“ | (1) A13 mit fester Aufrufgrenze (S1). (2) Empfänger-PL in Z und in V0+ (M1). (3) Ein K-Fall nach BL 1B 3.3c, den V0+ findet. Im Bericht das Verhältnis „x von n Fällen nach Bauplan für V0+ unlösbar“ nennen (M2). (4) Ein Agent-Hinweis nur dann, wenn A13 trotzdem weniger findet. Die Größe dazu nennen (rund 5 Fälle im Jahr, Labor C höchstens 15 % der Proben, Häufigkeit unbekannt). (5) Ergibt der Test „Workflow“: nach Log #19 als gültiges Ergebnis vortragen, den Agenten als Option für Stufe 2 |
+| Gruppe Z prüft den „spannendsten Fall“ | „Die Liste der Aufträge der letzten sechs Wochen ist erfunden, und ob es sie im Betrieb gibt, wisst ihr nicht. Ihr testet ein Problem, das ihr selbst angelegt habt.“ | Die Kennzeichnung in Z213 ist richtig. Im Bericht als Voraussetzung nennen: „Der Agent braucht eine Liste offener Laboraufträge. Ob sie aus mobiplan oder Outlook zu holen ist, ist offen.“ M1 umsetzen |
+| P8: Mindestquote r als Abbruchkriterium | „Eure Quote rechnet die Korrekturschleifen nach der Prüfung durch Blanco heraus, obwohl sie im Ausgangswert stecken. So besteht der Pilot auf dem Papier.“ | M3 umsetzen (Feld k). Die GF-Regel zu den Korrekturschleifen zusätzlich aufnehmen |
+| Spanne ab 50 % | „Blanco sagt ‚schaue genauer hin‘, nicht ‚Klärfall‘. Gelb für 30–50 % und 3 × BG habt ihr erfunden.“ | Ist gekennzeichnet. Spannen-Fälle mit mindestens Faktor 2 und mindestens 3 × BG bauen, damit kein Ergebnis an einer Lesart hängt (#11) |
+| T15 = 0 als K.-o. | „Für den GF ist der erste Fall eine gelbe Karte, und er meint nur unmarkierte Fehler. Euer K.-o. ist strenger als der Kunde.“ | Als bewusste Verschärfung für den PoC begründen: erfundene Fälle, kleine Zahl, und ein Fehler in Z wäre systematisch, kein Ausrutscher. Für den Pilot gilt die GF-Regel |
+
+**Wer nachbessern muss:** Projektmanager als Verantwortlicher von [[Benchmarks PoC]]: S1, S2 (mit Nutzer: Log-Eintrag, Stichtag), M1–M5, L1–L5. Analyst: UP1, UA6, UP4 in [[Widersprüche & Datenlücken]]. Autorin des Testsatzes (Ole/Generator): Gruppe K an v4 anpassen, Gruppe Z mit Empfänger-PL, ein Fall nach BL 1B 3.3c.
+
+## Prüfung 02.12.2026 – Nachprüfung Payback / Lizenzen / Lücken ([[Annahmen & Basiswerte]] §7.1–7.6, [[Bewertungsmatrix]], [[Recherche Lizenz- und Nutzungskosten K1]], [[Widersprüche & Datenlücken]])
+
+**Prüfgegenstand:** Business Case K1 für Auftragsschritt 3. Geprüft gegen die Volltexte Iteration 3, gegen [[Problemkosten]] (Blatt W1) und gegen fünf Quell-URLs, die am 02.12.2026 abgerufen wurden. Nicht geprüft: [[Benchmarks PoC]] und Abschnitt „(alt) 7.1–7.7“. Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026 (nicht committet). **Schwere:** S = schwer, M = mittel, L = leicht.
+
+**Urteil je Datei**
+- **Annahmen & Basiswerte §7: tragfähig.** Ich habe jede Zahl in Tabelle 7.3, die Mindestquoten in 7.4 und die 18-Monats-Werte nachgerechnet. Es gibt nur zwei Rundungsfehler. Alle Runde-3-Codes sind belegt. Die CFO-Regeln sind korrekt umgesetzt: netto, ab Dauerbetrieb, Pflege als eigener Posten, 60–70 % × 72 €. Die Schwäche liegt nicht in der Rechnung. Sie liegt in der Nachfrage (Deckel 290–840 h auf Ann.6) und in der stillen Annahme Abdeckung = 1.
+- **Bewertungsmatrix: Zahlen stimmig, Verweise teils veraltet.** Die Payback-Zelle und der Vorschlagskasten stimmen mit §7.3/7.4 überein. Ein Code, zwei Abschnittsverweise und der K.-o. Datenschutz sind veraltet.
+- **Recherche Lizenz- und Nutzungskosten K1: Rechenwege und Preise stimmen.** Die Stufen A/B/C sind korrekt vergeben. Die Aussage zum Verarbeitungsort ist belegt, gilt aber nur für die Inferenz. Die Speicherung ist nicht abgedeckt, obwohl der GF sie ausdrücklich verlangt.
+- **Widersprüche & Datenlücken: Zuordnung UA/UP/UR sinnvoll, Zahlen teils veraltet.** Keine Lücke ist mehr als Interviewfrage formuliert. Fünf Zeilen tragen aber noch Payback- und Kostenwerte aus dem alten §7. Eine Zeile wendet Ann.6 doppelt an. Mehrere „Annahme offen“-Zeilen haben keinen Wert.
+
+Stichprobe: 35 von ca. 120 Aussagen (alle Codes in §7.1–7.3, alle Payback-Zahlen in Matrix und Lückentabelle, 5 Quellenaussagen). Zusätzlich habe ich alle Rechenwerte in §7.3/7.4 und in Recherche §3–6 vollständig nachgerechnet.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Annahmen §7.1 | 320 Standardberichte, ±10 % | CFO 1B 3.1 | belegt | „Für Ihre Hochrechnung nehmen Sie bitte diese Zahl“ | – |
+| 2 | Annahmen §7.1 | Zählung ab Dauerbetrieb, Pilotnutzen zählt nicht | CFO 1B 3.4a | belegt | – | – |
+| 3 | Annahmen §7.1 | netto; 90 € × 80 % ≈ 72 € | CFO 1B 3.4b | belegt | – | – |
+| 4 | Annahmen §7.2 | Posten Lizenzen, Betreuung, Kontrolle, Pflege einzeln | CFO 1B 3.4b | belegt | Die CFO zählt die vier einzeln auf | – |
+| 5 | Annahmen §7.1 | Investition ~22.000 €; 12, spätestens 18 Monate; 60–70 % verkauft | CFO 1B 3.4b | belegt | „60 bis 70 % sind realistisch“ | – |
+| 6 | Annahmen §7.2 | PL-Prüfung liegt in der Bearbeitungszeit; Kontrolle 5 % von 1.650 h ≈ 82,5 h | CFO 1B 3.4c | belegt | – | – |
+| 7 | Annahmen §7.2 | 65 €/h; 200 h ≈ gut 12.000 € | CFO 1B 3.4d | belegt | – | – |
+| 8 | Annahmen §7.1 | ~80 Absagen und Abwehrangebote, 8–10 trotzdem beauftragt | CFO 1B 3.5a | belegt | – | – |
+| 9 | Annahmen §7.1 | Ertrag zeigt sich erst nach 6–12 Monaten Dauerbetrieb an der Auslastung | CFO 1B 3.5b | belegt | – | – |
+| 10 | Annahmen §7.2 | Pflege 3–4 h/Monat | GF 1B 3.2a | belegt | – | – |
+| 11 | Annahmen §7.5 | Abbruch, wenn Prüfen nach 6 Wochen länger dauert als Selberschreiben | GF 1B 3.1a | belegt | – | – |
+| 12 | Annahmen §7.1 | Vier-Augen-Prüfung 20–30 min, Blanco prüft 6 von 10 | BL 1B 3.2a | belegt | – | – |
+| 13 | Annahmen §7.1 | 7,5–8 h inkl. 0,5–1 h Korrektur, Prüfzeit obendrauf | BL 1B 3.2c | belegt | – | – |
+| 14 | Annahmen §7.1 Z 298 | „Vier-Augen bleibt bestehen“ als **G** | GF 1B 3.1b | abgeleitet | Der GF sagt nur, dass jeder Bericht von einem Ingenieur geprüft und unterschrieben wird. Dass das unter K1 so bleibt, ist ein Schluss | Kennung G → E, oder Wortlaut an GF 3.1b angleichen (L) |
+| 15 | Annahmen §7.2 | Kontrolle günstig 82,5 h × 60 € | CFO 1B 3.4c | abgeleitet | Die CFO nennt 5.000 € für gut 80 h, aber keinen Satz. 60 € ist rückgerechnet | als E kennzeichnen (L) |
+| 16 | Annahmen §7.2 | Pflege eigener Posten neben Kontrolle | CFO 1B 3.4b / GF 1B 3.2a | abgeleitet | Gedeckt durch die Liste der CFO. „Freigabe von Regeländerungen“ steht aber in GF 3.2a **und** CFO 3.4c, also womöglich doppelt gezählt (vorsichtige Seite) | so lassen, Doppelzählung im Text nennen (ist in #8 benannt) |
+| 17 | Annahmen §7.1 | Nachfragedeckel 290–840 h als E | Problemkosten W1 | abgeleitet | Korrekt als E auf A (Ann.6) gekennzeichnet. Auftragswert 1.500 € enthält Laborkosten → Obergrenze | – |
+| 18 | Annahmen §7.3 | Planwert-Zeilen rechnen mit „70 % vom Bericht übernommen“ | – | abgeleitet | Implizit Abdeckung = 1 (UA3: 0,5–1). In §7.1 steht das nicht als **A** | in §7.1 als Annahme ausweisen (M) |
+| 19 | Bewertungsmatrix Z 39 | Payback-Zelle 9,6 / 12,1 / 29,5; Mindestquote 34–43 % | §7.3/7.4 | belegt | Mit §7.3/7.4 übereinstimmend | – |
+| 20 | Bewertungsmatrix Z 38 | 7,5–8 h | „BL 1B 3.2a/b“ | unbelegt | Die Zahl steht in BL 1B 3.2c. 3.2a/b nennen Prüfdauer und Rückläuferquote | Code → BL 1B 3.2c (L) |
+| 21 | Bewertungsmatrix Z 26, 64 | K.-o. Datenschutz „offen (L2)“; Rahmenverträge schließen Cloud „weitgehend aus“ | CFO 2B 1.3b | falsch (überholt) | CFO 1B 3.3: kein Cloud-Verbot, Zustimmungsvorbehalt, Zustimmung bei EU-Servern erwartet. Neueste Information gilt | auf CFO 1B 3.3 umstellen (M) |
+| 22 | Recherche Z 23, 162 | Standard-API sagt keinen Verarbeitungsort zu | P2 | belegt | Wörtlich: „does not commit to a specific inference location“. Gilt nur für die **Inferenz**. Laut P2 kann die Steuerungsebene (Konto, Keys, Abrechnung, Analytics) außerhalb der Region liegen; Datenaufbewahrung ist ein eigener Schalter (ZDR); Agents-, Batch- und Files-API gibt es regional nicht | siehe Mangel M2 |
+| 23 | Recherche §3 | Large 4 $0,7/$2,1; OCR $4/1.000 S.; Embed $0,1; EU +10 % | P1, P2 | belegt | – | – |
+| 24 | Recherche §4 | Langdock Core 23,20/29 €, Work 31,20/39 €, 2.500 Runs | P12 | belegt | Fußnote der Quelle: Workflows brauchen einen Core- oder Work-Plan „for all users“ | Sitzzahl gegen die Fußnote prüfen (L) |
+| 25 | Recherche §4 | Sonnet 5.5 €2,02/€10,11; Mistral Large 4 €0,71/€2,12 | P4 | belegt | EU-Regionsmarke ist als Bild eingebunden und nicht lesbar | – |
+| 26 | Recherche §4 | n8n Pro 50 €/Monat jährlich, 10.000 Ausführungen, Frankfurt | P6 | belegt | 60 € monatlich war im Abruf nicht sichtbar (stammt aus R28) | – |
+| 27 | Recherche §3 | FAQ-Preis 0,5/1,5 | P1 | unbelegt (nicht gefunden) | Auf P1 am 02.12. nicht sichtbar. Nicht falsch, nur nicht verifiziert | Fundstelle nennen (L) |
+| 28 | Widersprüche #8 Z 37 | Auflösung „getrennte Posten“ | CFO 1B 3.4b | belegt | Restrisiko Doppelzählung ist genannt | – |
+| 29 | Widersprüche #8 Z 37 | Folge: „§7.2 … neigt zu ‚ein Posten‘“ | – | falsch (überholt) | §7.2 führt Pflege bereits als eigenen Posten | Satz streichen (L) |
+| 30 | Widersprüche #14 Z 42 | EU-Endpunkt Pflicht | P2 | belegt (Ergebnis) | Das Ergebnis stimmt. Die Begründung mit der Dozentenregel passt nicht: Die Regel gilt für Case-Aussagen. Zwei Herstellerquellen klärt man in der Sache (Inferenz ≠ Speicherung), beide können zugleich stimmen. GF 1B 3.4a fehlt als stärkere Grundlage, und „größte WBG verlangt EU/EWR“ gilt laut CFO 1B 3.3 **für personenbezogene Daten** | Begründung umstellen (M) |
+| 31 | Widersprüche UA22 Z 189 | Schulung 0 € im Grundfall; Payback 100,7 statt 34,6; Planwert 7,1–11,3 | §7.2–7.4 | falsch (überholt) | §7.2 führt Schulung (5.000 €) im ungünstigen Fall. §7.3: 29,5 bzw. Planwert 20,2 (Stack A mit Schulung) | Zeile an §7.2/7.3 anpassen (S, zusammen mit 32–34) |
+| 32 | Widersprüche UP6 Z 200 | Lizenz 600–1.000 €/Monat (§7.2); Payback 8,9–14,3 statt 11,2–34,6 | §7.2/7.3 | falsch (überholt) | §7.2 rechnet mit 85 / 190 / 465 €/Monat. Basis-Payback 9,6–29,5 | anpassen |
+| 33 | Widersprüche UR2 Z 207 | Schwellen „§7.5“; 1 − 180/320, 1 − 281/320, 1 − 308/320 | §7.3/7.4 | falsch (überholt) | Schwellen stehen jetzt in §7.3 (nötige Menge 276 / 323 / 455 / 361). Bei genau 30 % im günstigen Fall dürfen rund 14 % wegfallen (1 − 276/320), nicht 4 %. Satz „§7.5 nutzt noch ‚ein Posten‘“ überholt | neu rechnen |
+| 34 | Widersprüche UR3 Z 208 | L 17.490–23.482,50 €; Payback 12,4–34,6; „§7.2 neigt zu ‚ein Posten‘“ | §7.2/7.3 | falsch (überholt) | Aktuell L 11.310–22.062,50 €, Payback 9,6–29,5 | anpassen |
+| 35 | Widersprüche UA7 Z 174 | „Mit Ann.6 = 50 % bleiben 145–420 h“ | Problemkosten W1 | falsch | 290–840 h enthält Ann.6 bereits (Blatt W1, Z 208–210: 70 × **50 %** × 50 % × 1.500 €). 145–420 h halbiert ein zweites Mal. Auch §7.6 als Verweis ist überholt (jetzt §7.3: 432–538 verkaufte h im Grundfall) | Satz streichen; Schluss „reicht bei 290 h nicht“ bleibt trotzdem richtig (M) |
+
+**Rechenfehler (vollständige Nachrechnung §7.3/7.4 und Recherche):**
+- §7.3 Z 353: N = 352 günstig ergibt 8,45, also **8,5** statt 8,4 (L).
+- §7.4 Z 363, Spalte „teuerster mit Schulung“: (0,7 − 0,427) × 7,5 = 2,05 h, also **p ≤ 2,0** statt 2,1. Die Lesart „rund 2 h“ ist konsistent (L).
+- §7.3 nötige Menge: Strenggenommen müsste man aufrunden, also 456 bzw. 362 statt 455 / 361 (trivial).
+- Recherche: Klärfall-Credits 171 / 631 / 1.725 statt 170 / 627 / 1.720 (vernachlässigbar).
+- Alles andere stimmt: L-Summen, Payback, Planwert, Kostensicht, „ohne Deckel“, N ± 10 %, Mindestquoten, 18-Monats-Werte, Stack A/B/C, Jahreswerte und Einlesen.
+
+**Weitere Mängel ohne eigene Zeile:**
+- (M) Lückentabelle UA5 (Klärfall-Dauer) und UA7, UA9, UA12, UA16–18, UA21 stehen auf „Annahme offen, Quantifizierer“, ohne Wert. Es gibt keine Runde 4, also muss ein Wert gesetzt werden. UA5 ist wichtig, weil an ihr hängt, ob sich die Agentenkomponente lohnt. Die übrigen berühren K1 kaum (L).
+- (L) UP5 Z 199 verweist für p = 0,5/1/1,5 auf §7.4, gemeint ist jetzt §7.3.
+- (L) Widersprüche #10 Z 39: Die Aussage, Annahmen und Bewertungsmatrix rechneten mit 250 Berichten bzw. 51,25 %, ist für §7 überholt.
+- (L) Bewertungsmatrix Z 37 verweist auf „§7.4“ für Planwert-Stunden (jetzt §7.3). Z 61 verweist auf „neue Schwellen §7.5“ (jetzt §7.3/7.4; §7.5 ist der PoC-Abschnitt).
+- (L) Recherche Z 30: „290 Berichte“ als unterer Mengenfall hat nichts mit dem Nachfragedeckel 290 h zu tun. Leicht zu verwechseln, deshalb Einheit immer mitschreiben. Der obere Fall 380 enthält die 60 B2B-Berichte, die Nutzenseite rechnet mit 320. Das ist bei den Kosten vorsichtig, sollte aber vermerkt sein.
+
+### Typ-Prüfung
+In den geprüften Dateien gibt es keine neue Typ-Einstufung. K1 bleibt „Workflow plus schmaler Agent für Klärfälle“ (Bewertungsmatrix Z 23), und das ist korrekt eingestuft. Ich habe keinen Fall gefunden, in dem ein Workflow als Agent verkauft wird.
+
+Ein Hinweis zur Größenordnung: Klärfälle mit widersprüchlichen Laborwerten gibt es bei etwa 1 von 20 Standardberichten (BL 1B 3.3c), also 14–19 im Jahr (Recherche Z 32). Der Agententeil trägt damit nur einen kleinen Teil des Nutzens. Ein Prüfer wird fragen, warum das ein **Agenten**-Szenario ist. Die breitere Zahl „4 von 10 mit Rückfrage oder Abwägung“ (BL 1B 3.3a) wird bisher nicht als Agentenmenge genutzt.
+
+### Konsistenz
+- **§7 ↔ Bewertungsmatrix:** Die Zahlen sind konsistent. Abschnittsverweise und ein Code sind veraltet (siehe #20 und die Liste oben).
+- **§7 ↔ Lückentabelle:** UA22, UP6, UR2 und UR3 widersprechen dem aktuellen §7. Wer die Lückentabelle liest, bekommt Payback-Spannen von 12,4–34,6 bzw. 11,2–34,6 statt 9,6–29,5. **Das ist der schwerste Mangel dieser Prüfung**, weil er in die Abgabe durchschlagen kann.
+- **Ann.6:** In UA7 ist Ann.6 doppelt angewandt.
+- **Neueste Information gilt:** Im Rechenteil eingehalten (320 statt 250/500, 7,5–8 h, 1.650 h, Pflege getrennt). Nicht eingehalten in Bewertungsmatrix Z 26/64 (CFO 2B 1.3b statt CFO 1B 3.3). Bei #14 ist die Regel auf den falschen Gegenstand angewandt.
+- **EU-Anforderung:** GF 1B 3.4a verlangt Verarbeitung **und Speicherung** in der EU, dazu AV-Vertrag und kein Training. Recherche §7 und #14 belegen nur den Inferenzort. Speicherung bzw. Aufbewahrung (ZDR) und die Steuerungsebene sind nicht abgedeckt.
+- **Nachfrage:** Blatt W1 (Problemkosten Z 211) nennt neben dem Deckel eine Auslastungslücke von 924–1.040 h (73 % → 80 %, CFO 1B 3.5b). §7 nutzt nur den Deckel. Das ist bewusst vorsichtig, wird aber nicht begründet.
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| **Payback K1 ≤ 12 Monate im Grundfall (9,6 / 12,1)** | „Die CFO rechnet nur mit verkauften Stunden (CFO 1B 3.4b, 3.5b). Belegt sind 80 abgelehnte Anfragen, davon 8–10 doch beauftragt. Der Deckel 290–840 h ruht auf einer eigenen Annahme (Ann.6) und auf einem Auftragswert inkl. Laborkosten. Bei 290 h gibt es in keinem Fall einen Payback unter 27,6 Monaten, im ungünstigen Fall gar keinen. Der Grundfall braucht 432–538 verkaufte h, jede Mindestquote 385–615 h. Ihr Business Case steht und fällt mit Nachfrage, die Sie nicht belegen.“ | Das lässt sich nicht wegrechnen, nur offen benennen. (1) Den Payback als nachfrageabhängig darstellen und 290 h als Untergrenzen-Szenario zeigen. (2) Die nötige Nachfrage als Schwelle nennen (≥ ~430 verkaufte h bei 30 %). (3) Als Entscheidungstor die eigenen Messgrößen der CFO nehmen: Auslastung 73 → 80 % und Absagenliste nach 6–12 Monaten Dauerbetrieb (CFO 1B 3.5b). (4) Klar sagen, dass der Pilot nur die Stundenersparnis zeigt, nicht den Ertrag. |
+| **Freigesetzte Stunden sind verkaufbar** | „Bei 73 % Auslastung gibt es heute schon unverkaufte Stunden. Warum sollten zusätzlich freie Stunden verkauft werden, wenn Abrufe aus Rahmenverträgen ohnehin nie abgelehnt werden?“ | Den Engpass genauer herleiten: Die Absagen entstehen bei Anfragen außerhalb der Abrufe (CFO 1B 3.5a, knapp 10 % von ~900). Dass die Engpassstunden nicht gleichmäßig verteilt sind, ist eine Annahme und muss so heißen. Ohne Runde 4 bleibt das ein Risiko (UR), keine Frage. |
+| **Planwert 30–50 % Ersparnis** | „p ist eine reine Annahme (L3). Außerdem rechnen Sie still mit Abdeckung = 1, also damit, dass 70 % jedes Berichts automatisch entstehen. Bei Abdeckung 0,5 halbiert sich der Nutzen.“ | Abdeckung als A in §7.1 ausweisen und eine Zeile mit Abdeckung 0,5 rechnen. p und Abdeckung als PoC-Messgrößen (UP) benennen. Abbruchkriterium GF 1B 3.1a zitieren. |
+| **EU-Endpunkt löst den Datenschutz** | „Der GF verlangt Verarbeitung **und Speicherung** in der EU (GF 1B 3.4a). Ihre Quelle sagt nur etwas zur Inferenz. Konto, Logs und Abrechnung dürfen laut Hersteller außerhalb liegen.“ | In Recherche §7 und #14 die Lücke zwischen Inferenz und Speicherung offen nennen. ZDR bzw. Aufbewahrung als Bedingung aufnehmen und an GF 1B 3.4a binden. |
+| **320 Berichte als Basis** | „±10 % sagt die CFO selbst. Bei 288 Berichten liegt der ungünstige Payback bei 44,9 Monaten.“ | Ist in §7.3 gerechnet. In der Präsentation als Sensitivität zeigen, nicht verstecken. |
+
+**Vor TP 1 entkräften:** die Gegenpositionen 1 (Nachfrage), 3 (Abdeckung) und 4 (Speicherung). 2 und 5 genügen als benannte Risiken.
+
+**Nachbessern:**
+- **Analyst:** Widersprüche #8 Folge, #14 Begründung plus GF 1B 3.4a, UA22, UP5, UP6, UR2, UR3, UA7 (Doppelanwendung Ann.6), #10 Z 39; Werte für UA5 und die übrigen „Annahme offen“-Zeilen mit dem Quantifizierer setzen.
+- **Quantifizierer:** §7.3 Z 353 (8,4 → 8,5), §7.4 Z 363 (2,1 → 2,0), Abdeckung als A in §7.1, Kennungen #14/#15. Bewertungsmatrix Z 37/38/61 (Verweise, Code 3.2c) und Z 26/64 (CFO 1B 3.3).
+- **Autor der Recherche:** §7 Inferenz vs. Speicherung/ZDR/Steuerungsebene, gebunden an GF 1B 3.4a. Fundstelle FAQ-Preis, Sitzzahl gegen Langdock-Fußnote, Hinweis 290 Berichte ≠ 290 h.
+
+## Prüfung 02.12.2026 – Dateien nach Fragerunde 3 ([[Widersprüche & Datenlücken]], [[Dokumentenfluss]], [[Schwachstellen]], [[Problemnetz]], [[Problemkosten]])
+
+**Prüfgegenstand:** Änderungen von Analyst und Quantifizierer nach Runde 3 (Iteration Schritt 7). Geprüft gegen die drei Volltexte in `03 Interviews/Iteration 3/Volltext/` und, wo nötig, gegen die Volltexte der Iteration 1, gegen [[KI-Agent vs. Chatbot vs. Workflow]], [[Annahmen & Basiswerte]] und [[Annahme Standardberichte pro Jahr]]. Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026 (nicht committet).
+
+Stichprobe: 25 von ca. 90 neuen oder geänderten Aussagen mit Runde-3-Code (Vorrang: Aussagen, auf denen Rangfolge, Kapazitätsrechnung und Typ-Einstufungen beruhen).
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Problemkosten | 320 Standardberichte/Jahr, ±10 % | CFO 1B 3.1 | belegt | CFO nennt 320 ausdrücklich als Basis „für Ihre Hochrechnung“, 380 mit weiteren 60. | – |
+| 2 | Problemkosten | 7,5–8 h je Standardbericht inkl. 0,5–1 h Korrektur | BL 1B 3.2c | belegt | Wortgetreu. | – |
+| 3 | Problemkosten, Dokumentenfluss | Vier-Augen-Prüfung 20–30 min | BL 1B 3.2a | belegt | – | – |
+| 4 | Dokumentenfluss Z38 | Kollegen prüfen, „wenn BL auf der Baustelle oder im Urlaub ist“ | BL 1B 3.2a | falsch (zugespitzt) | Volltext: „vor allem wenn“. Aus der Hauptursache wird die einzige. | „vor allem“ ergänzen. |
+| 5 | Problemkosten | 3 von 10 Berichten zurück, 1 von 10 zweimal | BL 1B 3.2b | belegt | – | – |
+| 6 | Problemkosten | 72 €/h × 60–70 % verkauft | CFO 1B 3.4b | belegt | – | – |
+| 7 | Problemkosten | 1.650 h je PL und Jahr | CFO 1B 3.4c | abgeleitet | CFO rechnet „5 % von 1.650 Stunden“ für die QS-Zeit von Blanco. Die Lesart als Jahresarbeitszeit je PL ist zulässig (5.000 € ≈ 82 h × 60 €), aber nicht gesagt. Problemkosten Z53 führt sie als „G (Lesart)“, Widersprüche #12 als Annahme. | Einheitlich als E/abgeleitet kennzeichnen. |
+| 8 | Problemkosten | Blanco 65 €/95 €; Pilot 200 h, ca. 12.000 € | CFO 1B 3.4d | belegt | – | – |
+| 9 | Problemkosten | 80 Absagen (30 direkt, 50 Abwehrangebote, 8–10 beauftragt) | CFO 1B 3.5a | belegt | – | – |
+| 10 | Widersprüche Z95, Dokumentenfluss Z65, Schwachstellen S36, Problemnetz W1 | Rahmenvertragsabrufe werden „nie abgelehnt“ | CFO 1B 3.5a | falsch (zugespitzt) | Volltext: „praktisch nie“. Widersprüche Z30 zitiert richtig, Z95 nicht. | „praktisch nie“ übernehmen. |
+| 11 | Problemkosten | Auslastung 73 %, Ziel 80 % | CFO 1B 3.5b | belegt | – | – |
+| 12 | Schwachstellen S50, Problemkosten | 4 von 10 Berichten mit Klärpunkt, 1 von 10 schwierig | BL 1B 3.3a | belegt | – | – |
+| 13 | Schwachstellen S50 | 6–7 von 10 unklaren Proben mit Notizen und Fotos zuordenbar | BL 1B 3.3b | belegt | Bezug „unklare Proben“ richtig übernommen. | – |
+| 14 | Schwachstellen S50, Widersprüche | Erklärung in 3 von 10 Fällen in eigenen Unterlagen; Widersprüche in 1 von 20 Berichten | BL 1B 3.3c | belegt | – | – |
+| 15 | Schwachstellen S50 | 128/32/16/5 Fälle pro Jahr | aus 3.1, 3.3a, 3.3c | abgeleitet | Rechnung stimmt (320 × 0,4; × 0,1; ÷ 20; × 0,3), als Deutung markiert. | – |
+| 16 | Dokumentenfluss, S01 | Labore A 50, B 30, C 15, D 5 %; ca. 3.500 Proben; A und B „könnten“ CSV | BL 1B 3.4a | belegt | „könnten“ korrekt als Möglichkeit geführt. | – |
+| 17 | Schwachstellen S01 | Labor C kürzt auf „P7“, Zuordnung über offene Aufträge | BL 1B 3.4b | belegt (Fakt) / Deutung (Typ) | Fakt belegt. BL nennt den Fall ausdrücklich „den spannendsten Fall“ für einen Agenten; S01 stuft ihn trotzdem als Workflow ein (siehe Typ-Prüfung). | Siehe M2. |
+| 18 | Schwachstellen S52, Dokumentenfluss Z40 | Regeln für Parallelproben (Asbest positiv gegen „n. n.“ klären, Gehaltsklassen …) | BL 1B 3.5a | belegt (S52) / abgeleitet (Z40) | S52 gibt die Regeln richtig wieder. Dokumentenfluss Z40 verallgemeinert sie zu „Ansatz des ungünstigeren Werts“; BL sagt das nur für die Gehaltsklassen. | Z40 auf die Gehaltsklassen-Regel beschränken. |
+| 19 | Schwachstellen S51, Problemnetz | 5–8 Tabellenzeilen pro Jahr; Mail „Grenzwerttabelle neu“; lokale Kopien | BL 1B 3.5b, CFO 1B 3.2a | belegt | CFO nennt lokale Kopien nur bei Textbausteinen, BL bei der Tabelle; beides richtig zugeordnet. | – |
+| 20 | Problemnetz | neuer Pfeil C4 → B3a (veralteter Baustein, vom Kunden gefunden) | BL 1B 3.1 | belegt (Substanz) | Der Vorfall ist belegt. Dass er unter C4 „Uneinheitliche Datenformate“ fällt, ist eine Dehnung, aber als Deutung vermerkt (Z250). | – |
+| 21 | Dokumentenfluss | Ablage: Dateiserver für Projekte, SharePoint seit 2024 für Vorlagen; M365 Business Standard, 18 Lizenzen, kein Copilot/Azure | CFO 1B 3.2a–e | belegt | – | – |
+| 22 | Widersprüche #6 | kein Cloud-Verbot, Zustimmungsvorbehalt; ein Kunde verlangt EU/EWR | CFO 1B 3.3 | belegt | – | – |
+| 23 | Problemkosten | Blanco 3–4 h/Monat für das Projekt; Vertretung durch erfahrenen PL und GF | GF 1B 3.2a/b | belegt / abgeleitet | Zahl belegt. Dass der Vertreter der Abfall-Kollege ist, ist Schluss aus GF 3.2b, nicht ausdrücklich so markiert. | Als Deutung kennzeichnen. |
+| 24 | Widersprüche #8 | QS-Zeit von Blanco „gerechnet zum PL-Satz 60 €/h“ | CFO 1B 3.4c | abgeleitet | CFO nennt nur „rund 5.000 Euro“; der Satz ist rückgerechnet. | Als abgeleitet kennzeichnen. |
+| 25 | Problemkosten D5 Z331 | „Je 1 % Preisrückstand ≈ 7 T€ DB“ | Kennzahlen | falsch (Rechenbezug) | 1 % von 716 T€ ist **Umsatz**; Deckungsbeitrag nach der eigenen Marge ≈ 5,7 T€. | „Umsatz“ statt „DB“ oder DB neu rechnen. |
+
+**Zählung:** belegt 17 · abgeleitet 5 (#7, #15, #18 Z40, #23, #24; #17 als Typfrage separat) · unbelegt 0 · falsch 3 (#4, #10, #25; alle als Zuspitzung bzw. Bezugsfehler, keiner trägt einen Befund).
+
+**Kennzeichnung:** In den fünf Dateien dienen keine `[simuliert]`-Inhalte und keine Inhalte aus `07 Arbeitsplätze/` als Fakt (Volltextsuche). Deutungen sind fast überall als Deutung markiert; Ausnahmen #23 und #24.
+
+### Rechenprüfung
+
+Alle Rechnungen in [[Problemkosten]] nachgerechnet: B1 2.507–2.720 h, Kosten 151–164 T€, DB 108–137 T€, 30 % = 752–816 h, verkauft 451–571 h bzw. 32–41 T€, Mindestmengen 157–170 und 224–284 Berichte, 15–16 %, W1 70–72 Anfragen und 26–76 T€, W2 746 und 1.065–1.243, B2 13.200–14.850 und 5.280–7.425, A2 536–2.475, FB 1.320–1.485, Cluster Entsorgung 1.033–2.073, Summe 5.560. **Alle stimmen**, bis auf den Bezug bei D5 (#25). Die Auszählungen 183/216 Zellen (Dokumentenfluss; 33 Lücken-Zellen gezählt), 3/21/28 (Schwachstellen) und 59 Pfeile mit 42 b / 15 a / 2 u (Problemnetz) stimmen.
+
+**1.650 h als Jahresarbeitszeit je PL.** Die Lesart ist zulässig: CFO spricht von „5 % der Zeit“ eines PL, und 5 % von 1.650 h zu 60 €/h ergeben die genannten rund 5.000 €. Gesagt ist sie nicht (Stufe abgeleitet). Abhängigkeit: B2, A2, Block FB, die W1-Auslastungslücke und die VZÄ-Gegenproben skalieren linear damit (gegenüber der alten Annahme 1.840 h um −10 %). **Rang 1 (B1) hängt nicht daran**, nur seine VZÄ-Gegenprobe. Die Rangfolge ändert sich bei 1.840 h nicht. Die Spannung „1 PL-Jahr 108–119 T€ < 120 T€ (GF 1C 1.1)“ ist korrekt als offen vermerkt.
+
+**30 % auf 7,5–8 h plus Prüfzeit.** Nur teilweise sachgerecht. CFO 1A 1.4 verlangt, die Zeit zum Prüfen und Korrigieren der **KI-Ergebnisse** einzurechnen. Das ist ein Abzug von der Ersparnis, nicht eine Erweiterung der Basis. Problemkosten Z153 legt die 30 % auch auf die Vier-Augen-Prüfung (20–30 min), die nach GF 1B 3.1b in jedem Fall bleibt. Zudem sind diese Prüfstunden zu rund 60 % Stunden von Blanco (BL 1B 3.2a), werden aber als „freigesetzte PL-h“ gezählt (Z99, Z154). Wirkung: ohne Prüfzeit 720–768 h statt 752–816 h; die CFO-Schwelle von 400 h bleibt deutlich erfüllt. Die Kopfzahl ist leicht überzeichnet, das Ergebnis nicht gefährdet.
+
+### Typ-Prüfung
+
+| Schwachstelle | Einstufung | Urteil |
+|---|---|---|
+| S01 (Laborwerte übertragen) | Workflow | **Strittig.** Für Labore A und B (80 %, CSV möglich) steht der Weg fest: Workflow korrekt. Für Labor C („P7“) stützt sich die Einstufung auf die eigene Deutung, die Zuordnung über offene Aufträge sei regelbasiert. BL 1B 3.4b nennt genau diesen Fall den „spannendsten“ für einen Agenten. Ohne Beleg, dass die Zuordnung immer eindeutig ist, ist „Workflow“ hier nicht gedeckt. |
+| S03 (Berichtstext aus Bausteinen) | Workflow | Tragfähig für die Vorlagenbefüllung. Das Argument „für die Wahl der Bausteine kein offener Weg belegt“ ist schwach: Es beruht auf einer fehlenden Frage, nicht auf einer Aussage. |
+| S50 (Klärfälle: unklare Proben, widersprüchliche Werte) | Agent | Vertretbar, aber schmal (ca. 16 Widerspruchsfälle/Jahr, Entscheidung beim Menschen). Siehe Gegenposition (a). |
+| S52 (Prüfregeln für Parallelproben) | Workflow | Korrekt. Die Regeln stehen fest (BL 1B 3.5a); das ist eine Regelprüfung. |
+| S51 (parallele Fassungen) | ohne KI | Korrekt. BL 1B 3.5b nennt selbst die „freigegebene Tabelle“ als Abhilfe. |
+
+Kein Fall, in dem ein Workflow als Agent verkauft wird. Das Risiko liegt umgekehrt: Der Berichtsprozess ist so zerlegt, dass der Agent-Anteil klein wirkt (Gegenposition b).
+
+### Konsistenz
+
+- **Teamannahme 250 / Planwert 51,25 %:** In [[Problemkosten]] durch 320 (CFO 1B 3.1) ersetzt. In [[Annahmen & Basiswerte]] (Z83, Z134–135), [[Annahme Standardberichte pro Jahr]] und der Bewertungsmatrix steht weiter 250 bzw. 1.025 h. Nach der Regel „die neueste Information gilt“ sind diese Notizen veraltet. Problemkosten Z445–447 vermerkt das nur.
+- **Widersprüche #10 (Z35):** „anpassen muss das der Quantifizierer“ ist für Problemkosten erledigt, für Annahmen & Basiswerte nicht. #10 nennt S03 und Dokumentenfluss Schritt 6 „Gutachten und Kataster“; die Zeilentitel sind unverändert.
+- **Widersprüche #12 (Z37):** verweist auf 1.840 h in Problemkosten Ann.1; dort steht inzwischen 1.650.
+- **Widersprüche Z162 (Rang 14):** An die Zeile hängt eine Altpassage, nach der #2, #5, #7 offen bleiben, „weil alle Aussagen aus Iteration 1 stammen“. Das widerspricht der Auflösung von #5 und #7 weiter oben; die Zeile hat zudem eine Zelle zu viel.
+- **Widersprüche Z142:** „neue Widersprüche #8 bis #11“, der Kopf nennt #8–#13.
+- **Problemnetz B1-Zeile:** Zeitangabe nicht auf 7,5–8 h (BL 1B 3.2c) aktualisiert.
+- **Fragen für Runde 4:** zwei getrennte Listen (Problemkosten §5, Widersprüche „Lücken für Runde 4“). Laut Z438 so gewollt, aber ohne Querverweis besteht Doppel- oder Lückenrisiko.
+- Problem-IDs (B3a/B3b, A6, W1–W3) sind in allen fünf Dateien gleich verwendet.
+
+### Mängelliste nach Schwere
+
+**Schwer:** keine.
+
+**Mittel**
+
+| # | Datei, Stelle | Befund | Beleg | Verantwortlich |
+|---|---|---|---|---|
+| M1 | [[Problemkosten]] Z99, Z153–154 | 30 % auch auf die bleibende Vier-Augen-Prüfung gelegt; Prüfstunden von Blanco als „freigesetzte PL-h“ gezählt. Kopfzahl 752–816 h leicht überzeichnet (ohne Prüfzeit 720–768 h). | CFO 1A 1.4 (Prüfzeit der KI-Ergebnisse), GF 1B 3.1b, BL 1B 3.2a | Quantifizierer |
+| M2 | [[Schwachstellen]] S01 (Z37) | Workflow-Einstufung für die Labor-C-Zuordnung stützt sich auf eine eigene Deutung, gegen die Aussage von BL. | BL 1B 3.4b | Analyst |
+| M3 | [[Annahmen & Basiswerte]] Z83, Z134–135; [[Annahme Standardberichte pro Jahr]]; Bewertungsmatrix; [[Widersprüche & Datenlücken]] #10 (Z35), #12 (Z37) | Teamannahme 250 und 1.840 h noch in Gebrauch, obwohl 320 und 1.650 gelten. Hinweise in #10/#12 veraltet. | CFO 1B 3.1, CFO 1B 3.4c | Analyst (Widersprüche); Quantifizierer bzw. Eigentümer der Auswahl-Notizen |
+| M4 | [[Widersprüche & Datenlücken]] Z162 | Altpassage widerspricht der Auflösung von #5 und #7; Tabellenzeile mit überzähliger Zelle. | Widersprüche #5, #7 (eigene Auflösung) | Analyst |
+
+**Leicht**
+
+| # | Datei, Stelle | Befund | Beleg | Verantwortlich |
+|---|---|---|---|---|
+| L1 | Widersprüche Z95, Dokumentenfluss Z65, Schwachstellen S36, Problemnetz W1 | „nie abgelehnt“ statt „praktisch nie“ | CFO 1B 3.5a | Analyst |
+| L2 | Dokumentenfluss Z38 | „wenn“ statt „vor allem wenn“ | BL 1B 3.2a | Analyst |
+| L3 | Dokumentenfluss Z40 | „ungünstigerer Wert“ auf alle Parallelproben verallgemeinert | BL 1B 3.5a | Analyst |
+| L4 | Problemkosten Z331 (D5) | 1 % Umsatz als DB bezeichnet (≈ 5,7 statt 7 T€) | eigene Rechnung | Quantifizierer |
+| L5 | Problemkosten Z53 vs. Widersprüche #12 | 1.650 h einmal „G (Lesart)“, einmal Annahme; richtig: abgeleitet | CFO 1B 3.4c | Quantifizierer, Analyst |
+| L6 | Widersprüche Z142 | „#8 bis #11“ statt „#8–#13“ | Kopf der Datei | Analyst |
+| L7 | Problemnetz, Zeile B1 | Zeit nicht auf 7,5–8 h aktualisiert | BL 1B 3.2c | Analyst |
+| L8 | Schwachstellen S08 | „Parameter fehlt“ (BL 1B 3.3a) dem Laborauftrag zugeordnet, ohne Kennzeichnung als Deutung | BL 1B 3.3a | Analyst |
+| L9 | Widersprüche #8; Problemkosten (Vertretung) | „PL-Satz 60 €/h“ und „Vertreter = Abfall-Kollege“ nicht als abgeleitet markiert | CFO 1B 3.4c, GF 1B 3.2b | Analyst, Quantifizierer |
+| L10 | Problemkosten §5 / Widersprüche „Lücken für Runde 4“ | zwei Fragelisten ohne Querverweis | Problemkosten Z438 | PM entscheidet |
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| S50 ist ein Agent-Fall | (a) Die Suche folgt einer festen Reihenfolge: Notizen und Fotos derselben Probe, dann Altgutachten zur Adresse, dann Eskalation an den Menschen. Das ist Retrieval mit Regel, nach dem eigenen Maßstab (Chatbot/RAG = Workflow) also kein Agent. Dazu klein: ca. 16 Widerspruchsfälle und ca. 5 erklärbare pro Jahr, die Entscheidung trifft BL. | Runde 4: BL fragen, ob die Reihenfolge der Quellen je Fall wechselt und ob ein Zwischenergebnis den nächsten Schritt bestimmt. Im PoC zeigen, dass der Agent Werkzeuge nach Zwischenergebnissen wählt. |
+| Berichtsprozess überwiegend Workflow (S01, S03, S52) | (b) Der Agent-Anteil ist künstlich klein: Die P7-Zuordnung ist eine Abwägung zwischen offenen Aufträgen (BL 1B 3.4b); 4 von 10 Berichten haben einen Klärpunkt (ca. 128/Jahr); die eigene Methodik-Notiz empfiehlt einen Agenten, der deterministische Prüfschritte als Werkzeuge aufruft. | Klären, wie oft die Labor-C-Zuordnung mehrdeutig ist, und wie die Bausteinwahl abläuft (offene Lücke). Die Typ-Begründung für S01 auf Belege statt Deutung stellen. |
+| Rang 1: 752–816 freigesetzte PL-h | Die Ersparnis stammt fast ganz aus Workflow-Schritten. Der Dozent fragt: Wozu ein Agent, wenn ein Workflow die 400 h allein schafft? | Den Stundenanteil der Klärfälle beziffern (Problemkosten §5, Frage 3); Prüfzeit-Abzug korrekt rechnen (M1). |
+| 1.650 h je PL | Die Zahl ist eine Lesart eines Nebensatzes zur QS-Zeit, keine Auskunft zur Jahresarbeitszeit. | CFO in Runde 4 die Jahresarbeitszeit je PL direkt bestätigen lassen; bis dahin als abgeleitet führen. |
+| 320 Standardberichte | ±10 % geschätzt; Kataster und Konzepte sind ausgeschlossen. | Gegenprobe ist robust: bei 288 Berichten bleiben die 400 h erfüllt (Mindestmenge 157–170). Kein weiterer Schritt nötig. |
+
+### Urteil
+
+**Phase 2 ohne schwere Mängel: ja.** Kein Befund ist unbelegt, die drei „falsch“-Stufen sind Zuspitzungen bzw. ein Bezugsfehler ohne Wirkung auf die Rangfolge. Rang 1 bleibt auch bei 1.650 statt 1.840 h, bei 288 statt 320 Berichten und ohne Prüfzeit über der CFO-Schwelle von 400 h. Vor TP 1 nachzubessern sind M1–M4; Gegenpositionen (a) und (b) brauchen Fragen in Runde 4.
+
+## Prüfung 28.11.2026 (2) – Vergleichsseite nach Umstellung auf A und B (`07 Arbeitsplätze/Ole/Konzepte/Vergleichsseite Laborwerte-Workflow.md`)
+
+**Prüfgegenstand:** Neue Fassung (167 Zeilen) nach Persona-Durchsicht und Umstellung „A und B von Beginn an“. Geprüft gegen die drei Volltexte der Iteration 1 (R1 = Schadinsky, R2 = von Alexingen, R3 = Blanco; einen Volltext der Iteration 2 gibt es nicht), [[Annahmen & Basiswerte]], [[Problemkosten]], [[Widersprüche & Datenlücken]], [[Fragen 1B – Fassung 1]], [[Oles Lösungsansatz]] (Z82–245) und die Prüfung darunter. Zeilen (Z) beziehen sich auf die Vergleichsseite. Mündliche Auskünfte gelten als Fakt. Zahlen-Annahmen gelten als gesetzt.
+
+**Stichprobe: 36 von 36 neuen oder geänderten Belegstellen.** **30 belegt · 4 abgeleitet · 1 unbelegt · 1 falsch.** Keine Aussage einer falschen Person zugeordnet. Mängel: **3 schwer · 6 mittel · 8 leicht.**
+
+**Kurzurteil:** Die Belege aus der Persona-Durchsicht stimmen fast alle. Alle Zahlen in Abschnitt 5 und Hindernis 2 sind richtig gerechnet. Die Umstellung ist aber nicht zu Ende gedacht: Nach 30 Berichten sieht niemand mehr die grünen Werte an, die Schwellenrechnung kennt die Anlaufphase nicht, und der Pilot misst wahrscheinlich nur die Phase, in der die Seite selbst die Ersparnis „klein“ nennt.
+
+### 1 Status der alten Mängel
+| Nr. | Status | Zeile | Befund |
+|---|---|---|---|
+| S1 CSV | behoben | 16, 62 | CSV-Möglichkeit genannt, eigenes Hindernis 7 |
+| S2 Selbsteinstufung | behoben | 159, 160, 164 | Budget „offen“, Testdaten „nicht erfüllt“, Haftung „nicht getestet“ |
+| S3 Pilotgröße | behoben | 80, 89, 93 | Pilot nach GF ist Hauptfall. Rest: N4, N5 |
+| M1 Baseline | behoben | 50 | „vor dem Piloten“, mit Z62 und Z195 |
+| M2 30-%-Bezug | behoben | 99 | als Auslegung gekennzeichnet, GF 2B 1.2 als Gegenstück |
+| M3 Prüfzeit | behoben | 46 | Prüfzeit und Fehlalarme genannt, CFO Z64 |
+| M4 Akzeptanz | behoben | 47 | GF 1B 1.7b, GF 2B 1.4b |
+| M5 R2 3.5 | behoben | 141, 143 | wieder aufgenommen. Rest: N15 |
+| M6 Lizenz | behoben | 95 | Bedingung Z194 genannt |
+| Leichte | behoben | 16, 20, 42, 58, 69, 93 | Codes, Kita, Kennungen, 46 Schleifen, B10 → B3a „abgeleitet“, C4 genannt. Offen: Codes CFO 2B 1.4 und GF 2B 1.4a (Z44) stehen weiter nur als Zeilenangabe |
+
+### 2 Beleg-Prüfung der neuen und geänderten Stellen
+| # | Zeile | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | 16 | PL tippt Werte von Hand in den Word-Bericht | GF 2B 1.8, R1 Z399 | abgeleitet | Z399: „Laborergebnisse aus PDFs in Berichte und Tabellen übertragen“. Weder „Projektleiter“ noch „Word“ | GF 1A 1.1 (R1 Z22) wieder dazu, dort steht beides |
+| 2 | 16 | dieselbe Aussage | CFO, R2 Z126 | belegt | „von Hand in Berichte und Tabellen übertragen“. Code fehlt (CFO 2B 1.1) | Code ergänzen |
+| 3 | 16 | PDF und Word | BL 1B 1.1a | belegt | R3 Z115 | – |
+| 4 | 16 | Layout je Labor; CSV „nur nie konsequent genutzt“ | BL 1A 1.3, R3 Z62 | belegt | wörtlich | – |
+| 5 | 16 | Rückfragen: Probennummern, Copy-and-paste, Einheiten; Liste gilt allgemein | BL 1A 1.4, R3 Z75–80 | belegt | Einschränkung stimmt, Z79–80 betreffen Nachweise | – |
+| 6 | 20 | Kita-Fehler kam bis zum Kunden | BL 1A 1.4 | belegt | R3 Z77 | – |
+| 7 | 33 | Pilot höchstens drei Monate | GF 2B 1.4a | belegt | R1 Z330 | – |
+| 8 | 33 | Volle Prüfung der ersten 30 Berichte = „Parallelbetrieb im Pilot“ | GF 2B 1.4a | abgeleitet | R1 Z333: „Parallelbetrieb: Nichts geht ungeprüft an Kunden oder Behörden.“ Gilt für den ganzen Pilot, nicht für 30 Berichte. Siehe Abschnitt 5 | Wortlaut zitieren, Deutung kennzeichnen |
+| 9 | 42 | Datenschutzberater sieht es sich vorher an | GF 2B 1.4b | belegt | R1 Z345; „vorher“ folgt aus der Frage | – |
+| 10 | 46 | Prüfzeit muss mitgemessen werden | CFO, R2 Z64 | belegt | wörtlich sinngleich | – |
+| 11 | 47 | Erfahrene PL skeptisch | GF 1B 1.7b, GF 2B 1.4b | belegt | R1 Z216, Z346 | – |
+| 12 | 48 | Freitexte uneinheitlich | BL 1C 1.1 | belegt | R3 Z356 | – |
+| 13 | 50 | Baseline vor dem Piloten, 20–30 Vorgänge | CFO, R2 Z62, Z195 | belegt | beide wörtlich | – |
+| 14 | 57 | „ab dem ersten Monat des Dauerbetriebs“ | CFO, R2 Z184 | belegt | wörtlich | – |
+| 15 | 58 | „Fallzahlen ja, Minuten nein“ | CFO, R2 Z105–113 | belegt | wörtlich | – |
+| 16 | 58 | „Bearbeitungsminuten je Tätigkeit“ fehlen; keine Nacharbeitsquote | CFO, R2 Z142, Z143 | belegt | wörtlich | – |
+| 17 | 61 | Angebot ohne Laborauftrag | BL, R3 Z485 | belegt | „mobiplan-Export, Laborbericht und fertigem Gutachten“. R3 Z487 nennt bei den unvollständigen Fällen einen „fehlenden Parameter im Laborauftrag“ | – |
+| 18 | 61 | GF und CFO müssen freigeben | BL, R3 Z489 | belegt | wörtlich | – |
+| 19 | 61 | PoC „mit echten, gern anonymisierten Daten“ | GF 1A, R1 Z44 | belegt | wörtlich. Code unvollständig | „GF 1A 1.3“ |
+| 20 | 63 | Parameter fehlt im Laborauftrag; „Turnhalle“; Analysenalter, Unterlagen | BL, R3 Z76, Z77, Z79–80 | belegt | alle drei | – |
+| 21 | 64 | Blanco pflegt Grenzwerttabellen in Excel | BL 1A 1.3, R3 Z63 | belegt | wörtlich | – |
+| 22 | 64 | Blancos Zeit ist „schon heute der Engpass bei den Freigaben“ | BL, R3 Z289 | abgeleitet | Z289 sagt: Fällt er zwei Wochen aus, „stauen sich die Berichtsfreigaben“. Das ist Abhängigkeit von einer Person, kein Engpass im Normalbetrieb | Wortlaut angleichen |
+| 23 | 69 | 60 €/h (G); 250–500 Berichte (E) | Problemkosten | belegt | Z26, Z166 | – |
+| 24 | 76–77 | 3.000 € Betreuung, 5.000 € Kontrolle | CFO, R2 Z181, Z182 | belegt | wörtlich | – |
+| 25 | 80 | Blanco plus ein, zwei Mitarbeiter, je ein Tag pro Woche | GF 2B 1.4a, R1 Z329–331 | belegt | wörtlich | – |
+| 26 | 93 | 400 PL-Stunden | CFO, R2 Z200 | belegt | wörtlich | – |
+| 27 | 93 | „gerechnet ist also der ungünstige Fall“ | ohne | unbelegt | Gilt nur für die interne Zeit. Extern sind 2.000 € gesetzt, die Obergrenze ist 10.000 € (R1 Z331, R2 Z20) | Satz einschränken |
+| 28 | 95 | „monatlich kündbar, keine Vorauszahlung“ | CFO, R2 Z194 | belegt | wörtlich | – |
+| 29 | 97 | Schulung höchstens 5.000 € | CFO, R2 Z183 | belegt | wörtlich | – |
+| 30 | 99 | „im Pilotprozess“; Fristen; GF misst am ganzen Bericht | CFO Z199, Z184; GF 2B 1.2 | belegt | R1 Z304 | – |
+| 31 | 127 | „höchstens ein Tag pro Woche“ ohne „je Beteiligtem“ | CFO, R2 Z193 | belegt | wörtlich | – |
+| 32 | 127 | „es gilt die neuere Aussage des GF“ | ohne | falsch | Beide Aussagen stammen aus Iteration 1, Gruppe 2B. [[Widersprüche & Datenlücken]] #2: „keine Reihenfolge erkennbar“, #6: „offen“. Z93 nennt denselben Punkt selbst widersprüchlich | Als gesetzte Wahl kennzeichnen |
+| 33 | 143 | Fristen in Z184; L8 offen | CFO Z184; Annahmen & Basiswerte | belegt | L8 steht dort Z74, Z227 | N15 |
+| 34 | 145 | Teambasis 708–979 h bei 10.000 € extern, 20–30 T€ laufend | Annahmen & Basiswerte | belegt | Z43–49: 42.480 ÷ 60 = 708; 58.720 ÷ 60 = 979 | – |
+| 35 | 160 | GF erwartet echte, anonymisierte Daten | GF 2B 1.4a, R1 Z332 | belegt | Z332 gilt für den Pilot. Für den PoC ist R1 Z44 der Beleg | Z44 ergänzen |
+| 36 | 49 | Externe IT-Person kommt gelegentlich | mündlich | belegt | gilt als Fakt | – |
+
+### 3 Rechnungen (Abschnitt 5 und Hindernis 2)
+Alle nachgerechnet, alle richtig.
+
+| Stelle | Rechnung | Ergebnis | Urteil |
+|---|---|---|---|
+| Z78 | 156 + 3.000 + 5.000 | 8.156 € | richtig |
+| Z79 | 13 × 8 × 60 + 2.000 | 8.240 € | richtig |
+| Z80 | 26 × 480 + 2.000; 39 × 480 + 2.000 | 14.480 €; 20.720 € | richtig |
+| Z81 | 10.000 + 12.000 | 22.000 € | richtig |
+| Z87 | 8.156 ÷ 60 | 135,9 h; 32,6 / 16,3 min | richtig |
+| Z88 | 16.396 ÷ 60 | 273,3 h; 65,6 / 32,8 min | richtig |
+| Z89 | 22.636 ÷ 60; 28.876 ÷ 60 | 377,3 h; 481,3 h; 90,5–115,5 / 45,3–57,8 min | richtig. 116 stimmt (28.876 ÷ 250 = 115,504) |
+| Z90 | 30.156 ÷ 60 | 502,6 h; 120,6 / 60,3 min | richtig |
+| Z91 | 400 × 60 ÷ 250; ÷ 500 | 96; 48 min | richtig |
+| Z93 | 91 ÷ 480 bis 116 ÷ 480; 45 ÷ 480 bis 58 ÷ 480 | 19–24 %; 9–12 % | richtig |
+| Z93 | 135,9 ÷ 3; ÷ 1 | 46; 136 Schleifen | richtig |
+| Z97 | 13.156 ÷ 60; 21.396 ÷ 60 | 219,3 h (52,6 / 26,3); 356,6 h (85,6 / 42,8) | richtig, aber nur für den schlanken Pilot (N5) |
+| Z57 | 8.156 ÷ 12; ÷ 60 | 679,67 €; 11,3 h | richtig |
+| Z127 | 2–3 Personen × 13 Wochen | 26–39 Tage | richtig |
+| Z159 | 156 ÷ 12 | 13 € | richtig |
+
+Eigene Gegenrechnungen `[E]`:
+- Schulung im Hauptfall: (13.156 + 14.480) ÷ 60 = 461 h; (13.156 + 20.720) ÷ 60 = 565 h. Das sind 111–136 min bei 250 und 55–68 min bei 500 Berichten.
+- Pilot nach GF mit vollem externem Budget: (8.156 + 12.480 + 10.000) ÷ 60 = 511 h; (8.156 + 18.720 + 10.000) ÷ 60 = 615 h.
+- Anlaufphase: Fallen die 30 voll geprüften Berichte ins Rechenjahr und sparen nichts, tragen 220 statt 250 Berichte die Schwelle: 377 h → 103 min, 481 h → 131 min (bei 500: 48–61 min).
+- Dreierregel auf Berichtsebene: 30 Berichte ohne Fehler schließen eine Quote bis 3 ÷ 30 = 10 % der Berichte nicht aus. Bei 250–500 Berichten sind das bis zu 25–50 Berichte im Jahr mit einem falschen grünen Wert. Deckt sich mit [[Oles Lösungsansatz]] Z94 (0,5–0,7 % je Wert).
+- Berichte im Pilot: 250–500 Berichte, rund neun PL (GF 1B 1.8a), gleich verteilt (eigene Annahme): 7–14 Berichte je PL in drei Monaten, bei zwei bis drei Personen 14–42.
+
+### 4 Innere Widersprüche nach der Umstellung
+Reste von „Stufe A zuerst“ oder „Stufenwechsel“ stehen auf der Seite nicht mehr. Die Widersprüche liegen in den Folgen.
+
+1. **Z33 gegen Z45, Z57, Z164:** Nach 30 Berichten prüft der PL nur noch Gelb und Rot (Z33). Der Prüfer soll nach denselben 30 Berichten auch nur noch Gelb und Rot ansehen (Z45). Dann sieht niemand mehr die grünen, maschinell geschriebenen Werte an. Z57 und Z164 nennen als Sicherung nur die ersten 30 Berichte und die „Freigabe durch den Menschen“. Vor der Umstellung hatte der PL die Werte selbst getippt. Dagegen stehen GF 1A 1.4 (R1 Z62: „Ein falscher Grenzwert im Bericht kostet mehr als jede Ersparnis“) und BL 1A 1.5 (R3 Z93: Der PL prüft, „das Vier-Augen-Prinzip mit mir bleibt“).
+2. **Z33 gegen Z57 („Dafür misst der Pilot jetzt den Teil, an dem der Business Case hängt“):** Die Seite sagt selbst, in den ersten 30 Berichten sei die Ersparnis klein. Der Pilot dauert höchstens drei Monate, die CFO verlangt 20–30 Vorgänge. Nach der Gegenrechnung oben fallen im Pilot 14–42 Berichte an, und jeder falsche grüne Wert setzt den Zähler zurück. Der Pilot misst dann vor allem die Phase mit voller Prüfung. Die 30 % „im Pilotprozess“ (R2 Z199) werden genau dort gemessen.
+3. **Z33 gegen Abschnitt 5:** Die Schwellen verteilen die Stunden auf alle 250–500 Berichte. Die Anlaufphase kommt in der Rechnung nicht vor. Auch „ab dem ersten Monat des Dauerbetriebs“ (Z57) ist offen, wenn die 30 Berichte bis in den Dauerbetrieb reichen.
+4. **Z33: Zählweise der 30 nicht festgelegt.** Je Workflow, je PL oder je Laborlayout? Bei „je PL“ und rund neun PL wären es bis zu 270 Berichte, also bei 250 Berichten das ganze erste Jahr.
+5. **Z122 und Z166 gegen Z33, Z57:** Im PoC fällt bei Zeitnot das Füllen der Vorlage weg. Das ist seit der Umstellung der Schritt, der Teil B ausmacht, und der einzige Weg ist „dokumentiert, nicht getestet“ (Z109). [[Oles Lösungsansatz]] Z239 sagt das Gegenteil: „der PoC muss auch das Füllen zeigen“.
+6. **Z45 gegen Z47:** Der Prüfer soll „nur noch Gelb und Rot ansehen“. Nach Z47 sieht Hinweise nur der PL, der Prüfer „nur den Endzustand“.
+7. **Z49, Z108 gegen Z64:** Abschnitt 3 und 6 schreiben „gepflegt von Blanco“ als Tatsache. Hindernis 9 sagt, das sei nicht zugesagt.
+8. **Z93 gegen Z127:** Laufzeit und interne Zeit sind „widersprüchlich“ (Z93), in Z127 „gilt die neuere Aussage des GF“.
+9. **Z10 gegen [[Oles Lösungsansatz]]:** Die Seite verweist für „Einzelheiten und alle Entscheidungen“ auf die Notiz. Dort stehen Z82–127, Z201–221 noch mit Stufe A und B; nur Z239 hebt sie auf. Z221 zählt den Payback „ab Pilotstart“, die Teambasis „ab Dauerbetrieb“.
+
+### 5 „Parallelbetrieb im Pilot, GF 2B 1.4a“
+Der GF sagt wörtlich nur: „Parallelbetrieb: Nichts geht ungeprüft an Kunden oder Behörden.“ (R1 Z333). Die Seite macht daraus: Der PL prüft die ersten 30 Berichte Wert für Wert. Das ist eine Deutung, kein Beleg. Drei Punkte:
+- Die Bedingung des GF gilt für den ganzen Pilot. Die Seite lockert die Prüfung nach 30 Berichten, auch wenn der Pilot noch läuft.
+- Die Teambasis liest dieselbe Stelle anders: „Im Pilot gibt es keinen Nutzen, weil Parallelbetrieb gilt“ ([[Annahmen & Basiswerte]] Z38). Die Seite rechnet im Pilot mit Nutzen aus Teil B.
+- Liest man „Parallelbetrieb“ als alten und neuen Weg nebeneinander, tippt der PL im Pilot weiter ab. Dann spart Teil B im Pilot nichts.
+
+Welche Lesart der GF meint, steht nicht im Volltext. Die Seite sollte ihre Lesart als Annahme führen.
+
+### 6 Typ-Prüfung
+Unverändert Workflow. Der Lösungsweg steht fest, die KI liest nur. Kein Workflow wird als Agent verkauft. Zulässigkeit nach Entscheidungslog #19 (mündlich, Fakt). Die Bewertungsmatrix führt „echter Agent“ weiter als K.-o. (Z56, Z155 nennen das richtig).
+
+### 7 Konsistenz
+- **Problemnetz:** Abschnitt 3 passt. Teil B trifft B1 jetzt von Beginn an.
+- **Teambasis:** Z145 nennt den Unterschied (708–979 h gegen 377–481 h). Nicht genannt: andere Lesart von Parallelbetrieb und Zählbeginn.
+- **Widersprüche & Datenlücken:** #7 richtig. #2 und #6 siehe Widerspruch 8.
+- **Fragenliste:** R2 3.2, 3.3, 3.5, 3.7 und 1B 3.3 stehen in [[Fragen 1B – Fassung 1]]. R2 3.8 und R3 3.6 stehen nur in [[Oles Lösungsansatz]] Z190–191. R2 3.5 fragt nach dem Einrechnen der laufenden Kosten, nicht nach dem Zählbeginn; Z141 verspricht beides.
+
+### 8 Mängel nach Schwere
+**Schwer**
+- N1 (Z33, Z45, Z57, Z164): Nach 30 Berichten prüft niemand mehr grüne Werte. Sicherung fällt bei PL und Prüfer zugleich.
+- N2 (Z33, Z57): Der Pilot misst vor allem die Phase mit voller Prüfung. Die Begründung der Umstellung trägt so nicht.
+- N3 (Z33, Z87–91, Z57): Schwellenrechnung ohne Anlaufphase; Zählweise der 30 offen.
+
+**Mittel**
+- N4 (Z33): „Parallelbetrieb“ als Beleg überdehnt, Lesart weicht von der Teambasis ab.
+- N5 (Z97): Schulungsfall nur für den schlanken Pilot gerechnet, Hauptfall fehlt (461–565 h).
+- N6 (Z93, Z80): „ungünstiger Fall“ stimmt nur intern. Zeile Z80 trägt „E“, enthält aber 2.000 € als Annahme.
+- N7 (Z127): „neuere Aussage des GF“ ist falsch.
+- N8 (Z122, Z166): Füllen der Vorlage fällt im PoC zuerst weg; Gegensatz zu Oles Lösungsansatz Z239.
+- N9 (Z10): Verweisnotiz noch gestuft, Zählbeginn dort anders.
+
+**Leicht**
+- N10 (Z16): GF 2B 1.8 trägt „Projektleiter“ und „Word“ nicht. N11 (Z64): Z289 belegt keinen Engpass im Normalbetrieb. N12 (Z61, Z160, Z16, Z76): Codes unvollständig (GF 1A 1.3; CFO 2B 1.1; CFO 2B 1.4; R1 Z44 für den PoC). N13 (Z45, Z47): Was der Prüfer sieht. N14 (Z49, Z108, Z64): Pflege durch Blanco als Tatsache und als Hindernis. N15 (Z141): Zählbeginn steht nicht im Fragetext. N16 (Z139, Z138): R3 3.6 und R2 3.8 fehlen in der Fragenfassung. N17 (Z12): „seine Mängel sind eingearbeitet“ stimmt bis auf zwei Codes.
+
+**Nachbessern:** Ole (Vergleichsseite, Oles Lösungsansatz). Projektmanager: N16 (Fragenfassung), Lesart Parallelbetrieb in der Teambasis.
+
+### 9 Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| A und B von Beginn an | Die Sicherung ist ein Test an 30 Berichten. Er schließt bis zu 10 % Berichte mit falschem grünem Wert nicht aus, danach sieht niemand mehr hin. Der GF nennt Zuverlässigkeit K.-o. und hat ein stufenweises Vorgehen ausdrücklich vorgezogen (GF 2B 1.5, R1 Z354). Der Pilot misst trotzdem nur die Phase ohne Ersparnis | Prüftiefe von PL und Prüfer getrennt regeln, sodass grüne Werte weiter eine Kontrolle haben. Zählweise festlegen. Anlaufphase in die Schwellen rechnen. Offen sagen, was der Pilot misst |
+| Pilot misst Teil B | Bei voller Prüfung jedes Werts sagt Blanco selbst: „schreibe ich es lieber gleich selbst“ (R3 Z88) | Im PoC die Prüfzeit je Wert mit Fundstelle gegen das Abtippen messen |
+| Parallelbetrieb erfüllt | Der GF meint den ganzen Pilot. Ihr lockert nach 30 Berichten | Lockerung erst nach dem Pilot, oder Lesart als Annahme führen |
+| Schwelle 377–481 h | 2.000 € extern sind gesetzt, Schulung fehlt, Anlaufphase fehlt. Auf der Teambasis sind es 708–979 h | Alle Ansätze auf derselben Basis rechnen (Z145), Hauptfall mit Schulung zeigen |
+| PoC zeigt Machbarkeit | Der Schritt, der Teil B ausmacht, fällt bei Zeitnot weg | Reihenfolge festlegen oder im Bericht sagen, dass das Füllen ungetestet bleibt |
+
+## Prüfung 28.11.2026 – Vergleichsseite Laborwerte-Workflow (`07 Arbeitsplätze/Ole/Konzepte/Vergleichsseite Laborwerte-Workflow.md`)
+
+**Prüfgegenstand:** Oles Entwurf für den Gruppenvergleich am 29.11.2026, ganz (154 Zeilen). Geprüft gegen die drei Volltexte der Iteration 1 (R1 = Schadinsky, R2 = von Alexingen, R3 = Blanco), [[Problemnetz V2]], [[Einflüsse & Blockaden]] (4.2, Zeilen B1 und B3a/B10), [[Problemkosten]], [[Bewertungsmatrix]], [[Leitplanken für KI-Agenten]], [[Widersprüche & Datenlücken]], [[Entscheidungslog]] #19, [[Oles Lösungsansatz]]. Werkzeugangaben nur gegen Vault-Notizen. Mündliche Auskünfte aus dem Unterricht gelten als Fakt. Zeilen (Z) beziehen sich auf die Vergleichsseite.
+
+**Stichprobe: 39 von 39 Tatsachenaussagen mit Code oder Zeilenangabe.** **31 belegt · 4 abgeleitet · 3 unbelegt · 1 falsch.** Keine Aussage einer falschen Person oder Gruppe zugeordnet. Mängel: **3 schwer · 6 mittel · 9 leicht.**
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Vergleichsseite Z16 | PL tippt Laborwerte von Hand in Word | GF 1A 1.1 | belegt | R1 Z22 „tippt der Projektleiter alles in einen Word-Bericht“ | – |
+| 2 | Z16 | dieselbe Aussage | BL 1B 1.1a | abgeleitet | R3 Z115 belegt PDF und Word, nicht das Abtippen | Durch BL 1A 1.1 (R3 Z24) oder BL 1B 1.1c (R3 Z157 „Word, von Hand erstellt“) ersetzen |
+| 3 | Z16 | dieselbe Aussage | BL 1B 1.2 | unbelegt | R3 Z191–195 handelt von Vorlage und Textbausteinen | Code hier streichen |
+| 4 | Z16 | Layout je Labor verschieden | BL 1A 1.3 | belegt | R3 Z62. Derselbe Satz geht weiter: zwei Labore könnten Excel oder CSV liefern, „nie konsequent genutzt“. Das fehlt (Mangel S1) | CSV-Möglichkeit nennen |
+| 5 | Z16 | Fehlerarten beim Übertragen | BL 1A 1.4 | belegt | R3 Z75–78 | – |
+| 6 | Z16 | Zitat Checkliste | BL 2B 1.4 | belegt | R3 Z465, wörtlich | – |
+| 7 | Z18 | Bericht „gut einen Arbeitstag“ | BL 1B 1.2 | belegt | R3 Z195, wörtlich | – |
+| 8 | Z19 | Korrekturschleife 1–3 h | BL 1C 1.3 | belegt | R3 Z383 „ein bis drei Stunden“ | – |
+| 9 | Z20 | Kita-Fehler fand erst der Kunde | BL 1A 1.4 | abgeleitet | R3 Z77 nur: Kunde fand das „nur so mittel lustig“. Wer ihn zuerst fand, steht nicht da | „erst“ streichen; gleiche Formulierung im Problemnetz |
+| 10 | Z21 | Fehlerhäufigkeit nicht erfasst | CFO 2B 1.2 | belegt | R2 Z143 | – |
+| 11 | Z37 | Berichte liegen wegen Baustellen | BL 1B 1.1b | belegt | R3 Z138 | – |
+| 12 | Z42 | AVV, EU, kein Training | CFO 2B 1.3b | belegt | R2 Z171 | – |
+| 13 | Z42 | Datenschutzberater muss zustimmen | GF 2B 1.4b | abgeleitet | R1 Z345: er „schaut sich das an“, als Antwort auf die Frage nach Zustimmung | Wortlaut angleichen |
+| 14 | Z43 | Vertraulichkeitsklauseln | CFO 2B 1.3b | belegt | R2 Z168; auch R1 Z347 | – |
+| 15 | Z44 | Laborauftrag als PDF | BL 1B 1.1c | belegt | R3 Z155. Für „kein Eingriff in bauAV/DATEV“ fehlt der Code GF 2B 1.4a (R1 Z334) | Code ergänzen |
+| 16 | Z45 | Freigabe beim Menschen | GF 1A 1.2 | belegt | R1 Z37 | – |
+| 17 | Z45 | Vier-Augen-Prüfung | BL 1A 1.5 | belegt | R3 Z93 | – |
+| 18 | Z46 | Prüfung kann Ersparnis aufzehren | BL 1A 1.5 | belegt | R3 Z88, Z94 | – |
+| 19 | Z46 | Stufe A fügt keine Prüfzeit hinzu | ohne | unbelegt | Eigenbehauptung. PL muss Meldungen lesen, auch Fehlalarme. CFO 1A 1.4 (R2 Z64) verlangt, die Prüfzeit mitzumessen | Als Annahme kennzeichnen |
+| 20 | Z47 | Kein IT-Personal | GF 1A 1.3 | belegt | R1 Z50 | – |
+| 21 | Z47 | dieselbe Aussage | GF 1A 1.4 | belegt | R1 Z66 | – |
+| 22 | Z47 | Blanco pflegt Grenzwerttabelle | BL 1A 1.3 | belegt | R3 Z63 | – |
+| 23 | Z48 | Ohne Baseline keine Empfehlung | CFO 2B 1.2 | belegt | R2 Z144 | – |
+| 24 | Z48 | Pilot misst Zeit an 20–30 Vorgängen | CFO 1A 1.4 | falsch | Zahl stimmt. Zeitpunkt nicht: R2 Z62 Baseline „vor dem Piloten“; R2 Z195 Pilotbedingung „Baseline gemessen“ | Messung vor den Pilot setzen |
+| 25 | Z49 | Ein internes Projekt zur Zeit | GF 1B 1.6a | belegt | R1 Z193 | – |
+| 26 | Z50 | Stunden müssen Aufträge werden | GF 1B 1.5b | belegt | R1 Z178 | – |
+| 27 | Z50 | Wirkung erst nach einem Jahr | GF 2B 1.2 | belegt | R1 Z302 | – |
+| 28 | Z56 | Firma hat die Minutenzahl nicht | CFO 1A 1.4 | unbelegt | Aussage stimmt, Code nicht. Richtig: CFO 1C 1.3 (R2 Z105/113 „Fallzahlen ja, Minuten nein“) | Code tauschen, auch in Oles Lösungsansatz Z223 |
+| 29 | Z59 | 15–20 anonymisierte Standardberichte | BL 2B 1.5 | belegt | R3 Z485. „Nie angefragt“ ist Vault-Wissen, im Volltext nicht prüfbar | – |
+| 30 | Z71–72 | Beratung 3.000 €, Schulung 5.000 € | CFO Z181/182 | belegt | wörtlich; Code wäre CFO 2B 1.4 | Code ergänzen |
+| 31 | Z88 | Zusatzposten | CFO Z183 | belegt | wörtlich | – |
+| 32 | Z75 | Pilot 10.000 € extern, rund 12.000 € intern | CFO 1A 1.1 | belegt | R2 Z20 „gut 12.000“, bei sechs Monaten | – |
+| 33 | Z86 | 400-Stunden-Zitat | CFO Z200 | belegt | wörtlich | – |
+| 34 | Z90 | Zitate „im Pilotprozess“, Z184 | CFO Z199, Z184 | belegt | wörtlich | – |
+| 35 | Z90 | 30 % gelten für den Schritt Laborwerte | ohne | abgeleitet | Auslegung, als Tatsache formuliert. GF 2B 1.2 (R1 Z304) misst am ganzen Standardbericht | Als Auslegung kennzeichnen |
+| 36 | Z96 | „keine neue Insel“ | GF 1A 1.3 | belegt | R1 Z48 | – |
+| 37 | Z118 | höchstens ein Tag pro Woche | CFO Z193 | belegt | wörtlich | – |
+| 38 | Z153 | Bericht hat Rang 1 | GF 2B 1.1 | belegt | R1 Z289 | – |
+| 39 | Z64 | 60 €/h | Problemkosten | belegt | Wert stimmt (CFO 1A 1.1, 1A 1.4). Kennung „E“ falsch, in Problemkosten Z26 „G“ | Kennung ändern |
+
+### Rechnungen (Abschnitt 5)
+
+Alle nachgerechnet. Richtig: 8.156 € · 8.240 € · 22.000 € · 136 h (33/16 min) · 273 h (66/33 min) · 503 h (121/60 min) · 400 h (96/48 min) · 13.156 € → 219 h (53/26 min) · 357 h (86/43 min) · 136 Schleifen bei 1 h.
+
+Abweichungen:
+- Z86: 45 Schleifen × 3 h = 135 h decken 135,9 h nicht. Richtig 46.
+- Z64: 250–500 Berichte trägt in Problemkosten Z166 die Kennung E (aus Annahme 2), nicht A. [[Annahme Standardberichte pro Jahr]] hält 500 für zu hoch.
+- Z86, Z88: „400 Stunden maßgeblich“ und „bleibt unter 400“ gelten nur im schlanken Pilot. Mit vollem Pilotbudget sind es 503 h (Z83), mit Schulung 586 h. Der Schluss fehlt.
+- Z74: Der schlanke Pilot (8.240 €) setzt 3 Monate und eine Person. Beides ist offen (Widersprüche #2, #6). Bei 2–3 Beteiligten (GF 2B 1.4a, R1 Z329–331) wären es 14.480–20.720 €, Schwelle 377–481 h.
+- Z70: 156 €/Jahr setzt jährliche Abrechnung voraus. Die CFO verlangt „monatlich kündbar, keine Vorauszahlung“ (R2 Z194) und ein festes Kostendach (CFO 1C 1.1, R2 Z79). KI-Credits sind nutzungsabhängig und unbepreist.
+
+### Typ-Prüfung
+
+Die Notiz stuft sich als Workflow ein. Das stimmt: Der Lösungsweg steht vorher fest, KI dient nur der Extraktion. Deckt sich mit Kette 1 im Problemnetz. Kein Workflow wird als Agent verkauft. Stütze für die Zulässigkeit ist Entscheidungslog #19 (mündlich, gilt als Fakt). Die Bewertungsmatrix führt „Echter Agent“ weiter als K.-o.; K3 schied daran aus. Die Matrix ist nach #19 nicht angepasst.
+
+### Konsistenz
+
+- **Problemnetz (Abschnitt 3):** Knoten und Pfeile B3a→B2, B1→B2, B2→W1 stimmen. W3 wird zu Recht nicht versprochen. B10→B3a ist im Netz nur „a“, die Notiz kennzeichnet das nicht (Z37). C4 (Formate) fehlt als Knoten, obwohl der KI-Baustein dort ansetzt. Stufe B trifft B1 nur zum Teil.
+- **Einflüsse & Blockaden 4.2:** Es fehlen Akzeptanz/A5 (GF 1B 1.7b, R1 Z216; GF 2B 1.4b), „C1 vor Beginn“, „Prüfzeit PL und Zweitprüfzeit getrennt messen“, uneinheitliche mobiplan-Freitexte (BL 1C 1.1, R3 Z356).
+- **Bewertungsmatrix (Abschnitt 9):** Alle zwölf Kriterien richtig wiedergegeben. Zu günstig: Budget-K.-o. „erfüllt“ (Z147) bei offenen KI-Credits, Kostendach, Monatszahlung. Testdaten-K.-o. (Z148) weicht aus: erfundene Dokumente sind keine anonymisierten Testdaten; GF 1A 1.3 (R1 Z44) erwartet echte Daten. „Stufe A senkt das Haftungsrisiko“ (Z152) ist ungetestet. „Machbar bis 16.12.“ ist Selbsteinschätzung bei offenem Werkzeugzugang.
+- **Widersprüche & Datenlücken:** #2 und #6 stillschweigend zugunsten der billigen Variante entschieden. #7 richtig genannt. Datenlücke CSV-Labore verschwiegen. „Start Zeitaufschreibung vor Pilot“ ignoriert. R2 3.5 als „beantwortet (Z184)“ gestrichen (Z133): Z184 klärt netto/brutto nicht ausdrücklich.
+- **Werkzeuge (Abschnitt 6):** stimmt mit Oles Lösungsansatz Z225–230 überein. Gegen [[Tool-Screening Impuls 2]] nicht geprüft.
+
+### Mängel nach Schwere
+
+**Schwer**
+- S1 (Z16, Z41): CSV-Möglichkeit zweier Labore fehlt, obwohl dieselbe Stelle BL 1A 1.3 zitiert wird.
+- S2 (Z147, Z148, Z152): Selbsteinstufung zu günstig bei Budget, Testdaten, Haftungsrisiko.
+- S3 (Z74, Z82, Z86, Z88): Schlanker Pilot ruht auf offenen Widersprüchen #2 und #6; 400-h-Schluss gilt nur dort.
+
+**Mittel**
+- M1 (Z48): Baseline im statt vor dem Pilot.
+- M2 (Z90): 30-%-Bezug als Tatsache statt Auslegung.
+- M3 (Z46): „Stufe A ohne Prüfzeit“ unbelegt.
+- M4 (Abschnitt 3): Akzeptanz/A5 fehlt.
+- M5 (Z133): R2 3.5 als beantwortet gestrichen.
+- M6 (Z70): Lizenzannahme gegen CFO-Bedingungen nicht benannt.
+
+**Leicht**
+- Code BL 1B 1.2 in Z16; Code CFO 1A 1.4 in Z56; „erst der Kunde“ Z20; Kennung 60 €/h Z64; Kennung 250–500 Z64; 45 statt 46 Schleifen Z86; „muss zustimmen“ Z42; fehlende Codes CFO 2B 1.4 und GF 2B 1.4a; B10→B3a ohne „a“, C4 fehlt.
+
+Nachbessern: Ole (Vergleichsseite, Oles Lösungsansatz Z223). Analyst: Kita-Formulierung im Problemnetz. Projektmanager: Matrix nach #19.
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Stufe B spart Zeit | Für 400 h müsste allein das Übertragen 48–96 Minuten je Bericht sparen. Niemand weiß, ob es heute so lange dauert | Baseline vor dem Pilot; Frage nach Minuten für den Schritt |
+| KI liest Laborberichte | Zwei Labore könnten CSV liefern. Dann braucht dieser Teil keine KI | Frage R3 3.3: Anteil der Proben bei diesen zwei Laboren |
+| PoC zeigt Machbarkeit | Erfundene Dokumente, womöglich anderes Werkzeug und Modell als im Betrieb | Anonymisierte Berichte anfragen; PoC auf dem Betriebswerkzeug |
+| Kosten 8.156 € + 8.240 € | Eine Person, drei Monate, ohne KI-Credits. GF nennt Blanco plus ein bis zwei Leute, CFO sechs Monate und Kostendach | #2 und #6 klären; Preis der KI-Credits; beide Fälle zeigen |
+| Stufe A als Einstieg | Spart kaum Zeit, meldet skeptischen PL ihre Fehler, ist kein Agent | Nutzen von A als Baseline-Lieferant klar von der Zeitersparnis trennen |
+
 ## Nachprüfung 26.11.2026 – Benchmarks PoC Version 2 (`05 Lösungsansätze/3 Konzept & PoC/Benchmarks PoC.md`)
 
 **Prüfgegenstand:** Version 2 vom 26.11.2026 (Projektmanager), ganz. Geprüft gegen die Mängelliste der Prüfung von Version 1 (Abschnitt darunter), die drei Volltexte der Iteration 1, [[Konzept B2 – Bürozeit der PL senken]] (Stufe 1, Abschnitte 5 und 6), [[Agent oder Workflow je Einsatzbereich]], [[Abgleich Probleme – Tool-Stacks]] (Abschnitte 0, 3, 4), [[Entscheidungslog]] #12, #14, #15, #16, [[Widersprüche & Datenlücken]] (DF25), [[Fragen 1B – Fassung 1]] und Issue #7. „Impuls 2, Folie 15“ wieder nur gegen die Vault-Notiz. Zeilen (Z) beziehen sich auf Version 2.

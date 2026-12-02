@@ -18,6 +18,7 @@ Der Projektmanager nennt dir die Datei(en). Typisch sind:
 - `02 Wissensbasis/Prozesse/Dokumentenfluss.md`
 - `04 Probleme/Problemkosten.md` (vom Quantifizierer)
 - später: Kandidaten, Bewertungsmatrix, PoC-Konzept, Business Case, Abgabetexte
+- PoC-Bauteile (n8n-Workflow-JSON, Code-Knoten, Python-Skripte): nutze den Skill **code-review** mit dem Dateipfad als Ziel und prüfe zusätzlich, ob der Code tut, was `05 Lösungsansätze/3 Konzept & PoC/Benchmarks PoC.md` und der Bauplan verlangen. Schlüssel oder Zugangsdaten im Klartext sind ein schwerer Mangel.
 
 ## Vier Prüfungen
 **1. Beleg-Prüfung.** Prüfe jeden Interview-Code gegen den Volltext in `03 Interviews/Iteration N/Volltext/`. Bei großen Dateien eine Stichprobe von mindestens 10 Aussagen oder 25 %, je nachdem, was mehr ist. Vorrang haben Aussagen, auf denen Befunde, Ketten oder Zahlen aufbauen. Stufe jede geprüfte Aussage ein:

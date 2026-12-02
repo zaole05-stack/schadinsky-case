@@ -2,9 +2,11 @@
 - [Musterfolien](reference_musterfolien.md) — Slides-Artifact-URL, Logo-Asset, wo die Gestaltung liegt
 - [Präsentationen](feedback_praesentationen.md) — Stichpunkte rein, Empfehlung geben, Outfit + Nunito
 - [Projektstand](project_stand.md) — Phase, Fragerunden, Frist ~25.11. für Szenario-Auswahl
-- [Zahlen endgültig](feedback_zahlen_endgueltig.md) — Interviewzahlen laut Dozent richtig, nicht relativieren
+- [Runde 3](project_runde3.md) — Fragen Runde 3 per Dozentenvorlage abgegeben (Stand 30.11.); Antworten abwarten
+- [Zahlen endgültig](feedback_zahlen_endgueltig.md) — Interviewzahlen und Zahlen-Annahmen final; keine Zahlenfragen, Fragen nur für neue Erkenntnis
 - [Fragen sammeln](feedback_fragen_sammeln.md) — Abgabe: 15 Fragen (5 je Person) in Dozentenvorlage, bündeln mit a/b/c, Microsoft-Fragen bleiben
 - [Workflow erlaubt?](project_workflow_erlaubt.md) — laut Ole sagt der Dozent mündlich: Workflow ist ok; unbelegt, Bestätigung offen
+- [Mündliche Auskunft](feedback_muendliche_auskunft.md) — was Ole aus dem Unterricht berichtet, gilt als Fakt; keinen Beleg nachfordern
 - [Erst Teamstand](feedback_erst_teamstand.md) — vor Arbeit pullen; Fragen-Entwurf direkt als Text liefern
 - [Direkt antworten](feedback_direkt_antworten.md) — Sachfrage zuerst beantworten, Einwände danach kurz
 - [Arbeitsplatz](project_arbeitsplatz.md) — Elouans eigener Ordner 07 Arbeitsplätze/Elouan/ für Ideen und Konzepte, ungeprüft

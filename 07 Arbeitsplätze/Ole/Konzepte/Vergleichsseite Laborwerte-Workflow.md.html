@@ -1,0 +1,617 @@
+<!doctype html>
+<!--
+  human-doc reading template. Fill contract for the render script:
+  1. Three placeholders, each exactly once in this file (assert the count):
+     MARKED_JS, MD_JSON and REVIEW_JSON, each wrapped in two underscores on
+     both sides.
+  2. MARKED_JS -> full text of marked-15.0.12.min.js from this directory
+     (MIT, license in marked-LICENSE.md). Substitute it first, with plain
+     str.replace(token, value, 1) (a re.sub template would mangle backslashes).
+  3. MD_JSON -> json.dumps(md_text).replace("<", "\\u003c")
+     (ensure_ascii stays on, so U+2028/2029 are escaped too). The Markdown
+     lives only in a JS string literal, so script end tags, comment openers
+     and HTML in it stay inert.
+  4. REVIEW_JSON -> the review config encoded exactly like MD_JSON: null for
+     a static page (no review UI), or under "human_doc.py review"
+     {"submit": "/<token>/submit", "snapshot": <text shown at the previous
+     Submit when it came from the same file (.md or .md.ru) and differs,
+     else null>, "exec": <true for a plan: offer "run implementation">}.
+  5. Substitute MD_JSON and REVIEW_JSON last, in one pass (re.sub with a
+     function returning the value), so neither inserted value is scanned for
+     the other placeholder.
+  6. Nothing else is filled. The page derives the title (first h1, else the
+     file name), the lang (ru/en by script mix) and the table of contents.
+  Raw HTML in the Markdown renders as escaped visible text, never as markup.
+  Mermaid loads from the jsDelivr CDN only when a mermaid block exists.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Document</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: oklch(98.6% 0.004 85);
+  --surface: oklch(94.8% 0.006 85);
+  --ink: oklch(24% 0.014 260);
+  --muted: oklch(47% 0.014 260);
+  --rule: oklch(88.5% 0.008 85);
+  --accent: oklch(49% 0.14 252);
+  --accent-soft: oklch(88% 0.06 252);
+  --shade: oklch(24% 0.014 260 / .2);
+  --note: oklch(90% 0.1 90);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: oklch(19.5% 0.01 260);
+    --surface: oklch(25.5% 0.012 260);
+    --ink: oklch(91% 0.008 85);
+    --muted: oklch(71% 0.012 260);
+    --rule: oklch(33% 0.012 260);
+    --accent: oklch(77% 0.11 252);
+    --accent-soft: oklch(38% 0.08 252);
+    --shade: oklch(0% 0 0 / .6);
+    --note: oklch(42% 0.08 85);
+  }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+* { box-sizing: border-box; }
+html { scrollbar-color: var(--rule) var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent-soft); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+.page { max-width: 60ch; margin: 0 auto; padding: 2rem 1rem 5rem; }
+@media (min-width: 48rem) { .page { padding: 3.5rem 2rem 6rem; } }
+@media (min-width: 72rem) {
+  .has-toc .page {
+    max-width: none; display: grid; justify-content: center;
+    grid-template-columns: 14rem minmax(0, 60ch); column-gap: 4.5rem;
+  }
+  .has-toc .toc {
+    position: sticky; top: 3.5rem; align-self: start;
+    max-height: calc(100vh - 7rem); overflow-y: auto;
+    border: 0; margin: 0;
+  }
+  .has-toc .toc summary { padding: .125rem 0; }
+  .has-toc .toc > details > ol { padding: 0; }
+}
+
+/* table of contents */
+.toc {
+  font-size: .875rem; line-height: 1.4; margin: 0 0 2.5rem;
+  border: 1px solid var(--rule); border-radius: 8px;
+  scrollbar-width: thin;
+}
+.toc summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: .75rem 1rem; }
+.toc summary:hover { color: var(--accent); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc > details > ol { margin-top: .5rem; padding: 0 1rem .75rem; }
+@media (max-width: 47.99rem) { .toc li > a { padding: .45rem 0; } }
+.toc ol ol { padding-left: .875rem; margin: .125rem 0 .25rem; }
+.toc li { margin: 0; }
+.toc a {
+  display: block; padding: .25rem 0; color: var(--muted); text-decoration: none;
+  overflow-wrap: break-word;
+}
+.toc a:hover { color: var(--ink); }
+.toc ol ol a { font-size: .8125rem; }
+
+/* document */
+.doc { overflow-wrap: break-word; min-width: 0; }
+.doc > :first-child { margin-top: 0; }
+.doc :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.25; text-wrap: balance; scroll-margin-top: 1.5rem; color: var(--ink);
+}
+.doc h1 { font-size: 1.875rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 1.5rem; }
+.doc h2 {
+  font-size: 1.375rem; font-weight: 650; letter-spacing: -0.012em;
+  margin: 3rem 0 .875rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+}
+.doc h1 + h2 { border-top: 0; padding-top: 0; margin-top: 2rem; }
+.doc h3 { font-size: 1.1875rem; font-weight: 650; margin: 2.25rem 0 .625rem; }
+.doc h4 { font-size: 1.0625rem; font-weight: 650; margin: 1.75rem 0 .5rem; }
+.doc h5, .doc h6 { font-size: .9375rem; font-weight: 650; margin: 1.5rem 0 .375rem; }
+.doc h6 { color: var(--muted); }
+@media (min-width: 48rem) { .doc h1 { font-size: 2.125rem; } .doc h2 { font-size: 1.5625rem; } }
+.doc :is(p, ul, ol, pre, blockquote, .table-wrap) { margin: 0 0 1.25rem; }
+.doc p { text-wrap: pretty; }
+.doc :is(ul, ol) { padding-left: 1.5rem; }
+.doc li + li, .doc li > :is(ul, ol) { margin-top: .3rem; }
+.doc li > :is(ul, ol) { margin-bottom: 0; }
+.doc li > p { margin-bottom: .5rem; }
+.doc li::marker { color: var(--muted); }
+.doc a {
+  color: var(--accent); text-decoration-line: underline; text-decoration-thickness: 1px;
+  text-underline-offset: .2em; text-decoration-color: color-mix(in oklch, var(--accent) 45%, transparent);
+}
+.doc a:hover { text-decoration-color: currentColor; }
+.doc a:not([href]) { color: inherit; text-decoration: none; }
+.doc strong { font-weight: 650; }
+.doc hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+.doc img { max-width: 100%; height: auto; }
+.doc blockquote {
+  padding: 0 0 0 1.125rem; margin-left: 0; color: var(--muted);
+  border-left: 2px solid var(--rule);
+}
+.doc blockquote > :last-child { margin-bottom: 0; }
+
+/* code */
+.doc :is(code, pre, kbd) { font-family: var(--mono); }
+.doc :not(pre) > code {
+  font-size: .875em; background: var(--surface); padding: .1em .35em; border-radius: 4px;
+}
+.doc pre {
+  background: var(--surface); border-radius: 8px; padding: .875rem 1rem;
+  font-size: .8125rem; line-height: 1.6; tab-size: 4;
+  overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
+}
+.doc pre code { font-size: inherit; }
+.doc pre.mermaid { font-family: var(--mono); white-space: pre; }
+.doc pre.mermaid[data-processed] { background: none; padding: 0; text-align: center; white-space: normal; }
+.doc pre.mermaid[data-offline]::before {
+  content: attr(data-offline); display: block; margin-bottom: .5rem;
+  font: .75rem/1.4 var(--sans); color: var(--muted);
+}
+/* scroll shadows: edge shade appears only where more content is hidden */
+.doc :is(.table-wrap, pre:not([data-processed])) {
+  --cover: var(--bg);
+  background:
+    linear-gradient(to right, var(--cover) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--cover) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--shade), transparent) left / .625rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--shade), transparent) right / .625rem 100% no-repeat scroll,
+    var(--cover);
+}
+.doc pre:not([data-processed]) { --cover: var(--surface); }
+
+/* tables */
+.doc .table-wrap { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+.doc table { border-collapse: collapse; font-size: .9375rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.doc :is(th, td) { padding: .5rem .875rem .5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.doc :is(th, td):last-child { padding-right: 0; }
+.doc :is(th, td):not([align]) { text-align: start; }
+.doc th { font-weight: 650; border-bottom-color: var(--muted); white-space: nowrap; }
+/* short values (ids, dates, statuses) never break; prose cells keep a readable width */
+.doc td.short { white-space: nowrap; }
+.doc td.long { min-width: 18ch; }
+
+/* task lists */
+.doc li:has(> input[type=checkbox], > p > input[type=checkbox]) { list-style: none; }
+.doc input[type=checkbox] {
+  appearance: none; display: inline-grid; place-content: center;
+  width: 1em; height: 1em; margin: 0 .5em 0 -1.5em; vertical-align: -.15em;
+  border: 1.5px solid var(--muted); border-radius: 4px; background: var(--bg);
+}
+.doc input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+.doc input[type=checkbox]:checked::before {
+  content: ""; width: .62em; height: .62em; background: var(--bg);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+}
+
+/* review mode (human_doc.py review): comments and the diff since the last Submit */
+::highlight(hd-comment) { background-color: var(--note); color: var(--ink); }
+::highlight(hd-pending) { background-color: var(--accent-soft); color: var(--ink); }  /* the selection, kept while the comment is typed */
+/* a bar left of new and changed blocks: a --bg shadow cuts the gap out of the accent one */
+.doc .hd-new { box-shadow: -.5rem 0 var(--bg), -.75rem 0 var(--accent); }
+.doc li.hd-new { box-shadow: -1.75rem 0 var(--bg), -2rem 0 var(--accent); }
+.doc .hd-del { color: var(--muted); text-decoration: line-through; }
+body.hd-review { padding-bottom: 6rem; }
+.hd-panel {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
+  width: min(22rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow-y: auto;
+  padding: .75rem; border: 1px solid var(--rule); border-radius: 8px;
+  background: var(--surface); box-shadow: 0 .25rem 1.25rem var(--shade);
+  font-size: .875rem; line-height: 1.45;
+}
+.hd-panel p { margin: 0 0 .5rem; }
+.hd-panel p:empty { margin: 0; }
+.hd-panel summary { cursor: pointer; font-weight: 600; }
+.hd-panel ol { margin: .5rem 0 .75rem; padding-left: 1.25rem; max-height: 40vh; overflow-y: auto; }
+.hd-panel li + li { margin-top: .625rem; }
+.hd-panel blockquote {
+  margin: .125rem 0; padding-left: .5rem; border-left: 2px solid var(--note); color: var(--muted);
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 4.4em; overflow: hidden;
+}
+.hd-panel li p { margin: 0 0 .25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hd-sec { color: var(--muted); font-size: .8125rem; }
+.hd-row, .hd-pop div { display: flex; justify-content: flex-end; gap: .5rem; }
+.hd-add, .hd-panel button, .hd-pop button {
+  font: 600 .875rem/1.2 var(--sans); padding: .45rem .8rem; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink);
+}
+.hd-panel li button { padding: .2rem .5rem; font-size: .8125rem; }
+.hd-panel .hd-primary, .hd-pop .hd-primary, .hd-add { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.hd-panel button:disabled, .hd-pop button:disabled { opacity: .5; cursor: default; }
+.hd-add, .hd-pop { position: absolute; z-index: 11; box-shadow: 0 .25rem 1.25rem var(--shade); }
+.hd-pop {
+  width: min(22rem, calc(100vw - 2rem)); padding: .5rem;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--surface);
+}
+.hd-pop textarea {
+  display: block; width: 100%; min-height: 5rem; resize: vertical; margin: 0 0 .5rem; padding: .5rem;
+  font: 1rem/1.45 var(--sans); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--rule); border-radius: 6px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="toc" aria-label="Table of contents" hidden>
+    <details><summary>Contents</summary><ol></ol></details>
+  </nav>
+  <main class="doc" id="doc"></main>
+</div>
+<script>/**
+ * marked v15.0.12 - a markdown parser
+ * Copyright (c) 2011-2025, Christopher Jeffrey. (MIT Licensed)
+ * https://github.com/markedjs/marked
+ */
+
+/**
+ * DO NOT EDIT THIS FILE
+ * The code in this file is generated from files in ./src/
+ */
+(function(g,f){if(typeof exports=="object"&&typeof module<"u"){module.exports=f()}else if("function"==typeof define && define.amd){define("marked",f)}else {g["marked"]=f()}}(typeof globalThis < "u" ? globalThis : typeof self < "u" ? self : this,function(){var exports={};var __exports=exports;var module={exports};
+"use strict";var H=Object.defineProperty;var be=Object.getOwnPropertyDescriptor;var Te=Object.getOwnPropertyNames;var we=Object.prototype.hasOwnProperty;var ye=(l,e)=>{for(var t in e)H(l,t,{get:e[t],enumerable:!0})},Re=(l,e,t,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let s of Te(e))!we.call(l,s)&&s!==t&&H(l,s,{get:()=>e[s],enumerable:!(n=be(e,s))||n.enumerable});return l};var Se=l=>Re(H({},"__esModule",{value:!0}),l);var kt={};ye(kt,{Hooks:()=>L,Lexer:()=>x,Marked:()=>E,Parser:()=>b,Renderer:()=>$,TextRenderer:()=>_,Tokenizer:()=>S,defaults:()=>w,getDefaults:()=>z,lexer:()=>ht,marked:()=>k,options:()=>it,parse:()=>pt,parseInline:()=>ct,parser:()=>ut,setOptions:()=>ot,use:()=>lt,walkTokens:()=>at});module.exports=Se(kt);function z(){return{async:!1,breaks:!1,extensions:null,gfm:!0,hooks:null,pedantic:!1,renderer:null,silent:!1,tokenizer:null,walkTokens:null}}var w=z();function N(l){w=l}var I={exec:()=>null};function h(l,e=""){let t=typeof l=="string"?l:l.source,n={replace:(s,i)=>{let r=typeof i=="string"?i:i.source;return r=r.replace(m.caret,"$1"),t=t.replace(s,r),n},getRegex:()=>new RegExp(t,e)};return n}var m={codeRemoveIndent:/^(?: {1,4}| {0,3}\t)/gm,outputLinkReplace:/\\([\[\]])/g,indentCodeCompensation:/^(\s+)(?:```)/,beginningSpace:/^\s+/,endingHash:/#$/,startingSpaceChar:/^ /,endingSpaceChar:/ $/,nonSpaceChar:/[^ ]/,newLineCharGlobal:/\n/g,tabCharGlobal:/\t/g,multipleSpaceGlobal:/\s+/g,blankLine:/^[ \t]*$/,doubleBlankLine:/\n[ \t]*\n[ \t]*$/,blockquoteStart:/^ {0,3}>/,blockquoteSetextReplace:/\n {0,3}((?:=+|-+) *)(?=\n|$)/g,blockquoteSetextReplace2:/^ {0,3}>[ \t]?/gm,listReplaceTabs:/^\t+/,listReplaceNesting:/^ {1,4}(?=( {4})*[^ ])/g,listIsTask:/^\[[ xX]\] /,listReplaceTask:/^\[[ xX]\] +/,anyLine:/\n.*\n/,hrefBrackets:/^<(.*)>$/,tableDelimiter:/[:|]/,tableAlignChars:/^\||\| *$/g,tableRowBlankLine:/\n[ \t]*$/,tableAlignRight:/^ *-+: *$/,tableAlignCenter:/^ *:-+: *$/,tableAlignLeft:/^ *:-+ *$/,startATag:/^<a /i,endATag:/^<\/a>/i,startPreScriptTag:/^<(pre|code|kbd|script)(\s|>)/i,endPreScriptTag:/^<\/(pre|code|kbd|script)(\s|>)/i,startAngleBracket:/^</,endAngleBracket:/>$/,pedanticHrefTitle:/^([^'"]*[^\s])\s+(['"])(.*)\2/,unicodeAlphaNumeric:/[\p{L}\p{N}]/u,escapeTest:/[&<>"']/,escapeReplace:/[&<>"']/g,escapeTestNoEncode:/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,escapeReplaceNoEncode:/[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g,unescapeTest:/&(#(?:\d+)|(?:#x[0-9A-Fa-f]+)|(?:\w+));?/ig,caret:/(^|[^\[])\^/g,percentDecode:/%25/g,findPipe:/\|/g,splitPipe:/ \|/,slashPipe:/\\\|/g,carriageReturn:/\r\n|\r/g,spaceLine:/^ +$/gm,notSpaceStart:/^\S*/,endingNewline:/\n$/,listItemRegex:l=>new RegExp(`^( {0,3}${l})((?:[	 ][^\\n]*)?(?:\\n|$))`),nextBulletRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`),hrRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}((?:- *){3,}|(?:_ *){3,}|(?:\\* *){3,})(?:\\n+|$)`),fencesBeginRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}(?:\`\`\`|~~~)`),headingBeginRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}#`),htmlBeginRegex:l=>new RegExp(`^ {0,${Math.min(3,l-1)}}<(?:[a-z].*>|!--)`,"i")},$e=/^(?:[ \t]*(?:\n|$))+/,_e=/^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/,Le=/^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}\1[~`]* *(?=\n|$)|$)/,O=/^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/,ze=/^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/,F=/(?:[*+-]|\d{1,9}[.)])/,ie=/^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |blockCode|fences|blockquote|heading|html|table))+?)\n {0,3}(=+|-+) *(?:\n+|$)/,oe=h(ie).replace(/bull/g,F).replace(/blockCode/g,/(?: {4}| {0,3}\t)/).replace(/fences/g,/ {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g,/ {0,3}>/).replace(/heading/g,/ {0,3}#{1,6}/).replace(/html/g,/ {0,3}<[^\n>]+>\n/).replace(/\|table/g,"").getRegex(),Me=h(ie).replace(/bull/g,F).replace(/blockCode/g,/(?: {4}| {0,3}\t)/).replace(/fences/g,/ {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g,/ {0,3}>/).replace(/heading/g,/ {0,3}#{1,6}/).replace(/html/g,/ {0,3}<[^\n>]+>\n/).replace(/table/g,/ {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).getRegex(),Q=/^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table| +\n)[^\n]+)*)/,Pe=/^[^\n]+/,U=/(?!\s*\])(?:\\.|[^\[\]\\])+/,Ae=h(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label",U).replace("title",/(?:"(?:\\"?|[^"\\])*"|'[^'\n]*(?:\n[^'\n]+)*\n?'|\([^()]*\))/).getRegex(),Ee=h(/^( {0,3}bull)([ \t][^\n]+?)?(?:\n|$)/).replace(/bull/g,F).getRegex(),v="address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul",K=/<!--(?:-?>|[\s\S]*?(?:-->|$))/,Ce=h("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n+|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>\\n*|$)|<![A-Z][\\s\\S]*?(?:>\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>\\n*|$)|</?(tag)(?: +|\\n|/?>)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!script|pre|style|textarea)([a-z][\\w-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</(?!script|pre|style|textarea)[a-z][\\w-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))","i").replace("comment",K).replace("tag",v).replace("attribute",/ +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex(),le=h(Q).replace("hr",O).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("|table","").replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",v).getRegex(),Ie=h(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/).replace("paragraph",le).getRegex(),X={blockquote:Ie,code:_e,def:Ae,fences:Le,heading:ze,hr:O,html:Ce,lheading:oe,list:Ee,newline:$e,paragraph:le,table:I,text:Pe},re=h("^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr",O).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("blockquote"," {0,3}>").replace("code","(?: {4}| {0,3}	)[^\\n]").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",v).getRegex(),Oe={...X,lheading:Me,table:re,paragraph:h(Q).replace("hr",O).replace("heading"," {0,3}#{1,6}(?:\\s|$)").replace("|lheading","").replace("table",re).replace("blockquote"," {0,3}>").replace("fences"," {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list"," {0,3}(?:[*+-]|1[.)]) ").replace("html","</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag",v).getRegex()},Be={...X,html:h(`^ *(?:comment *(?:\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1> *(?:\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?> *(?:\\n{2,}|\\s*$))`).replace("comment",K).replace(/tag/g,"(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),def:/^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,heading:/^(#{1,6})(.*)(?:\n+|$)/,fences:I,lheading:/^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,paragraph:h(Q).replace("hr",O).replace("heading",` *#{1,6} *[^
+]`).replace("lheading",oe).replace("|table","").replace("blockquote"," {0,3}>").replace("|fences","").replace("|list","").replace("|html","").replace("|tag","").getRegex()},qe=/^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/,ve=/^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/,ae=/^( {2,}|\\)\n(?!\s*$)/,De=/^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/,D=/[\p{P}\p{S}]/u,W=/[\s\p{P}\p{S}]/u,ce=/[^\s\p{P}\p{S}]/u,Ze=h(/^((?![*_])punctSpace)/,"u").replace(/punctSpace/g,W).getRegex(),pe=/(?!~)[\p{P}\p{S}]/u,Ge=/(?!~)[\s\p{P}\p{S}]/u,He=/(?:[^\s\p{P}\p{S}]|~)/u,Ne=/\[[^[\]]*?\]\((?:\\.|[^\\\(\)]|\((?:\\.|[^\\\(\)])*\))*\)|`[^`]*?`|<[^<>]*?>/g,ue=/^(?:\*+(?:((?!\*)punct)|[^\s*]))|^_+(?:((?!_)punct)|([^\s_]))/,je=h(ue,"u").replace(/punct/g,D).getRegex(),Fe=h(ue,"u").replace(/punct/g,pe).getRegex(),he="^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)",Qe=h(he,"gu").replace(/notPunctSpace/g,ce).replace(/punctSpace/g,W).replace(/punct/g,D).getRegex(),Ue=h(he,"gu").replace(/notPunctSpace/g,He).replace(/punctSpace/g,Ge).replace(/punct/g,pe).getRegex(),Ke=h("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)","gu").replace(/notPunctSpace/g,ce).replace(/punctSpace/g,W).replace(/punct/g,D).getRegex(),Xe=h(/\\(punct)/,"gu").replace(/punct/g,D).getRegex(),We=h(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme",/[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email",/[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(),Je=h(K).replace("(?:-->|$)","-->").getRegex(),Ve=h("^comment|^</[a-zA-Z][\\w:-]*\\s*>|^<[a-zA-Z][\\w-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment",Je).replace("attribute",/\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(),q=/(?:\[(?:\\.|[^\[\]\\])*\]|\\.|`[^`]*`|[^\[\]\\`])*?/,Ye=h(/^!?\[(label)\]\(\s*(href)(?:(?:[ \t]*(?:\n[ \t]*)?)(title))?\s*\)/).replace("label",q).replace("href",/<(?:\\.|[^\n<>\\])+>|[^ \t\n\x00-\x1f]*/).replace("title",/"(?:\\"?|[^"\\])*"|'(?:\\'?|[^'\\])*'|\((?:\\\)?|[^)\\])*\)/).getRegex(),ke=h(/^!?\[(label)\]\[(ref)\]/).replace("label",q).replace("ref",U).getRegex(),ge=h(/^!?\[(ref)\](?:\[\])?/).replace("ref",U).getRegex(),et=h("reflink|nolink(?!\\()","g").replace("reflink",ke).replace("nolink",ge).getRegex(),J={_backpedal:I,anyPunctuation:Xe,autolink:We,blockSkip:Ne,br:ae,code:ve,del:I,emStrongLDelim:je,emStrongRDelimAst:Qe,emStrongRDelimUnd:Ke,escape:qe,link:Ye,nolink:ge,punctuation:Ze,reflink:ke,reflinkSearch:et,tag:Ve,text:De,url:I},tt={...J,link:h(/^!?\[(label)\]\((.*?)\)/).replace("label",q).getRegex(),reflink:h(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label",q).getRegex()},j={...J,emStrongRDelimAst:Ue,emStrongLDelim:Fe,url:h(/^((?:ftp|https?):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/,"i").replace("email",/[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/).getRegex(),_backpedal:/(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,del:/^(~~?)(?=[^\s~])((?:\\.|[^\\])*?(?:\\.|[^\s~\\]))\1(?=[^~]|$)/,text:/^([`~]+|[^`~])(?:(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|https?:\/\/|ftp:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/},nt={...j,br:h(ae).replace("{2,}","*").getRegex(),text:h(j.text).replace("\\b_","\\b_| {2,}\\n").replace(/\{2,\}/g,"*").getRegex()},B={normal:X,gfm:Oe,pedantic:Be},P={normal:J,gfm:j,breaks:nt,pedantic:tt};var st={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"},fe=l=>st[l];function R(l,e){if(e){if(m.escapeTest.test(l))return l.replace(m.escapeReplace,fe)}else if(m.escapeTestNoEncode.test(l))return l.replace(m.escapeReplaceNoEncode,fe);return l}function V(l){try{l=encodeURI(l).replace(m.percentDecode,"%")}catch{return null}return l}function Y(l,e){let t=l.replace(m.findPipe,(i,r,o)=>{let a=!1,c=r;for(;--c>=0&&o[c]==="\\";)a=!a;return a?"|":" |"}),n=t.split(m.splitPipe),s=0;if(n[0].trim()||n.shift(),n.length>0&&!n.at(-1)?.trim()&&n.pop(),e)if(n.length>e)n.splice(e);else for(;n.length<e;)n.push("");for(;s<n.length;s++)n[s]=n[s].trim().replace(m.slashPipe,"|");return n}function A(l,e,t){let n=l.length;if(n===0)return"";let s=0;for(;s<n;){let i=l.charAt(n-s-1);if(i===e&&!t)s++;else if(i!==e&&t)s++;else break}return l.slice(0,n-s)}function de(l,e){if(l.indexOf(e[1])===-1)return-1;let t=0;for(let n=0;n<l.length;n++)if(l[n]==="\\")n++;else if(l[n]===e[0])t++;else if(l[n]===e[1]&&(t--,t<0))return n;return t>0?-2:-1}function me(l,e,t,n,s){let i=e.href,r=e.title||null,o=l[1].replace(s.other.outputLinkReplace,"$1");n.state.inLink=!0;let a={type:l[0].charAt(0)==="!"?"image":"link",raw:t,href:i,title:r,text:o,tokens:n.inlineTokens(o)};return n.state.inLink=!1,a}function rt(l,e,t){let n=l.match(t.other.indentCodeCompensation);if(n===null)return e;let s=n[1];return e.split(`
+`).map(i=>{let r=i.match(t.other.beginningSpace);if(r===null)return i;let[o]=r;return o.length>=s.length?i.slice(s.length):i}).join(`
+`)}var S=class{options;rules;lexer;constructor(e){this.options=e||w}space(e){let t=this.rules.block.newline.exec(e);if(t&&t[0].length>0)return{type:"space",raw:t[0]}}code(e){let t=this.rules.block.code.exec(e);if(t){let n=t[0].replace(this.rules.other.codeRemoveIndent,"");return{type:"code",raw:t[0],codeBlockStyle:"indented",text:this.options.pedantic?n:A(n,`
+`)}}}fences(e){let t=this.rules.block.fences.exec(e);if(t){let n=t[0],s=rt(n,t[3]||"",this.rules);return{type:"code",raw:n,lang:t[2]?t[2].trim().replace(this.rules.inline.anyPunctuation,"$1"):t[2],text:s}}}heading(e){let t=this.rules.block.heading.exec(e);if(t){let n=t[2].trim();if(this.rules.other.endingHash.test(n)){let s=A(n,"#");(this.options.pedantic||!s||this.rules.other.endingSpaceChar.test(s))&&(n=s.trim())}return{type:"heading",raw:t[0],depth:t[1].length,text:n,tokens:this.lexer.inline(n)}}}hr(e){let t=this.rules.block.hr.exec(e);if(t)return{type:"hr",raw:A(t[0],`
+`)}}blockquote(e){let t=this.rules.block.blockquote.exec(e);if(t){let n=A(t[0],`
+`).split(`
+`),s="",i="",r=[];for(;n.length>0;){let o=!1,a=[],c;for(c=0;c<n.length;c++)if(this.rules.other.blockquoteStart.test(n[c]))a.push(n[c]),o=!0;else if(!o)a.push(n[c]);else break;n=n.slice(c);let p=a.join(`
+`),u=p.replace(this.rules.other.blockquoteSetextReplace,`
+    $1`).replace(this.rules.other.blockquoteSetextReplace2,"");s=s?`${s}
+${p}`:p,i=i?`${i}
+${u}`:u;let d=this.lexer.state.top;if(this.lexer.state.top=!0,this.lexer.blockTokens(u,r,!0),this.lexer.state.top=d,n.length===0)break;let g=r.at(-1);if(g?.type==="code")break;if(g?.type==="blockquote"){let T=g,f=T.raw+`
+`+n.join(`
+`),y=this.blockquote(f);r[r.length-1]=y,s=s.substring(0,s.length-T.raw.length)+y.raw,i=i.substring(0,i.length-T.text.length)+y.text;break}else if(g?.type==="list"){let T=g,f=T.raw+`
+`+n.join(`
+`),y=this.list(f);r[r.length-1]=y,s=s.substring(0,s.length-g.raw.length)+y.raw,i=i.substring(0,i.length-T.raw.length)+y.raw,n=f.substring(r.at(-1).raw.length).split(`
+`);continue}}return{type:"blockquote",raw:s,tokens:r,text:i}}}list(e){let t=this.rules.block.list.exec(e);if(t){let n=t[1].trim(),s=n.length>1,i={type:"list",raw:"",ordered:s,start:s?+n.slice(0,-1):"",loose:!1,items:[]};n=s?`\\d{1,9}\\${n.slice(-1)}`:`\\${n}`,this.options.pedantic&&(n=s?n:"[*+-]");let r=this.rules.other.listItemRegex(n),o=!1;for(;e;){let c=!1,p="",u="";if(!(t=r.exec(e))||this.rules.block.hr.test(e))break;p=t[0],e=e.substring(p.length);let d=t[2].split(`
+`,1)[0].replace(this.rules.other.listReplaceTabs,Z=>" ".repeat(3*Z.length)),g=e.split(`
+`,1)[0],T=!d.trim(),f=0;if(this.options.pedantic?(f=2,u=d.trimStart()):T?f=t[1].length+1:(f=t[2].search(this.rules.other.nonSpaceChar),f=f>4?1:f,u=d.slice(f),f+=t[1].length),T&&this.rules.other.blankLine.test(g)&&(p+=g+`
+`,e=e.substring(g.length+1),c=!0),!c){let Z=this.rules.other.nextBulletRegex(f),te=this.rules.other.hrRegex(f),ne=this.rules.other.fencesBeginRegex(f),se=this.rules.other.headingBeginRegex(f),xe=this.rules.other.htmlBeginRegex(f);for(;e;){let G=e.split(`
+`,1)[0],C;if(g=G,this.options.pedantic?(g=g.replace(this.rules.other.listReplaceNesting,"  "),C=g):C=g.replace(this.rules.other.tabCharGlobal,"    "),ne.test(g)||se.test(g)||xe.test(g)||Z.test(g)||te.test(g))break;if(C.search(this.rules.other.nonSpaceChar)>=f||!g.trim())u+=`
+`+C.slice(f);else{if(T||d.replace(this.rules.other.tabCharGlobal,"    ").search(this.rules.other.nonSpaceChar)>=4||ne.test(d)||se.test(d)||te.test(d))break;u+=`
+`+g}!T&&!g.trim()&&(T=!0),p+=G+`
+`,e=e.substring(G.length+1),d=C.slice(f)}}i.loose||(o?i.loose=!0:this.rules.other.doubleBlankLine.test(p)&&(o=!0));let y=null,ee;this.options.gfm&&(y=this.rules.other.listIsTask.exec(u),y&&(ee=y[0]!=="[ ] ",u=u.replace(this.rules.other.listReplaceTask,""))),i.items.push({type:"list_item",raw:p,task:!!y,checked:ee,loose:!1,text:u,tokens:[]}),i.raw+=p}let a=i.items.at(-1);if(a)a.raw=a.raw.trimEnd(),a.text=a.text.trimEnd();else return;i.raw=i.raw.trimEnd();for(let c=0;c<i.items.length;c++)if(this.lexer.state.top=!1,i.items[c].tokens=this.lexer.blockTokens(i.items[c].text,[]),!i.loose){let p=i.items[c].tokens.filter(d=>d.type==="space"),u=p.length>0&&p.some(d=>this.rules.other.anyLine.test(d.raw));i.loose=u}if(i.loose)for(let c=0;c<i.items.length;c++)i.items[c].loose=!0;return i}}html(e){let t=this.rules.block.html.exec(e);if(t)return{type:"html",block:!0,raw:t[0],pre:t[1]==="pre"||t[1]==="script"||t[1]==="style",text:t[0]}}def(e){let t=this.rules.block.def.exec(e);if(t){let n=t[1].toLowerCase().replace(this.rules.other.multipleSpaceGlobal," "),s=t[2]?t[2].replace(this.rules.other.hrefBrackets,"$1").replace(this.rules.inline.anyPunctuation,"$1"):"",i=t[3]?t[3].substring(1,t[3].length-1).replace(this.rules.inline.anyPunctuation,"$1"):t[3];return{type:"def",tag:n,raw:t[0],href:s,title:i}}}table(e){let t=this.rules.block.table.exec(e);if(!t||!this.rules.other.tableDelimiter.test(t[2]))return;let n=Y(t[1]),s=t[2].replace(this.rules.other.tableAlignChars,"").split("|"),i=t[3]?.trim()?t[3].replace(this.rules.other.tableRowBlankLine,"").split(`
+`):[],r={type:"table",raw:t[0],header:[],align:[],rows:[]};if(n.length===s.length){for(let o of s)this.rules.other.tableAlignRight.test(o)?r.align.push("right"):this.rules.other.tableAlignCenter.test(o)?r.align.push("center"):this.rules.other.tableAlignLeft.test(o)?r.align.push("left"):r.align.push(null);for(let o=0;o<n.length;o++)r.header.push({text:n[o],tokens:this.lexer.inline(n[o]),header:!0,align:r.align[o]});for(let o of i)r.rows.push(Y(o,r.header.length).map((a,c)=>({text:a,tokens:this.lexer.inline(a),header:!1,align:r.align[c]})));return r}}lheading(e){let t=this.rules.block.lheading.exec(e);if(t)return{type:"heading",raw:t[0],depth:t[2].charAt(0)==="="?1:2,text:t[1],tokens:this.lexer.inline(t[1])}}paragraph(e){let t=this.rules.block.paragraph.exec(e);if(t){let n=t[1].charAt(t[1].length-1)===`
+`?t[1].slice(0,-1):t[1];return{type:"paragraph",raw:t[0],text:n,tokens:this.lexer.inline(n)}}}text(e){let t=this.rules.block.text.exec(e);if(t)return{type:"text",raw:t[0],text:t[0],tokens:this.lexer.inline(t[0])}}escape(e){let t=this.rules.inline.escape.exec(e);if(t)return{type:"escape",raw:t[0],text:t[1]}}tag(e){let t=this.rules.inline.tag.exec(e);if(t)return!this.lexer.state.inLink&&this.rules.other.startATag.test(t[0])?this.lexer.state.inLink=!0:this.lexer.state.inLink&&this.rules.other.endATag.test(t[0])&&(this.lexer.state.inLink=!1),!this.lexer.state.inRawBlock&&this.rules.other.startPreScriptTag.test(t[0])?this.lexer.state.inRawBlock=!0:this.lexer.state.inRawBlock&&this.rules.other.endPreScriptTag.test(t[0])&&(this.lexer.state.inRawBlock=!1),{type:"html",raw:t[0],inLink:this.lexer.state.inLink,inRawBlock:this.lexer.state.inRawBlock,block:!1,text:t[0]}}link(e){let t=this.rules.inline.link.exec(e);if(t){let n=t[2].trim();if(!this.options.pedantic&&this.rules.other.startAngleBracket.test(n)){if(!this.rules.other.endAngleBracket.test(n))return;let r=A(n.slice(0,-1),"\\");if((n.length-r.length)%2===0)return}else{let r=de(t[2],"()");if(r===-2)return;if(r>-1){let a=(t[0].indexOf("!")===0?5:4)+t[1].length+r;t[2]=t[2].substring(0,r),t[0]=t[0].substring(0,a).trim(),t[3]=""}}let s=t[2],i="";if(this.options.pedantic){let r=this.rules.other.pedanticHrefTitle.exec(s);r&&(s=r[1],i=r[3])}else i=t[3]?t[3].slice(1,-1):"";return s=s.trim(),this.rules.other.startAngleBracket.test(s)&&(this.options.pedantic&&!this.rules.other.endAngleBracket.test(n)?s=s.slice(1):s=s.slice(1,-1)),me(t,{href:s&&s.replace(this.rules.inline.anyPunctuation,"$1"),title:i&&i.replace(this.rules.inline.anyPunctuation,"$1")},t[0],this.lexer,this.rules)}}reflink(e,t){let n;if((n=this.rules.inline.reflink.exec(e))||(n=this.rules.inline.nolink.exec(e))){let s=(n[2]||n[1]).replace(this.rules.other.multipleSpaceGlobal," "),i=t[s.toLowerCase()];if(!i){let r=n[0].charAt(0);return{type:"text",raw:r,text:r}}return me(n,i,n[0],this.lexer,this.rules)}}emStrong(e,t,n=""){let s=this.rules.inline.emStrongLDelim.exec(e);if(!s||s[3]&&n.match(this.rules.other.unicodeAlphaNumeric))return;if(!(s[1]||s[2]||"")||!n||this.rules.inline.punctuation.exec(n)){let r=[...s[0]].length-1,o,a,c=r,p=0,u=s[0][0]==="*"?this.rules.inline.emStrongRDelimAst:this.rules.inline.emStrongRDelimUnd;for(u.lastIndex=0,t=t.slice(-1*e.length+r);(s=u.exec(t))!=null;){if(o=s[1]||s[2]||s[3]||s[4]||s[5]||s[6],!o)continue;if(a=[...o].length,s[3]||s[4]){c+=a;continue}else if((s[5]||s[6])&&r%3&&!((r+a)%3)){p+=a;continue}if(c-=a,c>0)continue;a=Math.min(a,a+c+p);let d=[...s[0]][0].length,g=e.slice(0,r+s.index+d+a);if(Math.min(r,a)%2){let f=g.slice(1,-1);return{type:"em",raw:g,text:f,tokens:this.lexer.inlineTokens(f)}}let T=g.slice(2,-2);return{type:"strong",raw:g,text:T,tokens:this.lexer.inlineTokens(T)}}}}codespan(e){let t=this.rules.inline.code.exec(e);if(t){let n=t[2].replace(this.rules.other.newLineCharGlobal," "),s=this.rules.other.nonSpaceChar.test(n),i=this.rules.other.startingSpaceChar.test(n)&&this.rules.other.endingSpaceChar.test(n);return s&&i&&(n=n.substring(1,n.length-1)),{type:"codespan",raw:t[0],text:n}}}br(e){let t=this.rules.inline.br.exec(e);if(t)return{type:"br",raw:t[0]}}del(e){let t=this.rules.inline.del.exec(e);if(t)return{type:"del",raw:t[0],text:t[2],tokens:this.lexer.inlineTokens(t[2])}}autolink(e){let t=this.rules.inline.autolink.exec(e);if(t){let n,s;return t[2]==="@"?(n=t[1],s="mailto:"+n):(n=t[1],s=n),{type:"link",raw:t[0],text:n,href:s,tokens:[{type:"text",raw:n,text:n}]}}}url(e){let t;if(t=this.rules.inline.url.exec(e)){let n,s;if(t[2]==="@")n=t[0],s="mailto:"+n;else{let i;do i=t[0],t[0]=this.rules.inline._backpedal.exec(t[0])?.[0]??"";while(i!==t[0]);n=t[0],t[1]==="www."?s="http://"+t[0]:s=t[0]}return{type:"link",raw:t[0],text:n,href:s,tokens:[{type:"text",raw:n,text:n}]}}}inlineText(e){let t=this.rules.inline.text.exec(e);if(t){let n=this.lexer.state.inRawBlock;return{type:"text",raw:t[0],text:t[0],escaped:n}}}};var x=class l{tokens;options;state;tokenizer;inlineQueue;constructor(e){this.tokens=[],this.tokens.links=Object.create(null),this.options=e||w,this.options.tokenizer=this.options.tokenizer||new S,this.tokenizer=this.options.tokenizer,this.tokenizer.options=this.options,this.tokenizer.lexer=this,this.inlineQueue=[],this.state={inLink:!1,inRawBlock:!1,top:!0};let t={other:m,block:B.normal,inline:P.normal};this.options.pedantic?(t.block=B.pedantic,t.inline=P.pedantic):this.options.gfm&&(t.block=B.gfm,this.options.breaks?t.inline=P.breaks:t.inline=P.gfm),this.tokenizer.rules=t}static get rules(){return{block:B,inline:P}}static lex(e,t){return new l(t).lex(e)}static lexInline(e,t){return new l(t).inlineTokens(e)}lex(e){e=e.replace(m.carriageReturn,`
+`),this.blockTokens(e,this.tokens);for(let t=0;t<this.inlineQueue.length;t++){let n=this.inlineQueue[t];this.inlineTokens(n.src,n.tokens)}return this.inlineQueue=[],this.tokens}blockTokens(e,t=[],n=!1){for(this.options.pedantic&&(e=e.replace(m.tabCharGlobal,"    ").replace(m.spaceLine,""));e;){let s;if(this.options.extensions?.block?.some(r=>(s=r.call({lexer:this},e,t))?(e=e.substring(s.raw.length),t.push(s),!0):!1))continue;if(s=this.tokenizer.space(e)){e=e.substring(s.raw.length);let r=t.at(-1);s.raw.length===1&&r!==void 0?r.raw+=`
+`:t.push(s);continue}if(s=this.tokenizer.code(e)){e=e.substring(s.raw.length);let r=t.at(-1);r?.type==="paragraph"||r?.type==="text"?(r.raw+=`
+`+s.raw,r.text+=`
+`+s.text,this.inlineQueue.at(-1).src=r.text):t.push(s);continue}if(s=this.tokenizer.fences(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.heading(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.hr(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.blockquote(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.list(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.html(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.def(e)){e=e.substring(s.raw.length);let r=t.at(-1);r?.type==="paragraph"||r?.type==="text"?(r.raw+=`
+`+s.raw,r.text+=`
+`+s.raw,this.inlineQueue.at(-1).src=r.text):this.tokens.links[s.tag]||(this.tokens.links[s.tag]={href:s.href,title:s.title});continue}if(s=this.tokenizer.table(e)){e=e.substring(s.raw.length),t.push(s);continue}if(s=this.tokenizer.lheading(e)){e=e.substring(s.raw.length),t.push(s);continue}let i=e;if(this.options.extensions?.startBlock){let r=1/0,o=e.slice(1),a;this.options.extensions.startBlock.forEach(c=>{a=c.call({lexer:this},o),typeof a=="number"&&a>=0&&(r=Math.min(r,a))}),r<1/0&&r>=0&&(i=e.substring(0,r+1))}if(this.state.top&&(s=this.tokenizer.paragraph(i))){let r=t.at(-1);n&&r?.type==="paragraph"?(r.raw+=`
+`+s.raw,r.text+=`
+`+s.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=r.text):t.push(s),n=i.length!==e.length,e=e.substring(s.raw.length);continue}if(s=this.tokenizer.text(e)){e=e.substring(s.raw.length);let r=t.at(-1);r?.type==="text"?(r.raw+=`
+`+s.raw,r.text+=`
+`+s.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=r.text):t.push(s);continue}if(e){let r="Infinite loop on byte: "+e.charCodeAt(0);if(this.options.silent){console.error(r);break}else throw new Error(r)}}return this.state.top=!0,t}inline(e,t=[]){return this.inlineQueue.push({src:e,tokens:t}),t}inlineTokens(e,t=[]){let n=e,s=null;if(this.tokens.links){let o=Object.keys(this.tokens.links);if(o.length>0)for(;(s=this.tokenizer.rules.inline.reflinkSearch.exec(n))!=null;)o.includes(s[0].slice(s[0].lastIndexOf("[")+1,-1))&&(n=n.slice(0,s.index)+"["+"a".repeat(s[0].length-2)+"]"+n.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex))}for(;(s=this.tokenizer.rules.inline.anyPunctuation.exec(n))!=null;)n=n.slice(0,s.index)+"++"+n.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);for(;(s=this.tokenizer.rules.inline.blockSkip.exec(n))!=null;)n=n.slice(0,s.index)+"["+"a".repeat(s[0].length-2)+"]"+n.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);let i=!1,r="";for(;e;){i||(r=""),i=!1;let o;if(this.options.extensions?.inline?.some(c=>(o=c.call({lexer:this},e,t))?(e=e.substring(o.raw.length),t.push(o),!0):!1))continue;if(o=this.tokenizer.escape(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.tag(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.link(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.reflink(e,this.tokens.links)){e=e.substring(o.raw.length);let c=t.at(-1);o.type==="text"&&c?.type==="text"?(c.raw+=o.raw,c.text+=o.text):t.push(o);continue}if(o=this.tokenizer.emStrong(e,n,r)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.codespan(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.br(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.del(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.autolink(e)){e=e.substring(o.raw.length),t.push(o);continue}if(!this.state.inLink&&(o=this.tokenizer.url(e))){e=e.substring(o.raw.length),t.push(o);continue}let a=e;if(this.options.extensions?.startInline){let c=1/0,p=e.slice(1),u;this.options.extensions.startInline.forEach(d=>{u=d.call({lexer:this},p),typeof u=="number"&&u>=0&&(c=Math.min(c,u))}),c<1/0&&c>=0&&(a=e.substring(0,c+1))}if(o=this.tokenizer.inlineText(a)){e=e.substring(o.raw.length),o.raw.slice(-1)!=="_"&&(r=o.raw.slice(-1)),i=!0;let c=t.at(-1);c?.type==="text"?(c.raw+=o.raw,c.text+=o.text):t.push(o);continue}if(e){let c="Infinite loop on byte: "+e.charCodeAt(0);if(this.options.silent){console.error(c);break}else throw new Error(c)}}return t}};var $=class{options;parser;constructor(e){this.options=e||w}space(e){return""}code({text:e,lang:t,escaped:n}){let s=(t||"").match(m.notSpaceStart)?.[0],i=e.replace(m.endingNewline,"")+`
+`;return s?'<pre><code class="language-'+R(s)+'">'+(n?i:R(i,!0))+`</code></pre>
+`:"<pre><code>"+(n?i:R(i,!0))+`</code></pre>
+`}blockquote({tokens:e}){return`<blockquote>
+${this.parser.parse(e)}</blockquote>
+`}html({text:e}){return e}heading({tokens:e,depth:t}){return`<h${t}>${this.parser.parseInline(e)}</h${t}>
+`}hr(e){return`<hr>
+`}list(e){let t=e.ordered,n=e.start,s="";for(let o=0;o<e.items.length;o++){let a=e.items[o];s+=this.listitem(a)}let i=t?"ol":"ul",r=t&&n!==1?' start="'+n+'"':"";return"<"+i+r+`>
+`+s+"</"+i+`>
+`}listitem(e){let t="";if(e.task){let n=this.checkbox({checked:!!e.checked});e.loose?e.tokens[0]?.type==="paragraph"?(e.tokens[0].text=n+" "+e.tokens[0].text,e.tokens[0].tokens&&e.tokens[0].tokens.length>0&&e.tokens[0].tokens[0].type==="text"&&(e.tokens[0].tokens[0].text=n+" "+R(e.tokens[0].tokens[0].text),e.tokens[0].tokens[0].escaped=!0)):e.tokens.unshift({type:"text",raw:n+" ",text:n+" ",escaped:!0}):t+=n+" "}return t+=this.parser.parse(e.tokens,!!e.loose),`<li>${t}</li>
+`}checkbox({checked:e}){return"<input "+(e?'checked="" ':"")+'disabled="" type="checkbox">'}paragraph({tokens:e}){return`<p>${this.parser.parseInline(e)}</p>
+`}table(e){let t="",n="";for(let i=0;i<e.header.length;i++)n+=this.tablecell(e.header[i]);t+=this.tablerow({text:n});let s="";for(let i=0;i<e.rows.length;i++){let r=e.rows[i];n="";for(let o=0;o<r.length;o++)n+=this.tablecell(r[o]);s+=this.tablerow({text:n})}return s&&(s=`<tbody>${s}</tbody>`),`<table>
+<thead>
+`+t+`</thead>
+`+s+`</table>
+`}tablerow({text:e}){return`<tr>
+${e}</tr>
+`}tablecell(e){let t=this.parser.parseInline(e.tokens),n=e.header?"th":"td";return(e.align?`<${n} align="${e.align}">`:`<${n}>`)+t+`</${n}>
+`}strong({tokens:e}){return`<strong>${this.parser.parseInline(e)}</strong>`}em({tokens:e}){return`<em>${this.parser.parseInline(e)}</em>`}codespan({text:e}){return`<code>${R(e,!0)}</code>`}br(e){return"<br>"}del({tokens:e}){return`<del>${this.parser.parseInline(e)}</del>`}link({href:e,title:t,tokens:n}){let s=this.parser.parseInline(n),i=V(e);if(i===null)return s;e=i;let r='<a href="'+e+'"';return t&&(r+=' title="'+R(t)+'"'),r+=">"+s+"</a>",r}image({href:e,title:t,text:n,tokens:s}){s&&(n=this.parser.parseInline(s,this.parser.textRenderer));let i=V(e);if(i===null)return R(n);e=i;let r=`<img src="${e}" alt="${n}"`;return t&&(r+=` title="${R(t)}"`),r+=">",r}text(e){return"tokens"in e&&e.tokens?this.parser.parseInline(e.tokens):"escaped"in e&&e.escaped?e.text:R(e.text)}};var _=class{strong({text:e}){return e}em({text:e}){return e}codespan({text:e}){return e}del({text:e}){return e}html({text:e}){return e}text({text:e}){return e}link({text:e}){return""+e}image({text:e}){return""+e}br(){return""}};var b=class l{options;renderer;textRenderer;constructor(e){this.options=e||w,this.options.renderer=this.options.renderer||new $,this.renderer=this.options.renderer,this.renderer.options=this.options,this.renderer.parser=this,this.textRenderer=new _}static parse(e,t){return new l(t).parse(e)}static parseInline(e,t){return new l(t).parseInline(e)}parse(e,t=!0){let n="";for(let s=0;s<e.length;s++){let i=e[s];if(this.options.extensions?.renderers?.[i.type]){let o=i,a=this.options.extensions.renderers[o.type].call({parser:this},o);if(a!==!1||!["space","hr","heading","code","table","blockquote","list","html","paragraph","text"].includes(o.type)){n+=a||"";continue}}let r=i;switch(r.type){case"space":{n+=this.renderer.space(r);continue}case"hr":{n+=this.renderer.hr(r);continue}case"heading":{n+=this.renderer.heading(r);continue}case"code":{n+=this.renderer.code(r);continue}case"table":{n+=this.renderer.table(r);continue}case"blockquote":{n+=this.renderer.blockquote(r);continue}case"list":{n+=this.renderer.list(r);continue}case"html":{n+=this.renderer.html(r);continue}case"paragraph":{n+=this.renderer.paragraph(r);continue}case"text":{let o=r,a=this.renderer.text(o);for(;s+1<e.length&&e[s+1].type==="text";)o=e[++s],a+=`
+`+this.renderer.text(o);t?n+=this.renderer.paragraph({type:"paragraph",raw:a,text:a,tokens:[{type:"text",raw:a,text:a,escaped:!0}]}):n+=a;continue}default:{let o='Token with "'+r.type+'" type was not found.';if(this.options.silent)return console.error(o),"";throw new Error(o)}}}return n}parseInline(e,t=this.renderer){let n="";for(let s=0;s<e.length;s++){let i=e[s];if(this.options.extensions?.renderers?.[i.type]){let o=this.options.extensions.renderers[i.type].call({parser:this},i);if(o!==!1||!["escape","html","link","image","strong","em","codespan","br","del","text"].includes(i.type)){n+=o||"";continue}}let r=i;switch(r.type){case"escape":{n+=t.text(r);break}case"html":{n+=t.html(r);break}case"link":{n+=t.link(r);break}case"image":{n+=t.image(r);break}case"strong":{n+=t.strong(r);break}case"em":{n+=t.em(r);break}case"codespan":{n+=t.codespan(r);break}case"br":{n+=t.br(r);break}case"del":{n+=t.del(r);break}case"text":{n+=t.text(r);break}default:{let o='Token with "'+r.type+'" type was not found.';if(this.options.silent)return console.error(o),"";throw new Error(o)}}}return n}};var L=class{options;block;constructor(e){this.options=e||w}static passThroughHooks=new Set(["preprocess","postprocess","processAllTokens"]);preprocess(e){return e}postprocess(e){return e}processAllTokens(e){return e}provideLexer(){return this.block?x.lex:x.lexInline}provideParser(){return this.block?b.parse:b.parseInline}};var E=class{defaults=z();options=this.setOptions;parse=this.parseMarkdown(!0);parseInline=this.parseMarkdown(!1);Parser=b;Renderer=$;TextRenderer=_;Lexer=x;Tokenizer=S;Hooks=L;constructor(...e){this.use(...e)}walkTokens(e,t){let n=[];for(let s of e)switch(n=n.concat(t.call(this,s)),s.type){case"table":{let i=s;for(let r of i.header)n=n.concat(this.walkTokens(r.tokens,t));for(let r of i.rows)for(let o of r)n=n.concat(this.walkTokens(o.tokens,t));break}case"list":{let i=s;n=n.concat(this.walkTokens(i.items,t));break}default:{let i=s;this.defaults.extensions?.childTokens?.[i.type]?this.defaults.extensions.childTokens[i.type].forEach(r=>{let o=i[r].flat(1/0);n=n.concat(this.walkTokens(o,t))}):i.tokens&&(n=n.concat(this.walkTokens(i.tokens,t)))}}return n}use(...e){let t=this.defaults.extensions||{renderers:{},childTokens:{}};return e.forEach(n=>{let s={...n};if(s.async=this.defaults.async||s.async||!1,n.extensions&&(n.extensions.forEach(i=>{if(!i.name)throw new Error("extension name required");if("renderer"in i){let r=t.renderers[i.name];r?t.renderers[i.name]=function(...o){let a=i.renderer.apply(this,o);return a===!1&&(a=r.apply(this,o)),a}:t.renderers[i.name]=i.renderer}if("tokenizer"in i){if(!i.level||i.level!=="block"&&i.level!=="inline")throw new Error("extension level must be 'block' or 'inline'");let r=t[i.level];r?r.unshift(i.tokenizer):t[i.level]=[i.tokenizer],i.start&&(i.level==="block"?t.startBlock?t.startBlock.push(i.start):t.startBlock=[i.start]:i.level==="inline"&&(t.startInline?t.startInline.push(i.start):t.startInline=[i.start]))}"childTokens"in i&&i.childTokens&&(t.childTokens[i.name]=i.childTokens)}),s.extensions=t),n.renderer){let i=this.defaults.renderer||new $(this.defaults);for(let r in n.renderer){if(!(r in i))throw new Error(`renderer '${r}' does not exist`);if(["options","parser"].includes(r))continue;let o=r,a=n.renderer[o],c=i[o];i[o]=(...p)=>{let u=a.apply(i,p);return u===!1&&(u=c.apply(i,p)),u||""}}s.renderer=i}if(n.tokenizer){let i=this.defaults.tokenizer||new S(this.defaults);for(let r in n.tokenizer){if(!(r in i))throw new Error(`tokenizer '${r}' does not exist`);if(["options","rules","lexer"].includes(r))continue;let o=r,a=n.tokenizer[o],c=i[o];i[o]=(...p)=>{let u=a.apply(i,p);return u===!1&&(u=c.apply(i,p)),u}}s.tokenizer=i}if(n.hooks){let i=this.defaults.hooks||new L;for(let r in n.hooks){if(!(r in i))throw new Error(`hook '${r}' does not exist`);if(["options","block"].includes(r))continue;let o=r,a=n.hooks[o],c=i[o];L.passThroughHooks.has(r)?i[o]=p=>{if(this.defaults.async)return Promise.resolve(a.call(i,p)).then(d=>c.call(i,d));let u=a.call(i,p);return c.call(i,u)}:i[o]=(...p)=>{let u=a.apply(i,p);return u===!1&&(u=c.apply(i,p)),u}}s.hooks=i}if(n.walkTokens){let i=this.defaults.walkTokens,r=n.walkTokens;s.walkTokens=function(o){let a=[];return a.push(r.call(this,o)),i&&(a=a.concat(i.call(this,o))),a}}this.defaults={...this.defaults,...s}}),this}setOptions(e){return this.defaults={...this.defaults,...e},this}lexer(e,t){return x.lex(e,t??this.defaults)}parser(e,t){return b.parse(e,t??this.defaults)}parseMarkdown(e){return(n,s)=>{let i={...s},r={...this.defaults,...i},o=this.onError(!!r.silent,!!r.async);if(this.defaults.async===!0&&i.async===!1)return o(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));if(typeof n>"u"||n===null)return o(new Error("marked(): input parameter is undefined or null"));if(typeof n!="string")return o(new Error("marked(): input parameter is of type "+Object.prototype.toString.call(n)+", string expected"));r.hooks&&(r.hooks.options=r,r.hooks.block=e);let a=r.hooks?r.hooks.provideLexer():e?x.lex:x.lexInline,c=r.hooks?r.hooks.provideParser():e?b.parse:b.parseInline;if(r.async)return Promise.resolve(r.hooks?r.hooks.preprocess(n):n).then(p=>a(p,r)).then(p=>r.hooks?r.hooks.processAllTokens(p):p).then(p=>r.walkTokens?Promise.all(this.walkTokens(p,r.walkTokens)).then(()=>p):p).then(p=>c(p,r)).then(p=>r.hooks?r.hooks.postprocess(p):p).catch(o);try{r.hooks&&(n=r.hooks.preprocess(n));let p=a(n,r);r.hooks&&(p=r.hooks.processAllTokens(p)),r.walkTokens&&this.walkTokens(p,r.walkTokens);let u=c(p,r);return r.hooks&&(u=r.hooks.postprocess(u)),u}catch(p){return o(p)}}}onError(e,t){return n=>{if(n.message+=`
+Please report this to https://github.com/markedjs/marked.`,e){let s="<p>An error occurred:</p><pre>"+R(n.message+"",!0)+"</pre>";return t?Promise.resolve(s):s}if(t)return Promise.reject(n);throw n}}};var M=new E;function k(l,e){return M.parse(l,e)}k.options=k.setOptions=function(l){return M.setOptions(l),k.defaults=M.defaults,N(k.defaults),k};k.getDefaults=z;k.defaults=w;k.use=function(...l){return M.use(...l),k.defaults=M.defaults,N(k.defaults),k};k.walkTokens=function(l,e){return M.walkTokens(l,e)};k.parseInline=M.parseInline;k.Parser=b;k.parser=b.parse;k.Renderer=$;k.TextRenderer=_;k.Lexer=x;k.lexer=x.lex;k.Tokenizer=S;k.Hooks=L;k.parse=k;var it=k.options,ot=k.setOptions,lt=k.use,at=k.walkTokens,ct=k.parseInline,pt=k,ut=b.parse,ht=x.lex;
+
+if(__exports != exports)module.exports = exports;return module.exports}));
+</script>
+<script>
+(() => {
+  const MD = "---\ntyp: vergleichsseite\ntags: [phase-3, l\u00f6sungsansatz, vergleich, ole, laborwerte]\nstand: 2026-11-29\nstatus: entwurf\n---\n\n# Vergleichsseite: Laborwerte-Workflow im Schadstoffbericht\n\nAnsatz von Ole f\u00fcr den Vergleich in der Gruppe am 29.11.2026. Einzelheiten und alle Entscheidungen stehen in [[Oles L\u00f6sungsansatz]].\n\n**Stand:** Entwurf. Nichts ist gebaut oder getestet. Der Pr\u00fcfer hat die Seite am 28.11.2026 gegen die Volltexte gepr\u00fcft ([[Pr\u00fcfprotokoll]]); seine M\u00e4ngel sind eingearbeitet. Die Personas (GF, CFO, BL) haben sie am 28.11.2026 gelesen; nur ihre am Volltext belegten Abweichungen sind eingearbeitet, simulierte Einsch\u00e4tzungen nicht. Am 28.11.2026 hat Ole auf A und B von Beginn an umgestellt; der Pr\u00fcfer hat diese Fassung gepr\u00fcft ([[Pr\u00fcfprotokoll]], Pr\u00fcfung 28.11.2026 (2)). Seine Belegm\u00e4ngel sind eingearbeitet. Auf seinen ersten schweren Mangel (niemand sieht nach 30 Berichten die gr\u00fcnen Werte an) antwortet die Stichprobe auf Gr\u00fcn (Ole, 29.11.2026). **Zwei schwere M\u00e4ngel bleiben und stehen in Hindernis 2:** Der Pilot misst vor allem die Phase mit voller Pr\u00fcfung; die Schwellenrechnung kennt diese Anlaufphase nicht. Die Fassung mit Stichprobe ist ungepr\u00fcft. Die Personas haben diese Fassung nicht gesehen. Kennungen: (G) = im Interview genannt, (E) = selbst errechnet, (A) = Annahme. Werkzeugangaben sind Herstellerangaben (Stufe C).\n\n## 1 Das Problem\n\nDer Projektleiter tippt die Laborwerte aus dem PDF des Labors von Hand in den Word-Bericht (GF 1A 1.1, Volltext Z. 22: der Projektleiter tippt \u201ealles in einen Word-Bericht\u201c; dass es um Laborergebnisse aus PDFs geht: GF 2B 1.8, Z. 399, und CFO, Volltext Z. 126; dass Ergebnisse als PDF kommen und der Bericht in Word entsteht: BL 1B 1.1a). Laborberichte kommen \u201emeistens PDF, jedes Labor mit eigenem Layout\u201c; zwei Labore k\u00f6nnten auch Excel oder CSV liefern, das wurde \u201enur nie konsequent genutzt\u201c (BL 1A 1.3, Volltext Z. 62). Als h\u00e4ufige R\u00fcckfragen nennt Blanco unter anderem vertauschte Probennummern, Copy-and-paste aus alten Berichten und falsche Einheiten (BL 1A 1.4, Volltext Z. 75\u201380). Die Liste gilt f\u00fcr Berichte allgemein, nicht nur f\u00fcr das \u00dcbertragen der Werte. Eine Pr\u00fcf-Checkliste gibt es \u201enur im Kopf und als halb gepflegte Word-Datei\u201c (BL 2B 1.4).\n\n- Ein Standardbericht kostet \u201egut einen Arbeitstag\u201c (G, BL 1B 1.2, Volltext Z. 195).\n- Eine Korrekturschleife am Bericht kostet 1\u20133 Stunden (G, BL 1C 1.3, Volltext Z. 383).\n- Ein Copy-and-paste-Fehler in einem Kita-Gutachten kam bis zum Kunden (BL 1A 1.4; wer ihn zuerst bemerkte, steht dort nicht).\n- Wie oft Fehler vorkommen, erfasst heute niemand (CFO 2B 1.2).\n\n## 2 Die L\u00f6sung in K\u00fcrze\n\nEin Workflow, kein Agent. Eine KI liest die Werte aus dem Labor-PDF in eine Tabelle mit Fundstelle. Feste Regeln in Excel vergleichen diese Tabelle mit Laborauftrag, mobiplan-Export und Grenzwerttabelle. Jeder Wert bekommt eine Ampel, im Zweifel Rot. Der Mensch bewertet und gibt frei.\n\n| | Teil A: Gegenleser | Teil B: Vorausf\u00fcller |\n|---|---|---|\n| Ablauf | Der Workflow vergleicht jeden Wert mit Laborauftrag, mobiplan-Export und Grenzwerttabelle und meldet dem PL Abweichungen, bevor der Bericht zum Pr\u00fcfer geht. | Der Workflow liefert die gelesene Wertetabelle f\u00fcr die Word-Vorlage. Der PL tippt die Werte nicht mehr ab. |\n| Nutzen | weniger Korrekturschleifen, erstmals eine Fehlerquote, Vertrauen | Zeit beim \u00dcbertragen der Werte |\n| Risiko | Fehlalarme kosten Zeit | Lesefehler landen im Entwurf, Misstrauen |\n\n**A und B laufen von Beginn an zusammen (Ole, 28.11.2026).** Es gibt keinen Stufenwechsel mehr. Grund: Der Nutzen beim \u00dcbertragen liegt in B, und ein Pilot von h\u00f6chstens drei Monaten h\u00e4tte sonst vor allem A gemessen. Die Sicherung, die vorher der Stufenwechsel war, liegt jetzt in der Pr\u00fcftiefe: Zu Beginn pr\u00fcft der PL jeden vorausgef\u00fcllten Wert gegen die Fundstelle im Labor-PDF. Der GF verlangt f\u00fcr den ganzen Pilot: \u201eParallelbetrieb: Nichts geht ungepr\u00fcft an Kunden oder Beh\u00f6rden\u201c (GF 2B 1.4a, Volltext Z. 333); die volle Pr\u00fcfung der ersten 30 Berichte ist die Auslegung dieses Ansatzes. Die Teambasis liest dieselbe Stelle strenger: im Pilot kein Nutzen ([[Annahmen & Basiswerte]]). Nach 30 Berichten in Folge ohne falschen Wert auf Gr\u00fcn und mit Freigabe von Blanco pr\u00fcft er Gelb und Rot ganz und Gr\u00fcn in einer Stichprobe: jeden f\u00fcnften gr\u00fcnen Wert, mindestens f\u00fcnf je Bericht (A, gesetzt). Ein falscher Wert auf Gr\u00fcn setzt den Z\u00e4hler auf null, die volle Pr\u00fcfung gilt wieder. Der Pr\u00fcfer (Blanco) sieht bei den Werten weiter hin, das Vier-Augen-Prinzip bleibt (BL 1A 1.5, Volltext Z. 93). Die Stichprobe ist seit dem 29.11.2026 Teil des Ablaufs (Ole), als Antwort auf den Mangel des Pr\u00fcfers, dass sonst niemand mehr die gr\u00fcnen Werte ansieht. Die Zahl 30 ist gesetzt (A). Folge: In den ersten 30 Berichten ist die Ersparnis klein, weil die volle Pr\u00fcfung Zeit kostet. Umfang: nur Standardberichte aus der Vorlage.\n\n## 3 Bereich im Problemnetz und Einfl\u00fcsse\n\n**Knoten:** Teil A trifft B10 (keine Pr\u00fcf-Checkliste) und B3a (Berichtsfehler); der Pfeil B10 \u2192 B3a ist im Netz abgeleitet, nicht belegt. Teil B trifft B1 (Abschreiben). Der KI-Baustein setzt an C4 an (Labor-PDFs je Labor anders, C4 \u2192 B1). \u00dcber B3a \u2192 B2 und B1 \u2192 B2 wirkt beides auf die B\u00fcrozeit der Projektleiter und damit auf W1 (Kapazit\u00e4t). Der Ansatz verspricht keine Wirkung auf W3: Berichte liegen, weil Baustellen Vorrang haben (BL 1B 1.1b).\n\n| Einfluss | Art | Wie der Ansatz damit umgeht |\n|---|---|---|\n| Labore: eigenes PDF-Layout je Labor (BL 1A 1.3) | extern | Die KI liest das PDF, feste Regeln je Layout braucht es nicht. Unsichere Werte werden Rot. Ob das genau genug liest, zeigt erst der PoC. |\n| Datenschutz: AVV, Server in der EU, kein Training (CFO 2B 1.3b); der externe Datenschutzberater sieht es sich vorher an (GF 2B 1.4b) | extern | PoC nur mit erfundenen Dokumenten. Betrieb im vorhandenen Microsoft 365. Ob der KI-Baustein dort in der EU verarbeitet, ist nicht belegt. |\n| Vertraulichkeitsklauseln \u00f6ffentlicher Auftraggeber (CFO 2B 1.3b) | extern | Offen, Frage R2 3.3. Kann die Zahl der nutzbaren Berichte senken. |\n| Hersteller der bauAV, DATEV | extern | Keine Anbindung. Der Workflow liest nur das PDF des Laborauftrags (BL 1B 1.1c). |\n| Freigabe und Vier-Augen-Prinzip bleiben (GF 1A 1.2; BL 1A 1.5) | intern | Der Workflow gibt nichts frei. Er f\u00fcllt nur den Entwurf vor. Der Pr\u00fcfer bekommt einen Pr\u00fcfnachweis und pr\u00fcft weiter wie heute. Nach 30 fehlerfreien Berichten pr\u00fcft der PL Gelb und Rot ganz und Gr\u00fcn in einer Stichprobe. Ob das dem Pr\u00fcfer Zeit spart, ist Erwartung, nicht gemessen. |\n| Pr\u00fcfung kann die Ersparnis aufzehren (BL 1A 1.5) | intern | Gr\u00f6\u00dftes Risiko seit der Umstellung auf A und B zusammen. Anfangs pr\u00fcft der PL jeden Wert, dazu liest er die Meldungen, auch Fehlalarme. Diese Zeit muss mitgemessen werden (CFO, Volltext Z. 64). Bleibt die Pr\u00fcfung so lang wie das Abtippen, gibt es keinen Nutzen. |\n| Akzeptanz: erfahrene PL sind skeptisch (GF 1B 1.7b; GF 2B 1.4b) | intern | Der Workflow nimmt von Beginn an das Abtippen ab und meldet nicht nur Fehler. Hinweise sieht nur der PL, der Pr\u00fcfer bekommt nur den Endzustand. Nicht erprobt. |\n| mobiplan-Freitexte uneinheitlich (BL 1C 1.1) | intern | Verglichen werden nur Probennummer, Raum, Wert und Einheit, keine Freitexte. |\n| Kein IT-Personal (GF 1A 1.3; GF 1A 1.4) | intern | Regeln in Excel, gepflegt von Blanco, der die Grenzwerttabelle schon heute pflegt (BL 1A 1.3). Werkzeug im vorhandenen M365. Externe IT-Person kommt gelegentlich (m\u00fcndliche Auskunft im Unterricht, festgehalten von Ole am 28.11.2026). |\n| Ohne Baseline keine Empfehlung der CFO (CFO 2B 1.2) | intern | Die Baseline muss **vor** dem Piloten gemessen sein, an mindestens 20\u201330 echten Vorg\u00e4ngen (CFO, Volltext Z. 62 und Z. 195). Das ist Arbeit der Firma vor dem Start und im Zeitplan einzuplanen. Der Workflow liefert danach die Fehlerquote als Nebenprodukt. |\n| Ein internes Projekt zur Zeit (GF 1B 1.6a) | intern | Bleibt. Der Ansatz ist das eine Projekt. |\n| Aus freien Stunden m\u00fcssen Auftr\u00e4ge werden (GF 1B 1.5b) | intern | Bleibt. Sichtbar fr\u00fchestens nach einem Jahr (GF 2B 1.2). Gerechnet wird nur die Kostensicht mit 60 \u20ac/h. |\n\n## 4 Hindernisse\n\n1. **Kein Agent.** Der Auftrag nennt KI-Agenten, die [[Bewertungsmatrix]] hat \u201eechter Agent\u201c als K.-o. Laut Dozent ist ein Workflow zul\u00e4ssig (m\u00fcndliche Auskunft im Unterricht, [[Entscheidungslog]] #19). Die Gruppe muss das f\u00fcr alle Ans\u00e4tze gleich entscheiden.\n2. **Kein gestufter Einstieg mehr.** Seit der Umstellung schreibt der Workflow von Beginn an Werte in den Entwurf. Das Argument \u201eschreibt nichts in den Bericht\u201c entf\u00e4llt. Ein Lesefehler auf Gr\u00fcn, den PL und Pr\u00fcfer \u00fcbersehen, kommt in den Bericht. Dagegen stehen: volle Pr\u00fcfung der ersten 30 Berichte, danach Stichprobe auf Gr\u00fcn mit R\u00fcckfall auf volle Pr\u00fcfung bei einem Fehler, Fundstelle je Wert, im Zweifel Rot, Pr\u00fcfung durch Blanco, Freigabe durch den Menschen. Ein Rest bleibt: 30 fehlerfreie Berichte und eine Stichprobe schlie\u00dfen einen falschen gr\u00fcnen Wert nicht aus. Der GF nennt Zuverl\u00e4ssigkeit ein K.-o.-Kriterium (GF 1A, Volltext Z. 62) und zieht kleine Schritte vor (GF 2B 1.5, Z. 354). Der Pilot von h\u00f6chstens drei Monaten misst trotzdem vor allem die Phase mit voller Pr\u00fcfung; den Nutzen danach zeigt er nur in Ans\u00e4tzen. Die Schwellen in Abschnitt 5 rechnen diese Anlaufphase nicht ein: Sparen die ersten 30 Berichte nichts, steigt die Schwelle im Hauptfall bei 250 Berichten auf 103\u2013131 Minuten (E). Die CFO verlangt, dass die laufenden Kosten \u201eab dem ersten Monat des Dauerbetriebs\u201c gedeckt sind (Z. 184): Das sind 680 \u20ac oder 11,3 Stunden im Monat (E).\n3. **Die Ersparnis ist nicht belegt, nur die Schwelle.** Wie lange das \u00dcbertragen der Laborwerte heute dauert, steht in keinem Interview. Die Firma hat diese Zahl selbst nicht (\u201eFallzahlen ja, Minuten nein\u201c, CFO, Volltext Z. 105\u2013113; ausdr\u00fccklich nicht vorhanden sind \u201eBearbeitungsminuten je T\u00e4tigkeit\u201c, Z. 142, und eine Nacharbeitsquote, Z. 143).\n4. **Nichts ist getestet.** Lesegenauigkeit bei Labortabellen ist offen; der Hersteller warnt selbst vor ungenauen Tabellenzeilen bei gro\u00dfen Dokumenten.\n5. **Drei Bedingungen f\u00fcr das Werkzeug:** Sie gelten jetzt vom ersten Tag an, weil Teil B die Word-Aktion braucht: passendes Microsoft-Paket, Vorlage in SharePoint oder OneDrive (Widerspruch #7), keine MFA-Richtlinie, die die Word-Aktion sperrt. Sonst Ausweichkandidat n8n Cloud.\n6. **Kein Testmaterial.** Blanco hat 15\u201320 Standardberichte angeboten (BL 2B 1.5), angefragt wurden sie nie. Sein Angebot nennt mobiplan-Export, Laborbericht und fertiges Gutachten, keinen Laborauftrag (Volltext Z. 485), und GF und CFO m\u00fcssen die Herausgabe freigeben (Z. 489). Der PoC l\u00e4uft mit erfundenen Dokumenten. Der GF wollte einen PoC \u201emit echten, gern anonymisierten Daten\u201c (GF 1A 1.3, Volltext Z. 44).\n7. **Der CSV-Einwand.** Zwei Labore k\u00f6nnten Excel oder CSV liefern (BL 1A 1.3). F\u00fcr deren Berichte braucht das Einlesen keine KI. Antwort des Ansatzes: Abgleich, Ampel und Pr\u00fcfblatt bleiben gleich, nur der Lesebaustein wird einfacher; f\u00fcr alle anderen Labore bleibt das PDF. Welcher Anteil der Proben an diese zwei Labore geht, ist unbekannt.\n8. **Der Gegenleser findet nicht alle Fehler aus Blancos Liste.** Er vergleicht Probennummer, Raum, Wert und Einheit. Einen Parameter, der schon im Laborauftrag fehlt (Z. 76), findet er ohne Soll-Liste je Material nicht. Textreste wie \u201eTurnhalle\u201c im Kita-Gutachten (Z. 77) sind kein Wert und werden nicht gepr\u00fcft. Analysenalter und Unterlagen f\u00fcr den Nachweis (Z. 79\u201380) liegen au\u00dferhalb.\n9. **Pflege der Regeln ist nicht zugesagt.** Belegt ist nur, dass Blanco die Grenzwerttabellen in Excel pflegt (BL 1A 1.3, Z. 63). Dass er Regeln und Checkliste aufschreibt und pflegt, ist ein Vorschlag dieses Ansatzes. F\u00e4llt er zwei Wochen aus, stauen sich schon heute die Berichtsfreigaben (Z. 289).\n10. **PoC-Werkzeug offen.** Der Zugang zu Power Automate \u00fcber das Hochschulkonto ist erst bis 02.12. gekl\u00e4rt. Ersatz: Langflow mit Claude; dann misst der PoC nicht das Betriebsmodell.\n\n## 5 Kosten und Nutzen als Schwellenfall\n\nDie Ersparnis wird nicht gesch\u00e4tzt. Die Rechnung zeigt, wie viel der Workflow je Bericht sparen muss. Kostensatz 60 \u20ac/h (G, CFO 1A 1.1 und 1A 1.4, laut [[Problemkosten]]). Berichtsmenge 250\u2013500 im Jahr (E aus einer Annahme, [[Problemkosten]]).\n\n**Kosten**\n\n| Posten | Betrag | Kennung |\n|---|---|---|\n| Lizenz Power Automate Premium, 1 Nutzer | 156 \u20ac/Jahr | Hersteller, ohne KI-Credits |\n| Externe Betreuung und Wartung | 3.000 \u20ac/Jahr | G, Obergrenze (CFO, Volltext Iteration 1, Z. 181) |\n| Interne Kontrolle, rund 5 % eines PL | 5.000 \u20ac/Jahr | G (CFO, Z. 182) |\n| **Laufend** | **8.156 \u20ac/Jahr** | E |\n| Pilot schlank, 3 Monate, eine Person 1 Tag/Woche: 13 interne Tage + 2.000 \u20ac extern | 8.240 \u20ac | A |\n| Pilot nach GF, 3 Monate, Blanco plus ein bis zwei Mitarbeiter, je 1 Tag/Woche (GF 2B 1.4a, Volltext Z. 329\u2013331): 26\u201339 Tage + 2.000 \u20ac extern | 14.480\u201320.720 \u20ac | E, darin 2.000 \u20ac extern als Annahme |\n| Pilot mit vollem Budget: 10.000 \u20ac extern + rund 12.000 \u20ac intern | 22.000 \u20ac | Obergrenze (CFO 1A 1.1) |\n\n**Schwellen**\n\n| Ziel | Stunden/Jahr | je Bericht bei 250 | je Bericht bei 500 |\n|---|---|---|---|\n| Laufende Kosten decken | 136 | 33 min | 16 min |\n| Payback 12 Monate, schlanker Pilot | 273 | 66 min | 33 min |\n| **Payback 12 Monate, Pilot nach GF (2\u20133 Personen) \u2013 Hauptfall** | **377\u2013481** | **91\u2013116 min** | **45\u201358 min** |\n| Payback 12 Monate, volles Pilotbudget | 503 | 121 min | 60 min |\n| **Go-Kriterium CFO: 400 PL-Stunden** | **400** | **96 min** | **48 min** |\n\nDie 400 Stunden sind das Go-Kriterium der CFO (\u201emindestens 400 freigesetzte Projektleiterstunden pro Jahr\u201c, CFO, Volltext Iteration 1, Z. 200). **Gerechnet wird mit dem Pilot nach GF (Ole, 28.11.2026):** drei Monate, Blanco plus ein bis zwei Mitarbeiter. Der GF nennt Obergrenzen (\u201eh\u00f6chstens\u201c); bei der internen Zeit ist also der ung\u00fcnstige Fall gerechnet. Extern sind 2.000 \u20ac gesetzt (A), die Obergrenze liegt bei 10.000 \u20ac. Damit liegt die Schwelle bei 377\u2013481 Stunden im ersten Jahr; mit drei Personen ist der Payback strenger als die 400 Stunden. Das sind 19\u201324 % eines Arbeitstags von 8 Stunden je Bericht bei 250 Berichten und 9\u201312 % bei 500 (E). Der schlanke Pilot und das volle Budget stehen als Vergleich in der Tabelle. Laufzeit und interne Zeit sind in den Interviews widerspr\u00fcchlich (Widerspr\u00fcche #2 und #6). Verhinderte Korrekturschleifen z\u00e4hlen mit: Bei 1\u20133 Stunden je Schleife decken 46\u2013136 verhinderte Schleifen die laufenden Kosten (E).\n\nDie 156 \u20ac setzen j\u00e4hrliche Abrechnung voraus. F\u00fcr den Pilot verlangt die CFO \u201emonatlich k\u00fcndbar, keine Vorauszahlung f\u00fcr Lizenzen\u201c (Z. 194). Der Preis bei Monatszahlung ist nicht belegt.\n\nNicht eingerechnet: Schulung und Weiterentwicklung, laut CFO h\u00f6chstens 5.000 \u20ac/Jahr (Z. 183). Mit diesem H\u00f6chstwert steigen die laufenden Kosten auf 13.156 \u20ac = 219 h (53 / 26 min je Bericht); der Payback mit schlankem Pilot liegt dann bei 357 h (86 / 43 min), im Hauptfall (Pilot nach GF) bei 461\u2013565 h (111\u2013136 / 55\u201368 min) (E).\n\nDie 30 % der CFO gelten \u201eim Pilotprozess\u201c (Z. 199). Auslegung dieses Ansatzes: Gemeint ist der Schritt, den der Pilot abdeckt, also die Laborwerte, nicht der ganze Bericht. Der GF misst dagegen am ganzen Standardbericht (GF 2B 1.2). Die Frist nennt die CFO selbst: Die Einf\u00fchrungskosten m\u00fcssen sich \u201enach 12 Monaten rechnen, sp\u00e4testens nach 18\u201c, die laufenden Kosten m\u00fcssen \u201eab dem ersten Monat des Dauerbetriebs durch den Nutzen gedeckt sein\u201c (Z. 184). Gerechnet wird hier mit 12 Monaten.\n\n## 6 Tech-Stack\n\n| Aufgabe | Werkzeug | Warum |\n|---|---|---|\n| Ablauf, Eingang von Mail-Anh\u00e4ngen | Power Automate im vorhandenen Microsoft 365 | Outlook-Ausl\u00f6ser mit Anh\u00e4ngen ohne Eigenbau; \u201ekeine neue Insel\u201c (GF 1A 1.3); kein neuer Anbieter |\n| Werte aus dem PDF lesen | KI-Baustein von Power Automate (GPT \u00fcber Azure) | nimmt PDF als Dokument mit Text und Bild |\n| Falls Tabellen falsch gelesen werden | Azure Document Intelligence | liefert Tabellenzellen mit Zeile, Spalte und Seite, auch bei Scans |\n| Regeln und Grenzwerte | Excel | Blanco pflegt sie ohne IT |\n| Teil B: Word-Vorlage f\u00fcllen | Word-Aktion von Power Automate (Premium) | einziger Kandidat mit dokumentiertem Weg |\n\nGepr\u00fcft und verworfen f\u00fcr den Betrieb: Langflow (kein buchbarer Dienst, Mail-Anh\u00e4nge und Word nur mit eigenem Code, PDF nur als Text). n8n Cloud bleibt Ausweichkandidat (Mail-Anh\u00e4nge ja, Word-Vorlage nicht dokumentiert). Nicht belegt bei Power Automate: Verarbeitung in der EU, Preis bei Monatszahlung, Kosten der KI-Credits.\n\n## 7 Zeitaufwand\n\n**Wir bis zur Abgabe am 16.12.** (gilt nur, wenn der Ansatz gew\u00e4hlt wird)\n\n| Wann | Was |\n|---|---|\n| Mo 30.11. | Fragen Runde 3 verschicken |\n| bis Mi 02.12. | Zugang Power Automate pr\u00fcfen, PoC-Werkzeug festlegen |\n| bis Fr 04.12. | Testdokumente, Word-Vorlage mit Feldern und Grenzwertregeln in Excel; wer Testf\u00e4lle schreibt, baut nicht |\n| 05.\u201309.12. | PoC bauen: Lesen, Abgleich mit Ampel, Vorlage f\u00fcllen. Reihenfolge so, dass Lesen und Abgleich zuerst stehen; das F\u00fcllen der Vorlage ist der Teil, der bei Zeitnot wegf\u00e4llt |\n| 10.\u201311.12. | Messen, zwei L\u00e4ufe |\n| 12.\u201313.12. | Konzept, Schwellenfall, Dauerbetrieb schreiben |\n| 14.\u201315.12. | Pr\u00fcfer, Personas, Puffer |\n\n**Die Firma:** im Pilot nach GF 26\u201339 Tage (zwei bis drei Personen, je h\u00f6chstens ein Tag pro Woche, drei Monate; GF 2B 1.4a). Die CFO nennt \u201einterner Aufwand h\u00f6chstens ein Tag pro Woche\u201c ohne \u201eje Beteiligtem\u201c (Z. 193), das w\u00e4ren rund 13 Tage. Beide Aussagen stammen aus Iteration 1, der Widerspruch ist offen (Widerspr\u00fcche #6). Gerechnet wird mit der Angabe des GF (Entscheidung Ole, 28.11.2026). Nicht in den Kosten: die Baseline vor dem Piloten, das Aufschreiben von Checkliste und Regeln, das Anonymisieren. Der Aufwand daf\u00fcr ist unbekannt.\n\n## 8 Fragen, an denen der Ansatz h\u00e4ngt\n\nNur Fragen, deren Antwort etwas Neues bringt. Zahlen werden nicht nachgefragt, dort gelten die Annahmen.\n\n| Frage (Runde 3) | Was daran h\u00e4ngt |\n|---|---|\n| R2 3.7 Microsoft-Paket, H\u00e4ndler, MFA-Richtlinie | ob Power Automate w\u00e4hlbar ist; seit der Umstellung von Beginn an |\n| R2 3.2 Ablageort der Vorlagen | Teil B, von Beginn an |\n| R2 3.3 Vertraulichkeitsklauseln | Datenschutz, nutzbare Berichte |\n| R2 3.8 Anonymisierte Dokumente | Testdaten, Wahl des Modells |\n| R3 3.6 Weg des Laborberichts, gemeinsame Nummer | Eingang und Zuordnung |\n| 1B 3.3 Abbruchkriterium | Messplan |\n| R2 3.5 Rechenweise der Amortisation | ob netto oder brutto gerechnet wird und ab wann gez\u00e4hlt wird |\n\nR2 3.5 ist wieder aufgenommen (Ole, 28.11.2026): Die CFO nennt Fristen (12, sp\u00e4testens 18 Monate; laufende Kosten ab dem ersten Monat gedeckt, Z. 184), aber nicht, ob netto oder brutto gerechnet wird und ab wann gez\u00e4hlt wird. Die Teambasis f\u00fchrt das als L\u00fccke L8 ([[Annahmen & Basiswerte]]).\n\n**F\u00fcr den Vergleich:** Die Teambasis rechnet den Payback mit 10.000 \u20ac extern und 20.000\u201330.000 \u20ac laufenden Kosten und kommt auf 708\u2013979 Stunden ([[Annahmen & Basiswerte]]). Diese Seite rechnet mit eigenen, niedrigeren Kosten (2.000 \u20ac extern, 8.156 \u20ac laufend). Beim Vergleich m\u00fcssen alle Ans\u00e4tze auf derselben Basis stehen.\n\nNicht von der Firma zu kl\u00e4ren: EU-Verarbeitung, Monatszahlung und KI-Credits (Hersteller); Lesegenauigkeit (eigener Versuch); Workflow statt Agent (Gruppe).\n\n## 9 Einordnung f\u00fcr die Bewertungsmatrix\n\nOhne Punkte. Die setzt die Gruppe, nicht der Autor.\n\n| Kriterium | Stand dieses Ansatzes |\n|---|---|\n| K.-o. echter Agent | nein, Workflow; h\u00e4ngt an Hindernis 1 |\n| K.-o. Bewertung und Signatur beim Menschen | erf\u00fcllt |\n| K.-o. kein Eingriff in bauAV und DATEV | erf\u00fcllt |\n| K.-o. Datenschutz l\u00f6sbar | offen (EU-Verarbeitung, R2 3.3) |\n| K.-o. Pilot \u2264 10 T\u20ac extern, Lizenzen \u2264 1.000 \u20ac/Monat | offen: Lizenz 13 \u20ac/Monat nur bei Jahresabrechnung belegt, KI-Credits ohne Preis, Kostendach nicht belegt |\n| K.-o. anonymisierte Testdaten | im PoC nicht erf\u00fcllt (erfundene Dokumente); der GF erwartet f\u00fcr den PoC echte, anonymisierte Daten (GF 1A 1.3, Volltext Z. 44) |\n| 400 PL-Stunden | nur als Schwelle: 96 / 48 min je Bericht |\n| 30 % Zeit im Pilotschritt | misst erst der Pilot |\n| Payback \u2264 12 Monate | nur als Schwelle: 91\u2013116 / 45\u201358 min je Bericht (Pilot nach GF) |\n| Fehler- und Haftungsrisiko | Der Workflow schreibt Werte in den Entwurf; gesichert durch volle Pr\u00fcfung der ersten 30 Berichte, danach Stichprobe auf Gr\u00fcn, Fundstelle, Ampel, Pr\u00fcfer und Freigabe. Nicht getestet |\n| Priorit\u00e4t des GF | Bericht ist Rang 1 (GF 2B 1.1) |\n| Machbarkeit bis 16.12. | eigene Einsch\u00e4tzung: Lesen und Abgleich als PoC machbar, F\u00fcllen der Vorlage knapp; Werkzeugzugang und Testdokumente fehlen noch |\n";
+  const REVIEW = null;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  marked.use({ gfm: true, renderer: {
+    // raw HTML is shown as source text, never parsed as markup
+    html: ({ text, block }) => block ? `<pre><code>${esc(text.replace(/\n+$/, ""))}</code></pre>` : esc(text),
+    code: ({ text, lang }) => lang === "mermaid" ? `<pre class="mermaid">${esc(text)}</pre>` : false,
+  } });
+  const doc = document.getElementById("doc");
+  // renders md into root; the review diff renders its snapshot the same way
+  const build = (root, md) => {
+    // YAML front matter is shown as a plain block, not parsed as <hr> + setext heading
+    const fm = md.match(/^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/);
+    root.innerHTML = (fm ? `<pre><code>${esc(fm[0].trim())}</code></pre>` : "") + marked.parse(fm ? md.slice(fm[0].length) : md);
+    // marked keeps script-capable URL schemes; check the browser-resolved URL (catches entities, tabs)
+    for (const el of root.querySelectorAll("a[href], img[src]")) {
+      if (/^(javascript|vbscript|data):/i.test(el.href ?? el.src)) el.removeAttribute(el.tagName === "A" ? "href" : "src");
+    }
+    // relative .md links open the rendered page next to that file
+    for (const a of root.querySelectorAll("a[href]")) {
+      const h = a.getAttribute("href");
+      if (!/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(h)) a.setAttribute("href", h.replace(/\.md(?=$|#)/, ".md.html"));
+    }
+    return root;
+  };
+  build(doc, MD);
+
+  const prose = MD.replace(/```[\s\S]*?```|`[^`\n]*`/g, "");
+  const cyr = (prose.match(/[\u0400-\u04FF]/g) || []).length, lat = (prose.match(/[A-Za-z]/g) || []).length;
+  const ru = cyr > lat / 3;
+  document.documentElement.lang = ru ? "ru" : "en";
+  const h1 = doc.querySelector("h1");
+  document.title = h1 ? h1.textContent.trim()
+    : decodeURIComponent(location.pathname.split("/").pop() || "").replace(/\.html$/, "") || "Document";
+
+  for (const t of doc.querySelectorAll("table")) {
+    const w = document.createElement("div");
+    w.className = "table-wrap";
+    t.before(w);
+    w.append(t);
+    for (const c of t.querySelectorAll("td")) c.className = c.textContent.length > 24 ? "long" : "short";
+  }
+
+  const used = new Set(), items = [];
+  for (const h of doc.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+    // GitHub-style slug so hand-written #anchors resolve
+    const base = h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, "").replace(/\s/g, "-") || "section";
+    let id = base;
+    for (let n = 1; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    h.id = id;
+    if (h.tagName === "H2" || h.tagName === "H3") items.push(h);
+  }
+  if (items.length > 1) {
+    const nav = document.querySelector(".toc"), details = nav.querySelector("details"), list = nav.querySelector("ol");
+    let sub = null;
+    for (const h of items) {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      li.append(a);
+      if (h.tagName === "H3" && list.lastElementChild) (sub ||= list.lastElementChild.appendChild(document.createElement("ol"))).append(li);
+      else { list.append(li); sub = null; }
+    }
+    nav.querySelector("summary").textContent = ru ? "Содержание" : "Contents";
+    nav.setAttribute("aria-label", ru ? "Содержание" : "Table of contents");
+    const wide = matchMedia("(min-width: 72rem)");
+    details.open = wide.matches;
+    wide.addEventListener("change", e => { details.open = e.matches; });
+    nav.hidden = false;
+    document.body.classList.add("has-toc");
+  }
+
+  // keyboard users (Safari) can scroll boxes that overflow
+  for (const b of doc.querySelectorAll(".table-wrap, pre")) if (b.scrollWidth > b.clientWidth) b.tabIndex = 0;
+
+  const diagrams = doc.querySelectorAll("pre.mermaid");
+  if (diagrams.length) {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js";
+    s.onerror = () => diagrams.forEach(d => {
+      d.dataset.offline = ru ? "Диаграмма Mermaid: нет сети, показан исходный текст" : "Mermaid diagram: offline, showing its source";
+    });
+    s.onload = () => {
+      // Mermaid cannot parse oklch: hex twins of --bg, --surface, --ink, --muted
+      const [bg, surface, ink, muted] = matchMedia("(prefers-color-scheme: dark)").matches
+        ? ["#12151a", "#1f2329", "#e4e1db", "#9da2a9"] : ["#fcfaf7", "#f0eee9", "#1b1f26", "#565b63"];
+      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables: {
+        fontFamily: getComputedStyle(document.body).fontFamily, background: bg, mainBkg: surface,
+        primaryColor: surface, secondaryColor: surface, tertiaryColor: bg, primaryTextColor: ink,
+        textColor: ink, nodeTextColor: ink, primaryBorderColor: muted, lineColor: muted, edgeLabelBackground: bg,
+      } });
+      // natural size, scrolling inside the box, so labels stay legible on phones
+      mermaid.run({ nodes: diagrams }).then(() => diagrams.forEach(d => {
+        const svg = d.querySelector("svg");
+        if (svg) svg.style.minWidth = svg.style.maxWidth;
+      }));
+    };
+    document.head.append(s);
+  }
+
+  if (!REVIEW) return;  // static page: no review UI, no listeners
+  const L = ru ? {
+    review: "Ревью", comment: "Комментировать", save: "Сохранить", cancel: "Отмена", del: "Удалить",
+    comments: "Комментарии", submit: "Отправить ревью", exec: "Запустить реализацию", sending: "Отправка…", failed: "Не отправлено:",
+    closed: "Ревью отправлено в сессию. Вкладку можно закрыть.", changes: "Изменений с прошлого ревью:",
+  } : {
+    review: "Review", comment: "Comment", save: "Save", cancel: "Cancel", del: "Delete",
+    comments: "Comments", submit: "Submit review", exec: "Run implementation", sending: "Sending…", failed: "Send failed:",
+    closed: "Review sent back to the session. You can close this tab.", changes: "Changes since the last review:",
+  };
+  const heads = [...doc.querySelectorAll("h1, h2, h3, h4, h5, h6")];  // taken before removed copies go in
+  let changes = 0;
+  if (REVIEW.snapshot !== null) {
+    // blocks: top-level elements, with lists split into items; an item compares only its own content
+    const own = li => { const c = li.cloneNode(true); c.querySelectorAll(":scope > ul, :scope > ol").forEach(l => l.remove()); return c; };
+    const blocks = root => [...root.children].flatMap(el => /^[UO]L$/.test(el.tagName)
+      ? [...el.children].flatMap(li => [li, ...blocks(li).filter(b => b.tagName === "LI")]) : [el]);
+    // whitespace the page does not show is no change, nor a list turning loose (<p> in items); ponytail: also collapsed in code nested in a quote or item
+    const norm = h => h.replace(/\s+/g, " ").replace(/ ?(<\/?(?:p|li|h[1-6]|ul|ol|blockquote|pre|table|thead|tbody|tr|th|td|hr|br)\b[^>]*>) ?/g, "$1").trim();
+    const depth = el => { let d = 0; while ((el = el.parentElement)) d += el.tagName === "LI"; return d; };  // re-nesting an item, or its list type or start, is a change
+    const key = b => b.tagName === "PRE" ? b.outerHTML : b.tagName === "LI" ? `li${depth(b)}${b.parentElement.tagName}${b.parentElement.getAttribute("start") ?? ""}:` + norm(own(b).innerHTML.replace(/<\/?p>/g, " ")) : norm(b.outerHTML);
+    // an inert document: no image loads; a fresh render of MD gives keys without the page's later changes (ids, table wraps)
+    const render = md => blocks(build(document.implementation.createHTMLDocument("").body, md));
+    const live = blocks(doc), old = render(REVIEW.snapshot), a = old.map(key), b = render(MD).map(key);
+    const n = a.length, m = b.length, lcs = [];
+    for (let i = n; i >= 0; i--) {
+      lcs[i] = new Int32Array(m + 1);
+      if (i < n) for (let j = m - 1; j >= 0; j--) lcs[i][j] = a[i] === b[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1]);
+    }
+    const top = el => { while (el.parentNode !== doc) el = el.parentNode; return el; };
+    // a removed block as a struck, inert copy, placed between the live blocks prev and next
+    const place = (o, prev, next) => {
+      let c = o.tagName === "LI" ? own(o) : o.cloneNode(true);
+      if (c.tagName === "TABLE") { const w = document.createElement("div"); w.className = "table-wrap"; w.append(c); c = w; }
+      c.classList.add("hd-del");
+      c.inert = true;
+      if (c.tagName === "LI") {
+        if (prev?.tagName === "LI" && !prev.contains(next)) return prev.after(c), c;
+        if (next?.tagName === "LI") return next.before(c), c;
+        if (prev?.inert && /^[UO]L$/.test(prev.tagName)) return prev.append(c), prev;
+        const l = o.parentNode.cloneNode(false);
+        l.inert = true;
+        l.append(c);
+        c = l;
+      }
+      if (next) top(next).before(c); else if (prev) top(prev).after(c); else doc.append(c);
+      return c;
+    };
+    let prev = null, del = [], ins = [];
+    // a run of removed and inserted blocks: pairs are changed blocks (old text struck just above), the rest removed or new
+    const gap = next => {
+      for (let t = 0; t < Math.max(del.length, ins.length); t++) {
+        if (t < del.length) prev = t < ins.length ? place(old[del[t]], null, live[ins[t]]) : place(old[del[t]], prev, next);
+        if (t < ins.length) (prev = live[ins[t]]).classList.add("hd-new");
+      }
+      changes += Math.max(del.length, ins.length);
+      del = [];
+      ins = [];
+    };
+    for (let i = 0, j = 0; i < n || j < m;) {
+      if (i < n && j < m && a[i] === b[j]) { gap(live[j]); prev = live[j]; i++; j++; }
+      else if (j === m || i < n && lcs[i + 1][j] >= lcs[i][j + 1]) del.push(i++);
+      else ins.push(j++);
+    }
+    gap(null);
+    // struck items take no number, so live items keep the numbers the document gives them
+    for (const ol of doc.querySelectorAll("ol:not([inert])")) if (ol.querySelector(":scope > li.hd-del")) {
+      let n = ol.start;
+      for (const li of ol.children) if (li.classList.contains("hd-del")) li.style.listStyleType = "none"; else li.value = n++;
+    }
+  }
+
+  document.body.classList.add("hd-review");
+  document.body.insertAdjacentHTML("beforeend", `<aside class="hd-panel" aria-label="${L.review}">
+    <p ${changes ? "" : "hidden"}>${L.changes} ${changes}</p>
+    <details hidden><summary></summary><ol></ol></details>
+    <p class="hd-status" role="status"></p>
+    <div class="hd-row"><button type="button" ${REVIEW.exec ? "" : "hidden"}>${L.exec}</button><button type="button" class="hd-primary"></button></div>
+  </aside>
+  <button type="button" class="hd-add" hidden>${L.comment}</button>
+  <form class="hd-pop" hidden><textarea aria-label="${L.comment}"></textarea>
+    <div><button type="button">${L.cancel}</button><button class="hd-primary" disabled>${L.save}</button></div></form>`);
+  const panel = document.querySelector(".hd-panel"), details = panel.querySelector("details"), list = details.querySelector("ol");
+  const status = panel.querySelector(".hd-status"), [exec, submit] = panel.querySelectorAll(".hd-row button");
+  const add = document.querySelector(".hd-add"), pop = document.querySelector(".hd-pop"), ta = pop.querySelector("textarea");
+  const [cancel, save] = pop.querySelectorAll("button");
+  const hl = window.Highlight && new Highlight();  // without the Custom Highlight API comments work, unhighlighted
+  const mark = window.Highlight && new Highlight();  // focusing the textarea clears the selection
+  if (hl) CSS.highlights.set("hd-comment", hl), CSS.highlights.set("hd-pending", mark);
+  const comments = [];
+  let pending = null, sent = false;
+  details.open = matchMedia("(min-width: 48rem)").matches;
+
+  // the selected text without removed copies, with the line breaks the browser shows
+  const quoteOf = r => {
+    const c = r.commonAncestorContainer;  // an ancestor of the range is not in cloneContents
+    const el = c.nodeType === 1 ? c : c.parentElement;
+    if (el.closest(".hd-del")) return "";
+    if (el.closest("pre")) return r.toString().replace(/^\n+|\s+$/g, "");  // inside one code block: its text as is
+    const box = document.createElement("div");
+    box.style.cssText = "position: fixed; top: 0; left: -200vw; width: 60ch";
+    box.append(r.cloneContents());
+    box.querySelectorAll(".hd-del").forEach(e => e.remove());
+    document.body.append(box);
+    const q = box.innerText.trim();
+    box.remove();
+    return q;
+  };
+  const at = (el, r) => {  // show el just below rect r, kept inside the viewport
+    el.hidden = false;
+    el.style.top = `${r.bottom + scrollY + 6}px`;
+    el.style.left = `${scrollX + Math.max(8, Math.min(r.left, document.documentElement.clientWidth - el.offsetWidth - 8))}px`;
+  };
+  const close = () => { pop.hidden = true; ta.value = ""; save.disabled = true; mark?.clear(); };
+  const show = () => {
+    list.replaceChildren(...comments.map((c, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<div class="hd-sec"></div><blockquote></blockquote><p></p><button type="button">${L.del}</button>`;
+      li.querySelector(".hd-sec").textContent = c.section;
+      li.querySelector("blockquote").textContent = c.quote;
+      li.querySelector("p").textContent = c.comment;
+      li.querySelector("button").onclick = () => {
+        comments.splice(i, 1);
+        hl?.delete(c.range);
+        show();
+        const b = list.querySelectorAll("button");
+        (b[i] || b[i - 1] || submit).focus();
+      };
+      return li;
+    }));
+    details.hidden = !comments.length;
+    details.querySelector("summary").textContent = `${L.comments} (${comments.length})`;
+    submit.textContent = `${L.submit} (${comments.length})`;
+  };
+  show();
+
+  document.addEventListener("selectionchange", () => {
+    if (sent || !pop.hidden) return;
+    const s = getSelection(), r = s.rangeCount && !s.isCollapsed && s.getRangeAt(0).cloneRange();
+    if (r && doc.contains(r.startContainer)) {
+      if (!doc.contains(r.endContainer)) r.setEnd(doc, doc.childNodes.length);
+      const quote = quoteOf(r);
+      if (quote) {
+        pending = { range: r, quote };
+        return at(add, r.getBoundingClientRect());
+      }
+    }
+    add.hidden = true;
+  });
+  add.addEventListener("mousedown", e => e.preventDefault());  // keep the selection
+  add.onclick = () => { add.hidden = true; mark?.add(pending.range); at(pop, pending.range.getBoundingClientRect()); ta.focus(); };
+  ta.oninput = () => { save.disabled = !ta.value.trim(); };
+  cancel.onclick = () => { close(); submit.focus(); };
+  pop.onkeydown = e => { if (e.key === "Escape") { close(); submit.focus(); } };
+  pop.onsubmit = e => {
+    e.preventDefault();
+    const comment = ta.value.trim();
+    if (!comment) return;
+    const section = heads.filter(h => pending.range.comparePoint(h, 0) < 0).pop()?.textContent.trim() ?? "";
+    comments.push({ ...pending, section, comment });
+    comments.sort((x, y) => x.range.compareBoundaryPoints(Range.START_TO_START, y.range));
+    hl?.add(pending.range);
+    close();
+    getSelection().removeAllRanges();
+    show();
+    submit.focus();
+  };
+  const send = async run => {
+    if (!pop.hidden && ta.value.trim()) pop.requestSubmit();  // an open draft is sent, not dropped
+    submit.disabled = exec.disabled = true;
+    status.textContent = L.sending;
+    try {
+      const res = await fetch(REVIEW.submit, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ comments: comments.map(({ section, quote, comment }) => ({ section, quote, comment })), ...(run && { exec: true }) }) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      sent = true;
+      status.textContent = L.closed;
+      close();
+      add.hidden = true;
+      panel.querySelectorAll("button").forEach(b => { b.disabled = true; });
+      window.close();  // browsers ignore close() for tabs the user opened: the status stays
+    } catch (e) {
+      submit.disabled = exec.disabled = false;
+      status.textContent = `${L.failed} ${e.message}`;
+    }
+  };
+  submit.onclick = () => send(false);
+  exec.onclick = () => send(true);
+})();
+</script>
+</body>
+</html>

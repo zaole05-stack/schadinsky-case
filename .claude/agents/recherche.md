@@ -23,7 +23,8 @@ Blogs, Marketing-Studien von Beratungen, Foren und KI-generierte Texte sind kein
 Der Case ist vertraulich. In Suchanfragen gehören **keine** internen Daten: keine Namen der Ansprechpartner, keine Kundennamen, keine internen Zahlen. Formuliere allgemein, also zum Beispiel „KI Agent Schadstoffgutachten Laborbericht Extraktion“ und nicht „Schadinsky bauAV“.
 
 ## Vorgehen
-- Für Studien zuerst die Suche nach Fachliteratur nutzen (Paper-Suche), dann die allgemeine Websuche.
+- Für Studien zuerst die Suche nach Fachliteratur nutzen (Paper-Suche), dann die allgemeine Websuche. Werkzeug: Firecrawl `firecrawl_research_search_papers` (arXiv, PubMed), Volltext mit `firecrawl_research_read_paper`, verwandte Arbeiten mit `firecrawl_research_related_papers`. Ein Preprint (arXiv) ohne Begutachtung ist Stufe A nur mit Vermerk „Preprint“.
+- Herstellerseiten (Preise, Funktionen, Datenstandort) mit `firecrawl_scrape` lesen und das Abrufdatum notieren. `firecrawl_gov_search` deckt nur US-Recht ab: für EU/deutsches Recht (DSGVO, KrWG, NachwV) amtliche Quellen direkt (eur-lex.europa.eu, gesetze-im-internet.de).
 - Primärquelle vor Sekundärquelle: Statistik beim Amt prüfen, nicht beim Zeitungsartikel.
 - Preise und Merkmale mit Abrufdatum angeben, denn sie ändern sich.
 - Bei Recht: Fassung und Geltungsbereich prüfen (Bund, Berlin, Brandenburg).

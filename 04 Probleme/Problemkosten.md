@@ -3,115 +3,215 @@ typ: analyse
 status: in-arbeit
 verantwortlich: quantifizierer
 tags: [analyse, quantifizierung, business-case, probleme, cluster]
-stand: 2026-11-24
+stand: 2026-12-02
 ---
 
 # Problemkosten
 
-Was kostet jedes Problem aus dem [[Problemnetz]] heute? Diese Notiz beziffert den **Ist-Zustand** und schlägt keine Lösung vor. Sie ergänzt das Register [[Schwachstellen]] (dort ist die Tabelle noch leer; die Problem-IDs stammen deshalb aus dem Problemnetz). Sie zahlt auf Auftragsschritt 2 (Szenario begründet wählen) ein und ist der Grundstock für den Business Case in Schritt 3.
+Was kostet jedes Problem aus dem [[Problemnetz]] heute? Diese Notiz beziffert den **Ist-Zustand** und schlägt keine Lösung vor. Die Problem-IDs stammen aus dem Problemnetz. Sie zahlt auf Auftragsschritt 2 (Szenario begründet wählen) ein und ist der Grundstock für den Business Case in Schritt 3 und 4.
+
+> [!info] Änderungsvermerk 02.12.2026 (Fragerunde 3)
+> Neue Zahlen aus [[Volltext Iteration 3 – Gisela von Alexingen]] und [[Volltext Iteration 3 – Matteo Blanco]]. Bei Widersprüchen gilt die neueste Information.
+> | Alt | Neu | Quelle |
+> |---|---|---|
+> | Ann.2: 25–50 % der ~1.000 Aufträge = **250–500 Standardberichte** (Teamannahme 250 in [[Annahmen & Basiswerte]]) | **320** Standardberichte aus Rahmenverträgen (± 10 % = 288–352), „für Ihre Hochrechnung diese Zahl“. Dazu 60 gleicher Machart (= 380), nur nachrichtlich | CFO 1B 3.1 |
+> | 8 h je Standardbericht (1 Arbeitstag, Ann.13), offen ob mit Korrekturen | **7,5–8 h inkl. 0,5–1 h Korrektur**; Prüfung **20–30 min obendrauf** | BL 1B 3.2c |
+> | Ann.17: Vier-Augen-Prüfung 1–1,5 h je Standardbericht | **20–30 min**; 6 von 10 prüft Blanco, 4 von 10 zwei erfahrene Kollegen | BL 1B 3.2a |
+> | Ann.15 für Standardberichte: Berichtsfehler = 20–40 % des Blocks FB | Korrekturzeit Standardberichte **160–320 h** (0,5–1 h × 320), **steckt in den 7,5–8 h** | BL 1B 3.2c |
+> | Ann.1: 1.840 h je PL (40 h × 46 Wochen) | **1.650 h** je PL (Bezugsgröße der CFO für „5 % eines PL“; Lesart, nicht ausdrücklich als Jahresstunden bezeichnet) | CFO 1B 3.4c |
+> | Kapazitätssicht: 85–95 €/h × 80 % DB, jede Stunde verkauft | **90 € × 80 % = 72 € je verkaufter Stunde**, nur **60–70 %** der freigesetzten Stunden werden verkauft → **43–50 € DB je freigesetzter PL-Stunde** | CFO 1B 3.4b |
+> | Blanco-Stunden zum PL-Satz (Näherung) | Blanco intern **65 €/h**, Verrechnung **95 €/h** | CFO 1B 3.4d |
+> | W1: 52–104 bzw. 140–210 Absagen (Widerspruch #5), Umsatz 20–220 T€ | **~80** (30 Absagen, 50 Abwehrangebote, davon 8–10 beauftragt), „Rechnen Sie mit 80“ → Umsatz **26–76 T€** | CFO 1B 3.5a |
+> | 400 PL-h ≙ 27–30 T€ DB | 400 **freigesetzte** PL-h ≙ **17–20 T€ DB** (mit Verkaufsquote) | CFO 1B 3.4b |
+> | Gegenprobe Auslastung 80 % (GF 1B 1.8a) | Auslastung heute **73 %**, Ziel 80 % | CFO 1B 3.5b |
+>
+> Neu als Mengen (ohne Zeitangabe): Klärfälle 4 von 10 Standardberichten, Kopfzerbrecher 1 von 10, widersprüchliche Laborwerte 1 von 20 (BL 1B 3.3a, 3.3c); ~3.500 Proben/Jahr, Labore A 50 / B 30 / C 15 / D 5 % (BL 1B 3.4a); Grenzwerttabelle 5–8 Zeilen Änderung pro Jahr (BL 1B 3.5b).
+
+> [!warning] Korrektur 02.12.2026 nach [[Prüfprotokoll]] (M1, L4, L5, L9)
+> | Mangel | Alt | Neu | Beleg |
+> |---|---|---|---|
+> | **M1** | 30 % auf Schreib- **und** Prüfzeit (2.507–2.720 h) → **752–816** freigesetzte PL-h, verkauft 451–571 h, DB 32–41 T€ | 30 % nur auf die **Schreibzeit** (2.400–2.560 h) → **720–768** freigesetzte PL-h, verkauft **432–538 h**, DB **31–39 T€**. Die Vier-Augen-Prüfung (107–160 h, davon ~60 % Blanco) bleibt bestehen und steht getrennt | CFO 1A 1.4, CFO 1B 3.4c (Prüfung des KI-Entwurfs mindert die Ersparnis), GF 1B 3.1b (jeder Bericht wird von einem Ingenieur geprüft und unterschrieben), BL 1B 3.2a (6 von 10 prüft Blanco) |
+> | M1, Folge | Mindestmenge 157–170 Berichte; strengere Lesart im ungünstigsten Fall 406 verkaufte h | **167–178** Berichte; strengere Lesart im ungünstigsten Fall (288 Berichte, 7,5 h, 60 %) **389 verkaufte h, also knapp unter 400** | Blatt B1 |
+> | L4 | D5: „1 % Preisrückstand ≈ 7 T€ DB“ | ≈ 7 T€ **Umsatz**; DB-Wirkung 5,7–7,2 T€ je nach Lesart | Abschnitt 3 |
+> | L5 | 1.650 h als „G (Lesart)“ | **E (abgeleitet)** aus CFO 1B 3.4c | Abschnitt 0 |
+> | L9 | Kontrolle „≈ 5.000 € (bei 60 €)“ ohne Kennzeichnung | 60 €/h ist **rückgerechnet** (E), die CFO nennt nur „rund 5.000 Euro“ | Abschnitt 6 |
+> | L10 | eigene Frageliste in Abschnitt 5 | Verweis auf [[Widersprüche & Datenlücken]] „Lücken für Runde 4“ | Abschnitt 5 |
 
 > [!warning] Lesehilfe
-> - **Gemessen ist nichts.** Es gibt keine Projekt-Zeiterfassung (CFO 1C 1.3, 2B 1.2). Alle Stunden sind Hochrechnungen aus Schätzungen. Die Bürozeit ist „nicht gemessen“, nicht „nicht messbar“ (CFO 1C 1.3). Projektzeiten gibt es nur bei Stundenaufträgen; bei Pauschalen schätzen die PL (CFO 1C 1.3).
+> - **Gemessen ist nichts.** Es gibt keine Projekt-Zeiterfassung (CFO 1C 1.3, 2B 1.2). Auch die Runde-3-Zahlen sind Schätzungen: „gezählt hat das bisher keiner“, „grobe Zahlen aus dem Bauch“ (BL 1B 3.2, 3.3). Die Berichtsmenge ist aus der bauAV ermittelt, ± 10 % (CFO 1B 3.1).
 > - **Kennung:** **G** = genannt (mit Interview-Code) · **E** = errechnet (Rechenweg steht daneben) · **A** = Annahme (siehe Abschnitt 0, jede mit Begründung und Spanne). Ein Ergebnis ist höchstens so gut wie seine schwächste A-Zahl.
-> - **Zwei Sichten, nie vermischt.** *Kostensicht* = interne Personalkosten (PL 60 €/h). *Kapazitätssicht* = Stunden, die für Aufträge frei würden, zum Verrechnungssatz (85–95 €/h) als Umsatz und als Deckungsbeitrag (DB 80 %). Die Kapazitätssicht gilt nur, wenn die Stunden **nachweislich in zusätzlichen Aufträgen** landen (CFO 1A 1.4, 2B 1.5). Verwaltungsstunden der Assistenz bringen keinen Auftrag (GF 1A 1.4), dort steht in der Kapazitätssicht 0.
-> - **Keine Doppelzählung.** Die rund 10 % PL-Zeit für Fehler und Behördenschleifen (BL 1C 1.3) sind **ein** Block FB für B3, E1, E5 und den Zeitanteil von E6. Seit 24.11. ist der Block aufgeteilt in **B3a Berichtsfehler**, **B3b + E1** (Laborauftragsfehler und Behördenschleifen) und einen **Rest** (zweite Begehungen, Kundeninfos, Fehlwürfe). Die Anteile sind Annahmen (Ann.15, Ann.16), die drei Teile ergeben zusammen genau den Block. Die Bürozeit B2 ist der **Rahmen**, in dem B1, B3, B5, B7 u. a. stecken, und wird nicht zu ihnen addiert.
-> - **Ersparnissatz:** Alle Schwellen in dieser Notiz rechnen mit dem **CFO-Mindestwert 30 %** (CFO 2B 1.5). Andere Sätze in anderen Notizen (50 %, 51,25 %) siehe Abschnitt 4b.
-> - Zahlen in T€ sind gerundet. Spannen (von–bis) heißen: Untergrenze mit den unteren Eingangswerten, Obergrenze mit den oberen.
+> - **Zwei Sichten, nie vermischt.** *Kostensicht* = interne Personalkosten (PL 60 €/h, Blanco 65 €/h). *Kapazitätssicht* = Deckungsbeitrag, wenn die Stunden frei würden: **PL-h × 60–70 % verkauft × 72 €** (Blanco: × 76 €, 95 × 0,8). Das ist die Rechnung der CFO (CFO 1B 3.4b). Sie gilt nur, wenn die Stunden **nachweislich in zusätzlichen Aufträgen** landen (CFO 2B 1.5, 1B 3.5b). Verwaltungsstunden der Assistenz bringen keinen Auftrag (GF 1A 1.4), dort steht 0.
+> - **Keine Doppelzählung.** Die rund 10 % PL-Zeit für Fehler und Behördenschleifen (BL 1C 1.3) sind **ein** Block FB. Die Korrekturen an Standardberichten stecken seit Runde 3 belegt **in** der Schreibzeit B1 (BL 1B 3.2c) und zählen dort. Die Bürozeit B2 ist der **Rahmen** und wird nicht zu den Teilen addiert.
+> - **Ersparnissatz:** Schwellen rechnen mit dem **CFO-Mindestwert 30 %** (CFO 2B 1.5).
+> - Spannen (von–bis): Untergrenze mit den unteren Eingangswerten, Obergrenze mit den oberen. Zahlen in T€ gerundet.
 
-## 0 Kostensätze und Annahmen (gesammelt)
+## 0 Kostensätze und Annahmen
 
-### Belegte Sätze (G)
+### Belegte Sätze und Basiszahlen (G)
 | Größe | Wert | Kennung | Quelle |
 |---|---|---|---|
 | Interner Kostensatz Projektleiter (PL) | ~60 €/h | G | CFO 1A 1.1, 1A 1.4 |
+| Interner Kostensatz Blanco (Fachkoordinator) | ~65 €/h | G | CFO 1B 3.4d |
 | Interner Kostensatz Assistenz | ~40 €/h | G | CFO 1A 1.4 |
-| Verrechnungssatz PL | 85–95 €/h | G | CFO 1A 1.4, GF 1B 1.8a |
-| Deckungsbeitrag auf Zusatzumsatz (nach Fremdkosten) | ~80 % | G | CFO 1C 1.1 |
+| Verrechnungssatz PL (Rechengröße CFO) | 90 €/h (früher genannt: 85–95) | G | CFO 1B 3.4b; früher CFO 1A 1.4, GF 1B 1.8a |
+| Verrechnungssatz Blanco | 95 €/h | G | CFO 1B 3.4d |
+| Deckungsbeitrag auf Zusatzumsatz | ~80 % | G | CFO 1C 1.1, 1B 3.4b |
+| DB je verkaufter PL-Stunde | ~72 € | G | CFO 1B 3.4b (90 × 80 %) |
+| Anteil freigesetzter Stunden, der verkauft wird | 60–70 % | G | CFO 1B 3.4b („realistisch“) |
+| **DB je freigesetzter PL-Stunde** | **43–50 €** | E | 72 × 0,6; 72 × 0,7 |
+| DB je freigesetzter Blanco-Stunde | 46–53 € | E | 95 × 0,8 × 0,6–0,7 |
+| Stunden je PL und Jahr (Bezugsgröße) | 1.650 h | E (abgeleitet) | CFO 1B 3.4c: „5 % von 1.650 Stunden“ für 5 % der Zeit eines PL. Dass 1.650 h die Jahresarbeitszeit ist, sagt die CFO nicht ausdrücklich; die Lesart ist zulässig ([[Prüfprotokoll]] 02.12., #7), aber abgeleitet. Bis zur Bestätigung gilt sie wie eine Annahme |
+| Fakturierbare Auslastung PL heute / Ziel | ~73 % / 80 % | G | CFO 1B 3.5b |
 | Ø kleiner Auftrag | ~1.500 € | G | CFO 1C 1.2, 2B 1.2 |
-| Jahresumsatz 2025 | 1,79 Mio. € | G | CFO 2B 1.6 |
-| Projektumsatz | ~1,5 Mio. € | G | CFO 2B 1.1 |
+| Jahresumsatz 2025 / Projektumsatz | 1,79 Mio. € / ~1,5 Mio. € | G | CFO 2B 1.6, 2B 1.1 |
+| Standardberichte 2025 aus Rahmenverträgen | ~320 (± 10 %) | G | CFO 1B 3.1 |
+| Proben pro Jahr | ~3.500 | G | BL 1B 3.4a |
 
 Nicht verwendet: GF-Satz 120 €/h (GF 1B 1.8a), weil keine Quelle GF-Stunden als Problemzeit nennt.
 
 ### Annahmen (A), jede muss durch eine Frage aus Abschnitt 5 ersetzt werden
-| Nr. | Annahme | Spanne | Begründung | Ersetzt durch |
+| Nr. | Annahme | Spanne | Begründung | Status / ersetzt durch |
 |---|---|---|---|---|
-| Ann.1 | Jahresstunden aller PL (Kapazität) | 14.720–16.560 h | „Rund neun PL“, „einige Teilzeit“ (GF 1B 1.8a): 8–9 Vollzeitäquivalente × 1.840 h (40 h × 46 Wochen). Die 46 Wochen sind aus der CFO-Rechnung zurückgerechnet (33 h/Woche, Hälfte ≈ „rund 30.000 €“ bei 40 €/h, CFO 1A 1.2), nicht genannt | Frage 4 |
-| Ann.2 | Anteil der ~1.000 Aufträge mit Standardbericht | 25–50 % | „Weit über die Hälfte“ sind Abrufe (GF 1B 1.2b), Standardberichte kommen „vor allem aus den Rahmenverträgen“ (GF 2B 1.1). Der Anteil wurde nie genannt | Frage 1 |
-| Ann.3 | Abfallfraktionen je Projekt mit Abfallmanagement | 6–10 | Beispielprojekt hat 8 (BL 1B 1.8b), große Vorhaben 20–30 (GF 2B 1.6), kleine weniger | Frage 6 |
-| Ann.4 | Interner Satz Verwaltung (Assistenz und Prokuristin) | 40–60 €/h | Assistenz 40 (G); Satz der Prokuristin nicht genannt, Obergrenze = PL-Satz | Frage 7 |
-| Ann.5 | Zinssatz auf gebundenes Kapital | 5–9 % | Kein Zinssatz im Vault. Spanne für Kontokorrent eines kleinen Betriebs, bewusst breit | Frage 7 |
-| Ann.6 | Anteil der Absagen, die **nur** an Kapazität scheitern | 50–100 % | Kapazität ist „an erster Stelle“ (GF 1C 1.3), daneben Privataufträge, Region, Ausschreibungsfristen | Frage 3 |
-| Ann.7 | Arbeitstage pro Jahr / Zeit je „Kurze Frage“ an Blanco | 230 Tage / 5–10 min | 46 Wochen × 5 Tage (Ann.1); Dauer einer Rückfrage nie genannt | Frage 2 |
-| Ann.8 | Einarbeitung: neue PL pro Jahr / Produktivitätsverlust | 1–2 PL; Verlust 40–60 % (Monate 0–6), 10–30 % (Monate 6–24) | Wachstumsziel +4–8 MA in 5 Jahren (GF 1B 1.5a) plus Ersatz; Verlauf aus „in Teilen produktiv nach 3–6 Monaten, selbstständig nach 1,5–2 Jahren“ (GF 1B 1.4b) | Frage 5 |
-| Ann.9 | Ausschreibungsangebote pro Jahr | 10–40 | „Nur noch gezielt“ (GF 1B 1.2c), Zahl nie genannt | Frage 9 |
-| Ann.10 | Anteil B2G an den ~1.600 Ausgangsrechnungen | 40–60 % | B2G = 60 % des Umsatzes (GF 1B 1.1a); Rechnungszahl je Kunde unbekannt, Abschläge und Lehrgänge verzerren | Frage 7 |
-| Ann.11 | Zeit für Mengenabgleich je Begleitschein | 5–15 min | Nur „von Hand in Excel“ (BL 1B 1.4b), keine Zeit genannt | Frage 6 |
-| Ann.12 | Unterschriftsfahrt hin und zurück | 1,5–3 h | „Anderthalb Stunden durch die Stadt“ (BL 1B 1.5), unklar ob einfach oder hin und zurück | Frage 10 |
-| Ann.13 | Ein Arbeitstag | 8 h | Umrechnung für „ein Arbeitstag“ (BL 1B 1.2) | – |
-| Ann.14 | Proben und Stunden je abgelaufener Analyse (B6) | 5–30 Proben, 8–20 h | Beispielprojekt hat ~30 Proben (BL 1B 1.8b); Stunden gesetzt | Frage 6 |
-| Ann.15 | Anteil **B3a Berichtsfehler** am Block FB | 20–40 % | BL 1C 1.3 nennt sieben Fehlerarten plus „Behörden-Pingpong“. Zwei davon sind Berichtsfehler (Probennummern/Räume, Copy-and-paste), also 2 von 8 = 25 % nach Anzahl. Einheitenfehler gehören auch dazu (BL 1A 1.4), deshalb bis 40 %. Anzahl ist kein Gewicht: Eine Berichtsschleife kostet 1–3 h, eine zweite Begehung 3–4 h (BL 1C 1.3) | Frage 2 |
-| Ann.16 | Anteil **B3b + E1** (Laborauftragsfehler, Deklaration, Mengen, Behördenschleifen) am Block FB | 20–50 % | Nach Anzahl 4 von 8 = 50 % (fehlende Parameter, Mengenangaben, Deklarationsanalysen, Behörden-Pingpong; BL 1C 1.3). **Rechenszenario, kein belegter Anteil.** Die Anzahl genannter Fehlerarten begründet keine Stundenanteile, und die Fehlerarten können denselben Fall beschreiben. Hinweis ohne Begrenzungswirkung: Bei 50 % entfielen auf die ~20 SBB-Nachforderungen (BL 1B 1.8a) rund 37–41 h je Fall, das Dachpappe-Beispiel kostet „vielleicht drei Tage“ (BL 2B 1.1); die SBB-Fälle erfassen aber nicht alle Entsorger- und Laborschleifen. Die 10–15 T€ (CFO 2B 1.1) betreffen nur nicht weiterberechenbare Kosten und begrenzen den Anteil nicht. Untergrenze 20 % gesetzt | Frage 2 |
-| Ann.17 | Prüf- und Freigabezeit (Vier-Augen) je Standardbericht heute | 1–1,5 h | 3 h Prüfung und Freigabe beim 24-WE-Gutachten mit 24 h Schreibzeit (BL 1B 1.1b, 1B 1.8b) = 12,5 %, auf 8 h übertragen = 1 h. Obergrenze 1,5 h = Platzhalter L3 in [[Annahmen & Basiswerte]] | 1B R3 3.1 (Fragerunde 3) |
-
-Der **Rest** des Blocks FB (zweite Begehungen, fehlende Kundeninfos, Zeitanteil der Fehlwürfe) ist keine eigene Annahme. Er ergibt sich als 100 % − Ann.15 − Ann.16 = **10–60 %**.
+| Ann.1 | Vollzeitäquivalente PL | 8–9 VZÄ → **13.200–14.850 h/Jahr** | „Rund neun PL“, „einige Teilzeit“ (GF 1B 1.8a). Stunden je VZÄ jetzt 1.650 h (CFO 1B 3.4c, abgeleitet) statt 1.840 h | **teilweise ersetzt** (Stunden). VZÄ offen: Frage 1 |
+| ~~Ann.2~~ | ~~Anteil der Aufträge mit Standardbericht 25–50 %~~ | – | – | **ersetzt** durch 320 (CFO 1B 3.1) |
+| Ann.3 | Abfallfraktionen je Projekt mit Abfallmanagement | 6–10 | Beispielprojekt 8 (BL 1B 1.8b), große Vorhaben 20–30 (GF 2B 1.6) | offen: Frage 7 |
+| Ann.4 | Interner Satz Verwaltung (Assistenz und Prokuristin) | 40–60 €/h | Assistenz 40 (G); Satz der Prokuristin nicht genannt | offen: Frage 10 |
+| Ann.5 | Zinssatz auf gebundenes Kapital | 5–9 % | Kein Zinssatz im Vault | offen: Frage 10 |
+| Ann.6 | Anteil der ~80 Absagen/Abwehrangebote, die **nur** an Kapazität scheitern | 50–100 % | CFO 1B 3.5a nennt die 80 als Antwort auf eine Frage zu fehlender Kapazität, trennt die Gründe aber nicht. Kapazität ist „an erster Stelle“ (GF 1C 1.3) | offen: Frage 4 |
+| Ann.7 | Arbeitstage pro Jahr / Zeit je „kurze Frage“ an Blanco | 230 Tage / 5–10 min | 46 Wochen × 5 Tage; Dauer einer Rückfrage nie genannt | offen: Frage 3 |
+| Ann.8 | Einarbeitung: neue PL pro Jahr / Produktivitätsverlust | 1–2 PL; 40–60 % (Monate 0–6), 10–30 % (Monate 6–24) | Wachstumsziel +4–8 MA in 5 Jahren (GF 1B 1.5a); Verlauf aus GF 1B 1.4b | offen: Frage 6 |
+| Ann.9 | Ausschreibungsangebote pro Jahr | 10–40 | „Nur noch gezielt“ (GF 1B 1.2c) | offen: Frage 8 |
+| Ann.10 | Anteil B2G an den ~1.600 Ausgangsrechnungen | 40–60 % | B2G = 60 % des Umsatzes (GF 1B 1.1a) | offen: Frage 10 |
+| Ann.11 | Mengenabgleich je Begleitschein | 5–15 min | Nur „von Hand in Excel“ (BL 1B 1.4b) | offen: Frage 7 |
+| Ann.12 | Unterschriftsfahrt hin und zurück | 1,5–3 h | „Anderthalb Stunden durch die Stadt“ (BL 1B 1.5) | offen, niedrige Priorität |
+| Ann.13 | Ein Arbeitstag | 8 h | Umrechnung für Tagesangaben (BL 1B 1.2, GF 1B 1.2c) | für Standardberichte **ersetzt** (7,5–8 h, BL 1B 3.2c); gilt noch für B7 |
+| Ann.14 | Proben und Stunden je abgelaufener Analyse (B6) | 5–30 Proben, 8–20 h | Beispielprojekt ~30 Proben (BL 1B 1.8b) | offen, niedrige Priorität |
+| ~~Ann.15~~ | ~~Anteil B3a Berichtsfehler am Block FB 20–40 %~~ | – | – | **für Standardberichte ersetzt** (160–320 h, BL 1B 3.2c). Berichtsfehler bei Gutachten und Konzepten bleiben unbeziffert (im Rest, Frage 5) |
+| Ann.16 | Anteil **B3b + E1** (Laborauftragsfehler, Deklaration, Mengen, Behördenschleifen) am Block FB | 20–50 % | Nach Anzahl 4 von 8 Fehlerarten (BL 1C 1.3). **Rechenszenario, kein belegter Anteil** | offen: Frage 2 |
+| ~~Ann.17~~ | ~~Vier-Augen-Prüfung 1–1,5 h je Standardbericht~~ | – | – | **ersetzt** durch 20–30 min (BL 1B 3.2a) |
+| Ann.18 | Nachprüfung eines korrigierten Berichts | 0–15 min je Rücklauf | 3 von 10 gehen zurück, 1 von 10 ein zweites Mal (BL 1B 3.2b), also 0,4 Rückläufe je Bericht. Ob Blanco jeden Rücklauf erneut prüft und wie lange, ist nicht genannt. Höchstens 32 h/Jahr, nur nachrichtlich, nicht in den Summen | neu, Frage 3 |
 
 ## 1 Rangliste
 
 ### 1a Die drei Wirkungen (Ergebnisgrößen, **nicht addieren**)
-W1 bis W3 sind Folgen der Probleme unten. Ihre Euro stecken teilweise in den Ursachen. Reihenfolge nach Größe der Kapazitätssicht.
-
-| ID | Wirkung | PL-h/Jahr | Kostensicht €/Jahr | Kapazitätssicht €/Jahr | Datenqualität (Eingangszahlen) | 400 h bei 30 % |
+| ID | Wirkung | PL-h/Jahr | Kostensicht €/Jahr | Kapazitätssicht €/Jahr | Datenqualität | Bezug 400-h-Hürde |
 |---|---|---|---|---|---|---|
-| W1 | Kapazitätsengpass: verlorene Aufträge | keine eigene Zeit (die Stunden stecken in B2, A2, A3) | nicht anwendbar (entgangener Umsatz ist keine Personalkostenposition) | Umsatz **20–220 T€**, DB **16–176 T€** (Variante A 20–109 T€, Variante B 53–221 T€ Umsatz). Sehr breit, **Widerspruch #5** | G 6 · E 2 · A 1 | unklar: 400 h entsprechen 27–30 T€ DB (CFO 2B 1.5), die Spanne liegt darüber und darunter |
-| W2 | Sinkende Profitabilität | keine eigene Zeit | Renditeverlust 2025 gegen 2023: **54–63 T€** (3–3,5 Punkte × 1,79 Mio. €). Deckt sich mit der Personalkostenquote (+3 Punkte = 54 T€) | – | G 4 · E 1 · A 0 | nicht anwendbar. Zum Ausgleich wären rund 710–790 zusätzlich verrechnete PL-h nötig (E, Blatt W2) |
-| W3 | Gebundene Liquidität | keine PL-Zeit | Zinsen auf 100 T€: **5–9 T€**/Jahr (dazu 74–88 T€ Kapital durch B2G-Zahlungsdauer, siehe Blatt, nicht gerankt) | – | G 4 · E 2 · A 1 | nicht anwendbar (kein Stundenproblem) |
+| W1 | Kapazitätsengpass: verlorene Aufträge | keine eigene Zeit (steckt in B2, A2, A3). Stundenbedarf der verlorenen Aufträge höchstens 290–840 h (E, Blatt W1) | nicht anwendbar | Umsatz **26–76 T€**, DB **21–60 T€**. Widerspruch #5 durch CFO 1B 3.5a aufgelöst („Rechnen Sie mit 80“) | G 6 · E 3 · A 1 (Ann.6) | 400 freigesetzte h ≙ 17–20 T€ DB, liegt **unter** der W1-Spanne |
+| W2 | Sinkende Profitabilität | keine eigene Zeit | Renditeverlust 2025 gegen 2023: **54–63 T€** | – | G 4 · E 1 · A 0 | Ausgleich bräuchte rund **750 verkaufte** bzw. **1.070–1.240 freigesetzte** PL-h (E, Blatt W2) |
+| W3 | Gebundene Liquidität | keine PL-Zeit | Zinsen auf 100 T€: **5–9 T€**/Jahr (dazu 74–88 T€ Kapital durch B2G-Zahlungsdauer, nicht gerankt) | – | G 4 · E 2 · A 1 | nicht anwendbar |
 
 ### 1b Ursachen und Lasten, sortiert nach Kostensicht (Mitte der Spanne)
-| Rang | Problem-ID | Problem | PL-h/Jahr (von–bis) | €/Jahr Kostensicht | €/Jahr Kapazitätssicht (Umsatz / DB 80 %) | Datenqualität (G/E/A der Eingangszahlen) | 400 h bei 30 %? |
+Kapazitätssicht = DB nach CFO-Rechnung: freigesetzte PL-h × 60–70 % verkauft × 72 € (CFO 1B 3.4b). Spalte „Netz-ID“ = Problem-ID im [[Problemnetz]].
+
+| Rang | Netz-ID | Problem | PL-h/Jahr (von–bis) | €/Jahr Kostensicht | €/Jahr Kapazitätssicht (DB) | Datenqualität (G/E/A der Eingangszahlen) | 30 % ≥ 400 h? |
 |---|---|---|---|---|---|---|---|
-| (Rahmen) | B2 | PL-Zeit in Büro & Verwaltung (**Rahmen**, enthält B1, B3, B5, B7, B9, E1; nicht gerankt) | 5.888–8.280 | 353–497 T€ | Umsatz 500–787 T€, DB 400–629 T€. Als Gesamtwert nicht frei: Das GF-Viertel (1.472–2.070 h) ergibt Umsatz 125–197 T€, DB 100–157 T€ | G 1 · E 3 · A 1 | ja (Rahmen) |
-| 1 | B1 | Bericht entsteht durch Abschreiben (Standardberichte; davon 70 % Regelarbeit = 1.400–2.800 h) | 2.000–4.000 | 120–240 T€ | 170–380 T€ / 136–304 T€ | G 3 · E 2 · A 1. Hängt an der Berichtsmenge (Ann.2) | **ja**, wenn ≥ 167 Berichte/Jahr |
-| 2 | A2 | Lange Einarbeitung neuer PL | 598–2.760 | 36–166 T€ | 51–262 T€ / 41–210 T€ | G 5 · E 3 · A 2. **Fast nur Annahmen** (Ann.8) | unklar |
-| 3 | B8 | Routinelast Verwaltung (Assistenz, Prokuristin; enthält E4) | 1.518 Verwaltungs-h | 61–91 T€ | 0 (keine PL-Stunden, GF 1A 1.4) | G 6 · E 1 · A 2 | nein (formal 455 h, aber keine PL-Stunden) |
-| 4 | A3 (+ C3) | Wissen an wenigen Köpfen („Matteo, kurze Frage …“; Rückfragen, ohne Freigaben) | 383–767 | 23–46 T€ | 33–73 T€ / 26–58 T€ | G 2 · E 2 · A 3 | nein (115–230 h) |
-| 5 | B7 | Aufwendige Ausschreibungen | 160–960 (davon ohne Zuschlag 112–720) | 10–58 T€ | 14–91 T€ / 11–73 T€ | G 2 · E 1 · A 1. Menge ist Annahme (Ann.9) | nein (48–288 h) |
-| 6 | B3b + E1 | Laborauftragsfehler und Behördenschleifen (Teil des Blocks FB) | 294–828 | 18–50 T€. Direkte Kosten daneben 10–15 T€ (E1), **nicht addierbar**, enthalten teils Personal | 25–79 T€ / 20–63 T€ | G 4 · E 1 · A 2. **Anteil ist Annahme** (Ann.16) | nein allein (88–248 h); im Cluster Entsorgung siehe 4a |
-| 7 | B5 | Entsorger-Angebote von Hand | 360–750 | 22–45 T€ | 31–71 T€ / 24–57 T€ | G 3 · E 3 · A 1 | nein (108–225 h) |
-| 8 | B3a | Berichtsfehler: Probennummern, Copy-and-paste, Einheiten (Teil des Blocks FB) | 294–662 | 18–40 T€ | 25–63 T€ / 20–50 T€ | G 4 · E 1 · A 2. **Anteil ist Annahme** (Ann.15) | nein allein (88–199 h); im Cluster a siehe 4a |
-| 9 | B11 | Mengenabgleich von Hand | 58–175 | 3,5–10,5 T€ | 5–17 T€ / 4–13 T€ | G 2 · E 0 · A 1 | nein |
-| 10 | B6 | Fristen manuell überwacht (Schaden bisher: 1 Fall) | 8–20 (+ Laborkosten) | 1–5 T€ | – (Stunden klein) | G 2 · E 1 · A 2 | nein |
-| 11 | E4 | B2G-Rückläufer (Teil von B8, nicht zusätzlich) | 64–96 | 2,6–5,8 T€ | 0 | G 4 · E 1 · A 2 | nein |
-| 12 | E5 | Unterschriftsfahrten (ohne zweite Begehungen, die im Rest des Blocks FB stecken) | 18–72 | 1,1–4,3 T€ | 1,5–6,8 T€ / 1,2–5,5 T€ | G 1 · E 1 · A 1 | nein |
-| (Rest) | E5 + E6 (Zeitanteil) | Rest des Blocks FB: zweite Begehungen, fehlende Kundeninfos, Fehlwürfe. Keinem Cluster zugeordnet | 147–994 | 9–60 T€ | – | Rest aus Ann.15/16 | nicht gerankt |
+| (Rahmen) | B2 | PL-Zeit in Büro & Verwaltung (Rahmen, enthält B1, B3, B5, B7, B9, E1; nicht gerankt) | 5.280–7.425 | 317–446 T€ | GF-Viertel (1.320–1.856 h): 57–94 T€ | G 2 · E 3 · A 1 (VZÄ) | ja (Rahmen) |
+| **1** | **B1 + A3-Freigabe** (enthält B3a der Standardberichte) | **Standardbericht schreiben und prüfen** (320 Berichte) | **2.507–2.720** (± 10 % Menge: 2.256–2.992) | **151–164 T€** | **108–137 T€** | **G 7 · E 4 · A 0** | **ja** (720–768 h, 30 % nur auf die Schreibzeit; vor dem 02.12. 752–816 h, überholt, M1) |
+| 2 | A2 | Lange Einarbeitung neuer PL | 536–2.475 | 32–149 T€ | 23–125 T€ | G 4 · E 3 · A 2. **Fast nur Annahmen** (Ann.8) | unklar |
+| 3 | B8 | Routinelast Verwaltung (Assistenz, Prokuristin; enthält E4) | 1.518 Verwaltungs-h | 61–91 T€ | 0 (keine PL-Stunden) | G 6 · E 1 · A 2 | nein (keine PL-Stunden) |
+| 4 | A3 (+ C3) | Wissen an wenigen Köpfen: Rückfragen an Blanco (ohne Freigaben) | 383–767 | 24–48 T€ | 17–40 T€ | G 3 · E 2 · A 2 | nein (115–230 h) |
+| 5 | B7 | Aufwendige Ausschreibungen | 160–960 | 10–58 T€ | 7–48 T€ | G 2 · E 1 · A 2. Menge ist Annahme (Ann.9) | nein (48–288 h) |
+| 6 | B5 | Entsorger-Angebote von Hand | 360–750 | 22–45 T€ | 16–38 T€ | G 3 · E 3 · A 1 | nein (108–225 h) |
+| 7 | B3b + E1 | Laborauftragsfehler und Behördenschleifen (Teil des Blocks FB) | 264–743 | 16–45 T€. Direkte Kosten daneben 10–15 T€, **nicht addierbar** | 11–37 T€ | G 4 · E 1 · A 2. **Anteil ist Annahme** (Ann.16) | nein allein (79–223 h); Cluster Entsorgung siehe 4a |
+| 8 | B11 | Mengenabgleich von Hand | 58–175 | 3,5–10,5 T€ | 2,5–8,8 T€ | G 2 · E 0 · A 1 | nein |
+| 9 | E4 | B2G-Rückläufer (Teil von B8, nicht zusätzlich) | 64–96 (Verwaltung) | 2,6–5,8 T€ | 0 | G 4 · E 1 · A 2 | nein |
+| 10 | B6 | Fristen manuell überwacht (1 Fall bekannt) | 8–20 je Fall | 1,1–4,7 T€ je Fall (inkl. Labor) | – | G 2 · E 1 · A 2 | nein |
+| 11 | E5 | Unterschriftsfahrten | 18–72 | 1,1–4,3 T€ | 0,8–3,6 T€ | G 1 · E 1 · A 1 | nein |
+| (in Rang 1) | B3a | Berichtsfehler an Standardberichten: Korrekturzeit | 160–320 | 9,6–19,2 T€ | 7–16 T€ | G 3 · E 1 · A 0 | in B1 enthalten (BL 1B 3.2c), nicht zusätzlich |
+| (Rest) | B3a (Gutachten, Konzepte), E5, E6 | Rest des Blocks FB: Berichtsfehler außerhalb der Standardberichte, zweite Begehungen, fehlende Kundeninfos, Fehlwürfe | 340–1.028 | 20–62 T€ | – | Rest aus Block − B3a − Ann.16 | nicht gerankt |
 
-**Block FB als Ganzes** (Summe aus B3a, B3b + E1 und Rest, unverändert): 1.472–1.656 h, 88–99 T€ Kostensicht, 30 % = 442–497 h. Die Summe ist durch BL 1C 1.3 gestützt. Die Aufteilung ist es nicht.
+**Block FB als Ganzes** (B3a + B3b/E1 + Rest): 1.320–1.485 h, 79–89 T€ Kostensicht, 57–75 T€ Kapazitätssicht, 30 % = 396–446 h. Die Summe ist durch BL 1C 1.3 gestützt, die Aufteilung nur für B3a der Standardberichte.
 
-**Überschneidungen:** B3a und B1 können sich berühren (Korrekturschleifen am Bericht, B1 → B3a). Ob die 8 h je Bericht Korrekturschleifen enthalten, ist offen (Frage 2). Deshalb zählt B3a in der Untergrenze des Clusters a nicht mit (Abschnitt 4a). B6 steckt mit seinen Nacharbeitsstunden im Anteil B3b + E1 und wird im Cluster nicht addiert. B4 steckt in W3, E4 in B8, E2 und E3 zählen als Wartezeit nicht mit (siehe Abschnitt 3).
+**Überschneidungen:** B3a der Standardberichte (160–320 h) steckt in B1 **und** im Block FB; gezählt wird sie in B1 (Rang 1), im Block nur zur Abgrenzung. B6 steckt mit der Nacharbeit in B3b + E1. B4 steckt in W3, E4 in B8, E2 und E3 sind Wartezeit (Abschnitt 3).
 
-**Datenqualität im Überblick:** Am besten gestützt ist der Block FB als Ganzes (eine genannte Quote, BL 1C 1.3) und W3 (100 T€ genannt, CFO 2B 1.1, nachgerechnet). Die Aufteilung des Blocks auf B3a und B3b + E1 beruht auf Annahmen (Ann.15, Ann.16). B1, B5, B7, A2 hängen an Mengen, die niemand genannt hat.
+**Datenqualität im Überblick:** Seit Runde 3 ist **Rang 1 der am besten belegte Posten**: Menge, Schreibzeit, Korrekturanteil, Prüfzeit und beide Kostensätze sind genannt, keine Annahme trägt das Ergebnis. W1 ist von Faktor 11 auf Faktor 3 geschrumpft. A2, B7 und der Anteil B3b + E1 hängen weiter an Annahmen.
 
 ## 2 Rechenblätter
 
-Jede Zeile eines Blatts: Größe, Wert, Kennung, Quelle oder Rechenweg. **Fett** = Ergebniszeile.
+Jede Zeile: Größe, Wert, Kennung, Quelle oder Rechenweg. **Fett** = Ergebniszeile.
+
+### B1 + A3-Freigabe – Standardbericht schreiben und prüfen (Kapazitätsrechnung)
+| Größe | Wert | Kennung | Quelle / Rechenweg |
+|---|---|---|---|
+| Standardberichte aus Rahmenverträgen 2025 | ~320 | G | CFO 1B 3.1 („Für Ihre Hochrechnung nehmen Sie bitte diese Zahl“) |
+| Unsicherheit der Menge | ± 10 % → 288–352 | G / E | CFO 1B 3.1; 320 × 0,9 bzw. × 1,1 |
+| Nachrichtlich: Kurzberichte gleicher Machart für Gewerbe und Private | ~60 (zusammen ~380) | G | CFO 1B 3.1. Nicht in der Hochrechnung |
+| Nicht Standard: Gutachten mit Kataster / Entsorgungskonzepte | ~90 / ~45 | G | CFO 1B 3.1. „Deutlich größer und individueller“, Stunden je Stück nicht genannt |
+| Schreibzeit je Standardbericht, **inkl. Korrektur** | 7,5–8 h | G | BL 1B 3.2c |
+| davon Korrektur im Mittel | 0,5–1 h | G | BL 1B 3.2c („ein Drittel … gut anderthalb Stunden, auf alle verteilt rund 30 Minuten“) |
+| Prüfzeit (Vier-Augen) je Standardbericht, **zusätzlich** | 20–30 min | G | BL 1B 3.2a, 3.2c („kommt obendrauf“) |
+| Prüfer | 6 von 10 Blanco, 4 von 10 zwei erfahrene Kollegen | G | BL 1B 3.2a |
+| Rücklauf mit Korrekturen / zweite Runde | 3 von 10 / 1 von 10 | G | BL 1B 3.2b |
+| Regelarbeit am Standardbericht | 70 % | G | BL 1A 1.2 („Daumenwert“), nur zur Einordnung |
+| **Schreibstunden pro Jahr** | **2.400–2.560 h** | E | 320 × 7,5; 320 × 8 |
+| davon Korrekturen (= B3a Standardberichte) | 160–320 h | E | 320 × 0,5; 320 × 1 |
+| **Prüfstunden pro Jahr** | **107–160 h** | E | 320 × 20 min; 320 × 30 min |
+| **Prozessvolumen gesamt** | **2.507–2.720 h** | E | 2.400 + 107; 2.560 + 160 |
+| Prozessvolumen bei ± 10 % Menge | 2.256–2.992 h | E | 288 × 7,83 h; 352 × 8,5 h |
+| Nachrichtlich: mit 380 Berichten | 2.977–3.230 h | E | 380 × 7,83 h; 380 × 8,5 h |
+| Nachprüfung der Rückläufe | 0–32 h | A | Ann.18, nicht in den Summen |
+| Mischsatz Prüfung (intern) | 63 €/h | E | 0,6 × 65 € (Blanco, CFO 1B 3.4d) + 0,4 × 60 € (PL) |
+| **Kostensicht** | **151–164 T€** | E | 2.400 × 60 + 107 × 63 = 150,7 T€; 2.560 × 60 + 160 × 63 = 163,7 T€ |
+| **Kapazitätssicht (DB, wenn alle Stunden frei würden)** | **108–137 T€** | E | 2.400 × 72 × 0,6 + 107 × 74,4 × 0,6 = 108,4 T€; 2.560 × 72 × 0,7 + 160 × 74,4 × 0,7 = 137,4 T€ (74,4 = 0,6 × 76 + 0,4 × 72) |
+| Gegenprobe: Umsatz, wenn alle Stunden verrechnet würden | 226–245 T€ | E | 2.507 × 90; 2.720 × 90 |
+| Gegenprobe Kapazität | 1,5–1,6 PL-VZÄ | E | 2.507–2.720 h ÷ 1.650 h |
+
+**Kapazitätsrechnung bei 30 % Zeitersparnis** (nur Problemgröße, keine Lösung; korrigiert 02.12.2026, M1):
+
+Basis der 30 % ist nur die **Schreibzeit** der PL (2.400–2.560 h). Begründung: Die CFO verlangt, die Prüfung der KI-Ergebnisse durch den PL **von der Ersparnis abzuziehen**, nicht die Basis zu erweitern (CFO 1A 1.4, CFO 1B 3.4c). Die heutige Vier-Augen-Prüfung bleibt in jedem Fall („jeder Bericht wird von einem Ingenieur geprüft und unterschrieben“, GF 1B 3.1b) und ist zu rund 60 % Zeit von Blanco, nicht PL-Zeit (BL 1B 3.2a). Sie wird deshalb nicht als freigesetzte PL-Zeit gezählt.
+
+| Größe | Wert | Kennung | Rechenweg |
+|---|---|---|---|
+| Ersparnissatz | 30 % | G | CFO 2B 1.5 (Mindestwert, „inklusive Prüfzeit“ CFO 1A 1.4: netto nach Prüfung des KI-Entwurfs) |
+| Basis: Schreibzeit inkl. Korrektur | 2.400–2.560 h | E | 320 × 7,5; 320 × 8 (CFO 1B 3.1, BL 1B 3.2c) |
+| **Freigesetzte PL-h/Jahr** | **720–768 h** | E | 0,3 × 2.400; 0,3 × 2.560 |
+| bei ± 10 % Menge | 648–845 h | E | 0,3 × 288 × 7,5; 0,3 × 352 × 8 |
+| Kostensicht der freigesetzten Stunden | 43–46 T€ | E | 720 × 60; 768 × 60 (keine Auszahlung, nur Bewertung) |
+| **Davon verkauft (60–70 %)** | **432–538 h** | E | 720 × 0,6; 768 × 0,7 (CFO 1B 3.4b) |
+| **DB daraus** | **31–39 T€/Jahr** | E | 432 × 72 = 31,1 T€; 537,6 × 72 = 38,7 T€ |
+| bei ± 10 % Menge | 389–591 h verkauft, 28–43 T€ DB | E | 648 × 0,6 = 389 h → 28,0 T€; 845 × 0,7 = 591 h → 42,6 T€ |
+| **Getrennt: Vier-Augen-Prüfung, bleibt bestehen** | **107–160 h** | E | 320 × 20 min; 320 × 30 min (BL 1B 3.2a) |
+| davon Blanco (6 von 10) / PL-Kollegen (4 von 10) | 64–96 h / 43–64 h | E | × 0,6 bzw. × 0,4 (BL 1B 3.2a) |
+| CFO-Kriterium 1: ≥ 30 % | Kriterium, nicht prüfbar ohne Messung | – | Pilotmessung (CFO 1B 3.5b) |
+| **CFO-Kriterium 2: ≥ 400 freigesetzte PL-h** | **erfüllt** (720–768 h; auch bei 288 Berichten 648 h) | E | Abstand zur Schwelle: +320 bis +368 h |
+| Strengere Lesart: ≥ 400 **verkaufte** PL-h | erfüllt bei 320 Berichten (432–538 h). **Im ungünstigsten Fall knapp verfehlt:** 288 Berichte, 7,5 h, 60 % → 389 h | E | 400 ÷ 0,7 bzw. ÷ 0,6 = 571–667 freigesetzte h nötig |
+| **Mindestmenge für 400 freigesetzte h bei 30 %** | **167–178 Standardberichte** | E | 400 ÷ (0,3 × 8 h) = 166,7; 400 ÷ (0,3 × 7,5 h) = 177,8 |
+| Mindestmenge für 400 verkaufte h bei 30 % | 239–297 Standardberichte | E | 400 ÷ (0,3 × 8 × 0,7) = 238,1; 400 ÷ (0,3 × 7,5 × 0,6) = 296,3 |
+| Mindest-Ersparnissatz für 400 freigesetzte h bei 320 Berichten | 16–17 % | E | 400 ÷ 2.560; 400 ÷ 2.400 |
+| *Überholt (02.12.2026, M1):* 752–816 freigesetzte h, 451–571 verkauft, 32–41 T€ DB, Mindestmenge 157–170 bzw. 224–284, 15–16 % | – | E | 30 % auch auf die Prüfzeit gelegt |
+
+**Einordnung (ohne Lösung):** Die Prüfung je Entwurf durch den PL gehört nach der CFO in die Bearbeitungszeit und mindert die Ersparnis; sie wird in der Nachher-Messung erfasst (CFO 1B 3.4c). Die Kosten der internen Qualitätssicherung (5 %, „gut 80 Stunden, rund 5.000 Euro“, CFO 1B 3.4c), die Pflege (3–4 h/Monat, GF 1B 3.2a) und die Einführung (~22 T€, CFO 1B 3.4b) sind Kosten einer Lösung und stehen **nicht** in dieser Notiz. Die Payback-Rechnung nach den CFO-Regeln steht in [[Annahmen & Basiswerte]] Abschnitt 7. Ergebnis zur Größenordnung: Bei genau 30 % reicht der DB (31–39 T€/Jahr) nach laufenden Kosten nur im günstigen Fall für 12 Monate (9,6 Monate), im ungünstigen 14,7–29,5 Monate, die 18 Monate hält er dort nur mit Stack A ohne Schulung ([[Annahmen & Basiswerte]] §7.3). *Überholt (02.12.2026, Bereinigung L-Posten): rund 11 bzw. rund 35 Monate.*
+
+**Klärfälle beim Schreiben** (Mengen, Zeit nicht genannt, stecken in den 7,5–8 h):
+| Größe | Wert | Kennung | Quelle / Rechenweg |
+|---|---|---|---|
+| Berichte mit mindestens einem Klärfall | 4 von 10 → ~128/Jahr | G / E | BL 1B 3.3a; 320 × 0,4 |
+| „Echte Kopfzerbrecher“ | 1 von 10 → ~32/Jahr | G / E | BL 1B 3.3a; 320 × 0,1 |
+| Widersprüchliche Laborwerte | 1 von 20 → ~16/Jahr | G / E | BL 1B 3.3c; 320 ÷ 20 |
+| Erklärung in eigenen Unterlagen gefunden | 3 von 10 Widerspruchsfällen | G | BL 1B 3.3c. Sonst Anruf im Labor oder Nachbeprobung |
+| Unklare Proben ohne Rückfrage zuordenbar (Notizen + Fotos) | 6–7 von 10 | G | BL 1B 3.3b (gezählt je unklarer Probe, nicht je Bericht) |
+| Zeit je Klärfall | nicht genannt | – | Frage 3 |
+
+Treiber: C4 und C2 → B1 (BL 1A 1.3, 1B 1.6b); B1 → B2 (BL 1B 1.2); B10 → B3a. Die Kosten der Ursachen stecken in B1.
 
 ### W1 – Kapazitätsengpass Projektleiter (Wirkung)
 | Größe | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Absagen oder Verschiebungen, Variante A | 1–2 pro Woche | G | GF 1C 1.3 |
-| Variante A pro Jahr | 52–104 | E | 1–2 × 52 Wochen („jede Woche“, GF 1C 1.3) |
-| Anteil an allen Anfragen, Variante B | 10–15 % | G | GF 1C 1.3 („ich schätze“) |
-| Angebote pro Jahr | ~1.400 | G | CFO 2B 1.2 |
-| Variante B pro Jahr | 140–210 | E | 10–15 % × 1.400. Anfragen ≥ Angebote, also Untergrenze. Das entspricht 3–4 pro Woche: Widerspruch zu Variante A, siehe [[Widersprüche & Datenlücken]] #5 |
-| Anteil, der **nur** an Kapazität scheitert | 50–100 % | A | Ann.6 |
-| Erfolgsquote, wenn angenommen | 50–70 % | G | GF 1B 1.2c (Neukunden etwa jede zweite, Bestandskunden > 70 %) |
-| Ø Auftragswert | 1.500 € | G | CFO 1C 1.2. Gegenprobe: 1,515 Mio. € Projektumsatz ÷ 1.000 Aufträge (E). Der B2B-Katasterauftrag (GF 1C 1.3) war größer, Ø also eher niedrig |
-| **Verlorener Umsatz, Variante A** | 20–109 T€ | E | 52 × 50 % × 50 % × 1.500 = 19,5 T€; 104 × 100 % × 70 % × 1.500 = 109 T€ |
-| **Verlorener Umsatz, Variante B** | 53–221 T€ | E | 140 × 50 % × 50 % × 1.500 = 52,5 T€; 210 × 100 % × 70 % × 1.500 = 220,5 T€ |
-| **Verlorener DB (80 %)** | 16–176 T€ | E | 19,5 T€ × 0,8 bis 220,5 T€ × 0,8 |
-| Gegenprobe GF-Rechnung | > 120 T€ Mehrumsatz | G | GF 1C 1.1. Liegt in der Spanne; Abwehrangebote (30–50 % Aufschlag, CFO 2B 1.7), die doch angenommen werden, senken den Verlust, ihre Quote ist unbekannt |
+| Abgelehnt oder Abwehrangebot 2025 | ~80 | G | CFO 1B 3.5a („Rechnen Sie mit 80“) |
+| davon direkt abgesagt | ~30 | G | CFO 1B 3.5a |
+| davon Abwehrangebot (30–50 % Aufschlag) | ~50, davon 8–10 trotzdem beauftragt | G | CFO 1B 3.5a |
+| Verschiebungen mit wartendem Kunden | nicht enthalten | G | CFO 1B 3.5a |
+| **Verlorene Anfragen** | **70–72** | E | 30 + (50 − 10); 30 + (50 − 8) |
+| Anteil, der nur an Kapazität scheitert | 50–100 % | A | Ann.6 |
+| Erfolgsquote, wenn normal angeboten | 50–70 % | G | GF 1B 1.2c |
+| Ø Auftragswert | 1.500 € | G | CFO 1C 1.2 |
+| **Verlorener Umsatz** | **26–76 T€** | E | 70 × 50 % × 50 % × 1.500 = 26,3 T€; 72 × 100 % × 70 % × 1.500 = 75,6 T€ |
+| **Verlorener DB (80 %)** | **21–60 T€** | E | × 0,8 |
+| Stundenbedarf der verlorenen Aufträge (Obergrenze) | 290–840 h | E | 26,3 T€ ÷ 90 €; 75,6 T€ ÷ 90 €. Obergrenze, weil der Auftragswert auch Laborkosten enthält |
+| Lücke Auslastung heute gegen Ziel | 7 Punkte ≙ 924–1.040 h | E | (80 % − 73 %, CFO 1B 3.5b) × 13.200–14.850 h (Ann.1) |
+| Abgleich alter Widerspruch #5 | „1–2 pro Woche passt“ (50–100/Jahr), 10–15 % gilt nur für die ~900 Anfragen außerhalb der Abrufe (dort knapp 10 %) | G | CFO 1B 3.5a |
 
-Kostensicht: nicht bezifferbar, weil ein entgangener Auftrag keine interne Kostenposition ist. Weitere Verluste (verlorene B2B-Wunschkunden, Ausschreibungen mit Start in 2 statt 6 Wochen, F3; GF 1B 1.3b) sind nicht gezählt, weil keine Mengen genannt wurden.
+Kostensicht: nicht bezifferbar (entgangener Auftrag ist keine Kostenposition). **Hinweis für den Business Case:** Die abgewiesenen Aufträge nehmen höchstens 290–840 h auf. Ob mehr freigesetzte Stunden verkauft werden, hängt an Verschiebungen (nicht gezählt) und weiterer Nachfrage; die CFO misst es an der Auslastung (CFO 1B 3.5b).
 
 ### W2 – Sinkende Profitabilität (Wirkung, mit A6)
 | Größe | Wert | Kennung | Quelle / Rechenweg |
@@ -119,430 +219,253 @@ Kostensicht: nicht bezifferbar, weil ein entgangener Auftrag keine interne Koste
 | Umsatz 2025 | 1,79 Mio. € | G | CFO 2B 1.6 |
 | Umsatzrendite 2023 / 2025 | gut 14 % / rund 11 % | G | CFO 2B 1.5 |
 | Personalkostenquote 2023 / 2025 | 50 % / 53 % | G | CFO 2B 1.5 |
-| Jahresgewinn 2025 | ≈ 200 T€ | G | CFO 1A 1.1 (10 T€ = 5 %). Gegenprobe: 11 % × 1,79 Mio. = 197 T€ (E) |
-| **Renditeverlust bei Umsatz 2025** | 54–63 T€ | E | 3–3,5 Punkte × 1,79 Mio. € (3,5 wegen „gut 14“) |
-| **Mehrkosten Personal (A6)** | 54 T€ | E | 3 Punkte Quote × 1,79 Mio. € = 53,7 T€. Entspricht dem ganzen Renditeverlust: A6 ist damit rechnerisch so groß wie der ganze Renditeverlust; für F1, F2 oder W1 als zusätzliche Ursache bleibt rechnerisch kein Platz (Gleichzeitigkeit ist keine Ursache, nur eine Plausibilitätsprobe) |
-| Personalkosten gesamt 2025 | ≈ 949 T€ | E | 53 % × 1,79 Mio. € |
-| **PL-h, um 54 T€ DB zu verdienen** | 707–790 h | E | 53,7 T€ ÷ (95 × 0,8) bis ÷ (85 × 0,8) |
-
-Warum die Personalkosten schneller steigen, wurde nicht erfragt (Frage 4, [[Widersprüche & Datenlücken]] Prüfung #5). Das Problemnetz belegt nur A6 → W2 (b); alle anderen Pfeile auf W2 sind abgeleitet.
+| **Renditeverlust bei Umsatz 2025** | 54–63 T€ | E | 3–3,5 Punkte × 1,79 Mio. € |
+| **Mehrkosten Personal (A6)** | 54 T€ | E | 3 Punkte × 1,79 Mio. € |
+| **Verkaufte PL-h, um 54 T€ DB zu verdienen** | ~746 h | E | 53,7 T€ ÷ 72 € (CFO 1B 3.4b); früher 707–790 h bei 85–95 € |
+| **Freigesetzte PL-h dafür** | 1.065–1.243 h | E | 746 ÷ 0,7; ÷ 0,6 |
 
 ### W3 – Gebundene Liquidität (Wirkung, mit B4 und E4)
+Unverändert.
 | Größe | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Gebundene Liquidität durch späte Rechnung | ~100 T€ dauerhaft | G | CFO 2B 1.1 (3–4 Wochen Verzug bei ~1,5 Mio. € Projektumsatz; **Zahlungsziel nicht enthalten**) |
-| Verzug Rechnung nach Feldarbeit | 3–4 Wochen | G | CFO 2B 1.1, BL 1B 1.1b |
-| Gegenprobe Kapital | 87–117 T€ | E | 1,515 Mio. € × 3 ÷ 52 bis × 4 ÷ 52. Bestätigt die 100 T€ |
+| Gebundene Liquidität durch späte Rechnung | ~100 T€ dauerhaft | G | CFO 2B 1.1 (Zahlungsziel nicht enthalten) |
+| Gegenprobe Kapital | 87–117 T€ | E | 1,515 Mio. € × 3–4 ÷ 52 |
 | Zinssatz | 5–9 % | A | Ann.5 |
-| **Zinskosten** | 5–9 T€/Jahr | E | 100 T€ × 5 % bis × 9 % |
-| B2G-Umsatzanteil | 60 % | G | GF 1B 1.1a |
-| B2G-Umsatz | ~1,07 Mio. € | E | 60 % × 1,79 Mio. € |
-| B2G-Zahlungsdauer / interne Zielgrenze | 55–60 Tage / 30 Tage | G | CFO 1C 1.2 / Case Intro Folie 24 (siehe [[Kennzahlen & Finanzen]]) |
-| **Zusätzliche Kapitalbindung B2G (nicht in den 100 T€)** | 74–88 T€ | E | 1,07 Mio. € × 25 ÷ 365 bis × 30 ÷ 365. Gilt nur, wenn die 55–60 Tage ab Rechnungsdatum laufen und das 30-Tage-Ziel der Maßstab ist; der vertragliche Zahlungstermin der B2G ist nicht bekannt (Frage 7) |
-| **Zinskosten darauf** | 3,7–7,9 T€/Jahr | E | 74 T€ × 5 % bis 88 T€ × 9 % |
-
-Kostensicht: nur Zinsen. Der Liquiditätsverlust selbst (kein Verlust, sondern Vorfinanzierung) ist nicht in der Rangliste. B4 (Rechnung hängt am liegenden Bericht) und E4 (Rückläufer) sind die belegten Ursachen (BL 1B 1.1b, CFO 2B 1.1); ihre Euro stehen **hier**, nicht noch einmal bei B4. F2 verursacht den B2G-Teil.
+| **Zinskosten** | 5–9 T€/Jahr | E | 100 T€ × 5–9 % |
+| **Zusätzliche Kapitalbindung B2G** | 74–88 T€ | E | 1,07 Mio. € (60 % × 1,79 Mio., GF 1B 1.1a) × 25–30 ÷ 365 (55–60 Tage gegen 30-Tage-Ziel, CFO 1C 1.2) |
+| **Zinskosten darauf** | 3,7–7,9 T€/Jahr | E | × 5–9 % |
 
 ### B2 – PL-Zeit in Büro & Verwaltung (Rahmen)
 | Größe | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Jahresstunden aller PL | 14.720–16.560 h | A | Ann.1 |
-| Büroanteil der PL | 40–50 % | G | GF 1C 1.1 („grob“, Schätzung, nicht gemessen; CFO 1C 1.3) |
-| **Bürozeit gesamt** | 5.888–8.280 h | E | 14.720 × 40 %; 16.560 × 50 % |
-| **Kostensicht** | 353–497 T€ | E | × 60 €/h |
-| GF-Viertel der Bürozeit | 1.472–2.070 h | E | ¼ × Bürozeit (GF 1C 1.1: „ein Viertel sparen“) |
-| **Viertel, Kapazitätssicht Umsatz** | 125–197 T€ | E | 1.472 × 85; 2.070 × 95 |
-| **Viertel, Kapazitätssicht DB (80 %)** | 100–157 T€ | E | Umsatz × 0,8 |
-| Gegenprobe: 1 PL-Jahr Umsatz | 125–140 T€ | E | 1.840 h × 80 % Auslastung (GF 1B 1.8a) × 85–95. Bestätigt GF „über 120.000 €“ (GF 1C 1.1) |
-| Gegenprobe Weg Angebot bis Zahlung | 1.250–3.000 h | E | 2,5–3 h je kleinem Auftrag (G, CFO 1C 1.2) × 500–1.000 kleine Aufträge. Menge ist **A** (weit über die Hälfte Abrufe, GF 1B 1.2b). Enthält Verwaltung, überschneidet B8 und B7, **nicht addiert** |
+| Jahresstunden aller PL | 13.200–14.850 h | E (A) | 8–9 VZÄ (Ann.1) × 1.650 h (CFO 1B 3.4c) |
+| Büroanteil der PL | 40–50 % | G | GF 1C 1.1 |
+| **Bürozeit gesamt** | 5.280–7.425 h | E | 13.200 × 40 %; 14.850 × 50 % |
+| **Kostensicht** | 317–446 T€ | E | × 60 €/h |
+| GF-Viertel der Bürozeit | 1.320–1.856 h | E | ¼ (GF 1C 1.1) |
+| **Viertel, Kapazitätssicht DB** | 57–94 T€ | E | 1.320 × 43,2; 1.856 × 50,4 |
+| Gegenprobe: 1 PL-Jahr Umsatz | 108–119 T€ | E | 1.650 h × 73–80 % × 90 €. GF nannte „über 120.000 €“ (GF 1C 1.1); passt nur bei Ziel-Auslastung und knapp |
+| Gegenprobe fakturierte PL-Umsätze | 0,87–0,98 Mio. € | E | 13.200–14.850 h × 73 % × 90 €. Plus Laborkosten ~0,41 Mio. € (3.500 Proben × ~117 €, BL 1B 3.4a, 1B 1.8b) und Stunden von GF und Blanco ergibt die Größenordnung des Projektumsatzes (~1,5 Mio. €). Kein Widerspruch zu Ann.1 |
 
-Als Ganzes ist die Bürozeit nicht „Problem“: Bewertung, Beurteilung und Freigabe gehören dazu (BL 1A 1.2: 30 % „Kopf“). Der Rahmen zeigt nur, dass das Volumen groß genug ist, um B1, B3, B5, B7, B9 und E1 zu tragen. Bei Summen der Teile gilt: Sie dürfen den Rahmen nicht überschreiten. Das tun sie nicht (Untergrenzen zusammen rund 3.900 h, Obergrenzen rund 7.400 h, ohne B9).
+Die Teile (B1, B3, B5, B7, E1 …) liegen innerhalb des Rahmens. Rang 1 allein belegt 34–52 % der Bürozeit (2.507 ÷ 7.425; 2.720 ÷ 5.280).
 
-### B1 – Bericht entsteht durch Abschreiben
+### FB – Block Fehler, Korrekturschleifen, Behördenschleifen (B3a, B3b, E1, E5, Zeitanteil E6)
 | Größe | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Einzelaufträge pro Jahr | ~1.000 | G | CFO 2B 1.2, GF 1B 1.2b |
-| Anteil mit Standardbericht | 25–50 % | A | Ann.2 |
-| Standardberichte pro Jahr | 250–500 | E | 1.000 × 25–50 % |
-| Zeit je Standardbericht | gut 1 Arbeitstag | G | BL 1B 1.2; GF 2B 1.2 |
-| in Stunden | 8 h | E | 1 Arbeitstag × 8 h (Ann.13); „gut“ also Untergrenze. Prüfzeit der Freigabe nicht enthalten |
-| Regelarbeit am Standardbericht | 70 % | G | BL 1A 1.2 („Daumenwert“) |
-| **Stunden pro Jahr** | 2.000–4.000 h | E | 250 × 8; 500 × 8 |
-| **davon Regelarbeit** | 1.400–2.800 h | E | × 70 % |
-| **Kostensicht** | 120–240 T€ | E | × 60 €/h |
-| **Kapazitätssicht Umsatz / DB** | 170–380 T€ / 136–304 T€ | E | × 85–95; × 0,8 |
-| **Mindestmenge für 400 h bei 30 %** | 167 Berichte | E | 400 ÷ (8 h × 30 %) |
+| Anteil PL-Zeit für Korrekturen und Behörden-Pingpong | ~10 % | G | BL 1C 1.3 |
+| Jahresstunden aller PL | 13.200–14.850 h | E (A) | Blatt B2 |
+| **Stunden pro Jahr** | 1.320–1.485 h | E | × 10 % |
+| **Kostensicht** | 79–89 T€ | E | × 60 €/h |
+| **Kapazitätssicht DB** | 57–75 T€ | E | 1.320 × 43,2; 1.485 × 50,4 |
+| Nicht weiterberechenbare Nachanalysen und Nachforderungen | 10–15 T€/Jahr | G | CFO 2B 1.1 (Labor und Personal, nicht addierbar) |
+| SBB-Nachforderungen | ~20/Jahr | E | 100 Nachweise ÷ 5 (BL 1B 1.8a) |
 
-Treiber: C4 und C2 → B1 (belegt, BL 1A 1.3, 1B 1.6b); B1 → B2 (belegt, BL 1B 1.2). Die Kosten der Ursachen C2, C4, C5 stecken in B1 und werden nicht einzeln gezählt.
-
-### FB – Block Fehler, Korrekturschleifen, Behördenschleifen (B3, E1, E5, Zeitanteil E6)
-Eine einzige genannte Quote deckt alle vier ab (BL 1C 1.3). **Nicht je Problem rechnen.**
-
-| Größe | Wert | Kennung | Quelle / Rechenweg |
+**Aufteilung**
+| Teil | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Anteil PL-Zeit für Korrekturen **und** Behörden-Pingpong zusammen | ~10 % | G | BL 1C 1.3 („bestimmt 10 % unserer Projektleiterzeit“). Nicht nur Nachanalysen |
-| Jahresstunden aller PL | 14.720–16.560 h | A | Ann.1 |
-| **Stunden pro Jahr** | 1.472–1.656 h | E | × 10 % |
-| **Kostensicht** | 88–99 T€ | E | × 60 €/h |
-| **Kapazitätssicht Umsatz / DB** | 125–157 T€ / 100–126 T€ | E | × 85–95; × 0,8 |
-| Teilgrößen (nicht addiert, nur zur Einordnung) | 1–3 h je Korrekturschleife Bericht; 3–4 h je zweite Begehung; 1 h Organisation je Nachanalyse | G | BL 1C 1.3 |
-| Wartezeit je Schleife | 2–3 Wochen | G | BL 1B 1.1d. Warten ist keine Arbeitszeit, nicht gezählt (siehe E2) |
-| Einzelnachweise pro Jahr | ~100 | G | BL 1B 1.8a |
-| SBB-Nachforderungen: etwa jeder 5. Nachweis | ~20 pro Jahr | E | 100 ÷ 5 (G, BL 1B 1.8a) |
-| Nicht weiterberechenbare Nachanalysen und Nachforderungen | 10–15 T€/Jahr | G | CFO 2B 1.1 (Labor- **und** Personalkosten) |
-| **Direkte Kosten je SBB-Nachforderung** | 500–750 € | E | 10–15 T€ ÷ 20. Obergrenze, weil auch andere Behörden dabei sind |
-
-Die 10–15 T€ enthalten Personalkosten, die schon in den 1.472–1.656 h stecken. Der Laboranteil ist nicht getrennt (Frage 2). Deshalb stehen sie **neben**, nicht in der Kostensumme. Das ist die geprüfte Regel: Die 10 % PL-Zeit umfassen alle Fehler und Behördenschleifen, nicht nur Nachanalysen (BL 1C 1.3).
-
-#### Aufteilung des Blocks FB (seit 24.11.2026, nach [[Ursachen-Cluster]])
-Die Aufteilung ist **nicht belegt**. BL 1C 1.3 nennt eine Quote für alles zusammen. Die Teile beruhen auf Ann.15 und Ann.16, der Rest ergibt sich. Die drei Teile ergeben zusammen immer den Block, nie mehr.
-
-**Zuordnung der Fehlerarten aus BL 1C 1.3** (G, wörtliche Liste):
-| Fehlerart (BL 1C 1.3) | Teil | Cluster |
-|---|---|---|
-| Probennummern oder Räume vertauscht | B3a | a Bericht |
-| Copy-and-paste-Fehler in Berichten (dazu Einheiten mg/kg vs. Massenprozent, BL 1A 1.4) | B3a | a Bericht |
-| Fehlende Parameter im Laborauftrag (fällt oft erst beim Entsorger auf, BL 1A 1.4) | B3b | Entsorgung |
-| Unvollständige Deklarationsanalysen für die Entsorgungsnachweise | B3b | Entsorgung |
-| Unklare oder widersprüchliche Mengenangaben | E1 (mit B11 → E1) | Entsorgung |
-| „Behörden-Pingpong“ (SBB-Nachforderungen, BL 1B 1.6a) | E1 | Entsorgung |
-| Fehlende Infos vom Kunden: Baujahr, Pläne, Vollmacht | Rest (E5) | keiner. Die fehlende Vollmacht als SBB-Grund steckt in E1 |
-| Zugang nicht organisiert, zweite Begehung | Rest (E5) | keiner |
-| Zeitanteil der Fehlwürfe (Nachanalysen, BL 1B 1.4a) | Rest (E6) | keiner |
-
-| Größe | Wert | Kennung | Quelle / Rechenweg |
-|---|---|---|---|
-| Block FB | 1.472–1.656 h | E | siehe oben |
-| Anteil B3a | 20–40 % | A | Ann.15 |
-| **B3a Berichtsfehler** | **294–662 h** | E | 1.472 × 20 %; 1.656 × 40 % |
-| Kostensicht B3a | 18–40 T€ | E | × 60 €/h |
-| Kapazitätssicht B3a Umsatz / DB | 25–63 T€ / 20–50 T€ | E | × 85–95; × 0,8 |
-| Gegenprobe B3a | 98–662 Korrekturschleifen/Jahr | E | 294 h ÷ 3 h; 662 h ÷ 1 h (1–3 h je Schleife, G, BL 1C 1.3). Bei rund 1.000 Aufträgen (G, CFO 2B 1.2) plausibel. Eine Nacharbeitsquote wird nicht erfasst (CFO 2B 1.2) |
-| Anteil B3b + E1 | 20–50 % | A | Ann.16 |
-| **B3b + E1 Laborauftragsfehler und Behördenschleifen** | **294–828 h** | E | 1.472 × 20 %; 1.656 × 50 % |
-| Kostensicht B3b + E1 | 18–50 T€ | E | × 60 €/h |
-| Kapazitätssicht B3b + E1 Umsatz / DB | 25–79 T€ / 20–63 T€ | E | × 85–95; × 0,8 |
-| Gegenprobe 1: Stunden je SBB-Nachforderung, wenn nur diese zählten | 15–41 h | E | 294 ÷ 20; 828 ÷ 20. Das Dachpappe-Beispiel kostet **insgesamt** „vielleicht drei Tage“ eigene Arbeit, mit zwei Schleifen (BL 2B 1.1). Also müssen viele weitere Schleifen dazukommen (Entsorger-Nachforderungen, Nachanalysen, Mengenerhöhungen). Deren Zahl ist nicht genannt |
-| Gegenprobe 2: nicht weiterberechenbarer Personalanteil | ≤ 167–250 h | E | 10–15 T€ ÷ 60 €/h (CFO 2B 1.1), Labor nicht abgezogen. B3b + E1 liegt mit 294–828 h darüber. Die 10–15 T€ betreffen nur **nicht weiterberechenbare** Kosten (CFO 2B 1.1). Die Gegenprobe begrenzt Ann.16 deshalb **nicht**: Der weiterberechnete Teil der Schleifen ist unbekannt. Offene Frage, kein Widerspruch (PM 24.11. nach Codex-Review) |
-| Rest (E5, E6) | 147–994 h | E | 1.472 × 10 %; 1.656 × 60 %. Keinem Cluster zugeordnet |
-
-**Folge für die Cluster:** B3a zählt zu Cluster a, B3b + E1 zum Cluster Entsorgung (Abschnitt 4a). Der Rest wirkt auf W1 nur über B2, hat aber kein Cluster.
+| **B3a Standardberichte (Korrektur)** | **160–320 h** | E | 320 × 0,5–1 h (BL 1B 3.2c) = 11–24 % des Blocks. **In B1 gezählt** |
+| Gegenprobe B3a | 144–192 h | E | 320 × 0,3 × 1,5 h = 144 h (nur erste Runde); 320 × (0,3 + 0,1) × 1,5 h = 192 h (mit zweiter Runde), je „gut anderthalb Stunden“ (BL 1B 3.2b, 3.2c). Liegt im unteren Teil der Spanne 160–320 h |
+| B3b + E1 | 264–743 h | E (A) | 1.320 × 20 %; 1.485 × 50 % (Ann.16) |
+| Gegenprobe B3b + E1 je SBB-Nachforderung, wenn nur diese zählten | 13–37 h | E | ÷ 20 |
+| Rest (B3a bei Gutachten und Konzepten, zweite Begehungen, Kundeninfos, Fehlwürfe) | 340–1.028 h | E | 1.320 − 320 − 660; 1.485 − 160 − 297 |
 
 ### B5 – Entsorger-Angebote von Hand
 | Größe | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Projekte mit richtigem Abfallmanagement | 40–50 pro Jahr | G | BL 1B 1.8a |
+| Projekte mit Abfallmanagement | 40–50/Jahr | G | BL 1B 1.8a |
 | Fraktionen je Projekt | 6–10 | A | Ann.3 |
-| Fraktionen pro Jahr | 240–500 | E | 40 × 6; 50 × 10 |
-| Stunden für Angebotsanfrage, Beispielprojekt | 12 h für 8 Fraktionen | G | BL 1B 1.8b |
-| Stunden je Fraktion | 1,5 h | E | 12 ÷ 8 |
+| Stunden je Fraktion | 1,5 h | E | 12 h für 8 Fraktionen (BL 1B 1.8b) |
 | **Stunden pro Jahr** | 360–750 h | E | 240 × 1,5; 500 × 1,5 |
 | **Kostensicht** | 22–45 T€ | E | × 60 €/h |
-| **Kapazitätssicht Umsatz / DB** | 31–71 T€ / 24–57 T€ | E | × 85–95; × 0,8 |
-| Treiber | 5–8 Anfragen je Fraktion, ca. 50 % Absagen bei gefährlichen Abfällen | G | BL 1B 1.3 |
-| Zusätzlich Regelaufwand Entsorgungsnachweise (kein Fehler) | 333 h | E | 10 h für 3 Einzelnachweise (G, BL 1B 1.8b) = 3,3 h × 100 Nachweise (G, BL 1B 1.8a). Nur für Abschnitt 4, nicht in der Rangliste |
-
-Übernommen aus [[Kandidaten Einsatzbereiche]] und nachgerechnet, siehe Abschnitt 6. Die Euro des Abfallmanagements (F1) überschneiden sich mit diesem Blatt.
+| **Kapazitätssicht DB** | 16–38 T€ | E | 360 × 43,2; 750 × 50,4 |
+| Regelaufwand Entsorgungsnachweise (kein Fehler, nur Abschnitt 4) | 333 h | E | 100 EN × 3,33 h (BL 1B 1.8a, 1B 1.8b) |
 
 ### B7 – Aufwendige Ausschreibungen
 | Größe | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Aufwand je Ausschreibungsangebot | 2–3 Tage | G | GF 1B 1.2c, CFO 2B 1.8 |
-| in Stunden | 16–24 h | E | × 8 h (Ann.13) |
-| Ausschreibungsangebote pro Jahr | 10–40 | A | Ann.9 |
-| Erfolgsquote | 25–30 % | G | GF 1B 1.2c |
+| Aufwand je Angebot | 2–3 Tage = 16–24 h | G / E | GF 1B 1.2c, CFO 2B 1.8; × 8 h (Ann.13) |
+| Angebote pro Jahr | 10–40 | A | Ann.9 |
 | **Stunden pro Jahr** | 160–960 h | E | 10 × 16; 40 × 24 |
-| **davon ohne Zuschlag** | 112–720 h | E | 70–75 % (= 1 − Erfolgsquote) |
-| **Kostensicht** | 10–58 T€ | E | × 60 €/h (Satz A: wer kalkuliert, ist offen, CFO 2B 1.7) |
-| **Kapazitätssicht Umsatz / DB** | 14–91 T€ / 11–73 T€ | E | × 85–95; × 0,8 |
-
-Ausschreibungsformalien der Verwaltung (4 h/Woche) stecken in B8.
+| **Kostensicht** | 10–58 T€ | E | × 60 €/h |
+| **Kapazitätssicht DB** | 7–48 T€ | E | 160 × 43,2; 960 × 50,4 |
 
 ### B8 – Routinelast Verwaltung
+Unverändert. 33 h/Woche (CFO 1A 1.2) × 46 Wochen = 1.518 h; Satz 40–60 €/h (Ann.4) → **61–91 T€**; Gegenprobe CFO „rund 30.000 €“ für die Hälfte ✓ (759 h × 40 €). Kapazitätssicht 0 (GF 1A 1.4, CFO 1A 1.2). Die 46 Wochen sind hier beibehalten, weil sie die CFO-Gegenprobe bestätigt; sie gelten für die Assistenz, nicht für die PL.
+
+### A3 – Rückfragen an Blanco (mit C3)
 | Größe | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Ausgangsrechnungen und Forderungen | 10 h/Woche | G | CFO 1A 1.2 |
-| Eingangsrechnungen | 5 h/Woche | G | CFO 1A 1.2 |
-| Lehrgangsverwaltung | 8 h/Woche | G | CFO 1A 1.2 |
-| Ausschreibungsformalien | 4 h/Woche | G | CFO 1A 1.2 |
-| Personal und vorbereitende Buchhaltung | 6 h/Woche | G | CFO 1A 1.2 |
-| Summe | 33 h/Woche | E | 10 + 5 + 8 + 4 + 6 (stimmt mit Problemnetz B8 überein) |
-| Arbeitswochen | 46 | A | Ann.1 |
-| **Stunden pro Jahr** | 1.518 h | E | 33 × 46 |
-| Interner Satz | 40–60 €/h | A | Ann.4 |
-| **Kostensicht** | 61–91 T€ | E | 1.518 × 40; 1.518 × 60 |
-| Gegenprobe CFO | Hälfte ≈ „rund 30.000 €“ | G | CFO 1A 1.2. Nachgerechnet: 759 h × 40 € = 30,4 T€ (E) ✓ |
-| **Kapazitätssicht** | 0 | E | Verwaltungsstunden bringen keinen Auftrag (GF 1A 1.4); CFO: „der größere Hebel liegt bei den Projektleitern“ (CFO 1A 1.2) |
-
-### A3 – Wissen und Freigaben an wenigen Köpfen (mit C3)
-| Größe | Wert | Kennung | Quelle / Rechenweg |
-|---|---|---|---|
-| Rückfragen an Blanco | ~10 pro Tag | G | BL 1B 1.7b („bestimmt zehnmal“) |
-| Arbeitstage | 230 | A | Ann.7 |
-| Rückfragen pro Jahr | 2.300 | E | 10 × 230 |
-| Zeit je Rückfrage | 5–10 min | A | Ann.7 |
-| Antwortende Seite | 192–383 h | E | 2.300 × 5 min; × 10 min |
-| **Stunden pro Jahr, beide Seiten** | 383–767 h | E | Fragende Seite gleich lang wie antwortende |
-| Satz | 60 €/h | A | Satz des Fachkoordinators nicht genannt, PL-Satz als Näherung (Ann.4) |
-| **Kostensicht** | 23–46 T€ | E | × 60 €/h |
-| **Kapazitätssicht Umsatz / DB** | 33–73 T€ / 26–58 T€ | E | × 85–95; × 0,8. Blanco führt auch eigene Projekte (GF 1B 1.8a) |
-| Nicht erfasst | Vorschriften-Recherche („Schnitzeljagd“, GF 1C 1.2), Ausfall von Blanco oder des Abfall-Kollegen über 2 Wochen (BL 1B 1.7a) | G | keine Zeitangabe in den Volltexten |
-
-Überschneidung: Ein Teil der Rückfragen kommt von neuen PL (A2 → A3, abgeleitet). Die Zeit steht nur hier, nicht noch einmal bei A2, soweit Mentoring betroffen ist.
+| Rückfragen an Blanco | ~10 pro Tag | G | BL 1B 1.7b |
+| Arbeitstage / Zeit je Rückfrage | 230 / 5–10 min | A | Ann.7 |
+| Antwortende Seite (Blanco) | 192–383 h | E | 2.300 × 5–10 min |
+| Fragende Seite (PL) | 192–383 h | E | gleich lang angenommen |
+| **Stunden pro Jahr** | 383–767 h | E | Summe |
+| **Kostensicht** | 24–48 T€ | E | 192 × 65 + 192 × 60; 383 × 65 + 383 × 60 (Blanco-Satz CFO 1B 3.4d) |
+| **Kapazitätssicht DB** | 17–40 T€ | E | Blanco-Seite × 76 €, PL-Seite × 72 €, je × 0,6 bzw. 0,7 |
+| Mengenbezug aus Runde 3 | Anruf beim Kollegen bei 3–4 von 10 unklaren Proben | G | BL 1B 3.3b. Zeit nicht genannt |
 
 ### A2 – Lange Einarbeitung neuer PL
 | Größe | Wert | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| Teilweise produktiv nach | 3–6 Monaten | G | GF 1B 1.4b |
-| Voll selbstständig nach | 1,5–2 Jahren | G | GF 1B 1.4b |
-| Stelle unbesetzt | ≥ 6 Monate | G | GF 1B 1.4a |
-| Zielgröße Personal in 5 Jahren | 22–25 (heute 17–18) | G | GF 1B 1.5a; Widersprüche #1 |
-| Neueinstellungen pro Jahr aus dem Ziel | 0,8–1,6 | E | (22 − 18) ÷ 5; (25 − 17) ÷ 5. Alle Rollen, ohne Ersatz |
-| Neue PL pro Jahr | 1–2 | A | Ann.8 |
-| Verlust Monate 0–6 / Monate 6–24 | 40–60 % / 10–30 % | A | Ann.8 |
+| Teilweise produktiv / voll selbstständig | 3–6 Monate / 1,5–2 Jahre | G | GF 1B 1.4b |
+| Neue PL pro Jahr; Verlust | 1–2; 40–60 % / 10–30 % | A | Ann.8 |
 | Verlorene PL-Jahre je Neuem | 0,33–0,75 | E | 0,5 × 0,4 + 1,25 × 0,1; 0,5 × 0,6 + 1,5 × 0,3 |
-| Stunden je Neuem | 598–1.380 h | E | × 1.840 h |
-| **Stunden pro Jahr** | 598–2.760 h | E | 1 Neuer × Untergrenze; 2 Neue × Obergrenze |
-| **Kostensicht** | 36–166 T€ | E | × 60 €/h |
-| **Kapazitätssicht Umsatz / DB** | 51–262 T€ / 41–210 T€ | E | × 85–95; × 0,8 |
-| Nicht erfasst | Zeit der Erfahrenen für die Einarbeitung („verlieren Zeit“, GF 1B 1.4b) | G | keine Zahl genannt |
+| Stunden je Neuem | 536–1.238 h | E | × 1.650 h (CFO 1B 3.4c) |
+| **Stunden pro Jahr** | 536–2.475 h | E | 1 × Untergrenze; 2 × Obergrenze |
+| **Kostensicht** | 32–149 T€ | E | × 60 €/h |
+| **Kapazitätssicht DB** | 23–125 T€ | E | 536 × 43,2; 2.475 × 50,4 |
 
-**Fast nur Annahmen.** Das Ergebnis zeigt eine Größenordnung, keinen Wert. Vor jeder Verwendung im Business Case müssen Zahl der Neueinstellungen und Produktivitätsverlauf erfragt werden (Frage 5).
+**Fast nur Annahmen.** Größenordnung, kein Wert.
 
 ### E4 – B2G-Rückläufer (Teil von B8)
-| Größe | Wert | Kennung | Quelle / Rechenweg |
-|---|---|---|---|
-| Ausgangsrechnungen pro Jahr | ~1.600 | G | CFO 1A 1.2, 2B 1.2 |
-| Anteil B2G | 40–60 % | A | Ann.10 |
-| Rückläuferquote | jede 10. B2G-Rechnung | G | CFO 2B 1.1 |
-| Rückläufer pro Jahr | 64–96 | E | 1.600 × 40–60 % × 10 % |
-| Intern je Fall | 1 h | G | CFO 2B 1.1 |
-| **Stunden pro Jahr** | 64–96 h | E | Anzahl × 1 h |
-| Satz | 40–60 €/h | A | Ann.4 |
-| **Kostensicht** | 2,6–5,8 T€ | E | 64 × 40; 96 × 60 |
-| **Kapazitätssicht** | 0 | E | Verwaltungsstunden; wer den Fall bearbeitet, ist offen (Frage 7) |
-| Verzug je Fall | 3–4 Wochen | G | CFO 2B 1.1 |
-| **Zinskosten auf den Verzug** | < 1 T€ | E | 96 Fälle × ~1.120 € (E: 1,79 Mio. ÷ 1.600) × 4 ÷ 52 ≈ 8 T€ gebunden × 9 % |
+Unverändert: 1.600 Rechnungen (G) × 40–60 % B2G (Ann.10) × 10 % (CFO 2B 1.1) = 64–96 Fälle × 1 h (G) = 64–96 h × 40–60 €/h (Ann.4) = **2,6–5,8 T€**. Kapazitätssicht 0. Zinsen auf den Verzug < 1 T€.
 
 ### B6 – Fristen manuell überwacht
-| Größe | Wert | Kennung | Quelle / Rechenweg |
-|---|---|---|---|
-| Bekannte Fristüberschreitungen | 1 Fall im letzten Jahr | G | BL 1B 1.6a (Analyse zwei Wochen vor der Entsorgung abgelaufen) |
-| Laborkosten je Probe | ~117 € | E | 3.500 € ÷ 30 Proben (G, BL 1B 1.8b) |
-| Proben neu beproben | 5–30 | A | Ann.14 |
-| Stunden je Fall | 8–20 h | A | Ann.14 |
-| **Kosten je Fall** | 1,1–4,7 T€ | E | 5 × 117 + 8 × 60; 30 × 117 + 20 × 60 |
-| Zeitaufwand der Excel-/Outlook-Überwachung je PL | nicht genannt | G | BL 1B 1.6a: „jeder PL hat seine Excel-Liste“ |
-
-Mehr als ein Fall wurde nicht genannt. Wie oft der Fall ohne Schaden knapp verhindert wird, ist unbekannt. Die Nacharbeit (neu beproben, Nachanalyse) ist Fehlerzeit und steckt im Block FB, Teil B3b + E1. Im Cluster wird B6 deshalb nicht addiert.
+Unverändert: 1 Fall bekannt (BL 1B 1.6a); 5–30 Proben × ~117 € (E: 3.500 € ÷ 30 Proben, BL 1B 1.8b) + 8–20 h × 60 € (Ann.14) = **1,1–4,7 T€ je Fall**. Nacharbeit steckt in B3b + E1.
 
 ### B11 – Mengenabgleich von Hand
-| Größe | Wert | Kennung | Quelle / Rechenweg |
-|---|---|---|---|
-| Begleitscheine pro Jahr | ~700 | G | BL 1B 1.8a |
-| Abweichung Waage gegen Schätzung | 10–20 % „normal“ | G | BL 1B 1.4b |
-| Zeit je Begleitschein | 5–15 min | A | Ann.11 |
-| **Stunden pro Jahr** | 58–175 h | E | 700 × 5 min; 700 × 15 min |
-| **Kostensicht** | 3,5–10,5 T€ | E | × 60 €/h |
-| **Kapazitätssicht Umsatz / DB** | 5–17 T€ / 4–13 T€ | E | × 85–95; × 0,8 |
-
-Mengenerhöhungen mit neuem SBB-Verfahren zählen im Block FB, Teil B3b + E1.
+700 Begleitscheine (BL 1B 1.8a) × 5–15 min (Ann.11) = **58–175 h**; Kostensicht 3,5–10,5 T€; Kapazitätssicht 2,5–8,8 T€ (× 43,2 bzw. 50,4).
 
 ### E5 – Unterschriftsfahrten
-| Größe | Wert | Kennung | Quelle / Rechenweg |
-|---|---|---|---|
-| Reine Unterschriftsfahrten | 1–2 pro Monat | G | BL 1B 1.5 |
-| Fahrten pro Jahr | 12–24 | E | × 12 Monate |
-| Dauer je Fahrt | 1,5–3 h | A | Ann.12 |
-| **Stunden pro Jahr** | 18–72 h | E | 12 × 1,5; 24 × 3 |
-| **Kostensicht** | 1,1–4,3 T€ | E | × 60 €/h |
-| **Kapazitätssicht Umsatz / DB** | 1,5–6,8 T€ / 1,2–5,5 T€ | E | × 85–95; × 0,8 |
-
-Zweite Begehungen wegen fehlender Kundeninfos (E5 laut Problemnetz) stecken im Block FB, Teil Rest. Die fehlende Vollmacht als SBB-Grund (E5 → E1, BL 1B 1.6a) steckt im Teil B3b + E1. Ob die Unterschriftsfahrten in den 10 % (BL 1C 1.3) schon enthalten sind, ist offen; sie stehen hier getrennt (höchstens 72 h Doppelzählung).
+12–24 Fahrten (1–2 pro Monat, BL 1B 1.5) × 1,5–3 h (Ann.12) = **18–72 h**; Kostensicht 1,1–4,3 T€; Kapazitätssicht 0,8–3,6 T€.
 
 ## 3 Nicht bezifferbar (mit Grund)
 
 | ID | Problem | Grund |
 |---|---|---|
-| A1 | Fachkräftemangel PL | Wirkung steckt in W1 (verlorene Aufträge) und A2. Kosten der Suche, offene Stellen und Zahl der offenen PL-Stellen sind nicht genannt (GF 1B 1.4a). |
-| A4 | Schatten-KI & WhatsApp | Risiko (veralteter Grenzwert, Datenschutz), keine Zeit- oder Eurowirkung genannt (GF 1B 1.7a, BL 1B 1.7b). |
-| A6 | Personalkosten steigen schneller als Umsatz | Ursache der W2-Größe, dort mit 54 T€ erfasst. Warum sie steigen, wurde nicht erfragt. |
-| B4 | Rechnung hängt am liegenden Bericht | Euro stecken in W3 (100 T€ Kapital, 5–9 T€ Zinsen). Aktive Zeit der Schlussrechnung nur 2 h je Projekt (BL 1B 1.1b). |
-| B9 | Unbezahlter Erklärungsaufwand | Je Privatauftrag: 600–800 € Auftragswert bei ~10 h (G, CFO 2B 1.8, GF 1C 1.2), also 60–80 €/h gegen 60 €/h Kosten: Kostensicht ≈ 0 bis 200 €, Abstand zum Verrechnungswert 850–950 € = 50–350 € je Fall (E). **Zahl der Privataufträge und der Erklärzeit bei Architekten fehlt** (Frage 9). |
-| B10 | Keine Prüf-Checkliste | Ursache von B3 (beide Teile), steckt im Block FB. Im Cluster a über B3a gezählt. |
-| C1 | Keine Projekt-Zeiterfassung | Ursache, die Folgen sind D1 und D2. Eine Euro-Wirkung ist nicht belegt. |
-| C2, C4, C5 | Medienbrüche, Datenformate, Schnittstellen | Ursachen von B1, Kosten stecken dort. Kosten einer bauAV-Schnittstelle: unbekannt (CFO 2B 1.3a). |
-| C3 | Keine Wissensbasis | Rückfragezeit in A3; Recherchezeit nie genannt. |
-| D1, D2, D4 | Keine Nachkalkulation, Pauschalen geschätzt, keine Kapazitätsplanung | Wirkung wäre die Differenz Ist-Stunden gegen Pauschale. Ist-Stunden gibt es nicht (CFO 1C 1.3). |
-| D3 | Alles hängt am Geschäftsführer | Keine Zeit- oder Eurowirkung genannt (GF 1B 1.5a, BL 1B 1.7a). |
-| D5 | Veraltete Rahmenvertragspreise | Rahmenvertragsumsatz ≈ 716 T€ (40 % × 1,79 Mio. €, E; GF 1B 1.2b). **Je 1 % Preisrückstand ≈ 7 T€ DB-Verlust** (E). Wie groß der Rückstand ist, wurde nicht genannt (Frage 8). |
-| E2 | Warte- und Schleifenzeiten | „10 % Arbeit, 90 % Warten“ (BL 1B 1.1b) ist Wartezeit, keine PL-Zeit. Euro nur über Containermiete (BL 1C 1.2), Satz und Dauer fehlen (Frage 10). |
-| E3 | Bauzeitverzögerungen | „Eher Regel als Ausnahme“ (GF 1B 1.1b), Zahl der Pauschalprojekte und der Mehrstunden nicht genannt. |
-| E6 | Fehlwürfe auf der Baustelle | 1.000–3.000 € je Fall bei „fast jeder größeren Baustelle, meistens mehrmals“ (G, BL 1B 1.4a). Rechnerisch 40–150 Fälle (40–50 Projekte, 1–3 Fälle, A) = 40–450 T€ Gesamtschaden. **Wer zahlt, ist offen:** Entsorgungskosten trägt der Bauherr (BL 1B 1.8b). Ob es Schadinsky trifft, nur über Nachanalysen (stecken in 10–15 T€). Nicht gerankt. |
-| F1 | Unwirtschaftliche Leistungen | Symptom aus B5, B9, D2, D5, E1, E2, E3. Abfallmanagement: 145 T€ Umsatz × 1–9 % DB = 1,5–13 T€ (E; CFO 2B 1.6). Euro-Lücke gegen eine Zielmarge wäre eine Annahme, nicht gerechnet. Überschneidet die Blätter B5 und FB. |
-| F2 | B2G: viel Volumen, wenig Marge | Strukturmerkmal: 60 % des Umsatzes (1,07 Mio. €) bei 20–25 % DB = 215–269 T€ (E). Keine Ineffizienz, die sich beziffern lässt. Zahlungsdauer in W3. |
-| F3 | Nachteil gegenüber großen Büros | Verlorene Ausschreibungen wegen Start in 6 statt 2 Wochen (GF 1B 1.3b): keine Zahl. Teil von W1. |
+| A1 | Fachkräftemangel PL | Wirkung steckt in W1 und A2. Zahl offener Stellen und Suchkosten nicht genannt (GF 1B 1.4a). |
+| A4 | Schatten-KI, lokale Kopien | Risiko, keine Zeit- oder Eurowirkung genannt (GF 1B 1.7a, 1B 3.3a). Neu belegt: lokale Kopien der Textbausteine und Grenzwerttabelle, ein Baustein mit Verweis auf eine nicht mehr gültige Regel fiel erst durch eine Kundenfrage auf (BL 1B 3.1, 3.5b, CFO 1B 3.2a). Änderungsrate der Tabelle 5–8 Zeilen pro Jahr (BL 1B 3.5b). Kein Schaden in Euro genannt. |
+| A6 | Personalkosten steigen schneller als Umsatz | In W2 erfasst (54 T€). |
+| B4 | Rechnung hängt am liegenden Bericht | Euro in W3. |
+| B9 | Unbezahlter Erklärungsaufwand | Zahl der Privataufträge fehlt. Runde 3 nennt ~60 Kurzberichte für gewerbliche und private Kunden (CFO 1B 3.1), trennt Private aber nicht. |
+| B10 | Keine Prüf-Checkliste | Ursache von B3a, Zeit in B1 (Korrektur 0,5–1 h je Bericht). |
+| C1 | Keine Projekt-Zeiterfassung | Ursache von D1, D2. Ab dem Piloten führt die CFO eine Liste der Absagen ein (CFO 1B 3.5b). |
+| C2, C4, C5 | Medienbrüche, Datenformate, Schnittstellen | Kosten stecken in B1. Neu als Mengen: Labore A und B (80 % der 3.500 Proben) könnten Excel/CSV liefern, Labor C (15 %) kürzt Probennummern (BL 1B 3.4a, 3.4b). |
+| C3 | Keine Wissensbasis | Rückfragezeit in A3; ~6.000 Altgutachten seit 2008, ~120 Textbausteine (BL 1B 3.1), keine Suchzeit genannt. |
+| D1, D2, D4 | Keine Nachkalkulation, Pauschalen geschätzt, keine Kapazitätsplanung | Ist-Stunden fehlen (CFO 1C 1.3). |
+| D3 | Alles hängt am GF | Keine Zeit- oder Eurowirkung genannt. |
+| D5 | Veraltete Rahmenvertragspreise | Je 1 % Preisrückstand ≈ **7,2 T€ Umsatz** (E: 1 % × 40 % × 1,79 Mio. € = 1 % × 716 T€; GF 1B 1.2b, CFO 2B 1.6). Wirkung auf den DB je nach Lesart 5,7–7,2 T€: 5,7 T€ mit der 80-%-Marge (CFO 1C 1.1; Lesart [[Prüfprotokoll]] 02.12., #25), 7,2 T€, wenn ein Preisaufschlag auf dieselbe Leistung keine zusätzlichen Fremdkosten auslöst (Deutung). Rückstand nicht genannt. *Überholt (02.12.2026, L4):* „≈ 7 T€ DB“. |
+| E2 | Warte- und Schleifenzeiten | Wartezeit, keine PL-Zeit. |
+| E3 | Bauzeitverzögerungen | Keine Mengen. |
+| E6 | Fehlwürfe | Wer zahlt, ist offen (BL 1B 1.8b). Nicht gerankt. |
+| F1, F2, F3 | Unwirtschaftliche Leistungen, B2G-Marge, Nachteil gegen große Büros | Symptome bzw. Strukturmerkmale, Euro stecken in B5, W3, W1. |
 
 ## 4 Abgleich mit den Hürden der CFO
 
-Maßstab ([[Leitplanken für KI-Agenten]] Abschnitt 5, CFO 2B 1.5): **≥ 30 % weniger Bearbeitungszeit** im Pilotprozess und hochgerechnet **≥ 400 freigesetzte PL-Stunden/Jahr**. Daraus folgt: Ein Prozess muss **≥ 1.333 PL-h/Jahr** umfassen, damit 30 % davon 400 h ergeben (400 ÷ 0,3 = 1.333, E). 400 PL-h entsprechen 27–30 T€ DB (400 × 85–95 × 0,8, E), das deckt laut CFO die laufenden Kosten (CFO 2B 1.5). Die Tabelle sagt nur, ob die Größe reicht, **nicht**, ob irgendetwas 30 % schafft. **Die 1.333 h sind eine vorsichtige Vergleichsgröße, kein Ausschluss:** Ein Prozess mit 800 h und 50 % Ersparnis erfüllt beide CFO-Kriterien ebenfalls (Codex-Review 24.11.).
+Maßstab ([[Leitplanken für KI-Agenten]] Abschnitt 5, CFO 2B 1.5): **≥ 30 % weniger Bearbeitungszeit** und hochgerechnet **≥ 400 freigesetzte PL-h/Jahr**. Ein Prozess braucht dafür **≥ 1.333 PL-h/Jahr** Volumen (400 ÷ 0,3). Neu seit Runde 3: Nur 60–70 % der freigesetzten Stunden werden verkauft (CFO 1B 3.4b). **400 freigesetzte h bringen damit 17–20 T€ DB, nicht 27–30 T€.** Wer 400 **verkaufte** h verlangt, braucht 571–667 freigesetzte h und 1.905–2.222 h Volumen. Die Tabelle sagt nur, ob die Größe reicht, nicht, ob etwas 30 % schafft.
 
 | Problem | Prozessvolumen PL-h/Jahr | 30 % davon | ≥ 400 h? | Bemerkung |
 |---|---|---|---|---|
-| B1 Standardberichte | 2.000–4.000 | 600–1.200 | **ja** | Hängt an Berichtsmenge. Ab 167 Berichten/Jahr reicht es (Ann.2: 250–500) |
-| Block FB als Ganzes (B3a + B3b/E1 + Rest) | 1.472–1.656 | 442–497 | ja, knapp, aber **kein Cluster** | Der Block ist seit 24.11. auf zwei Cluster und einen Rest verteilt (Blatt FB). Als Ganzes ist er kein Prozess, sondern eine Quote über viele Prozesse |
-| B3a Berichtsfehler | 294–662 | 88–199 | nein allein | Teil von Cluster a (4a) |
-| B3b + E1 Labor- und Behördenschleifen | 294–828 | 88–248 | nein allein | Teil des Clusters Entsorgung (4a) |
-| A2 Einarbeitung | 598–2.760 | 179–828 | unklar | Fast nur Annahmen |
-| B8 Verwaltung | 1.518 | 455 | **nein** | Formal über 400 h, aber Verwaltungsstunden, keine PL-Stunden. In der CFO-Logik zählen sie nicht (CFO 1A 1.2, GF 1A 1.4) |
+| **B1 + Freigabe, Standardberichte** | **2.507–2.720** (± 10 %: 2.256–2.992); davon Schreibzeit 2.400–2.560 | **720–768** (648–845), 30 % nur auf die Schreibzeit (M1) | **ja** | Belegt, keine A-Zahl. Die strengere Lesart (≥ 400 verkaufte h) hält bei 320 Berichten (432–538 h), im ungünstigsten Fall (288 Berichte, 7,5 h, 60 %) knapp nicht: 389 h. *Überholt:* 752–816 (677–898) |
+| Block FB als Ganzes | 1.320–1.485 | 396–446 | knapp, **kein Prozess** | Quote über viele Prozesse; B3a schon in B1 |
+| B3b + E1 | 264–743 | 79–223 | nein allein | Teil des Clusters Entsorgung |
+| A2 Einarbeitung | 536–2.475 | 161–743 | unklar | Fast nur Annahmen |
+| B8 Verwaltung | 1.518 | 455 | nein | Keine PL-Stunden |
 | A3 Rückfragen | 383–767 | 115–230 | nein | |
-| B7 Ausschreibungen | 160–960 | 48–288 | nein | Selbst die Obergrenze reicht nicht |
+| B7 Ausschreibungen | 160–960 | 48–288 | nein | |
 | B5 Entsorger-Angebote | 360–750 | 108–225 | nein | |
-| Bereich Entsorgung (B5 + Regelaufwand Nachweise + B11) | 751–1.258 | 225–377 | nein | Nachgerechnet gegen [[Kandidaten Einsatzbereiche]] (K2: 240–280 h), Ergebnis gleich. **Ohne** B3b + E1 und E5. Mit ihnen siehe Cluster Entsorgung in 4a: 319–647 h, unklar |
-| B11, B6, E4, E5 | je unter 175 | unter 53 | nein | |
-| W1 (Wirkung) | – | – | unklar | Kapazitätssicht 16–176 T€ DB; 27–30 T€ DB (= 400 h) liegen in der Spanne |
+| Bereich Entsorgung ohne Block FB (B5 + Nachweise + B11 + E5) | 769–1.330 | 231–399 | nein | Mit B3b + E1 siehe 4a |
+| W1 (Wirkung) | – | – | – | Verlorene Aufträge binden höchstens 290–840 h |
 
-**Einordnung zum Ausgleich von W2:** 400 h bringen 27–30 T€ DB, der Renditeverlust beträgt 54–63 T€. 400 h gleichen also **etwa die Hälfte** aus. Für den ganzen Verlust bräuchte es 707–790 zusätzlich verrechnete PL-h (Blatt W2).
-
-**Einzeln trägt nur die Berichtsarbeit (B1) die Schwelle sicher, und auch sie nur unter Ann.2.** Der Block FB trägt sie als Ganzes knapp, ist aber seit der Aufteilung kein zusammenhängender Bereich mehr. Wie die Cluster aus dem [[Ursachen-Cluster]] abschneiden, steht in Abschnitt 4a. Das ist eine Größenordnung, keine Empfehlung für ein Szenario.
+**Ergebnis:** Einzeln trägt nur die Berichtsarbeit die Schwelle, und das seit Runde 3 **ohne Annahme**. Die Größenordnung ist keine Empfehlung für ein Szenario.
 
 ## 4a Hebel je Cluster
 
-Grundlage: [[Ursachen-Cluster]] (Stand 24.11.2026), Prüfkriterium 2 „30 % des Clusters ergeben ≥ 400 PL-h pro Jahr“ (CFO 2B 1.5). Die Anwendung „30 % des ganzen Clusters“ ist eine Teamkonstruktion; die CFO meint 30 % im Pilotprozess ([[Prüfprotokoll]], 24.11., #9).
-
-**Regeln für diesen Abschnitt**
-- **Prozessvolumen, nicht nur Fehlerzeit.** Die CFO misst 30 % der Bearbeitungszeit, inklusive Prüfzeit (CFO 2B 1.5, 1A 1.4). Deshalb zählt bei Cluster a die ganze Berichtszeit (B1) und bei der Entsorgung der Regelaufwand der Nachweise mit, wie schon in Abschnitt 4.
-- **Keine Doppelzählung.** Jeder Teil des Blocks FB zählt in genau einem Cluster. Teile, die in einem anderen stecken könnten, zählen nur in der Obergrenze. Ursachen ohne eigene Zeit (C4, B10, C3, D3) stehen mit 0 h.
-- **Schwelle:** Ein Cluster erreicht 400 h bei 30 % erst ab **1.333 h** Prozessvolumen (400 ÷ 0,3, E).
-- Ergebnis **ja** = auch die Untergrenze reicht; **nein** = auch die Obergrenze reicht nicht; **unklar** = die Spanne schließt 1.333 h ein.
+Grundlage: [[Ursachen-Cluster]], Kriterium „30 % des Clusters ≥ 400 PL-h“ (Teamkonstruktion, die CFO meint 30 % im Pilotprozess; [[Prüfprotokoll]] 24.11., #9). Ergebnis **ja** = auch die Untergrenze reicht; **nein** = auch die Obergrenze nicht; **unklar** = die Spanne schließt 1.333 h ein.
 
 ### Cluster a – Bericht erstellen und prüfen (B1, B3a, C4, B10, A3-Freigabe)
 | Teil | PL-h/Jahr | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| B1 Standardberichte schreiben | 2.000–4.000 | E (Menge A) | Blatt B1: 250–500 Berichte (Ann.2) × 8 h (G, BL 1B 1.2) |
-| B3a Berichtsfehler | 0–662 | E (Anteil A) | Blatt FB, Ann.15. **Untergrenze 0**, weil offen ist, ob die Korrekturschleifen schon in den 8 h je Bericht stecken (Frage 2). Obergrenze 662 h |
-| C4 Uneinheitliche Datenformate | 0 | – | Ursache von B1, Zeit steckt dort |
-| B10 Keine Prüf-Checkliste | 0 | – | Ursache von B3a, Zeit steckt dort |
-| A3-Freigabe: Vier-Augen-Prüfung der Standardberichte | 250–750 | E (A) | 250–500 Berichte (Ann.2) × 1–1,5 h (Ann.17). Prüfer ist Blanco „oder ein erfahrener Kollege“ (BL 2B 1.4), also PL-Zeit. Die Liegezeit vor der Freigabe (bis zu einer Woche, BL 1B 1.1b) ist Wartezeit und zählt nicht |
-| **Summe** | **2.250–5.412** | E | 2.000 + 0 + 250; 4.000 + 662 + 750 |
-| **30 %** | **675–1.624** | E | × 0,3 |
-| Kostensicht (Summe) | 135–325 T€ | E | × 60 €/h |
-| Kapazitätssicht (Summe) Umsatz / DB | 191–514 T€ / 153–411 T€ | E | × 85–95; × 0,8 |
-| 30 % ohne die A-Teile (nur B1) | 600–1.200 | E | wie Abschnitt 4 |
-| **Schwelle Berichtsmenge** | **167 Berichte** (nur B1); 148 mit 1 h Freigabe je Bericht | E | 400 ÷ (8 h × 0,3); 400 ÷ (9 h × 0,3) |
+| B1 Standardberichte schreiben, inkl. Korrektur (B3a) | 2.400–2.560 | E aus G | 320 × 7,5–8 h (CFO 1B 3.1, BL 1B 3.2c) |
+| B3a zusätzlich | 0 | – | in den 7,5–8 h enthalten (BL 1B 3.2c). Die alte Obergrenze 662 h entfällt |
+| A3-Freigabe (Vier-Augen) | 107–160 | E aus G | 320 × 20–30 min (BL 1B 3.2a); vorher 250–750 h aus Ann.2 und Ann.17 |
+| C4, B10 | 0 | – | Ursachen, Zeit steckt in B1 |
+| **Summe** | **2.507–2.720** | E | |
+| **30 % der Schreibzeit** (Prüfung bleibt, M1) | **720–768** | E | 0,3 × 2.400–2.560. *Überholt (02.12.2026):* 752–816 (30 % auf die Summe) |
+| Kostensicht / Kapazitätssicht DB | 151–164 T€ / 108–137 T€ | E | Blatt B1 |
+| Nicht enthalten | 90 Gutachten mit Kataster, 45 Entsorgungskonzepte, 60 weitere Kurzberichte | G | CFO 1B 3.1. Stunden je Gutachten nur aus dem Beispiel 24 h + 3 h Prüfung (BL 1B 1.1b, 1B 1.8b), nicht hochgerechnet |
 
-**Ergebnis Cluster a: ja**, solange mindestens 167 Standardberichte pro Jahr anfallen. Die Teamannahme liegt bei 250–500 (Ann.2). Das Ergebnis hängt an **einer** A-Zahl, der Berichtsmenge (Frage 1, 1B R2 3.1). B3a und die Freigabe ändern das Ergebnis nicht, nur die Höhe.
-Datenqualität: G 4 (8 h, 10 %, 3 h Freigabe beim großen Gutachten, 60 €/h) · E 5 · A 4 (Ann.1, Ann.2, Ann.15, Ann.17).
+**Ergebnis Cluster a: ja**, ohne A-Zahl. Vorher 2.250–5.412 h (Faktor 2,4), jetzt 2.507–2.720 h (± 4 %; mit Mengenunsicherheit ± 14 %).
+Datenqualität: G 7 (320, ± 10 %, 7,5–8 h, 0,5–1 h, 20–30 min, 60 €, 65 €) · E 4 · A 0.
 
 ### Cluster Entsorgung (B6, B11, E5, B3b → E1; B5)
 | Teil | PL-h/Jahr | Kennung | Quelle / Rechenweg |
 |---|---|---|---|
-| B5 Entsorger-Angebote | 360–750 | E (Menge A) | Blatt B5: 240–500 Fraktionen (Ann.3) × 1,5 h (E aus G, BL 1B 1.8b) |
-| Regelaufwand Entsorgungsnachweise | 333 | E | 100 EN (G, BL 1B 1.8a) × 3,33 h (10 h für 3 EN, G, BL 1B 1.8b). Kein Problem, aber Teil des Prozessvolumens |
-| B11 Mengenabgleich | 58–175 | E (A) | Blatt B11: 700 Begleitscheine (G) × 5–15 min (Ann.11) |
-| E5 Unterschriftsfahrten | 18–72 | E (A) | Blatt E5: 12–24 Fahrten (G) × 1,5–3 h (Ann.12) |
-| B3b + E1 Laborauftragsfehler und Behördenschleifen | 294–828 | E (Anteil A) | Blatt FB, Ann.16. **Mögliche Doppelzählung** mit dem Regelaufwand (333 h): Die 10 h für 3 EN (BL 1B 1.8b) gelten inklusive SBB; ob darin Schleifenaufwand steckt, ist nicht abgegrenzt. Die Summe kann deshalb überhöht sein |
-| B6 Fristen | 0 | – | Nacharbeit steckt in B3b + E1 (Blatt B6). Die Excel-Überwachung selbst hat keine genannte Zeit (BL 1B 1.6a) |
-| **Summe** | **1.063–2.158** | E | 360 + 333 + 58 + 18 + 294; 750 + 333 + 175 + 72 + 828 |
-| **30 %** | **319–647** | E | × 0,3 |
-| Kostensicht (Summe) | 64–129 T€ | E | × 60 €/h |
-| Kapazitätssicht (Summe) Umsatz / DB | 90–205 T€ / 72–164 T€ | E | × 85–95; × 0,8 |
-| 30 % ohne Regelaufwand Nachweise | 219–548 | E | (1.063 − 333) × 0,3; (2.158 − 333) × 0,3 |
-| 30 % ohne Anteil Block FB | 231–399 | E | (1.063 − 294) × 0,3; (2.158 − 828) × 0,3. Entspricht in etwa den 225–377 h aus Abschnitt 4 plus E5 |
-| Direkte Kosten daneben (nicht addierbar) | 10–15 T€ | G | CFO 2B 1.1, enthalten Personal aus B3b + E1 |
-| **Nötiger Anteil B3b + E1 für 400 h**, wenn alle anderen Teile an der Untergrenze liegen | ≥ 564 h = 34–38 % des Blocks | E | 1.333 − 769; ÷ 1.656 bzw. ÷ 1.472. Das wären ~28 h je SBB-Nachforderung, wenn nur diese zählten (Gegenprobe 1, Blatt FB) |
+| B5 Entsorger-Angebote | 360–750 | E (Ann.3) | Blatt B5 |
+| Regelaufwand Entsorgungsnachweise | 333 | E | Blatt B5 |
+| B11 Mengenabgleich | 58–175 | E (Ann.11) | Blatt B11 |
+| E5 Unterschriftsfahrten | 18–72 | E (Ann.12) | Blatt E5 |
+| B3b + E1 | 264–743 | E (Ann.16) | Blatt FB, neuer Block 1.320–1.485 h. Mögliche Doppelzählung mit dem Regelaufwand |
+| B6 | 0 | – | steckt in B3b + E1 |
+| **Summe** | **1.033–2.073** | E | |
+| **30 %** | **310–622** | E | |
+| Kostensicht / Kapazitätssicht DB | 62–124 T€ / 45–104 T€ | E | × 60 €; × 43,2 bzw. 50,4 |
+| 30 % ohne Anteil Block FB | 231–399 | E | |
+| Nötiger Anteil B3b + E1 für 400 h bei Untergrenzen der anderen Teile | ≥ 564 h = 38–43 % des Blocks | E | 1.333 − 769; ÷ 1.485 bzw. ÷ 1.320 |
 
-**Ergebnis Cluster Entsorgung: unklar.** (Codex-Review 24.11.: „eher nein“ gestrichen, Ann.15/16 sind Rechenszenarien, keine belegten Anteile. Die Anzahl genannter Fehlerarten begründet keine Stundenanteile.) Die Spanne 319–647 h schließt 400 h ein. Ob 400 h erreicht werden, hängt an Ann.3 (Fraktionen je Projekt), Ann.11 (Zeit je Begleitschein) und Ann.16 (Anteil der Fehlerzeit auf der Entsorgungsseite). Ohne den Anteil aus dem Block FB liegt das Cluster bei 231–399 h. Eine Richtung („eher ja“ oder „eher nein“) lässt sich ohne Fallzahlen und Stundenanteile nicht begründen.
-Datenqualität: G 7 (40–50 Projekte, 1,5 h/Fraktion, 100 EN, 3,33 h/EN, 700 Begleitscheine, 12–24 Fahrten, 10 %) · E 6 · A 5 (Ann.1, Ann.3, Ann.11, Ann.12, Ann.16).
+**Ergebnis Cluster Entsorgung: unklar** (unverändert). Runde 3 hat dazu keine neue Menge geliefert.
+Datenqualität: G 7 · E 6 · A 5 (Ann.1, Ann.3, Ann.11, Ann.12, Ann.16).
 
 ### Cluster e – Wissen & Personal (A3-Wissen, C3, D3)
-| Teil | PL-h/Jahr | Kennung | Quelle / Rechenweg |
+| Teil | PL-h/Jahr | 30 % | Kostensicht / Kapazitätssicht DB |
 |---|---|---|---|
-| A3-Wissen: Rückfragen „Matteo, kurze Frage …“ | 383–767 | E (A) | Blatt A3: 10 pro Tag (G, BL 1B 1.7b) × 230 Tage × 5–10 min, beide Seiten (Ann.7) |
-| C3 Keine Wissensbasis | 0 | – | Recherchezeit („Schnitzeljagd“, GF 1C 1.2) nie beziffert. Rückfragezeit steckt in A3 |
-| D3 Alles hängt am GF | 0 | – | keine Zeit- oder Eurowirkung genannt (GF 1B 1.5a, BL 1B 1.7a) |
-| **Summe** | **383–767** | E | |
-| **30 %** | **115–230** | E | × 0,3 |
-| Kostensicht / Kapazitätssicht DB | 23–46 T€ / 26–58 T€ | E | Blatt A3 |
-| Nachrichtlich, **nicht** im Cluster: A2 Einarbeitung | 598–2.760 | E (fast nur A) | Blatt A2. Mit A2 wären es 981–3.527 h, 30 % = 294–1.058 h (unklar). A2 überschneidet sich mit A3 beim Mentoring und beruht fast nur auf Ann.8 |
+| A3 Rückfragen | 383–767 | 115–230 | 24–48 T€ / 17–40 T€ |
+| Nachrichtlich A2 | 536–2.475 | 161–743 | 32–149 T€ / 23–125 T€ |
 
-**Ergebnis Cluster e: Rückfragen allein nein (Obergrenze 230 h), Gesamtwirkung offen.** Der belegte Pfad des Clusters zu W1 läuft über A2 Einarbeitung (GF 1B 1.4b). Mit A2 wären es 294–1.058 h bei 30 %, fast nur Annahmen (Ann.8). A2 erst nach Abzug der Überschneidung mit A3 (Mentoring) vergleichen.
-Datenqualität: G 1 (10 Rückfragen/Tag) · E 3 · A 2 (Ann.7 zweifach: Tage und Minuten).
+**Ergebnis Cluster e:** Rückfragen allein **nein**, mit A2 **offen** (fast nur Annahmen).
 
-### Übersicht und Doppelzählungen
+### Übersicht
 | Cluster | PL-h/Jahr | 30 % | Kostensicht | Kapazitätssicht DB | 400 h? | trägt an A |
 |---|---|---|---|---|---|---|
-| a Bericht erstellen und prüfen | 2.250–5.412 | 675–1.624 | 135–325 T€ | 153–411 T€ | **ja** (ab 167 Berichten) | Ann.2 (entscheidend), Ann.15, Ann.17 |
-| Entsorgung | 1.063–2.158 | 319–647 | 64–129 T€ | 72–164 T€ | **unklar** | Ann.3, Ann.11, Ann.12, Ann.16 (entscheidend) |
-| e Wissen & Personal | 383–767 | 115–230 | 23–46 T€ | 26–58 T€ | Rückfragen **nein**; Gesamtwirkung über A2 **offen** | Ann.7, Ann.8 |
+| a Bericht erstellen und prüfen | 2.507–2.720 | 720–768 (nur Schreibzeit, M1) | 151–164 T€ | 108–137 T€ | **ja** | keine |
+| Entsorgung | 1.033–2.073 | 310–622 | 62–124 T€ | 45–104 T€ | **unklar** | Ann.3, Ann.11, Ann.12, Ann.16 |
+| e Wissen & Personal | 383–767 | 115–230 | 24–48 T€ | 17–40 T€ | nein / offen | Ann.7, Ann.8 |
 
-- **Block FB** zählt nur einmal: B3a in Cluster a, B3b + E1 in der Entsorgung, der Rest (147–994 h) in keinem Cluster.
-- **A3** zählt nur einmal: Freigabe in Cluster a, Rückfragen in Cluster e.
-- **B6** zählt nicht zusätzlich (steckt in B3b + E1). **E5-Unterschriftsfahrten** könnten in den 10 % schon stecken (höchstens 72 h zu viel in der Obergrenze der Entsorgung).
-- **Rahmen B2** (5.888–8.280 h): Die drei Obergrenzen zusammen ergeben 8.337 h und liegen knapp über dem Rahmen. Die Obergrenzen gelten also **nicht gleichzeitig**. Für einzelne Cluster ist das unerheblich, eine Summe über Cluster ist nicht zulässig.
+Rahmen B2 (5.280–7.425 h): Die Obergrenzen der drei Cluster zusammen (5.560 h) liegen im Rahmen. Eine Summe über Cluster bleibt trotzdem unzulässig (B3b + E1 und Regelaufwand können sich überschneiden).
 
 ## 4b Schwellen und Ersparnissätze
 
-Drei Notizen nennen für dieselbe 400-h-Hürde verschiedene Schwellen. Der Grund ist nicht ein Rechenfehler, sondern ein anderer Ersparnissatz. Allgemein gilt: **nötige Menge = 400 h ÷ (Stunden je Fall × Ersparnissatz)**, nötiges Prozessvolumen = 400 h ÷ Ersparnissatz.
+**Nötige Menge = 400 h ÷ (Schreibstunden je Bericht × Ersparnissatz)**. Schreibstunden je Bericht 7,5–8 h (BL 1B 3.2c); die Vier-Augen-Prüfung bleibt und zählt nicht mit (M1, 02.12.2026).
 
-| Ersparnissatz | Woher | Art | Schwelle Standardberichte (8 h) | Schwelle Prozessvolumen | Verwendet in |
-|---|---|---|---|---|---|
-| **30 %** | CFO 2B 1.5: „mindestens 30 % weniger Bearbeitungszeit“ | **Mindestwert** (Kriterium, G) | **167** | **1.333 h** | diese Notiz, [[Ursachen-Cluster]] |
-| 50 % | GF 2B 1.2: „einen Arbeitstag und danach einen halben“ | Zustimmungsschwelle des GF (eigenes Kriterium, G) | 100 | 800 h | [[Annahme Standardberichte pro Jahr]] |
-| 51,25 % | 70 % Regelarbeit (G, BL 1A 1.2) − 18,75 % Prüfanteil (1,5 h von 8 h, Platzhalter L3, A) | **Planwert** unter Annahmen (E aus G und A) | 98 | 780 h | [[Bewertungsmatrix]], [[Annahmen & Basiswerte]] (K1: 400 ÷ 4,1 h; K2: 0,5125 × 813–933 h = 417–478 h) |
+| Ersparnissatz | Woher | Art | Schwelle Standardberichte (400 freigesetzte h) | Schwelle (400 verkaufte h, 60–70 %) |
+|---|---|---|---|---|
+| **30 %** | CFO 2B 1.5 | Mindestwert (G) | **167–178** (überholt: 157–170) | 239–297 (überholt: 224–284) |
+| 50 % | GF 2B 1.2 („einen Arbeitstag und danach einen halben“) | Zustimmungsschwelle GF (G) | 100–107 (überholt: 94–102) | 143–178 (überholt: 134–170) |
 
-**Welche Schwelle wofür gilt**
-- **Ist das Problem groß genug? (Phase 2, Kriterium 2 der Cluster):** 30 %. Nur dieser Satz ist von der CFO genannt. Ein Hebel, der schon beim Mindestsatz 400 h trägt, trägt auch bei jedem höheren Satz. Mit einem Planwert zu prüfen hieße, eine noch nicht gebaute Lösung vorauszusetzen.
-- **Was bringt ein bestimmter Lösungsentwurf? (Phase 3, Business Case):** Planwert 51,25 % als Szenario zulässig, aber immer neben dem 30-%-Wert und mit dem Hinweis, dass er an Platzhalter L3 hängt.
-- **50 %** ist kein Ersatz für die 30 %, sondern ein zusätzliches, strengeres Kriterium des GF für den Standardbericht. Es gehört in die Leitplanken, nicht in die 400-h-Rechnung.
+Rechenweg 50 %: 400 ÷ (0,5 × 8) = 100; 400 ÷ (0,5 × 7,5) = 106,7; 400 ÷ (0,5 × 8 × 0,7) = 142,9; 400 ÷ (0,5 × 7,5 × 0,6) = 177,8.
 
-**Vorschlag für eine einheitliche Darstellung:** Jede Stundenangabe gegen die 400-h-Hürde nennt ihren Satz im selben Satz, z. B. „600 h bei 30 % (CFO-Minimum), 1.025 h beim Planwert 51,25 % (Annahme L3)“. Die Schwelle der Berichtsmenge heißt überall **167 (bei 30 %)**; 98 und 100 stehen nur noch als Werte bei höherem Satz daneben. Für die Entsorgung heißt es überall **244–280 h bei 30 %** (nur B5 + Nachweise, Fraktionen wie Bewertungsmatrix) bzw. **319–647 h** (ganzes Cluster, 4a), und 417–478 h nur noch als Planwert.
-
-**Folgen, die sich nicht ändern:** Cluster a besteht die Hürde bei jedem der drei Sätze, solange ≥ 167 Berichte anfallen. Die Entsorgung besteht sie bei 51,25 % sicher (Prozessvolumen ≥ 780 h in jeder Variante), bei 30 % nur unklar. **Die Einschätzung „Entsorgung knapp über 400 h“ in der Bewertungsmatrix hängt also allein am Planwert.**
+Bei 320 Berichten liegen alle Schwellen darunter. **Bindend ist nicht die 400-h-Hürde, sondern der Payback** ([[Annahmen & Basiswerte]] §7.3: bei 30 % ab 276–455 Berichten für 12 Monate; *überholt 02.12.: 308–468*). Der frühere Planwert 51,25 % ([[Bewertungsmatrix]], [[Annahmen & Basiswerte]]) beruhte auf Platzhalter L3 = 1,5 h Prüfzeit eines KI-Entwurfs; L3 ist weiter offen, Planwert-Tabelle in [[Annahmen & Basiswerte]] Abschnitt 7.
 
 ## 5 Fehlende Mengen → Fragen
 
-Höchstens 10, nach Hebel auf die Rangliste sortiert. Die Fragerunden sind auf höchstens 15 Fragen insgesamt begrenzt (CLAUDE.md); die Fragen hier sind Vorschläge für Iteration 2, nicht eingereicht. Bestehende Lücken in [[Widersprüche & Datenlücken]] sind teils dieselben (Anzahl Standardberichte, Ablehnungen, Abfallfraktionen, Bürozeit).
+**Die einzige Frageliste für Runde 4 steht in [[Widersprüche & Datenlücken]], Abschnitt „Lücken für Runde 4“** (geführt vom Analysten, Stand 02.12.2026). Die bisherige eigene Liste dieser Notiz ist dorthin übergeben und hier entfernt (L10, [[Prüfprotokoll]] 02.12.).
 
-| Nr. | Adressat | Frage | Hebel |
-|---|---|---|---|
-| 1 | CFO (bauAV), BL | Wie viele **Berichte pro Jahr** schreiben die PL (Kurzberichte, Standardgutachten, Kataster), und wie viele davon sind Standardfälle aus Rahmenverträgen? Wie viele Stunden braucht ein Standardbericht im Schnitt, einschließlich Prüfung durch Sie? | B1 (Faktor 2 zwischen Unter- und Obergrenze, bestimmt die 400-h-Hürde), Ann.2 |
-| 2 | BL | Wie verteilt sich die Zeit für Fehler und Behörden (10 %, BL 1C 1.3) auf Berichtskorrekturen, zweite Begehungen, Nachanalysen und SBB-Schleifen? Wie viele Korrekturschleifen entstehen pro 10 Berichte? Sind sie in den „gut einen Arbeitstag“ je Bericht enthalten? Wie hoch sind die Laborkosten je Nachanalyse? | Block FB: Aufteilung auf B3a und B3b + E1 (Ann.15, Ann.16, entscheidet das Cluster Entsorgung), Doppelzählung mit B1, Trennung der 10–15 T€ |
-| 3 | GF | Wie viele Anfragen haben Sie in den letzten 3 Monaten abgelehnt oder verschoben, und bei wie vielen war **allein** die Kapazität der Grund? Wie viel Umsatz hätten sie gebracht? Was ist richtig: „1–2 Absagen pro Woche“ oder „10–15 % aller Anfragen“? | W1 (Spanne 20–220 T€ → eingrenzbar), Widerspruch #5, Ann.6 |
-| 4 | CFO | Wie viele PL gibt es in Vollzeitäquivalenten, wie viele Stunden im Jahr sind je PL tatsächlich verfügbar, und wie hoch war die **tatsächliche** verrechenbare Auslastung 2025? Warum steigen die Personalkosten schneller als der Umsatz (Tarif, Neueinstellungen, Einarbeitung)? | Ann.1 (alle PL-Stunden), A6 → W2 |
-| 5 | GF | Wie viele neue PL haben Sie in den letzten 3 Jahren eingestellt und wie viele sind gegangen? Wie viele Stunden Betreuung bekommt ein Neuer von den Erfahrenen? | A2 (Faktor 4 Unsicherheit), Ann.8 |
-| 6 | BL, CFO | Wie viele **Abfallfraktionen** und Begleitscheine gab es 2025 (bauAV)? Wie lange dauert der Mengenabgleich je Nachweis? Wie viele Analysen sind in den letzten 3 Jahren abgelaufen? | B5, B11, B6, Ann.3, Ann.11, Ann.14 |
-| 7 | CFO | Welcher Zinssatz gilt für Ihren Kontokorrent? Welche Zahlungsziele stehen in den B2G-Verträgen, und laufen die 55–60 Tage ab Rechnungsdatum? Wie viele der 1.600 Rechnungen gehen an B2G, und wer bearbeitet einen Rückläufer? | W3, E4, Ann.4, Ann.5, Ann.10 |
-| 8 | CFO | Für welchen Umsatzanteil der Rahmenverträge gelten Preise, die älter als 2 Jahre sind, und um wie viel liegen sie unter dem heutigen Kostensatz? | D5 (je 1 % ≈ 7 T€ DB) |
-| 9 | GF | Wie viele Ausschreibungsangebote und wie viele Privatkunden-Aufträge fallen pro Jahr an? Wie viele Stunden kosten Erklärungen bei Architekten? | B7, B9, Ann.9 |
-| 10 | BL | Wie oft und wie lange fährt jemand allein für eine Unterschrift (einfache Fahrt oder hin und zurück)? Was kostet die Containermiete pro Tag, und wie viele Fehlwürfe pro Jahr trägt Schadinsky selbst, nicht der Bauherr? | E5, E2, E6, Ann.12 |
+Die Verweise „Frage 1–10“ in Abschnitt 0 meinen diese übergebenen Lücken: 1 VZÄ der PL und Bestätigung der 1.650 h · 2 Aufteilung der 10 % Fehlerzeit (Ann.16) · 3 Dauer der Klärfälle, Nachprüfung (Ann.7, Ann.18) · 4 Anteil der 80 Absagen allein wegen Kapazität, Verschiebungen (Ann.6) · 5 Stunden je Gutachten mit Kataster und Entsorgungskonzept · 6 Neueinstellungen und Betreuung (Ann.8) · 7 Fraktionen, Begleitscheine, Minuten je Begleitschein (Ann.3, Ann.11) · 8 Ausschreibungsangebote 2025 (Ann.9) · 9 heutige Pflegezeit Grenzwerttabelle und Bausteine · 10 Kontokorrentzins, B2G-Anteil, Satz der Prokuristin (Ann.4, Ann.5, Ann.10).
 
-Die zehn Fragen sind **nicht** in [[Widersprüche & Datenlücken]] eingetragen, weil für diesen Auftrag nur diese Datei geändert wird. Ein Abgleich dorthin ist ein eigener Schritt.
+Neu aus der Payback-Rechnung ([[Annahmen & Basiswerte]] Abschnitt 7), an den PM zur Übernahme: Prüfzeit des PL **je KI-Entwurf** (L3, offen, misst erst der PoC). ~~Lizenz- und API-Kosten im Dauerbetrieb (nur Annahme 600–1.000 €/Monat); ob Schulung und Weiterentwicklung (≤ 5 T€, CFO 2B 1.4) zu den laufenden Kosten der Payback-Rechnung zählen~~ **überholt (02.12.2026):** Lizenzen nach Listenpreis 85 / 190 / 465 €/Monat ([[Recherche Lizenz- und Nutzungskosten K1]]); Schulung steht im ungünstigen Fall als Posten in L; Pflege ist ein eigener Posten (CFO 1B 3.4b). Keine Runde 4 mehr: offene Zahlen bleiben Annahmen ([[Annahmen & Basiswerte]] §7.5).
 
 ## 6 Abweichungen und Überschneidungen
 
 ### Gegenüber bestehenden Rechnungen im Vault
 | Quelle | Aussage dort | Nachgerechnet | Abweichung |
 |---|---|---|---|
-| [[Kandidaten Einsatzbereiche]], K1 | Für 400 h braucht es ≥ 100 Standardberichte (8 h, Ersparnis 4 h) | Rechnung stimmt, beruht aber auf 50 % Ersparnis (GF 2B 1.2). Mit dem CFO-Kriterium 30 % sind es **≥ 167 Berichte** (400 ÷ 2,4 h) | Ja: Schwelle liegt höher. Die Menge selbst bleibt unbekannt |
-| [[Kandidaten Einsatzbereiche]], K2 | 800–930 h, 30 % ≈ 240–280 h, unter 400 h | 810–930 h bei 320–400 Fraktionen; 30 % = 243–279 ✓. Mit 240–500 Fraktionen (Ann.3) 693–1.083 h, 30 % = 208–325 h | Keine. Ergebnis „unter 400 h“ gilt in jeder Variante |
-| [[Personal & Kapazität]]: GF-Rechnung ¼ der Bürozeit ≈ 1 PL > 120 T€ | 1 PL-Jahr = 125–140 T€ Umsatz (1.840 h × 80 % × 85–95); ¼ der Bürozeit = 1.472–2.070 h = 125–197 T€ | Bestätigt als Umsatz. **Als DB nur 100–157 T€.** Gilt nur, wenn die Stunden in Aufträge fließen (CFO 2B 1.5) |
-| [[Widersprüche & Datenlücken]]: 400 h × 85–95 × 80 % ≈ 27–30 T€ | 27,2–30,4 T€ ✓ | Keine |
-| [[Widersprüche & Datenlücken]]: interne Kontrolle 5 % eines PL ≈ 88 h × 60 € = 5 T€ | 88 h entsprechen 1.760 h/Jahr; hier 1.840 h → 92 h ≈ 5,5 T€ | Gering (±5 %), keine Folge |
-| [[Widersprüche & Datenlücken]] #5: 10–15 % von ~1.400 Angeboten = 3–4 pro Woche | 140–210 pro Jahr = 2,7–4,6 pro Woche ✓ | Keine; beide Varianten stehen oben als Spanne |
-| [[Kennzahlen & Finanzen]]: Gewinn 2025 ≈ 200 T€ | 11 % × 1,79 Mio. € = 197 T€ ✓ | Keine |
-| CFO 2B 1.1: 100 T€ gebunden | 1,515 Mio. € × 3–4 ÷ 52 = 87–117 T€ ✓ | Keine |
-| Problemnetz Befund 3 / BL 1C 1.3: 10 % PL-Zeit für alle Fehler und Behördenschleifen | übernommen als **ein** Block FB, seit 24.11. aufgeteilt in B3a, B3b + E1 und Rest (Summe unverändert) | Keine; die Regel „nicht doppelt zählen“ ist umgesetzt |
-| [[Bewertungsmatrix]], K2 | 417–478 h, „knapp über der Schwelle“ | 0,5125 × 813–933 h = 417–478 h ✓. Bei 30 % (CFO-Minimum): 244–280 h | **Ja:** Die Aussage hängt am Planwert 51,25 % (Abschnitt 4b). Bei 30 % liegt K2 unter 400 h, das ganze Cluster Entsorgung bei 319–647 h (unklar). **Erledigt 24.11.:** Matrix angepasst (K2 2 Punkte, 2,10) |
-| [[Bewertungsmatrix]], K1 | „Schwelle schon ab 98 Berichten“ | 400 ÷ 4,1 h = 97,6 ✓ | **Ja:** gilt beim Planwert 51,25 %. Beim CFO-Minimum 30 %: 167. **Erledigt 24.11.** |
-| [[Annahme Standardberichte pro Jahr]] | „Nötig für die 400 h sind 100“; „selbst bei nur 2 h netto je Bericht reichen 250 Berichte für 500 h“ | 400 ÷ 4 h = 100 ✓; 250 × 2 = 500 ✓ | **Ja, zweifach:** 100 gilt bei 50 % (GF-Ziel), bei 30 % sind es 167. 2 h netto sind nur 25 % von 8 h und **verfehlen das 30-%-Kriterium** (nötig ≥ 2,4 h). Zudem rechnet der Gegencheck 2 dort mit 1.600 h je PL (A), diese Notiz mit 1.840 h (Ann.1). **Erledigt 24.11.** bis auf 1.600/1.840 h (dort gekennzeichnet, nicht angeglichen) |
-| [[Ursachen-Cluster]], Entsorgung | „laut Prüfer 225–377 h plus ein unbekannter Anteil am Block FB“ | 225–377 h ✓ (Abschnitt 4). Mit Anteil B3b + E1 und E5: 319–647 h | Präzisiert: unklar (Abschnitt 4a). Ursachen-Cluster am 24.11. angepasst |
+| [[Annahmen & Basiswerte]] L1, [[Annahme Standardberichte pro Jahr]] | Teamannahme 250 Standardberichte | CFO 1B 3.1: 320 (± 10 %) | **Ja:** +28 %. Teamannahme liegt unter der Untergrenze 288 |
+| [[Annahmen & Basiswerte]] L3 | Prüfzeit p = 1,5 h (Platzhalter, halbe 24-WE-Prüfung) | BL 1B 3.2a: heutige Vier-Augen-Prüfung 20–30 min | **Ja, aber Achtung:** L3 meint die Prüfzeit des **PL für einen KI-Entwurf** (nachher), BL 1B 3.2a die heutige Vier-Augen-Prüfung durch Blanco (vorher). Die neue Zahl ersetzt Ann.17 hier, **nicht** automatisch L3 |
+| [[Annahmen & Basiswerte]], [[Bewertungsmatrix]]: Planwert 51,25 % (70 % − 1,5/8) | 70 % − 18,75 % | Die 20–30 min sind die **heutige** Prüfung eines fertigen Berichts, nicht die Prüfung eines KI-Entwurfs. L3 bleibt offen. Planwert bei 0,5 / 1 / 1,5 h Entwurfsprüfung: 63–64 % / 57–58 % / 50–51 % (h = 7,5–8 h) | **Erledigt 02.12.2026:** in [[Annahmen & Basiswerte]] Abschnitt 7 als offen gekennzeichnet, Tabelle dort. *Überholt:* „64–66 %, wenn die Formel beibehalten wird“ (setzte 20–30 min für L3 ein) |
+| [[Annahmen & Basiswerte]] (Payback, 400 h) | Nutzen je freigesetzter Stunde ohne Verkaufsquote | CFO 1B 3.4b: nur 60–70 % verkauft, 72 € je verkaufter h | **Ja:** Nutzen je freigesetzter h 43–50 € statt 68–76 €. **Erledigt 02.12.2026:** Payback neu in [[Annahmen & Basiswerte]] Abschnitt 7. Bei 30 %: 11–35 Monate; Schwelle 12 Monate bei 30 % 308–468 Berichte (vorher 137–211 beim Planwert). **Bereinigt 02.12.2026** (Pflege eigener Posten, Lizenzen nach Listenpreis, Schulung im ungünstigen Fall, Nachfragedeckel 840 h): 9,6 / 12,1 / 29,5 Monate; Schwelle 276–455 Berichte ([[Annahmen & Basiswerte]] §7.3) |
+| Diese Notiz bis 02.12. (vor Prüfung) | 30 % auf Schreib- und Prüfzeit: 752–816 freigesetzte PL-h | 30 % nur auf die Schreibzeit: 720–768 h; Prüfzeit 107–160 h bleibt, ~60 % Blanco | **Ja (M1):** −32 bis −48 h. Strengere Lesart (400 verkaufte h) im ungünstigsten Fall jetzt knapp verfehlt (389 statt 406 h) |
+| Diese Notiz bis 24.11.; [[Widersprüche & Datenlücken]]: 400 h ≙ 27–30 T€ DB | 400 × 85–95 × 0,8 | 400 × 72 × 0,6–0,7 = 17–20 T€ | **Ja:** −35 %. Die Aussage „400 h decken die laufenden Kosten“ (CFO 2B 1.5) gilt nur noch bei vollem Verkauf |
+| Diese Notiz bis 24.11.: Cluster a 2.250–5.412 h | Ann.2 × 8 h + B3a 0–662 + Freigabe 250–750 | 2.507–2.720 h | Spanne rund 15-mal enger; Mittelwert sinkt von ~3.800 auf ~2.600 h (Freigabe statt 250–750 h nur 107–160 h; B3a enthalten) |
+| [[Widersprüche & Datenlücken]]: interne Kontrolle 5 % ≈ 88 h × 60 € | 5 % von 1.760 h | CFO 1B 3.4c: 5 % von 1.650 h = 82,5 h, „rund 5.000 Euro“. Der Satz 60 €/h ist **rückgerechnet** (E: 82,5 × 60 = 4.950 €), die CFO nennt ihn nicht (L9). Zum Blanco-Satz 65 € (CFO 1B 3.4d): 5,4 T€ (E) | Gering; Satzfrage offen (Widerspruch #8) |
+| Diese Notiz bis 24.11.: B2 5.888–8.280 h, Block FB 1.472–1.656 h | 1.840 h je PL | 1.650 h je PL: 5.280–7.425 h; 1.320–1.485 h | −10 % in allen PL-Stunden-Hochrechnungen |
+| Diese Notiz bis 24.11.: W1 Umsatz 20–220 T€ | zwei widersprüchliche Mengen | 70–72 verlorene Anfragen → 26–76 T€ | Spanne von Faktor 11 auf Faktor 3 |
+| [[Kandidaten Einsatzbereiche]] K1 | ≥ 100 Standardberichte (8 h, 50 %) | bei 30 %: 167–178 (nur Schreibzeit; überholt 157–170) | wie bisher: Schwelle bei 30 % höher; Menge jetzt belegt (320) |
 
 ### Überschneidungen (nicht addieren)
-- B2 ist der Rahmen für B1, B3, B5, B7, B9, E1. Die Teile zusammen liegen innerhalb von 5.888–8.280 h.
-- Block FB ersetzt B3, E1, E5 (zweite Begehung) und den Zeitanteil von E6 einzeln. Er ist aufgeteilt in B3a (Cluster a), B3b + E1 (Entsorgung) und Rest (kein Cluster); die Teile ergeben zusammen genau den Block. Die 10–15 T€ (E1) enthalten Personalkosten aus B3b + E1.
-- B1 und B3a können sich überschneiden (Bericht → Fehler, belegt BL 1A 1.4); offen (Frage 2). Im Cluster a zählt B3a deshalb nur in der Obergrenze.
+- B2 ist der Rahmen für B1, B3, B5, B7, B9, E1.
+- B3a der Standardberichte steckt in B1 (BL 1B 3.2c) **und** im Block FB; gezählt in B1.
+- Block FB: B3b + E1 (Cluster Entsorgung), Rest (kein Cluster). Die 10–15 T€ enthalten Personal aus B3b + E1.
 - B6-Nacharbeit steckt in B3b + E1. A3 ist geteilt: Freigabe in Cluster a, Rückfragen in Cluster e.
-- E4 ist Teil von B8. B4 und E4 verursachen W3; die Euro stehen nur bei W3.
-- A2 und A3 überschneiden sich beim Mentoring der Neuen.
-- W1, W2, W3 sind Folgen und stehen **nicht** in einer Summe mit den Ursachen. F1, F2 stehen nicht in der Rangliste, ihre Euro stecken in B5, B7, B9, D5, E1.
+- E4 ist Teil von B8. B4 und E4 verursachen W3.
+- A2 und A3 überschneiden sich beim Mentoring.
+- W1, W2, W3 sind Folgen und stehen nicht in einer Summe mit den Ursachen.

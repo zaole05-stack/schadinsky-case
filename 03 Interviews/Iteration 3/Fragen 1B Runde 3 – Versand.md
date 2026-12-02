@@ -9,6 +9,9 @@ tags: [interview, iteration-3, fragen, versand]
 
 # Fragen Gruppe 1B – Runde 3
 
+> [!important] Korrektur Status (02.12.2026)
+> Der Hinweis „Nicht versendet“ unten ist überholt. **Tatsächlich verschickt wurde eine 15er-Fassung** (5 Fragen je Person mit Unterfragen), nicht diese Liste. Wortlaut von Fragen und Antworten: `99 Quellen/Interviews Iteration 3/1B_Runde_3_Antworten_final.docx`, Volltexte in `Iteration 3/Volltext/`. Welche Fragen dieser Liste gestellt wurden und welche offen sind: [[Fragenregister]], Abschnitt Iteration 3. Der Inhalt unten ist unverändert.
+
 Versandfassung, nur die Fragen. Zweck, Belege und Codes: [[Fragen 1B – Gesamtliste]]. **Nicht versendet, vom Team nicht geprüft.**
 
 ## Ernie Schadinsky (Geschäftsführer)

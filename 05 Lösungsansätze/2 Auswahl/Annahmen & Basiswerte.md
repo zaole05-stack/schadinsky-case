@@ -1,8 +1,8 @@
 ---
 typ: analyse
 status: entwurf
-stand: 2026-11-21
-tags: [analyse, annahmen, basiswerte, business-case, sensitivität, poc, fragerunde-3]
+stand: 2026-12-02
+tags: [analyse, annahmen, basiswerte, business-case, sensitivität, poc, fragerunde-3, payback]
 quelle: "Volltexte R1–R3 (Gruppen 1A, 1B, 1C, 2B), Iteration 1"
 quelldateien:
   - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
@@ -18,6 +18,12 @@ quelldateien:
 > - Fehlt eine Zahl ganz, ist sie eine **Lücke**. Sie wird als **Annahme** (Platzhalter) markiert, und es steht der **Schwellwert** dabei, ab dem das CFO-Kriterium erfüllt ist. Nur diese Lücken sind Kandidaten für Fragerunde 3.
 > - Fragerunde 2 entfällt für uns. Es gibt keine Daten daraus. Alle Codes stammen aus Iteration 1.
 
+> [!warning] Stand 02.12.2026: Runde 3 eingearbeitet, Payback neu ([[Prüfprotokoll]] 02.12., M3)
+> - **Gültig ist Abschnitt 7** (Payback nach den Regeln der CFO, CFO 1B 3.4). Die Abschnitte 0, 2, 3 und 4 rechnen mit Werten, die durch Runde 3 überholt sind: 250 Standardberichte (jetzt 320 ± 10 %, CFO 1B 3.1), 8 h je Bericht (jetzt 7,5–8 h, BL 1B 3.2c), 68–76 € je freigesetzter Stunde (jetzt 43–50 €, CFO 1B 3.4b), Einführung 22.480–28.720 € (jetzt ~22.000 €, CFO 1B 3.4b), laufende Kosten pauschal 20–30 T€ (jetzt postenweise, Abschnitt 7.2). Die alten Werte bleiben zur Nachvollziehbarkeit stehen und sind als **überholt (02.12.2026, Code)** markiert.
+> - Die K2-Rechnung (Abschnitt 2.2) ist **nicht** neu gerechnet. Mit 43–50 € statt 68–76 € je freigesetzter Stunde fällt sie noch schlechter aus.
+> - **Bereinigt nach CFO-Prüfung (02.12.2026):** gültig sind §7.1–7.6 (eine Payback-Tabelle in §7.3, Mindestquoten in §7.4). Die erste Fassung von §7 steht als überholt in §7.7.
+> - Kennung in Abschnitt 7: **G** genannt (mit Code) · **E** errechnet (Rechenweg daneben) · **A** Annahme (mit Begründung).
+
 Grundlage: [[Kandidaten Einsatzbereiche]], [[Leitplanken für KI-Agenten]], [[Widersprüche & Datenlücken]], [[Volltext Iteration 1 – Ernie Schadinsky]], [[Volltext Iteration 1 – Gisela von Alexingen]], [[Volltext Iteration 1 – Matteo Blanco]], [[Fragen 1B – Entwurf]] (zeigt die Lücken, die Runde 2 schließen sollte). Die Volltexte enthalten nur die Gruppen 1A, 1B, 1C und 2B.
 
 ## 0. CFO-Kriterien und Rechenregeln
@@ -26,19 +32,19 @@ Grundlage: [[Kandidaten Einsatzbereiche]], [[Leitplanken für KI-Agenten]], [[Wi
 |---|---|---|
 | Zeitersparnis im Pilotprozess, inkl. Prüfzeit | ≥ 30 % | CFO 2B 1.5, CFO 1A 1.4 |
 | freigesetzte PL-Stunden, hochgerechnet | ≥ 400 h/Jahr | CFO 2B 1.5 |
-| Amortisation der Einführung | Ziel 12 Monate, absolute Grenze 18 | CFO 1A 1.1, CFO 2B 1.4, CFO 2B 1.5 |
+| Amortisation der Einführung | Ziel 12 Monate, absolute Grenze 18; **netto, ab Start Dauerbetrieb** (neu 02.12.2026) | CFO 1A 1.1, CFO 2B 1.4, CFO 2B 1.5; CFO 1B 3.4a, 3.4b |
 | laufende Kosten ab Monat 1 durch Nutzen gedeckt | Nutzen/Monat ≥ Kosten/Monat | CFO 2B 1.4 |
 | Pilot extern | ≤ 10.000 € (Obergrenze, kein Startwert) | CFO 1A 1.1, GF 1B 1.6a, GF 2B 1.4a |
 | Lizenzen/API im Dauerbetrieb | ≤ 1.000 €/Monat, festes Kostendach | CFO 1C 1.1 |
 | zusätzlich (GF, kein CFO-Kriterium) | Standardbericht „heute einen Arbeitstag und danach einen halben“ = 50 % | GF 2B 1.2 |
 
 **Rechenregeln**
-- **Wert einer freigesetzten PL-Stunde (Kapazitätssicht):** Verrechnungssatz × 80 % Deckungsbeitrag. So begründet die CFO selbst die 400-h-Hürde (CFO 2B 1.5, CFO 1C 1.1). Fall A: 85 × 0,8 = **68 €/h**, Fall B: 95 × 0,8 = **76 €/h**. Gilt nur, wenn die Stunden in zusätzlichen Aufträgen landen (CFO 1A 1.4). Die Nachfrage ist vorhanden: Es werden 10–15 % aller Anfragen abgelehnt oder geschoben (GF 1C 1.3). Zum Vergleich die **Kostensicht** mit 60 €/h (CFO 1A 1.4).
-- **Einführungskosten I** = Pilot extern + Pilot intern. Die CFO rechnet die interne Zeit mit („gut 12.000 Euro, die ich mitrechne“, CFO 1A 1.1).
-- **Payback** = I / ((Nutzen/Jahr − laufende Kosten/Jahr) / 12). **Annahme:** netto gerechnet und ab Start des Dauerbetriebs gezählt. Im Pilot gibt es keinen Nutzen, weil Parallelbetrieb gilt (GF 2B 1.4a). Die Definition ist nicht belegt, siehe Lücke L8.
+- **Wert einer freigesetzten PL-Stunde (Kapazitätssicht):** ~~Verrechnungssatz × 80 % Deckungsbeitrag … Fall A: 85 × 0,8 = 68 €/h, Fall B: 95 × 0,8 = 76 €/h~~ **überholt (02.12.2026, CFO 1B 3.4b)**. Neu: 90 € × 80 % = **72 € je verkaufter Stunde**, davon werden nur **60–70 %** der freigesetzten Stunden verkauft → **43–50 € je freigesetzter PL-Stunde** (E: 72 × 0,6 = 43,2; 72 × 0,7 = 50,4). Gilt nur, wenn die Stunden in zusätzlichen Aufträgen landen (CFO 1A 1.4, CFO 1B 3.5b). ~~Die Nachfrage ist vorhanden: Es werden 10–15 % aller Anfragen abgelehnt oder geschoben (GF 1C 1.3).~~ **überholt (02.12.2026, CFO 1B 3.5a):** rund 80 Absagen und Abwehrangebote 2025; die verlorenen Anfragen binden höchstens 290–840 PL-h ([[Problemkosten]] Blatt W1), siehe §7.1 (Nachfragedeckel) und §7.3 (Variante 290 h). Zum Vergleich die **Kostensicht** mit 60 €/h (CFO 1A 1.4).
+- **Einführungskosten I** = Pilot extern + Pilot intern. Die CFO rechnet die interne Zeit mit („gut 12.000 Euro, die ich mitrechne“, CFO 1A 1.1). **Neu:** I ≈ **22.000 €** (CFO 1B 3.4b; 200 interne Pilotstunden ≈ 12.000 €, CFO 1B 3.4d, plus ≤ 10.000 € extern).
+- **Payback** = I / ((Nutzen/Jahr − laufende Kosten/Jahr) / 12). ~~**Annahme:** netto gerechnet und ab Start des Dauerbetriebs gezählt … Die Definition ist nicht belegt, siehe Lücke L8.~~ **Jetzt belegt (02.12.2026):** netto, ab Start des Dauerbetriebs, Pilotnutzen zählt nicht (CFO 1B 3.4a, 3.4b). Lücke L8 geschlossen.
 - **Gleiche Kostenstruktur für alle Kandidaten.** **Annahme:** Der CFO-Rahmen (CFO 2B 1.4) gilt je Agent, nicht je Kandidat verschieden.
 
-**Daraus folgt für alle Kandidaten die Stundenzahl, ab der das jeweilige Kriterium erfüllt ist:**
+**Daraus folgt für alle Kandidaten die Stundenzahl, ab der das jeweilige Kriterium erfüllt ist** (Tabelle **überholt, 02.12.2026, CFO 1B 3.4b**: w, I und L haben sich geändert; neue Schwellen in §7.4 Mindestquote, Mengenschwelle in §7.3):
 
 | Kriterium | Formel | Fall A (68 €/h, L 30 T€, I 28.720 €) | Fall B (76 €/h, L 20 T€, I 22.480 €) |
 |---|---|---|---|
@@ -58,20 +64,22 @@ Grundlage: [[Kandidaten Einsatzbereiche]], [[Leitplanken für KI-Agenten]], [[Wi
 | Größe | Basiswert | Bandbreite (min–max) | Quelle | Einfluss auf CFO-Kriterium | Runde 3 (Stichwort) |
 |---|---|---|---|---|---|
 | PL interner Kostensatz | 60 €/h | – | CFO 1A 1.1, CFO 1A 1.4, CFO 2B 1.2 | Pilot intern, Kostensicht | – |
-| PL-Verrechnungssatz | 85–95 €/h | 85–95 (Interview) | GF 1B 1.8a, CFO 1A 1.4, CFO 2B 1.2 | Payback | – |
-| Deckungsbeitrag auf Zusatzumsatz | 80 % | – | CFO 1C 1.1, CFO 2B 1.5 | Payback | – |
-| Wert je freigesetzter PL-h | 68–76 €/h | 68–76 (abgeleitet) | Verrechnungssatz × 80 %, CFO 2B 1.5 | Payback, lfd. Kosten gedeckt | – |
+| PL-Verrechnungssatz | 85–95 €/h; **für die Nutzenrechnung 90 €/h** (neu 02.12.2026) | 85–95 (Interview) | GF 1B 1.8a, CFO 1A 1.4, CFO 2B 1.2; **CFO 1B 3.4b** | Payback | – |
+| Deckungsbeitrag auf Zusatzumsatz | 80 % | – | CFO 1C 1.1, CFO 2B 1.5, CFO 1B 3.4b | Payback | – |
+| Anteil freigesetzter Stunden, der verkauft wird | **60–70 %** (neu 02.12.2026) | 60–70 (Interview) | CFO 1B 3.4b („realistisch“) | Payback | – |
+| Wert je freigesetzter PL-h | ~~68–76 €/h~~ **überholt (02.12.2026, CFO 1B 3.4b)** → **43–50 €/h** | 43,2–50,4 (E) | 90 × 0,8 × 0,6–0,7 | Payback, lfd. Kosten gedeckt | – |
 | Pilot extern | 10.000 € | – (Obergrenze) | CFO 1A 1.1, GF 1B 1.6a, GF 2B 1.4a | Payback | – (Marktangebot, kein Interviewthema) |
 | Pilot-Laufzeit | **Widerspruch #2:** GF ≤ 3 Monate / CFO 6 Monate | 3–6 | GF 2B 1.4a vs. CFO 1A 1.1 | Payback, über interne Kosten | **Laufzeit und Besetzung** |
 | Pilot-Besetzung | GF: Blanco + 1–2 MA, je ≤ 1 Tag/Woche. CFO: 1 PL, 1 Tag/Woche | 2–3 Personen (GF) | GF 2B 1.4a, CFO 1A 1.1 | Payback | s. o. |
-| Pilot intern | CFO-Version: 1 × 8 h × 26 Wo × 60 € = **12.480 €** („gut 12.000“). GF-Version: 2–3 × 8 h × 13 Wo × 60 € = **12.480–18.720 €** | 12.480–18.720 | CFO 1A 1.1, GF 2B 1.4a. 3 Monate = 13 Wochen | Payback | s. o. |
-| Interner Kostensatz Blanco (Fachkoordinator) | **Lücke** | – | **Annahme 60 €/h** (wie PL). Die CFO hat Sätze je Rolle (CFO 1C 1.3), nennt aber nur PL und Assistenz | Pilot intern in der GF-Version | **Kostensatz Fachkoordinator** |
-| Einführung gesamt I | 22.480–28.720 € | Fall B / Fall A | Summe der Zeilen oben | Payback | – |
-| Laufende Kosten gesamt L | 20.000–30.000 €/Jahr | 20–30 T€ (Interview) | CFO 2B 1.4, CFO 1A 1.1, GF 1B 1.6a | Payback, lfd. Kosten gedeckt | – |
-| davon Lizenzen/API | ≤ 12.000 €/Jahr (≤ 1.000 €/Monat) | – (Obergrenze) | CFO 1C 1.1, CFO 2B 1.4 | ≤ 1.000 €/Monat | – (Anbieterpreis, nicht prüfbar ohne Angebot) |
-| davon interne Kontrolle | ~5.000 €/Jahr (5 % eines PL) | – | CFO 2B 1.4 | lfd. Kosten | **Kontrolle = Prüfzeit?** (L9) |
-| davon Betreuung / Schulung | ≤ 3.000 / ≤ 5.000 €/Jahr | – (Obergrenzen) | CFO 2B 1.4 | lfd. Kosten | – |
-| Payback-Definition | **Lücke** (netto/brutto, Zählbeginn) | – | **Annahme:** netto, ab Dauerbetrieb. CFO 1A 1.1 und 2B 1.4 sagen nur „nach 12 Monaten zurück“ | Payback | **Payback netto, ab wann?** (L8) |
+| Pilot intern | ~~CFO-Version 12.480 €, GF-Version 12.480–18.720 €~~ **überholt (02.12.2026, CFO 1B 3.4d)** → **200 h, gut 12.000 €** (je Hälfte Blanco und PL) | – | CFO 1B 3.4d; früher CFO 1A 1.1, GF 2B 1.4a | Payback | erledigt |
+| Interner Kostensatz Blanco (Fachkoordinator) | ~~Lücke, Annahme 60 €/h~~ **überholt (02.12.2026, CFO 1B 3.4d)** → **65 €/h** intern, 95 €/h Verrechnung | – | CFO 1B 3.4d | Pilot intern, Kontrolle, Pflege | erledigt |
+| Einführung gesamt I | ~~22.480–28.720 €~~ **überholt (02.12.2026, CFO 1B 3.4b)** → **~22.000 €** | – | CFO 1B 3.4b | Payback | – |
+| Laufende Kosten gesamt L | 20.000–30.000 €/Jahr (Obergrenze); **für den Payback postenweise**, Abschnitt 7.2 | 20–30 T€ (Interview) | CFO 2B 1.4, CFO 1A 1.1, GF 1B 1.6a; Posten CFO 1B 3.4b | Payback, lfd. Kosten gedeckt | – |
+| davon Lizenzen/API | ≤ 12.000 €/Jahr (≤ 1.000 €/Monat) als Kostendach; **für den Payback 1.020 / 2.280 / 5.580 €/Jahr** (85 / 190 / 465 €/Monat; nur Stack A 85 / 90 / 120 €/Monat) (neu 02.12.2026) | 1.020–5.580 (E aus C-Listenpreisen, Token-Mengen A) | CFO 1C 1.1, CFO 2B 1.4; [[Recherche Lizenz- und Nutzungskosten K1]] §5 | ≤ 1.000 €/Monat, Payback | ~~Anbieterpreis, nicht prüfbar ohne Angebot~~ überholt (02.12.): Listenpreise recherchiert |
+| davon interne Kontrolle | ~5.000 €/Jahr (5 % eines PL). **Neu:** zusätzliche QS (Stichproben durch Blanco, Fehlerliste, Freigabe von Regeländerungen), **nicht** die Prüfung jedes Entwurfs; 5 % von 1.650 h = gut 80 h | – | CFO 2B 1.4; **CFO 1B 3.4c** | lfd. Kosten | ~~L9~~ geschlossen (CFO 1B 3.4c) |
+| davon Pflege (Blanco) | **3–4 h/Monat** (neu 02.12.2026) | 3–4 (Interview) | GF 1B 3.2a. ~~Verhältnis zur Kontrolle offen (Widerspruch #8)~~ **eigener Posten** (CFO 1B 3.4b zählt „Lizenzen, externe Betreuung, interne Kontrolle, Pflege“ einzeln auf; 02.12.2026): × 12 × 65 € = 2.340–3.120 €/Jahr (E) | lfd. Kosten | Widerspruch #8 aus Sicht der Rechnung erledigt |
+| davon Betreuung / Schulung | ≤ 3.000 / ≤ 5.000 €/Jahr | – (Obergrenzen) | CFO 2B 1.4. CFO 1B 3.4b nennt Betreuung, Schulung nicht. **Schulung im ungünstigen Fall als Posten** (§7.2, 02.12.2026) | lfd. Kosten | – |
+| Payback-Definition | ~~Lücke, Annahme netto ab Dauerbetrieb~~ **geschlossen (02.12.2026, CFO 1B 3.4a/b):** netto, ab Start Dauerbetrieb | – | CFO 1B 3.4a, 3.4b | Payback | erledigt |
 | Arbeitstag | 8 h | – | 40-h-Woche, GF 1B 1.8a. **Annahme:** 5-Tage-Woche | Umrechnung „ein Arbeitstag“ | – |
 
 ### 1.2 K1 Bericht-Agent (Standardbericht)
@@ -80,13 +88,13 @@ Grundlage: [[Kandidaten Einsatzbereiche]], [[Leitplanken für KI-Agenten]], [[Wi
 |---|---|---|---|---|---|
 | Einzelaufträge/Jahr | ~1.000 | – | GF 1B 1.2b, CFO 2B 1.2, BL 1B 1.8a | Volumen | – |
 | davon Abrufe aus Rahmenverträgen | „weit über die Hälfte“ (> 500) | – | GF 1B 1.2b, BL 1B 1.8a | Volumen (Obergrenze für N) | – |
-| **Standardberichte/Jahr N** | **Lücke L1** | – | **Annahme 250** (Teamannahme, → [[Annahme Standardberichte pro Jahr]]): jeder zweite der > 500 Abrufe erzeugt einen eigenen Standardbericht. Gegengeprüft über Umsatz und Kapazität. Obergrenze 500 (jeder Abruf, BL 1A 1.1) ist nach dem Kapazitätscheck unwahrscheinlich | 400 h, Payback, lfd. Kosten | **Zahl Standardberichte 2025** |
+| **Standardberichte/Jahr N** | ~~Lücke L1, Annahme 250~~ **überholt (02.12.2026, CFO 1B 3.1)** → **320 ± 10 % (288–352)** aus Rahmenverträgen; dazu ~60 gleicher Machart (zusammen ~380), nur nachrichtlich | 288–352 (Interview) | CFO 1B 3.1: „Für Ihre Hochrechnung nehmen Sie bitte diese Zahl.“ Früher: Teamannahme 250 (→ [[Annahme Standardberichte pro Jahr]]), jeder zweite der > 500 Abrufe | 400 h, Payback, lfd. Kosten | erledigt (L1 geschlossen) |
 | **nutzbarer Anteil a** (ohne Drittverarbeitungsverbot) | **Lücke L2** | – | **Annahme (Platzhalter) 100 %**. Rahmenverträge fast nur mit öffentlichen AG (GF 1B 1.2b), dort oft Vertraulichkeitsklauseln (CFO 2B 1.3b, GF 2B 1.4b). Bundesobjekte fallen im Pilot weg (BL 2B 1.5) | 400 h, Payback | **Drittverarbeitung Rahmenverträge** |
-| Stunden je Standardbericht h | 8 h („gut einen Arbeitstag“) | – | BL 1B 1.2, GF 2B 1.2 („einen Arbeitstag“) | 30 % (Nenner), alle h-Kriterien | – |
+| Stunden je Standardbericht h | ~~8 h („gut einen Arbeitstag“)~~ **überholt (02.12.2026, BL 1B 3.2c)** → **7,5–8 h inkl. 0,5–1 h Korrektur**; Vier-Augen-Prüfung 20–30 min kommt obendrauf (BL 1B 3.2a, 3.2c) | 7,5–8 (Interview) | BL 1B 3.2c; früher BL 1B 1.2, GF 2B 1.2 | 30 % (Nenner), alle h-Kriterien | erledigt |
 | Anteil Regelarbeit = Ersparnis brutto s | 70 % | – | BL 1A 1.2 („70 % Regelarbeit und 30 % Kopf“). **Annahme:** Der Agent übernimmt die Regelarbeit vollständig. Das ist delegierbar laut BL 2B 1.4 | 30 %, 400 h, Payback | – (Interviewzahl). Erst der Pilot misst sie |
-| **Prüfzeit danach p** (PL prüft den Entwurf) | **Lücke L3** | – | **Annahme (Platzhalter) 1,5 h**: die Hälfte der 3 h Vier-Augen-Prüfung beim größeren 24-WE-Gutachten (BL 1B 1.1b). Leitplanke „Prüfen muss deutlich schneller gehen als Schreiben“ (BL 1A 1.5) | 30 %, 400 h, Payback | **Dauer Vier-Augen-Prüfung Standardbericht** |
+| **Prüfzeit danach p** (PL prüft den Entwurf) | **Lücke L3, weiter offen** (Stand 02.12.2026) | 0,5–1,5 h (Szenarien, §7.3 Planwert; Mindestquote §7.4) | **Annahme (Platzhalter) 1,5 h**: die Hälfte der 3 h Vier-Augen-Prüfung beim größeren 24-WE-Gutachten (BL 1B 1.1b). Leitplanke „Prüfen muss deutlich schneller gehen als Schreiben“ (BL 1A 1.5). **Achtung:** Die 20–30 min aus BL 1B 3.2a sind die **heutige** Prüfung eines **fertigen** Berichts durch Blanco oder einen Kollegen. Sie bleibt bestehen (GF 1B 3.1b) und ersetzt L3 **nicht**: Die Prüfung eines KI-Entwurfs durch den PL gegen die Quellen ist ein anderer Arbeitsschritt (CFO 1B 3.4c: „steckt in der Bearbeitungszeit je Bericht“). Abbruchgrenze: länger als Selberschreiben (GF 1B 3.1a) | 30 %, 400 h, Payback | **Prüfzeit eines KI-Entwurfs** (erst im Pilot messbar) |
 | Korrekturschleife Bericht | 1–3 h je Schleife | 1–3 (Interview) | BL 1C 1.3 | Fehlerquote (nicht gerechnet) | – |
-| Nacharbeitsquote heute | **Lücke L4** (wird nicht erfasst) | – | CFO 2B 1.2. Ohne Ausgangswert ist „Fehlerquote nicht höher“ nicht prüfbar | Fehlerquote | **Rückläufer je 10 Berichte** |
+| Nacharbeitsquote heute | ~~Lücke L4~~ **geschlossen (02.12.2026, BL 1B 3.2b):** 3 von 10 Berichten gehen mit Korrekturen zurück, 1 von 10 ein zweites Mal (geschätzt, „gezählt hat das bisher keiner“) | – | BL 1B 3.2b; früher CFO 2B 1.2 | Fehlerquote | erledigt |
 | Testfälle für Baseline | 15–20 Standardberichte | 15–20 (Interview) | BL 2B 1.5. Gefordert sind 20–30 Vorgänge (CFO 1A 1.4) | Messbarkeit 30 % | – |
 | Anteil Proben bei CSV-Laboren | **Lücke** | – | BL 1A 1.3 („zwei unserer Labore“). Wirkt auf das erreichbare s, nicht gerechnet | 30 % | (niedrige Priorität) |
 
@@ -125,14 +133,17 @@ Grundlage: [[Kandidaten Einsatzbereiche]], [[Leitplanken für KI-Agenten]], [[Wi
 
 ### 2.1 K1 Bericht-Agent
 
+> [!warning] Überholt (02.12.2026, CFO 1B 3.1, CFO 1B 3.4b, BL 1B 3.2c)
+> Diese Rechnung beruht auf N = 250, h = 8 h, w = 68–76 € je freigesetzter Stunde und L = 20–30 T€ pauschal. Neu: N = 320 ± 10 %, h = 7,5–8 h, 43–50 € je freigesetzter Stunde, laufende Kosten postenweise. **Gültig ist Abschnitt 7.** Mit 320 Berichten und unverändertem Planwert (p = 1,5 h) wären es H = 320 × (7,5–8 × 0,7 − 1,5) = **1.200–1.312 h** statt 1.025 h (E).
+
 **Rechenweg:** Nettoersparnis je Bericht d = h · s − p. Freigesetzte Stunden H = N · a · d. Zeitersparnis Z = d / h. Nutzen B = H · w.
 
 d = 8 · 0,70 − 1,5 = 5,6 − 1,5 = **4,1 h** je Bericht. Z = 4,1 / 8 = **51,3 %**. Das gilt in beiden Fällen, denn h und s haben keine Spanne. p ist Platzhalter (L3).
 
 | Schritt | Fall A (ungünstige Enden) | Fall B (günstige Enden) |
 |---|---|---|
-| N · a (Annahme L1, a = 100 %) | 250 | 250 |
-| H = 250 · 4,1 | **1.025 h** | **1.025 h** |
+| N · a (Annahme L1, a = 100 %) | 250 · *überholt (02.12.2026, CFO 1B 3.1): 320 ± 10 %* | 250 · *überholt (02.12.2026, CFO 1B 3.1): 320 ± 10 %* |
+| H = 250 · 4,1 | **1.025 h** · *überholt (02.12.2026, CFO 1B 3.1); neu Abschnitt 7* | **1.025 h** · *überholt (02.12.2026, CFO 1B 3.1); neu Abschnitt 7* |
 | Z | **51,3 %** | **51,3 %** |
 | w | 68 €/h | 76 €/h |
 | B = H · w | 69.700 € | 77.900 € |
@@ -168,6 +179,9 @@ d = 8 · 0,70 − 1,5 = 5,6 − 1,5 = **4,1 h** je Bericht. Z = 4,1 / 8 = **51,3
 Den Wert für V voll anzurechnen ist eine Obergrenze. V enthält Personalkosten, die in H schon stecken (CFO 2B 1.1), und ein Agent vermeidet nicht jede Nachanalyse.
 
 ## 3. Sensitivität: Welche Annahmen kippen das Ergebnis?
+
+> [!warning] Überholt (02.12.2026) für K1
+> Die K1-Zeilen dieses Abschnitts (Schwellen 98 / 137–211 Berichte, Matrix je Prüfzeit) rechnen mit 68–76 €/h, I = 22.480–28.720 € und L = 20–30 T€. ~~Neue Schwellen und Matrix: Abschnitt 7.4 und 7.5.~~ **Gültig seit Bereinigung 02.12.2026: Payback-Tabelle §7.3, Mindestquoten §7.4.** L1 (320, CFO 1B 3.1), L4 (BL 1B 3.2b), L8 (CFO 1B 3.4a/b) und L9 (CFO 1B 3.4c) sind geschlossen; L3 und L2 bleiben offen.
 
 Jeweils eine Größe verändert, der Rest wie in Abschnitt 2.
 
@@ -211,6 +225,9 @@ Jeweils eine Größe verändert, der Rest wie in Abschnitt 2.
 
 ## 4. Fazit [Deutung]
 
+> [!warning] Überholt (02.12.2026, CFO 1B 3.1, 3.4)
+> Das Fazit zu K1 (Payback 4,7–8,7 Monate bei 250 Berichten) gilt nicht mehr. ~~Neues Ergebnis in Abschnitt 7.7: bei genau 30 % Ersparnis 11–35 Monate, beim Planwert je nach Prüfzeit eines KI-Entwurfs 4–9 Monate.~~ überholt (02.12.2026, Bereinigung). Gültig §7.6: bei genau 30 % **9,6 / 12,1 / 29,5 Monate** (günstig / mittel / ungünstig mit Schulung, teuerster Stack), beim Planwert (ungemessen) 5,4–8,9 Monate.
+
 - **K1 besteht** mit den Interviewzahlen alle vier rechenbaren CFO-Kriterien, in beiden Fällen. Das gilt **nur unter Annahmen** für drei Lücken: die Zahl der Standardberichte, ihren nutzbaren Anteil und die Prüfzeit. Robust ist die Zeitersparnis: 51 % bei Prüfzeiten bis 3,2 h. Kritisch ist der Payback: Er braucht mindestens 137–211 nutzbare Standardberichte. Bei der Teamannahme von 250 sind es 4,7–8,7 Monate. Den GF-Test („halber Tag“) besteht K1 nur bei einer Prüfzeit unter 1,6 h.
 - **K2 besteht nicht** mit Interviewzahlen und Platzhaltern. 30 % und 400 h gehen knapp durch, der Payback ≤ 12 Monate scheitert in beiden Fällen (Fall A: kein Payback, Fall B: 16,5 Monate). K2 besteht nur, wenn Fall B mit einer zusätzlichen Annahme zusammenkommt: ≥ 13,5 min je Begleitschein, ≥ 1,9 h je Fraktion, angerechnete vermiedene Kosten ≥ 6,1 T€ oder ein Brutto-Payback.
 - **K4** lässt sich nicht rechnen. Die Schwelle ist niedrig (17–37 min je Angebot).
@@ -221,17 +238,19 @@ Jeweils eine Größe verändert, der Rest wie in Abschnitt 2.
 
 | Nr | Lücke | Zielperson | Kippt |
 |---|---|---|---|
-| L1 | Zahl der Standardberichte 2025 | CFO | K1 Payback |
-| L3 | Dauer der Prüfung eines Standardberichts (Vier-Augen) | BL | K1 GF-Test, Payback |
+| L1 | Zahl der Standardberichte 2025 · **geschlossen (02.12.2026, CFO 1B 3.1): 320 ± 10 %** | CFO | K1 Payback |
+| L3 | Dauer der Prüfung eines Standardberichts (Vier-Augen) · **gefragt und beantwortet für die heutige Prüfung (20–30 min, BL 1B 3.2a); die Prüfzeit eines KI-Entwurfs bleibt offen**, siehe §7.3 (Planwert) und §7.4 (Mindestquote, p_max) | BL | K1 GF-Test, Payback |
 | L2 | Anteil der Rahmenverträge, die eine Drittverarbeitung (EU-Cloud) ausschließen | CFO | K1 Payback |
-| L8 | Payback-Definition: netto oder brutto, Zählbeginn | CFO | K2 Fall B |
+| L8 | Payback-Definition: netto oder brutto, Zählbeginn · **geschlossen (02.12.2026, CFO 1B 3.4a/b): netto, ab Dauerbetrieb** | CFO | K2 Fall B |
 | W#2 | Pilot: Laufzeit und Zahl der Beteiligten (Widerspruch, keine Lücke im engeren Sinn) | GF | Pilot intern, K1 im Grenzbereich |
 | L5 / L6 | Fraktionen pro Jahr; Stunden je gefährlicher Fraktion | BL | K2 Payback |
 | L7 | Minuten je Begleitschein (Mengenbilanz, Wiegeschein) | BL | K2 Fall B |
 | L10 | Werden vermiedene Nachanalysekosten angerechnet? | CFO | K2 Fall B |
-| L9 | Ist die interne Kontrolle (5 % PL, 5 T€) dieselbe Zeit wie die Prüfzeit je Vorgang? | CFO | Doppelzählung in L |
-| L4 | Nacharbeitsquote (Rückläufer je 10 Berichte) | BL | Kriterium Fehlerquote |
-| – | Interner Kostensatz Fachkoordinator | CFO | Pilot intern (gering) |
+| L9 | Ist die interne Kontrolle (5 % PL, 5 T€) dieselbe Zeit wie die Prüfzeit je Vorgang? · **geschlossen (02.12.2026, CFO 1B 3.4c): nein, zusätzlich** | CFO | Doppelzählung in L |
+| L4 | Nacharbeitsquote (Rückläufer je 10 Berichte) · **geschlossen (02.12.2026, BL 1B 3.2b): 3 von 10** | BL | Kriterium Fehlerquote |
+| – | Interner Kostensatz Fachkoordinator · **geschlossen (02.12.2026, CFO 1B 3.4d): 65 €/h** | CFO | Pilot intern (gering) |
+
+Offene Lücken für Runde 4 führt ab 02.12.2026 nur noch [[Widersprüche & Datenlücken]] („Lücken für Runde 4“).
 
 ## 6. Abweichungen der Volltexte von den bisherigen Notizen
 
@@ -247,5 +266,305 @@ Jeweils eine Größe verändert, der Rest wie in Abschnitt 2.
 | 8 | Auftrag „Payback ≤ 12 Monate“ | harte Grenze | 12 Monate sind das Ziel, 18 die „absolute Grenze“ (CFO 1A 1.1). CFO 2B 1.5 nennt für den Dauerbetrieb nur „höchstens 18 Monate“ | K2 Fall B (16,5 Monate) besteht die 18-Monats-Grenze |
 | 9 | [[Leitplanken für KI-Agenten]] §5 | 400 h als Wirtschaftlichkeitshürde | Die CFO begründet 400 h mit der Deckung von knapp 30 T€ laufenden Kosten (CFO 2B 1.5), nicht mit der Amortisation | Payback ≤ 12 braucht bei diesen Kosten 559–864 h (Abschnitt 0) |
 | 10 | [[Kandidaten Einsatzbereiche]] K2 | Volumen 40–50 Projekte, ~100 EN, ~700 Begleitscheine | Zusätzlich ~200 Übernahmescheine und ~20 SBB-Nachforderungen/Jahr (1 von 5 EN) (BL 1B 1.8a) | ergänzt, nicht gerechnet |
+
+## 7. Payback nach CFO 1B 3.4 (Stand 02.12.2026, bereinigt nach CFO-Prüfung)
+
+Gilt für K1 (Standardbericht). Abschnitte 0–4 sind für K1 insoweit überholt. Rechnung im Scratchpad nachgerechnet, nicht im Vault.
+
+> [!important] Bereinigung 02.12.2026 (nach CFO-Prüfung, vom PM gegen den Volltext bestätigt)
+> 1. **Pflege ist ein eigener Posten.** CFO 1B 3.4b zählt die laufenden Kosten einzeln auf: „Lizenzen, externe Betreuung, interne Kontrolle, Pflege“. Die Lesart „Pflege steckt in der Kontrolle“ ist **überholt (02.12., CFO 1B 3.4b)**.
+> 2. **Lizenzen nach Listenpreis** statt 7.200–12.000 €/Jahr ([[Recherche Lizenz- und Nutzungskosten K1]] §5). Einmaliges Einlesen der Altgutachten gehört in I, nicht in L.
+> 3. **Schulung** (≤ 5.000 €/Jahr, CFO 2B 1.4) steht im ungünstigen Fall als Posten in L und nicht mehr nur als Sensitivität.
+> 4. **Nachfragedeckel:** Verkauft werden höchstens 840 h, die Obergrenze aus W1 ([[Problemkosten]]). Der Deckel gilt auch für den Planwert. Daneben steht die Variante mit 290 h.
+> 5. Die Kennung für 290–840 h ist **E** (errechnet), nicht G.
+> 6. Die Schreibzeit 7,5–8 h ist mit **BL 1B 3.2c** belegt, wie in [[Problemkosten]] (vorher fälschlich „BL 1B 3.2a/b“).
+>
+> Es gibt keine Fragerunde 4 mehr (Nutzer, 02.12.2026). Fehlende Zahlen bleiben **Annahmen (A)** und werden nicht mehr erfragt. Die alte Fassung von §7 steht unverändert in §7.7 und ist als **überholt (02.12.)** markiert.
+
+### 7.1 Rechenregeln
+
+| Regel | Wert | Kennung | Quelle |
+|---|---|---|---|
+| Zählbeginn | ab Start des Dauerbetriebs; der Pilot zählt nicht in die Monate, sein Nutzen auch nicht | G | CFO 1B 3.4a |
+| Rechnung | netto: Nutzen minus laufende Kosten (Lizenzen, externe Betreuung, interne Kontrolle, Pflege) | G | CFO 1B 3.4b |
+| Ziel / Grenze | 12 Monate, spätestens 18 | G | CFO 1B 3.4b, CFO 1A 1.1 |
+| Einführung I (Basis) | rund 22.000 € | G | CFO 1B 3.4b |
+| + einmaliges Einlesen der Altgutachten | 22 / 77 / 200 € (günstig / mittel / ungünstig) | E aus C-Listenpreisen; Seiten und Scananteil A | [[Recherche Lizenz- und Nutzungskosten K1]] §6 |
+| I gesamt | 22.022 / 22.077 / 22.200 € | E | 22.000 + Einlesen. Möglicherweise steckt das Einlesen schon im externen Pilotbudget (≤ 10.000 €, CFO 1A 1.1). Wirkung höchstens +0,3 Monate |
+| DB je verkaufter PL-Stunde | 90 € × 80 % = 72 € | G | CFO 1B 3.4b |
+| Verkaufsquote q | 60–70 %, mittel 65 % | G (mittel E) | CFO 1B 3.4b |
+| Menge N | 320 Standardberichte/Jahr (± 10 % nur als Sensitivität) | G | CFO 1B 3.1 („Für Ihre Hochrechnung nehmen Sie bitte diese Zahl.“) |
+| Schreibzeit h je Bericht, inkl. 0,5–1 h Korrektur | 7,5–8 h, mittel 7,75 h | G (mittel E) | **BL 1B 3.2c** |
+| Vier-Augen-Prüfung 20–30 min | kommt obendrauf (G, BL 1B 3.2a, 3.2c); bleibt unter K1 bestehen und zählt **nicht** als freigesetzte Zeit (**E**) | G / **E** | Dauer und „obendrauf“: BL 1B 3.2a, 3.2c. „Bleibt bestehen“ ist abgeleitet: GF 1B 3.1b sagt nur, dass jeder Bericht von einem Ingenieur geprüft und unterschrieben wird (geändert 02.12.2026 nach [[Prüfprotokoll]] #14, vorher G) |
+| Prüfung des KI-Entwurfs durch den PL | steckt in der Bearbeitungszeit und mindert die Ersparnis | G | CFO 1B 3.4c |
+| Ersparnisquote Basisfall | 30 % (Hürde der CFO, inkl. Prüfzeit) | G | CFO 2B 1.5, CFO 1A 1.4 |
+| Ersparnisquote Planwert | Z = 0,7 × a − p/h; 70 % Regelarbeit, a = Abdeckung (nächste Zeile), p = Prüfzeit des KI-Entwurfs (L3) | G (0,7) / **A** (a, p) | BL 1A 1.2; p ungemessen. Formel wie [[Benchmarks PoC]] §9a |
+| **Abdeckung a** | Anteil der Regelarbeit (bzw. der Berichte), den der Agent tatsächlich übernimmt. **Rechenwert in §7.3–7.4: a = 1**; Spanne 0,5–1; Vergleichszeilen mit a = 0,5 in §7.3, kritische Abdeckung in §7.3a | **A** | Kein Interview nennt, wie viel der 70 % auf den Datenteil entfällt (UA3 in [[Widersprüche & Datenlücken]]; [[Benchmarks PoC]] §9a). **Der PoC misst a nicht.** Bis 02.12.2026 still mit 1 gerechnet ([[Prüfprotokoll]] #18) |
+| **Nachfragedeckel** | verkaufte Stunden ≤ **840 h** (Obergrenze); Variante **290 h** (Untergrenze) | **E** | [[Problemkosten]] Blatt W1: 80 Anfragen (CFO 1B 3.5a) → 70–72 verlorene; × 50–100 % nur wegen Kapazität (**Ann.6, A**) × 50–70 % Erfolgsquote (GF 1B 1.2c) × 1.500 € (CFO 1C 1.2) ÷ 90 €/h (CFO 1B 3.4b). Obergrenze, weil der Auftragswert Laborkosten enthält |
+| Verkaufte Stunden | min(F × q; 840) | E | |
+| Formel | Payback (Monate) = I / ((verkaufte h × 72 € − L) / 12) | E | |
+| Kostensicht (Vergleich) | I / ((F × 60 € − L) / 12), alle freigesetzten Stunden, ohne q und Deckel | E | 60 €/h CFO 1A 1.4. **Nicht** die Rechnung der CFO; sie zählt nur verkaufte Stunden (CFO 1B 3.4b, 3.5b) |
+
+### 7.2 Laufende Kosten L je Posten (€/Jahr)
+
+| Posten | günstig | mittel | ungünstig | ungünstig, nur Stack A | Kennung | Quelle / Rechenweg |
+|---|---|---|---|---|---|---|
+| Lizenzen/API | 1.020 (85 €/Monat, Stack A) | 2.280 (190 €/Monat, Stack B Paket) | 5.580 (465 €/Monat, Stack C) | 1.440 (120 €/Monat) | E aus C-Listenpreisen; Token-Mengen **A** | [[Recherche Lizenz- und Nutzungskosten K1]] §5. Kostendach 1.000 €/Monat (CFO 1C 1.1) in allen Fällen eingehalten |
+| Externe Betreuung | 3.000 | 3.000 | 3.000 | 3.000 | G (Obergrenze) | CFO 2B 1.4; als Posten genannt CFO 1B 3.4b. Kein niedrigerer Wert belegt |
+| Interne Kontrolle (QS: Stichproben Blanco, Fehlerliste, Freigabe Regeländerungen) | 4.950 (82,5 h × 60 €) | 5.000 („rund 5.000 Euro“) | 5.362,50 (82,5 h × 65 €) | 5.362,50 | E / G (mittel) | 5 % von 1.650 h = 82,5 h, CFO 1B 3.4c. **Satz 60 €/h ist für diesen Posten abgeleitet (E):** CFO 1B 3.4c nennt nur „gut 80 Stunden, rund 5.000 Euro“, keinen Satz; 5.000 € ÷ 82,5 h ≈ 60,6 €/h. Er deckt sich mit dem PL-Kostensatz rund 60 €/h (CFO 1A 1.4, G). 65 €/h Blanco (CFO 1B 3.4d, G) |
+| Pflege (Blanco) | 2.340 (3 h × 12 × 65 €) | 2.730 (3,5 h × 12 × 65 €) | 3.120 (4 h × 12 × 65 €) | 3.120 | E aus G | 3–4 h/Monat GF 1B 3.2a; 65 €/h CFO 1B 3.4d. **Eigener Posten** (CFO 1B 3.4b) |
+| Schulung | 0 | 0 | 5.000 | 5.000 (Variante ohne: 0) | G (Obergrenze) | CFO 2B 1.4. CFO 1B 3.4b nennt Schulung nicht. Deshalb nur im ungünstigen Fall |
+| **L gesamt** | **11.310** | **13.010** | **22.062,50** | **17.922,50** (ohne Schulung 12.922,50) | E | Summe |
+| ungünstig ohne Schulung | – | – | 17.062,50 | 12.922,50 | E | |
+
+### 7.3 Payback-Tabelle K1 (gültig ab 02.12.2026)
+
+Basisfall = genau 30 % Ersparnis, die Hürde der CFO. Planwert = **Chance, ungemessen**: Er hängt an der Prüfzeit p eines KI-Entwurfs (L3, **A**). Planwert-Zellen: **ungünstig · günstig** (Schreibzeit, q, L und I wie die Basisfall-Spalten „ungünstig“ bzw. „günstig“).
+
+| Zeile | Basis 30 % günstig | Basis 30 % mittel | Basis 30 % ungünstig | Planwert p = 0,5 h | Planwert p = 1,0 h | Planwert p = 1,5 h | Kennung |
+|---|---|---|---|---|---|---|---|
+| Schreibzeit h / Quote q | 8 h / 0,70 | 7,75 h / 0,65 | 7,5 h / 0,60 | 7,5 / 0,6 · 8 / 0,7 | wie links | wie links | G (mittel E) |
+| Ersparnisquote Z | 30 % | 30 % | 30 % | 63,3 % · 63,8 % | 56,7 % · 57,5 % | 50,0 % · 51,3 % | G / E aus A |
+| Freigesetzte h F = 320 × h × Z | 768 | 744 | 720 | 1.520 · 1.632 | 1.360 · 1.472 | 1.200 · 1.312 | E |
+| F × q (ohne Deckel) | 538 | 484 | 432 | 912 · 1.142 | 816 · 1.030 | 720 · 918 | E |
+| **Verkaufte h (Deckel 840)** | **538** | **484** | **432** | **840 · 840** | **816 · 840** | **720 · 840** | E |
+| DB = verkaufte h × 72 € | 38.707 | 34.819 | 31.104 | 60.480 · 60.480 | 58.752 · 60.480 | 51.840 · 60.480 | E |
+| L Lizenzen | 1.020 | 2.280 | 5.580 | 5.580 · 1.020 | wie links | wie links | E (Token A) |
+| L Betreuung | 3.000 | 3.000 | 3.000 | 3.000 · 3.000 | wie links | wie links | G |
+| L Kontrolle | 4.950 | 5.000 | 5.362,50 | 5.362,50 · 4.950 | wie links | wie links | E / G |
+| L Pflege | 2.340 | 2.730 | 3.120 | 3.120 · 2.340 | wie links | wie links | E aus G |
+| L Schulung | 0 | 0 | 5.000 | 5.000 · 0 | wie links | wie links | G |
+| **L gesamt** | **11.310** | **13.010** | **22.062,50** | 22.062,50 · 11.310 | wie links | wie links | E |
+| Netto = DB − L | 27.397 | 21.809 | 9.042 | 38.418 · 49.170 | 36.690 · 49.170 | 29.778 · 49.170 | E |
+| I | 22.022 | 22.077 | 22.200 | 22.200 · 22.022 | wie links | wie links | E |
+| **Payback (Monate)** | **9,6** | **12,1** | **29,5** | **6,9 · 5,4** | **7,3 · 5,4** | **8,9 · 5,4** | E |
+| ungünstig, teuerster Stack, ohne Schulung | – | – | 19,0 | 6,1 | 6,4 | 7,7 | E |
+| ungünstig, Stack A, ohne Schulung | – | – | 14,7 | 5,6 | 5,8 | 6,8 | E |
+| ungünstig, Stack A, mit Schulung | – | – | 20,2 | 6,3 | 6,5 | 7,9 | E |
+| Variante: nur 290 h verkauft | 27,6 | 33,7 | **kein Payback** (DB 20.880 < L); Stack A ohne Schulung 33,5 | kein · 27,6 | kein · 27,6 | kein · 27,6 | E |
+| Vergleich Kostensicht 60 €/h (F × 60 − L) | 7,6 | 8,4 | 12,6 | 3,9 · 3,1 | 4,5 · 3,4 | 5,3 · 3,9 | E |
+| 12 / 18 Monate gehalten? | ja / ja | **nein (12,1)** / ja | nein / nein (Stack A ohne Schulung: nein / ja) | ja / ja | ja / ja | ja / ja | E |
+| **Vergleich Abdeckung a = 0,5 (A):** Ersparnisquote Z = 0,35 − p/h | Obergrenze 35 % (p = 0); 30 % nur bei p ≤ 0,40 h | Obergrenze 35 %; 30 % nur bei p ≤ 0,39 h | Obergrenze 35 %; 30 % nur bei p ≤ 0,375 h | 28,3 % · 28,8 % | 21,7 % · 22,5 % | 15,0 % · 16,3 % | E aus A (a, p) |
+| a = 0,5: verkaufte h (Deckel greift nicht) | 627 | 564 | 504 | 408 · 515 | 312 · 403 | 216 · 291 | E |
+| **a = 0,5: Payback (Monate)** | **7,8** (bei p = 0) | **9,6** (bei p = 0) | **18,7** (bei p = 0) | **36,4 · 10,2** | **rd. 660 (praktisch kein) · 14,9** | **kein · 27,4** | E |
+| a = 0,5: 12 / 18 Monate gehalten? | ja / ja, nur wenn p ≤ ~0,4 h | ja / ja, nur wenn p ≤ ~0,4 h | nein / nein | nein / nein · ja / ja | nein / nein · nein / ja | nein / nein · nein / nein | E |
+
+Rechenbeispiel (Basis ungünstig): F = 320 × 7,5 × 0,3 = 720 h; verkauft 720 × 0,6 = 432 h; DB 432 × 72 = 31.104 €; netto 31.104 − 22.062,50 = 9.041,50 €; Payback 22.200 / (9.041,50 / 12) = 29,5 Monate.
+
+**Der Deckel wirkt:** Im günstigen Fall verkauft der Planwert in allen drei Zeilen nur 840 h statt 918–1.142 h. Der Payback bleibt deshalb bei 5,4 Monaten, gleich welche Prüfzeit p gilt. Ohne Deckel wären es 3,7 / 4,2 / 4,8 Monate. Im ungünstigen Fall greift der Deckel nur bei p = 0,5 h (912 → 840 h).
+
+**Datenqualität der Tabelle:** G = I (Basis), 72 €, q, N, h, 30 %, Betreuung, Pflegestunden, Kostensätze, Schulung (Obergrenze). E = alle Summen, der Deckel 290–840 h und die Lizenzsummen. A = Token-Mengen hinter den Lizenzen, Seiten und Scananteil beim Einlesen, **Ann.6** im Deckel (50–100 % der Absagen nur wegen Kapazität), **p** im Planwert und die **Abdeckung a** (Rechenwert 1). Der Basisfall hängt nur über Lizenzen (klein) und Deckel an A, setzt aber voraus, dass 30 % überhaupt erreichbar sind; das hängt an a und p (§7.3a). Beim Planwert tragen p und a (beide A) das ganze Ergebnis.
+
+Rechenbeispiel a = 0,5 (Planwert ungünstig, p = 0,5 h): Z = 0,7 × 0,5 − 0,5 / 7,5 = 28,3 %; F = 320 × 7,5 × 0,283 = 680 h; verkauft 680 × 0,6 = 408 h; DB 29.376 €; netto 29.376 − 22.062,50 = 7.313,50 €; Payback 22.200 / (7.313,50 / 12) = 36,4 Monate.
+
+### 7.3a Kritische Abdeckung (ab wann 30 % bzw. die Mindestquoten erreichbar sind)
+
+Rechenweg: aus Z = 0,7 × a − p/h folgt a_min = (r + p/h) / 0,7. Werte für h = 7,5 h (ungünstig); bei h = 8 h liegen sie um höchstens 0,02 niedriger. Alle Werte **E aus A** (a, p).
+
+| Ziel-Ersparnisquote r | p = 0 | p = 0,5 h | p = 1,0 h | p = 1,5 h |
+|---|---|---|---|---|
+| **30 % (Hürde der CFO, CFO 2B 1.5)** | **0,43** | **0,52** | **0,62** (h = 8: 0,61) | **0,71** (h = 8: 0,70) |
+| 12 Monate, Stack A ohne Schulung (r ≥ 33,9 %, §7.4) | 0,48 | 0,58 | 0,67 | 0,77 |
+| 12 Monate, teuerster Stack ohne Schulung (37,9 %) | 0,54 | 0,64 | 0,73 | 0,83 |
+| 12 Monate, Stack A mit Schulung (38,7 %) | 0,55 | 0,65 | 0,74 | 0,84 |
+| 12 Monate, teuerster Stack mit Schulung (42,7 %) | 0,61 | 0,71 | 0,80 | 0,90 |
+| 18 Monate, teuerster Stack ohne Schulung (30,7 %) | 0,44 | 0,53 | 0,63 | 0,72 |
+| 18 Monate, Stack A mit Schulung (31,6 %) | 0,45 | 0,55 | 0,64 | 0,74 |
+| 18 Monate, teuerster Stack mit Schulung (35,6 %) | 0,51 | 0,60 | 0,70 | 0,79 |
+
+(18 Monate, Stack A ohne Schulung: bindend ist die 30-%-Hürde, also Zeile 1.) Die Werte für 30 % stimmen mit UA3 in [[Widersprüche & Datenlücken]] und [[Benchmarks PoC]] §9a überein.
+
+**Lesart:**
+- Unter a = 0,43 ist die 30-%-Hürde auch bei p = 0 nicht erreichbar. Bei a = 0,5 hält sie nur, wenn die Prüfung eines KI-Entwurfs höchstens rund **23–24 min** dauert (p ≤ 0,375–0,40 h).
+- Bei a = 0,5 liegt die Ersparnisquote auch beim Planwert unter 30 % (15–29 %). Der Payback im ungünstigen Fall liegt dann bei 36 Monaten oder es gibt keinen; im günstigen Fall bei 10,2–27,4 Monaten. Die Obergrenze (p = 0) ergibt 7,8 / 9,6 / 18,7 Monate.
+- Eine Mindestquote für 12 Monate, die für jeden Stack trägt, verlangt bei p = 1 h eine Abdeckung von mindestens **0,80**, bei p = 0,5 h mindestens 0,71.
+- a ist neben p und der Nachfrage die dritte Größe, die das Ergebnis trägt. Weil der PoC a nicht misst ([[Benchmarks PoC]] §9a), zeigt erst die Zeitmessung im Pilot (Bearbeitungszeit vorher gegen nachher, CFO 1B 3.4c) das Produkt aus a und p, als gemessenes r.
+
+**Menge ± 10 % (Sensitivität, CFO 1B 3.1):** N = 352: günstig 8,5 (korrigiert 02.12.2026, vorher 8,4; 8,45 gerundet), ungünstig 21,9 Monate. N = 288: günstig 11,2, ungünstig 44,9 Monate (E). Menge, die bei 30 % für 12 Monate nötig ist: günstig 276, mittel 323, ungünstig 455 Berichte; ungünstig mit Stack A ohne Schulung 361 (E: (L + I) / (h × 0,3 × q × 72)).
+
+### 7.4 Mindestquote als Abbruchkriterium für den Pilot
+
+Ungünstiger Fall: h = 7,5 h, q = 0,6, N = 320, I = 22.200 €. Gesucht ist die Ersparnisquote r (inkl. Prüfzeit des KI-Entwurfs), ab der der Payback 12 bzw. 18 Monate hält.
+
+Rechenweg: nötiger DB B = L + I × 12 / T; verkaufte h = B / 72; freigesetzte h = verkaufte h / 0,6; r = freigesetzte h / (320 × 7,5 = 2.400 h). Größte zulässige Prüfzeit je KI-Entwurf: p_max = (0,7 − r) × 7,5 h.
+
+| Ziel | Stack A, ohne Schulung (L 12.922,50) | Stack A, mit Schulung (L 17.922,50) | teuerster Stack, ohne Schulung (L 17.062,50) | teuerster Stack, mit Schulung (L 22.062,50) |
+|---|---|---|---|---|
+| **12 Monate** | **r ≥ 33,9 %** (p ≤ 2,7 h; 488 verkaufte h) | **r ≥ 38,7 %** (p ≤ 2,3 h; 557 h) | **r ≥ 37,9 %** (p ≤ 2,4 h; 545 h) | **r ≥ 42,7 %** (p ≤ 2,0 h; 615 h) |
+| **18 Monate** | r ≥ 26,7 %, **bindend ist die 30-%-Hürde** (p ≤ 3,0 h; 385 h) | **r ≥ 31,6 %** (p ≤ 2,9 h; 454 h) | **r ≥ 30,7 %** (p ≤ 2,9 h; 443 h) | **r ≥ 35,6 %** (p ≤ 2,6 h; 512 h) |
+
+Alle Werte E. Zum Vergleich der günstige Fall: 25,8 % für 12, 20,1 % für 18 Monate. Dort bindet die 30-%-Hürde.
+
+**Lesart:**
+- Ein Abbruchkriterium, das für jeden Stack und mit Schulung trägt: **gemessene Ersparnisquote unter 43 % → 12 Monate nicht gesichert; unter 36 % → 18-Monats-Grenze nicht gesichert.** Mit festgelegtem Stack A (Leitstack, [[Entscheidungslog]] #9) liegen die Schwellen bei 39 % bzw. 32 %, wenn die Schulung anfällt.
+- In Prüfzeit ausgedrückt: Dauert die Prüfung eines KI-Entwurfs länger als rund **2 h** (teuerster Stack mit Schulung) bzw. **2,3–2,7 h** (Stack A), sind 12 Monate im ungünstigen Fall nicht mehr erreichbar. Das ist deutlich strenger als die Abbruchgrenze des GF, nach der das Prüfen „nach sechs Wochen Eingewöhnung“ nicht länger dauern darf als das Selberschreiben (GF 1B 3.1a), also p < 7,5–8 h.
+- **Bedingung Nachfrage:** Jede Mindestquote setzt 385–615 verkaufte Stunden voraus. Das liegt über der Untergrenze von 290 h. Liegt die Nachfrage dort, reicht keine Ersparnisquote für 12 oder 18 Monate. Die Quote ist dann nicht das Problem (§7.4a).
+- Alle Mindestquoten gelten bei Abdeckung a = 1 als Rechenwert; welche Abdeckung sie voraussetzen, zeigt §7.3a.
+
+### 7.4a Nachfrage als Schwelle und Entscheidungstor
+
+Die CFO zählt nur verkaufte Stunden (CFO 1B 3.4b, 3.5b). Die Nachfrage ist deshalb eine eigene Schwelle neben der Ersparnisquote. Sie wird hier nur gerechnet und benannt.
+
+| Größe | günstig | mittel | ungünstig | ungünstig, Stack A ohne Schulung | Kennung | Rechenweg / Quelle |
+|---|---|---|---|---|---|---|
+| Verkaufte h, die der Basisfall (genau 30 %) selbst unterstellt | 538 | 484 | **432** | 432 | E | F × q aus §7.3. **Untergrenze rund 430 verkaufte h bei 30 %** |
+| Verkaufte h für Payback 12 Monate (gleich bei welcher Ersparnisquote) | 463 | 487 | 615 | 488 | E | (L + I) / 72 € |
+| Verkaufte h für Payback 18 Monate | 361 | 385 | 512 | 385 | E | (L + I × 12/18) / 72 € |
+| Nachfrage Untergrenze (Szenario) | 290 | 290 | 290 | 290 | E auf A (Ann.6) | [[Problemkosten]] Blatt W1 |
+| Payback bei 290 h | 27,6 | 33,7 | kein (DB 20.880 € < L) | 33,5 | E | §7.3 |
+| Nachfrage Obergrenze (Deckel) | 840 | 840 | 840 | 840 | E auf A (Ann.6) | [[Problemkosten]] Blatt W1; Obergrenze, weil 1.500 € Auftragswert Laborkosten enthält |
+
+**Schwelle:** K1 braucht bei genau 30 % **mindestens rund 430 verkaufte Stunden im Jahr**, damit der Basisfall überhaupt gilt, und 463–615 verkaufte Stunden für 12 Monate. Die belegbare Untergrenze von **290 h ist das Untergrenzen-Szenario**: Dort hält kein Fall 12 oder 18 Monate, gleich welche Ersparnis gemessen wird. Die 430 h liegen bei rund einem Viertel der Spanne 290–840 h. Erreicht werden sie nur, wenn Ann.6 (Anteil der Absagen nur wegen Kapazität, A) bei mindestens rund 51 % (Erfolgsquote 70 %, 72 Anfragen) bis 74 % (Erfolgsquote 50 %, 70 Anfragen) liegt (E: 430 / (Anfragen × Erfolgsquote × 1.500 € / 90 €)), oder wenn Nachfrage dazukommt, die das Blatt W1 nicht zählt (verschobene Aufträge, CFO 1B 3.5a).
+
+**Gegenrechnung Auslastung:** Die Lücke zwischen heutiger Auslastung 73 % und Ziel 80 % (CFO 1B 3.5b) entspricht 924–1.040 h im Jahr ([[Problemkosten]] Blatt W1, E auf Ann.1). Die nötigen 430–615 h wären knapp die Hälfte bis zwei Drittel davon. §7 rechnet bewusst nur mit dem Deckel aus den Absagen, weil die Auslastungslücke nichts darüber sagt, ob Aufträge fehlen oder Kapazität.
+
+**Entscheidungstor (Messgrößen der CFO, CFO 1B 3.5b):** Ob die Stunden in Aufträgen landen, zeigt sich erst nach **6–12 Monaten Dauerbetrieb**. Gemessen wird monatlich gegen das Vorjahr:
+- fakturierbare Auslastung der PL, heute rund 73 %, Ziel 80 % (Hauptgröße);
+- Zahl der Absagen und Abwehrangebote (Liste wird mit dem Pilot eingeführt, gibt es bisher nicht);
+- angenommene B2B-Aufträge und deren Umsatz;
+- Vorlauf bis zum Projektstart (laut CFO „kein Ertrag“, nur Nebengröße).
+
+Rechnerischer Maßstab für das Tor: Die rund 430 h entsprechen bei 13.200–14.850 PL-Stunden im Jahr ([[Problemkosten]], E auf Ann.1) **etwa 3 Prozentpunkten Auslastung** (430 / 14.850 = 2,9 bis 430 / 13.200 = 3,3 Punkte), 615 h etwa 4,1–4,7 Punkten. Der Pilot zeigt nur die Stundenersparnis je Bericht, nicht den Ertrag (CFO 1B 3.5b).
+
+### 7.5 Was der PoC misst und was Annahme bleibt
+
+Der **PoC und der Pilot messen** die Ersparnisquote r als Schreibzeit vorher gegen Bearbeitungszeit nachher. Darin steckt die Prüfzeit des KI-Entwurfs durch den PL (CFO 1B 3.4c), damit auch **p** (L3). Grundlage sind 15–20 Standardberichte (BL 2B 1.5); die CFO verlangt 20–30 Vorgänge (CFO 1A 1.4). Ein Probelauf zeigt dazu die Token je Bericht und ersetzt die Token-Annahme hinter den Lizenzen. Für den Payback ist das aber unerheblich (Lizenzen 1–6 T€/Jahr). Ein PoC ohne echte Daten zeigt r nur als Laborwert. Die Abbruchregel des GF misst erst nach sechs Wochen Eingewöhnung (GF 1B 3.1a).
+
+**Annahme bleibt** auch nach PoC und Pilot (A oder G ohne Messung):
+- die Verkaufsquote q = 60–70 % (G, aber ungemessen). Die CFO sieht erst nach 6–12 Monaten Dauerbetrieb, ob die Stunden in Aufträgen landen (CFO 1B 3.5b);
+- der Nachfragedeckel 290–840 h (E auf Ann.6, A); Entscheidungstor nach 6–12 Monaten Dauerbetrieb über die Messgrößen der CFO (§7.4a, CFO 1B 3.5b);
+- die Abdeckung a (A, Rechenwert 1). Der PoC misst sie nicht; der Pilot misst sie nur zusammen mit p im gemessenen r (§7.3a);
+- ob Schulung anfällt (G Obergrenze, ob sie anfällt, ist offen) und die Höhe der Betreuung (G Obergrenze);
+- die Wahl des Stacks und damit 1.020–5.580 €/Jahr Lizenzen;
+- N = 320 ± 10 % (G, Schwankung im Jahr).
+
+### 7.6 Ergebnis
+
+| Szenario | Payback | 12 Monate | 18 Monate |
+|---|---|---|---|
+| genau 30 %, günstig / mittel / ungünstig | 9,6 / 12,1 / 29,5 Monate | nur günstig | günstig und mittel |
+| genau 30 %, ungünstig, Stack A ohne / mit Schulung | 14,7 / 20,2 Monate | nein | nur ohne Schulung |
+| Planwert p = 0,5–1,5 h (Chance, ungemessen) | 5,4–8,9 Monate | ja | ja |
+| nur 290 h verkauft (Untergrenzen-Szenario; Schwelle rund 430 h, §7.4a) | 27,6 Monate bis kein Payback | nein | nein |
+| Abdeckung a = 0,5 (A): Obergrenze p = 0 / Planwert p = 0,5–1,5 h | 7,8–18,7 / 10,2 Monate bis kein Payback | Obergrenze ohne ungünstig; Planwert nur günstig bei p = 0,5 h | wie 12 Monate, zusätzlich günstig bei p = 1 h |
+| überholt (02.12., vor CFO-Prüfung): 30 % 11,2–34,6, Planwert 3,9–9,3 Monate | ~~siehe §7.7~~ | – | – |
+
+[Deutung] Bei genau 30 % hält K1 die 12 Monate nur im günstigen Fall. Den ungünstigen Fall entscheiden Schulung und Stack: Mit Stack A ohne Schulung hält er die 18 Monate (14,7). Mit Schulung oder dem teuersten Stack hält er sie nicht. Die Lizenzen spielen nach der Recherche nur noch eine kleine Rolle. Die größten Hebel sind jetzt die **Ersparnisquote** (messbar, §7.4; sie hängt an Abdeckung a und Prüfzeit p, beide A, §7.3a) und die **Nachfrage** (nicht messbar vor dem Dauerbetrieb, §7.4a). Im günstigen Fall begrenzt beim Planwert der Deckel von 840 h das Ergebnis, nicht die Prüfzeit.
+
+Offene Zahlen werden nicht mehr erfragt (keine Runde 4). Sie stehen als Annahme in dieser Tabelle; die Liste führt [[Widersprüche & Datenlücken]].
+
+### 7.7 Überholte Fassung (02.12.2026, vor der CFO-Prüfung)
+
+> [!warning] Überholt (02.12.2026, CFO 1B 3.4b, [[Recherche Lizenz- und Nutzungskosten K1]])
+> Die folgenden Unterabschnitte (alte Nummern 7.1–7.7) rechnen mit Lizenzen 7.200–12.000 €/Jahr (A), mit der Lesart „Pflege steckt in der Kontrolle“ (überholt, CFO 1B 3.4b), mit Schulung nur als Sensitivität und mit dem Planwert ohne Nachfragedeckel. Gültig sind §7.1–7.6 oben. Der Text bleibt unverändert zur Nachvollziehbarkeit.
+
+#### (alt) 7.1 Rechenregeln
+
+| Regel | Wert | Kennung | Quelle |
+|---|---|---|---|
+| Zählbeginn | ab Start des Dauerbetriebs (Pilot zählt nicht in die Monate) | G | CFO 1B 3.4a |
+| Rechnung | netto: Nutzen minus laufende Kosten | G | CFO 1B 3.4b |
+| Einführungskosten I | ~22.000 € | G | CFO 1B 3.4b |
+| Verkaufsquote q der frei gewordenen PL-Stunden | 60–70 % | G | CFO 1B 3.4b |
+| DB je verkaufter PL-Stunde | 72 € | G | CFO 1B 3.4b |
+| Nutzen je frei gewordener PL-Stunde | 0,6–0,7 × 72 € = **43,20–50,40 €** | E | |
+| Menge N | 320 Berichte/Jahr ± 10 % (288–352) | G | CFO 1B 3.1 |
+| Schreibzeit h je Bericht | 7,5–8 h | G | ~~BL 1B 3.2a/b~~ richtig: BL 1B 3.2c (korrigiert 02.12.) |
+| Schreibzeit gesamt | 320 × 7,5–8 = 2.400–2.560 h | E | |
+| Formel | Payback (Monate) = I / ((N · h · r · q · 72 − L) / 12) | E | |
+
+Die Vier-Augen-Prüfung durch einen Ingenieur bleibt bestehen (GF 1B 3.1b) und gehört nicht zur frei gewordenen Zeit. Die Prüfung eines KI-Entwurfs durch den PL liegt nach CFO 1B 3.4c in der Bearbeitungszeit, also in r bzw. im Planwert (7.4).
+
+#### (alt) 7.2 Laufende Kosten L
+
+| Posten | niedrig | hoch | Kennung | Quelle / Begründung |
+|---|---|---|---|---|
+| Lizenzen/API | 7.200 €/Jahr (600 €/Monat) | 12.000 €/Jahr (1.000 €/Monat) | **A** (niedrig) / G-Obergrenze (hoch) | 1.000 €/Monat Kostendach CFO 1C 1.1, CFO 2B 1.4. 600 €/Monat ist der Planwert aus [[Konzept B2 – Bürozeit der PL senken]] §6, kein Angebot. Ersetzen durch Anbieterpreis |
+| Externe Betreuung | 3.000 € | 3.000 € | G (Obergrenze) | CFO 2B 1.4; als Posten genannt CFO 1B 3.4b |
+| Interne Kontrolle | 82,5 h × 60 € = 4.950 € | 82,5 h × 65 € = 5.362,50 € | E | 5 % von 1.650 h = 82,5 h, CFO „gut 80 h, rund 5.000 €“ (CFO 1B 3.4c). 60 €/h PL-Satz bzw. 65 €/h Blanco (CFO 1B 3.4d), Stichproben macht Blanco |
+| Pflege (Blanco) | ~~0 € (Lesart „ein Posten“)~~ **überholt (02.12., CFO 1B 3.4b): eigener Posten** | 48 h × 65 € = 3.120 € (Lesart „getrennt“; bei 3 h/Monat 2.340 €) | G (3–4 h/Monat, GF 1B 3.2a) / E | Ob die Pflege in den 5 % Kontrolle steckt, ist offen (Widerspruch #8). CFO 1B 3.4c zählt „Freigabe von Regeländerungen“ zur Kontrolle, das spricht für „ein Posten“ |
+| **L gesamt** | **15.150 €** | **23.482,50 €** | E | |
+| Sensitivität Schulung | – | + 5.000 € → 28.482,50 € | G (Obergrenze CFO 2B 1.4) | CFO 1B 3.4b nennt Schulung nicht mehr. Nur als Sensitivität |
+
+L nach Lesart (Lizenzen 600 / 1.000 €/Monat):
+
+| Lesart Kontrolle/Pflege | L bei 600 €/Monat | L bei 1.000 €/Monat |
+|---|---|---|
+| ~~ein Posten, Kontrolle zu 60 €~~ überholt (02.12., CFO 1B 3.4b) | 15.150 € | 19.950 € |
+| ~~ein Posten, Kontrolle zu 65 €~~ überholt (02.12., CFO 1B 3.4b) | 15.562,50 € | 20.362,50 € |
+| getrennt (+ 2.340–3.120 €) | 17.490–18.270 € | 22.290–23.482,50 € |
+
+#### (alt) 7.3 Payback bei genau 30 % Ersparnis (CFO-Hürde)
+
+| Größe | günstig | ungünstig | Kennung |
+|---|---|---|---|
+| Frei gewordene PL-h F = 0,3 × N × h | 0,3 × 320 × 8 = 768 h | 0,3 × 320 × 7,5 = 720 h | E |
+| q | 0,7 | 0,6 | G |
+| Nutzen B = F × q × 72 | 38.707 € | 31.104 € | E |
+| L | 15.150 € | 23.482,50 € | E (7.2) |
+| Netto B − L | 23.557 €/Jahr | 7.621,50 €/Jahr | E |
+| **Payback = 22.000 / (netto/12)** | **11,2 Monate** | **34,6 Monate** | E |
+| mit Schulung 5.000 € | – | 100,7 Monate | E |
+
+Wirkung der Lesart allein (sonst wie oben): ein Posten 11,2–24,6 Monate, getrennt 12,4–34,6 Monate.
+Wirkung der Menge ± 10 %: N = 352 günstig 9,6 Monate; N = 288 ungünstig 58,5 Monate.
+Wirkung niedriger Lizenzkosten (Sensitivität, 100 €/Monat, **A**): 8,9–14,3 Monate. Die Modellkosten liegen laut [[Recherche Claude im Betrieb – EU, AVV, Kosten]] weit unter 600 €/Monat, Plattform- und Hostingkosten kommen dazu. Ohne Angebot bleibt der Posten offen.
+
+**Ergebnis 30 %:** 11–35 Monate. Nur der günstige Fall hält 12 Monate. Der ungünstige Fall reißt auch die 18-Monats-Grenze (CFO 1A 1.1, CFO 2B 1.5). Bindend ist damit der Payback, nicht die 400-h-Hürde.
+
+#### (alt) 7.4 Planwert in Abhängigkeit von L3 (Prüfzeit eines KI-Entwurfs)
+
+**L3 ist offen.** Die 20–30 min (BL 1B 3.2a) messen die heutige Prüfung eines fertigen Berichts, nicht die Prüfung eines KI-Entwurfs durch den PL. Der bisherige Planwert 51,25 % setzt p = 1,5 h voraus (**A**).
+
+Ersparnisquote Z = 0,7 − p/h (70 % Regelarbeit, BL 1A 1.2, G). Frei gewordene Stunden F = N × (0,7 × h − p).
+
+| p (A) | Z bei h = 8 / 7,5 | F bei N = 320 | Payback günstig | Payback ungünstig | ungünstig mit Schulung |
+|---|---|---|---|---|---|
+| 0,5 h | 63,75 % / 63,33 % | 1.632 / 1.520 h | 3,9 Monate | 6,3 Monate | 7,1 Monate |
+| 1,0 h | 57,50 % / 56,67 % | 1.472 / 1.360 h | 4,5 Monate | 7,5 Monate | 8,7 Monate |
+| 1,5 h | 51,25 % / 50,00 % | 1.312 / 1.200 h | 5,2 Monate | 9,3 Monate | 11,3 Monate |
+| zum Vergleich: GF-Ziel 50 % (GF 2B 1.2) | 50 % | 1.280 / 1.200 h | 5,3 Monate | 9,3 Monate | – |
+
+Alle Werte E aus A (p) und G (N, h, q, 72 €, I). Der Planwert hält in allen Zeilen 12 Monate, ist aber ein Planwert, kein Messwert.
+
+#### (alt) 7.5 Schwellen für 12 und 18 Monate
+
+Benötigter Nutzen B = L + I × 12 / T. Benötigte „Berichte × Quote“ N·r = B / (h × q × 72).
+
+| Ziel | Fall | N·r | N bei r = 30 % | r bei N = 320 (288 / 352) | N beim Planwert p = 0,5 / 1 / 1,5 h |
+|---|---|---|---|---|---|
+| 12 Monate | günstig | 92,1 | 308 | 28,8 % (32,0 / 26,2 %) | 145 / 161 / 180 |
+| 12 Monate | ungünstig | 140,4 | 468 | 43,9 % (48,7 / 39,9 %) | 222 / 248 / 281 |
+| 12 Monate | ungünstig + Schulung | 155,8 | 520 | 48,7 % | 247 / 275 / 312 |
+| 18 Monate | günstig | 74,0 | 247 | 23,1 % | 117 / 129 / 145 |
+| 18 Monate | ungünstig | 117,7 | 393 | 36,8 % | 186 / 208 / 236 |
+| 18 Monate | ungünstig + Schulung | 133,2 | 444 | 41,6 % | 211 / 236 / 267 |
+
+Laufende Kosten ab dem ersten Monat gedeckt (B ≥ L): günstig r ≥ 11,7 % (N ≥ 126 bei 30 %), ungünstig r ≥ 22,6 % (N ≥ 242 bei 30 %). Alle Werte E.
+
+Bei 320 Berichten hält die 30-%-Hürde 12 Monate nur im günstigen Fall. Im ungünstigen Fall braucht es 44 % für 12 und 37 % für 18 Monate.
+
+#### (alt) 7.6 Nachfrage: Deckt die Verkaufsquote 60–70 % das Absatzrisiko?
+
+| Größe | Wert | Kennung | Quelle |
+|---|---|---|---|
+| Verkaufte Stunden bei 30 % (F × q) | 720 × 0,6 = 432 bis 768 × 0,7 = 538 h | E | |
+| Verkaufte Stunden beim Planwert | p 1,5: 720–918 h · p 1,0: 816–1.030 h · p 0,5: 912–1.142 h | E | |
+| Abgelehnte Anfragen binden | 290–840 h | G | CFO 1B 3.5a |
+| Einschränkung | Obergrenze, der Auftragswert enthält Laborkosten | E | [[Problemkosten]] W1 |
+| Payback, wenn nur 290 h verkauft werden | günstig 46 Monate, ungünstig kein Payback (B < L) | E | |
+| Payback, wenn 840 h verkauft werden | 5,8 / 7,1 Monate | E | |
+
+Die 60–70 % decken das Nachfragerisiko **nicht automatisch**. Bei 30 % reicht die belegte Nachfrage nur, wenn die abgelehnten Anfragen im oberen Teil der Spanne liegen (≥ ca. 430–540 h) oder zusätzliche Nachfrage besteht. Verschobene Aufträge sind nicht gezählt. Die Auslastungslücke 73 → 80 % (924–1.040 h) beruht auf Ann. 1 in [[Problemkosten]]. Beim Planwert übersteigen die verkauften Stunden in den meisten Fällen die 840 h. Die Quote q ist dann durch die Nachfrage begrenzt, nicht durch 60–70 %.
+
+#### (alt) 7.7 Ergebnis
+
+| Szenario | Payback | 12 Monate | 18 Monate |
+|---|---|---|---|
+| genau 30 % (CFO-Hürde) | 11,2–34,6 Monate | nur günstig | nur günstig (ungünstig 34,6) |
+| Planwert p = 0,5–1,5 h (L3 offen) | 3,9–9,3 Monate (mit Schulung bis 11,3) | ja | ja |
+| alte Rechnung (überholt, 02.12.2026, CFO 1B 3.4) | ~~4,7–8,7 Monate~~ | – | – |
+
+Die Spanne hängt vor allem an den Lizenzkosten (A), der Lesart Kontrolle/Pflege (Widerspruch #8), q und der Nachfrage (7.6). Offene Zahlen für Runde 4 stehen in [[Widersprüche & Datenlücken]].
 
 Siehe auch: [[Kandidaten Einsatzbereiche]], [[Leitplanken für KI-Agenten]], [[Widersprüche & Datenlücken]], [[Business Benefit & AI Benefit Matrix]]
