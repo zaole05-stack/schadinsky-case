@@ -7,6 +7,110 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Nachprüfung 02.12.2026 – Benchmarks PoC v5 ([[Benchmarks PoC]], Version 5)
+
+**Prüfgegenstand:** Version 5 von [[Benchmarks PoC]] (808 Zeilen, nicht committet) nach der Prüfung von v4 (Abschnitt darunter). Geprüft habe ich gegen den Volltext Iteration 3 (BL, GF, CFO), gegen [[Entscheidungslog]] #14, #18, #19 und #21, [[Annahmen & Basiswerte]] §7.1–7.4, [[Recherche Lizenz- und Nutzungskosten K1]] §4, §5, §7 und §8 sowie [[KI-Agent vs. Chatbot vs. Workflow]]. Zur Orientierung, nicht als Faktenquelle, habe ich außerdem `07 Arbeitsplätze/Carlo/Bauplan Agent V1.md` und `Bauplan n8n Bericht-Workflow.md` gelesen. Die Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026. **Schwere:** S = schwer, M = mittel, L = leicht.
+
+**Urteil: Bauvorgabe bedingt.** Der Bau darf beginnen. Beide schweren Mängel aus v4 sind behoben (S1, S2), außerdem M1, M3, M4 und M5 sowie L1–L5. Die Belege sind sauber: Alle 15 geprüften Aussagen sind belegt, eine davon ist als abgeleitet gekennzeichnet. Alle nachgerechneten Zahlen stimmen. Neue schwere Mängel gibt es nicht. Offen ist aber, ob der Nachbau-Test A13 in v5 fair ausfällt: Er schließt einen LLM-Schritt auf festem Weg aus, lässt Embedding offen und legt die Suchart nicht fest (N1). Dazu kommen der Rest von M2 (N2) und die Eingaben für Z2b (N3). Diese drei Punkte müssen vor dem Einfrieren der Testfälle am Abend des 08.12. geklärt sein. Sonst kann „Hinweis Agent“ aus den Regeln des Tests kommen und nicht aus der Sache. N4 (P9) muss vor dem Piloten geklärt sein, nicht vor dem PoC.
+
+Stichprobe: 15 von rund 40 Interview-Aussagen in v5. Vorrang hatten die Aussagen, auf denen k, r, P9, die Merkmalskette, der K-Fall (a) und §2a aufbauen.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Benchmarks PoC Z607–614 | 3 von 10 gehen mit Korrekturen zurück, 1 von 10 in eine zweite Runde | BL 1B 3.2b | belegt | wörtlich so | – |
+| 2 | Z607–614 | Baseline „grob geschätzt“ | BL 1B 3.2 (vorab) | abgeleitet | Die Vorbemerkung „gezählt hat das bisher keiner“ gilt für alle Teilfragen; die Zuordnung zu b) ist ein zulässiger Schluss | – |
+| 3 | Z623–640 | 7,5–8 h enthalten 0,5–1 h Korrektur | BL 1B 3.2c | belegt | – | – |
+| 4 | Z623–640 | „rund 30 Minuten je Bericht“, Prüfzeit kommt obendrauf | BL 1B 3.2c | belegt | – | – |
+| 5 | Z269, Z302 | K-Fall (a): Kleberproben im selben Flur, Erklärung im Altgutachten (Flur in den 80ern neu verlegt) | BL 1B 3.3c | belegt | Beispiel richtig wiedergegeben | – |
+| 6 | Z269 | Erklärung in eigenen Unterlagen bei rund 3 von 10, widersprüchliche Werte bei rund 1 von 20 Berichten | BL 1B 3.3c | belegt | – | – |
+| 7 | Z337–363 | Labor C rund 15 % der Proben | BL 1B 3.4a | belegt | – | – |
+| 8 | Z296–315 | Laborbericht geht an den PL, der den Auftrag ausgelöst hat (Empfänger-PL) | BL 1B 3.4b | belegt | – | – |
+| 9 | Z337–363 | Labor C lässt die Projektnummer weg, „P7“ | BL 1B 3.4b | belegt | „Datum unbelegt“ ist richtig vermerkt: BL nennt kein Datum | – |
+| 10 | Z296–315 | Prüfregeln für Parallelproben (Asbest, 50 % / 30 %, Grenzwert) | BL 1B 3.5a | belegt | – | – |
+| 11 | Z536–551 | GF-Aussagen zu Agent und Nutzen | GF 1B 3.1a | belegt | beide Stellen geprüft | – |
+| 12 | §2a Z89–114 | Für den PoC mit erfundenen Daten ist der Anbieter egal | GF 1B 3.4b | belegt | wörtlich so; v5 begründet den Ausschluss von Claude richtig mit Regel 6, nicht mit dem GF | – |
+| 13 | Z89–114 | 2–3 Wochen, 600–900 € aus dem externen Budget, solange mit eigenen Beispieldaten gearbeitet wird | GF 1B 3.5 | belegt | – | – |
+| 14 | Z623–659 | „Für Ihre Hochrechnung nehmen Sie bitte diese Zahl“ | CFO 1B 3.1 | belegt | – | – |
+| 15 | §11, L2 Z569 | Payback 12, höchstens 18 Monate, netto, vier Kostenposten; der Volltext CFO endet bei 3.5b | CFO 1B 3.4a/b | belegt | – | – |
+
+Zählung: 14 belegt, 1 abgeleitet, 0 unbelegt, 0 falsch.
+
+### Stand der Mängel aus v4
+
+| Mangel v4 | Stand | Befund |
+|---|---|---|
+| S1 Aufrufgrenze A13 holt den Wechsel der Quellenart verdeckt zurück | **behoben** | Feste Grenze „20 Suchen je Fall“, eine Zähldefinition für alle („1 Suche = 1 Schlüssel über 1 Quellenart“), nicht mehr an V1 gebunden (Z478–482). Neue Fragen dazu siehe N5 |
+| S2 Zeitplan, Testsatz und Teamplan passen nicht zusammen | **behoben** | Zeitplan v5, Stichtag 09.12., 16 Fälle, ein Stack und ein Modell, deckungsgleich mit Log #21. Restrisiko: V1 ist am 08.12. fällig, das Einfrieren ist am Abend des 08.12. Es gibt keinen Puffer |
+| M1 Merkmalskette ohne Empfänger-PL | **behoben** | Empfänger-PL steht in den Eingaben und ist Schritt 2 der Kette. Z2a und Z2b laufen beim selben PL, mit Begründung (Z296–315, Z337–363) |
+| M2 K-Fall nach BL 3.3c fehlt | **teilweise** | Fall (a) ist ergänzt, ebenso die Regeln zu höchstens 2 Ablenkern, zur Reihenfolge und zur Rangangabe. Offen ist N2 |
+| M3 Korrekturzeit k fehlt in r | **behoben** | r = 1 − (p+b+k)/h und P9 stehen drin (Z607–659); die Rechnungen stimmen |
+| M4 Entscheidungsregel unscharf | **behoben** | Leichte Überschneidung: Zeile 5 („gleich viel oder weniger“) und Zeile 6 (0/0) der Tabelle „Agent-Frage v5“ treffen beide den Fall 0/0. Ein Satz zum Vorrang genügt |
+| M5 Modell nicht festgelegt | **behoben** | §2a, M5 Modell (Z240–245) |
+| L1–L5 | **behoben** | Eine neue Unstimmigkeit, siehe N8 |
+
+### Neue und verbliebene Mängel (nach Schwere)
+
+| # | Schwere | Stelle | Mangel | Vorschlag |
+|---|---|---|---|---|
+| N1 | **M (wichtigster Punkt)** | Z478–482, Z493 | **A13 ist für den Nachbau zu eng oder nicht festgelegt.** (1) „Ohne Modellentscheidung“ schließt einen LLM-Vergleichsschritt auf festem Weg aus. Nach [[KI-Agent vs. Chatbot vs. Workflow]] ist ein solcher Schritt aber ein „Workflow mit KI-Extraktion“, also kein Agent. Der Ausschluss benachteiligt den Nachbau genau dort, wo der Schlüssel wechselt: bei K(b) und Z2b. (2) Ob es auf dem EU-Endpunkt Embedding gibt, ist offen (§11 #18, Recherche §8 #3). Fehlt es, bleibt dem Nachbau nur die Teilstringsuche. (3) Z482 lässt offen: „Teilstring auf Zielprodukt oder semantisch auf Testwerkzeug“. Ein „Hinweis Agent“ kann dann aus der Infrastruktur kommen statt aus dem Konzept | Vor dem verdeckten Lauf festlegen: LLM-Schritt auf festem Weg im Nachbau erlaubt (oder den Ausschluss begründen); eine Suchart; ist die gewählte Suchart nicht verfügbar, ergibt das Vergleichspaar „keine Aussage“, nicht „Hinweis Agent“ |
+| N2 | M | Z302, Z410 (§5d #3) | **K-Fall (a): Bauplanlösbarkeit nicht gesichert (Rest von M2).** V0+ sucht fest in der Reihenfolge mobiplan → Plan → Altgutachten, mit k = 5 (Log #18). Jeder Treffer im Altgutachten steht also hinter allen Treffern aus mobiplan und Plan. Beiläufige Treffer („Flur“ in Notizen, auf Planseiten, der Objektname auf mehreren Gutachtenseiten) können die Soll-Stelle über Rang 5 schieben. „Erreichbar“ in §5d #3 heißt nicht Rang ≤ 5. Der Fall wäre dann bauplanlösbar erklärt, für V0+ aber nicht lösbar | Abnahmebedingung für (a): rang_v0plus_bauplan ≤ 5, gemessen mit dem echten V0+ (WF2) vor dem Einfrieren; Treffer je Dokument und Seite entdoppeln |
+| N3 | M | Z339–363, §5 „jeder Fall dieselben Eingabearten“ | **Z2b braucht Eingaben, die nicht in der Eingabetabelle stehen.** Für Z2b muss V1 die mobiplan-Freitexte anderer Kandidatenprojekte lesen. Das sieht die einheitliche Eingabetabelle nicht vor. Wird es nur für Gruppe Z mitgegeben, verrät die Eingabe die Gruppe. Im Teamplan sind die Werkzeuge außerdem an `case_id` gebunden, und es gibt kein Werkzeug für die Laborauftragsliste | Eingaben für alle 16 Fälle gleich festlegen (Auftragsliste und Kandidaten-mobiplan immer mitgeben oder nie). Klären, ob Filter auf die Auftragsliste als Suchen zählen |
+| N4 | M | Z607–614 (P9) | **P9 bricht zu oft ohne Grund ab.** Bei rund 20 Entwürfen und einer Baseline von 3 von 10 ist P(X ≥ 7 \| n = 20, p = 0,3) ≈ 0,39. „Über Baseline → Abbruch“ greift also in rund 40 % der Piloten, auch wenn sich nichts geändert hat. Für die zweite Runde: P(X ≥ 3 \| p = 0,1) ≈ 0,32. Die Baseline selbst ist „grob geschätzt“ (BL 1B 3.2) | Toleranz oder Trend festlegen (z. B. einseitiger Test, mehrere Wochen) und vor dem Pilot eine gemessene Baseline erheben. Nötig vor dem Pilot, nicht vor dem PoC |
+| N5 | L–M | Z478–482 („Warum 20“) | **Die Grenze von 20 Suchen kann unter V0+ selbst liegen.** Gegenüber V1 ist sie fair: V1 hat höchstens 6 Werkzeugaufrufe, der Nachbau also mehr als das Dreifache. Diese Asymmetrie ist gewollt und vertretbar. Die Zähldefinition passt zu den Werkzeugen (1 Begriff, 1 Quelle). Aber Stufe 1 von V0+ braucht schon 5 × 3 = 15 Suchen, Stufe 2 kommt unbegrenzt dazu. Der Nachbau kann V0+ also unter Umständen nicht einmal nachbilden | Grenze ≥ Suchzahl von V0+ im selben Fall setzen oder Stufe 2 von V0+ ebenfalls begrenzen |
+| N6 | M | §2a Z113 | **Der Fallback widerspricht Log #14.** Fallback (2), der globale Endpunkt als Testwerkzeug, ist für den PoC zulässig (GF 1B 3.4b). Er greift aber gerade dann, wenn auf dem EU-Endpunkt kein geeignetes Modell läuft. Dann ist der Lauf mit 5–10 Fällen auf dem Zielprodukt (S2, Log #14) unmöglich, und Stack A als Zielprodukt steht in Frage | Für diesen Fall ausdrücklich festhalten: S2/T11a „offen“, Zielprodukt ungeklärt; der Befund gilt nur für das Testwerkzeug |
+| N7 | L | Zeile T8 | T8 nennt noch „X1a, X1b“. Im Mindest-Testsatz v5 steht nur X1a. X1b ist nicht als überholt gekennzeichnet | angleichen |
+| N8 | L | Tabellenzeile Z1 / Ergänzung v5 Z337–363 | Laut Tabellenzeile Z1 ist der Kandidat erst nach Probenzahl und Parameterliste (Schritte 4–5) eindeutig. Die Ergänzung v5 sagt als gemeinsame Regel für V0, V0+ und V1: eindeutig nach Schritt 2–3 | eine Fassung |
+| N9 | L | [[Annahmen & Basiswerte]] §7.4 | Die p-Grenzen (2,0 / 2,6 / 2,3 / 2,9 h) gelten nur für k = 0; ein Hinweis darauf fehlt. Benchmarks §11 #23 weist das dem Quantifizierer zu | Hinweis in §7.4 ergänzen |
+| N10 | L (Hinweis) | Teamplan Carlo | OCR läuft über den globalen Endpunkt (`api.mistral.ai/v1/ocr`), das Modell ist `mistral-large-latest` ohne feste Version. Beides passt nicht zu §2a (nur EU-Endpunkt, ein Modell) | beim Bau auf den EU-Endpunkt und eine feste Modellversion umstellen oder als Testwerkzeug kennzeichnen (Log #14) |
+
+### Stack und Modell (§2a)
+
+Stimmig mit [[Recherche Lizenz- und Nutzungskosten K1]]. Stack A ist mit 85 € im Monat der günstigste (§5: A 85 / 90 / 120 €; über alle Stacks 85 / 190 / 465 €; Rechnung §4 mit 83,92 / 86,19 / 94,92 € nachvollzogen). Mistral ist nur auf dem EU-Endpunkt vorgesehen, ohne Labs- und Preview-Modelle; das entspricht §7.2/§7.3 (DPA, Training aus, nur EU-Endpunkt, ZDR, schriftliche Anfrage), und die Stellen sind richtig zitiert. Den Ausschluss von Claude begründet v5 richtig mit Regel 6 (Claude hat Testfälle erzeugt), nicht mit dem GF: Laut GF 1B 3.4b ist für den PoC jeder Anbieter zulässig, für den Betrieb gilt GF 1B 3.4a (AVV, EU, kein Training). Es fehlt: Für A13 ist kein Embedding-Dienst genannt (Supabase und Embed, siehe N1), und dass OCR und Embed auf dem EU-Endpunkt verfügbar sind, ist nicht geprüft (§8 #3, §11 #18).
+
+### Typ-Prüfung
+
+V1 (Schleife mit Function Calling, höchstens 6 Durchläufe, das Modell wählt Werkzeug und Begriff) ist als Agent-Kandidat richtig eingestuft. V0+ (fester Teilstring, feste Quellenreihenfolge) ist richtig als Workflow eingestuft. Die Entscheidungsregel „Agent-Frage v5“ (Z536–551) stellt die Leitfrage richtig: Löst ein fester Weg (A13) die Fälle genauso, ist es kein Agent. Log #19 erlaubt ausdrücklich ein Workflow-Ergebnis. „Keine Aussage“ als dritter Ausgang ist richtig. Er muss aber auch greifen, wenn die Infrastruktur für den Nachbau fehlt (N1). Z2b ist für V0+ planmäßig unlösbar: Die Kette verbietet Freitext und lässt die mobiplan-Spalte „Material“ aus. Das ist offen erklärt („1 von 2 nach Bauplan unlösbar“), also nicht verdeckt gegen V0+ gebaut. Fair ist es aber nur, wenn A13 diesen Schritt nachbauen darf. Damit hängt die Typfrage für Z2b ganz an N1. Keinen Fall gefunden, in dem ein Workflow als Agent verkauft wird.
+
+### Konsistenz
+
+- **Log #21:** stimmt überein (Stichtag 09.12., 16 Fälle, ein Stack, ein Modell, PDF-Qualität gestrichen, Wahl in v5 §2).
+- **Log #14:** Widerspruch im Fallback, siehe N6.
+- **Log #18 und #19:** stimmen überein.
+- **[[Annahmen & Basiswerte]] §7.4:** Die Schwellen 42,7 / 35,6, 38,7 / 31,6 und 33,9 / 30 % sowie p_max = (0,7 − r) × 7,5 h sind richtig übernommen; k ist dort noch nicht eingebaut (N9).
+- **Nachgerechnet, alles richtig:**
+  - p-Grenzen mit k: 121/91/61, 139/109/79, 153/123/93, 171/141/111, 180/150/120 min.
+  - 2,05 / 1,55 / 1,05 h.
+  - a = 0,8: 58 / 28 / ≈ 0.
+  - 7–13 Prozentpunkte.
+  - 3/320 = 0,94 %, 3/240 = 1,25 %, 3/128 = 2,3 %.
+  - Spanne 45/37/31 % (42,9–50 %), mit Faktor 2: 100/67/50 %.
+  - 320/20 × 0,3 = 4,8.
+  - P2 178/167/720.
+  - T11a 34,31 / 33,00.
+  - 144 bzw. 234 Läufe.
+  - 6 verdeckt + 10 offen = 16.
+  - 24 Fehlererkennungen.
+  - 6 Berichte je Woche.
+- **Problem-IDs:** keine Abweichung gefunden. Die Regel „neueste Information gilt“ ist eingehalten: Werte aus Runde 3 ersetzen ältere Schätzungen, und die alten Zeilen sind gekennzeichnet (Z699). Ausnahmen: N7 und N8.
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| „Hinweis Agent“ bei K(b)/Z2b | „Der Nachbau durfte weder LLM noch Embedding nutzen. Ihr habt einen Workflow mit KI-Schritt gegen einen Agenten mit KI verglichen.“ | N1 beheben. Im Bericht zeigen, dass der Nachbau dieselbe Modellstufe nutzen durfte, und den Ausgang „keine Aussage“ bei fehlender Infrastruktur belegen |
+| K-Fall (a) „bauplanlösbar“ | „V0+ scheitert nicht am Konzept, sondern an eurer Quellenreihenfolge und an k = 5.“ | N2: Rang ≤ 5 mit dem echten V0+ vor dem Einfrieren nachweisen und protokollieren |
+| Z2b zeigt Agentennutzen | „Z2b ist für V0+ absichtlich unlösbar gebaut; ein Materialvergleich wäre ein naheliegender fester Schritt.“ | Offenlegung steht schon in v5; dazu Nachbau mit festem Materialvergleich zulassen (N1) und Eingaben vereinheitlichen (N3) |
+| Wirtschaftlichkeit K1 | „Widersprüchliche Laborwerte gibt es bei rund 1 von 20 Berichten (BL 1B 3.3c), Erklärung in eigenen Unterlagen bei 3 von 10. Das sind wenige Fälle im Jahr; dafür reicht ein Workflow.“ | steht schon in §12; im Bericht den Anteil der Agenten-Fälle am Nutzen getrennt ausweisen |
+| Fallback §2a | „Euer Messwert gilt nicht für das Zielprodukt, das ihr empfehlt (Log #14).“ | N6: im Fallback-Fall S2/T11a als offen kennzeichnen; vorher models.list auf dem EU-Endpunkt (§11 #18) |
+| P9 im Pilot | „Euer Abbruchkriterium schlägt in 40 % der Fälle zufällig an.“ | N4: Toleranz festlegen, Baseline messen. Für TP 1 genügt der Hinweis, dass P9 vor dem Pilot kalibriert wird |
+
+### Wer nachbessern muss
+
+- **Projektmanager (Benchmarks PoC):** N1, N2 (Abnahmeregel), N3 (Eingabetabelle), N5, N6, N4, N7, N8, Vorrangsatz zu M4.
+- **Autorin und Generator der Testfälle:** N2 (Rangprüfung mit WF2 vor dem Einfrieren), N3 (gleiche Eingaben für alle Fälle).
+- **Bauende (Carlo):** N10; Werkzeuge für die Auftragsliste und für das mobiplan der Kandidatenprojekte (N3); Embedding und OCR auf dem EU-Endpunkt prüfen (N1).
+- **Quantifizierer:** N9.
+
 ## Prüfung 02.12.2026 – Benchmarks PoC v4 ([[Benchmarks PoC]], Version 4, Änderungen 1–8)
 
 **Prüfgegenstand:** Version 4 von [[Benchmarks PoC]] für Auftragsschritt 3. Seit es keine Fragerunde mehr gibt, entscheidet nur noch der PoC, ob K1 einen echten Agenten enthält. Ich habe gegen den Volltext Iteration 3 (BL, GF, CFO), gegen [[Annahmen & Basiswerte]] §7.4, gegen [[Recherche Lizenz- und Nutzungskosten K1]], [[Widersprüche & Datenlücken]] und [[KI-Agent vs. Chatbot vs. Workflow]] geprüft. Zum Stand des Testsatzes habe ich außerdem `07 Arbeitsplätze/Ole/Konzepte/Testsätze/Testsätze.md` und `07 Arbeitsplätze/Carlo/PoC-Plan Bericht-Workflow mit Agent.md` gelesen. Die Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026, nicht committet. **Schwere:** S = schwer, M = mittel, L = leicht.

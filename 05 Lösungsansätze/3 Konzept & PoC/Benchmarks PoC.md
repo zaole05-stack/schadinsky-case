@@ -2,13 +2,32 @@
 typ: konzept
 status: entwurf
 stand: 2026-12-02
-version: 4
+version: 5
 verantwortlich: projektmanager
 tags: [phase-3, poc, benchmark, testfälle, messung, agent, business-case]
-quelle: "Im Volltext geprüft am 26.11. (Projektmanager und Prüfer): BL 1A 1.2, 1A 1.3, 1A 1.4, 1A 1.5, 1B 1.2, 1B 1.6a, 1B 1.8b, 1C 1.1, 1C 1.2, 2B 1.3, 2B 1.4, 2B 1.5; GF 1A 1.4, GF 2B 1.2, GF 2B 1.3, GF 2B 1.4a; CFO 1A 1.1, 1A 1.3, 1A 1.4, 1C 1.1, 2B 1.3a, 2B 1.3b, 2B 1.4, 2B 1.5. Version 4 (02.12.) zusätzlich im Volltext Iteration 3 nachgesehen: BL 1B 3.2a, 3.2c, 3.3a–c, 3.4a, 3.4b, 3.5a; CFO 1B 3.1"
+quelle: "Im Volltext geprüft am 26.11. (Projektmanager und Prüfer): BL 1A 1.2, 1A 1.3, 1A 1.4, 1A 1.5, 1B 1.2, 1B 1.6a, 1B 1.8b, 1C 1.1, 1C 1.2, 2B 1.3, 2B 1.4, 2B 1.5; GF 1A 1.4, GF 2B 1.2, GF 2B 1.3, GF 2B 1.4a; CFO 1A 1.1, 1A 1.3, 1A 1.4, 1C 1.1, 2B 1.3a, 2B 1.3b, 2B 1.4, 2B 1.5. Version 4 (02.12.) zusätzlich im Volltext Iteration 3 nachgesehen: BL 1B 3.2a, 3.2c, 3.3a–c, 3.4a, 3.4b, 3.5a; CFO 1B 3.1. Version 5 (02.12.) im Volltext Iteration 3 nachgesehen: BL 1B 3.2b, 3.2c, 3.3c, 3.4a, 3.4b, 3.5a; GF 1B 3.1a, 3.4b, 3.5"
 ---
 
 # Benchmarks für den PoC
+
+> [!warning] Entwurf, Version 5 (02.12.2026, nach der Prüfung von v4)
+> Version 5 ergänzt Version 4. **Nichts ist gelöscht**; was nicht mehr gilt, ist mit **„überholt (v5)“** markiert. Anlass: Der Prüfer hat v4 am 02.12. geprüft, Urteil „noch keine Bauvorgabe (bedingt)“ ([[Prüfprotokoll]], „Prüfung 02.12.2026 – Benchmarks PoC v4“). Version 5 arbeitet alle Mängel ein. **Version 5 ist nicht nachgeprüft** (§11 #20). Sie gilt mit [[Entscheidungslog]] #21 (Eintrag durch den Projektmanager).
+>
+> **Vom Nutzer am 02.12. entschieden (Log #21):** Stichtag für den vollen Lauf **09.12.**; Ziel ist der **Mindest-Testsatz mit 16 Textfällen**, die 26 Fälle nur, wenn Zeit bleibt; **ein Stack und ein Modell** im Lauf; PDF-Lesequalität (T3 je Layout, T9, Bild-PDF, X2) entfällt und wird im Bericht als Grenze genannt.
+>
+> **Änderungen in Version 5:**
+> 1. **S2 Zeitplan:** §2 fortgeschrieben, Stichtag 09.12., abgelaufene Fristen als überholt markiert. Stack und Modell für den Lauf: **Stack A, n8n Cloud + Mistral über `api.eu.mistral.ai`, ein Mistral-Modell mit fester Version** `[Vorschlag, Bestätigung Team offen]` (§2a).
+> 2. **M5 Modell:** V1 und die gemeinsame Extraktion laufen im Test **nicht auf Claude**, weil Claude die vorhandenen K-Fälle erzeugt hat (Regel 6). Fallback-Regel nach Log #14 (§2a, §4 „Rollen“).
+> 3. **S1 Nachbau A13:** feste Aufrufgrenze **für alle Fälle gleich** (20 Suchen je Fall), unabhängig von V1; eine gemeinsame Definition „Suche“ für V0+, V1 und Nachbau (§7). L5 ist damit erledigt.
+> 4. **M1 Empfänger-PL:** neues Merkmal in allen Fällen und Schritt 2 der Merkmalskette von V0+ (BL 1B 3.4b). „Datum der Probenahme“ als Merkmal gestrichen, weil unbelegt (§5, §5a).
+> 5. **M2 Bauweise gegen V0+:** neuer klärbarer K-Fall nach BL 1B 3.3c (Altgutachten zum selben Haus, V0+ findet ihn); höchstens 2 Ablenker mit denselben Schlüsseln; feste Reihenfolge der Treffer innerhalb einer Quelle; der Bericht nennt, wie viele Fälle nach Bauplan für V0+ unlösbar sind. Zelle „interne Erklärungen unbelegt“ korrigiert (§3, §5).
+> 6. **M3 Ersparnisquote:** Korrektur nach der Vier-Augen-Prüfung als drittes Feld k; r = 1 − (p + b + k) ÷ h. Neues Abbruchkriterium **P9** „Korrekturschleifen bei Blanco mehr statt weniger“ (GF 1B 3.1a) (§9b, §9c).
+> 7. **M4 Entscheidungsregel:** eine Regel für K und Z, auch für „keine Aussage“; §12 an die Regel angeglichen (§7, §12).
+> 8. **L1–L4, Kennzeichnungen:** K-Typen mit `PARALLEL_GRENZWERT`; Vorauszahlungsfrage 1B R2 3.6 als nie gestellt gekennzeichnet; P2–P4 auf [[Annahmen & Basiswerte]] §7; Verhalten von V0 in Z1 festgelegt; T15 = 0 als strenger als der GF gekennzeichnet; Asbest-Gehaltsklassen und „ab 50 %“ als Setzung bzw. Deutung; Spannen-Fälle mit mindestens Faktor 2 (§4, §5, §6, §8, §9b).
+> 9. **§5c** auf UR19 umgestellt; **§5b** Datenschutz-Hinweis: echte Berichte brauchen voraussichtlich den Datenschutzberater (GF 1B 3.5), B1 ist bis 16.12. praktisch ausgeschlossen.
+> 10. **Neu §5d:** Liste „Was im Testsatz zu ändern ist“ für die Autorin.
+> 11. **Zahlen an den Mindest-Testsatz angepasst:** T2 (8 Fehler), T13 (4 K), T1 (3 ÷ n ≈ 0,9–1,25 %), A9/A9b/A2 je 2 Fälle, 144 Läufe; T9 entfällt, T3 nur Text (§6, §7).
+> 12. **§11 und §12 nachgezogen:** abgelaufene Fristen überholt, #13/#15/#19 erledigt, neue Zeilen #20–#23; §12 mit Verweis auf die Entscheidungsregel, neuen Grenzen (PDF, echte Unterlagen, Verhältnis für V0+) und der Gegenposition. **Anhang A:** Felder `empfaenger_pl`, `suchen`, `rang_v0plus_bauplan`, `erzeugt_mit`.
 
 > [!warning] Entwurf, Version 4 (02.12.2026, nach Fragerunde 3, keine Runde 4)
 > Version 4 ergänzt Version 3. **Nichts ist gelöscht**; was nicht mehr gilt, ist mit **„überholt (v4)“** markiert. Version 4 ist **nicht nachgeprüft**. Anlass: Es gibt keine Fragerunde mehr. Ob S50 und S10 echte Agent-Fälle sind, entscheidet nur noch der PoC ([[Widersprüche & Datenlücken]], Abschnitt „Umgang mit offenen Lücken“, UP1–UP6).
@@ -23,7 +42,7 @@ quelle: "Im Volltext geprüft am 26.11. (Projektmanager und Prüfer): BL 1A 1.2,
 > 7. **Mistral:** Stack A nutzt nur `api.eu.mistral.ai`; dort fehlen Agents-, Batch- und Files-API, die Agentenschleife läuft in n8n (§3, §8, Anhang A).
 > 8. **Kernfrage geprüft** (§12): Kann „S50 ist nur ein Workflow“ herauskommen? Formal ja, aber der Testsatz war zugunsten des Agenten gebaut. Neu dafür: **A13 Nachbau-Test** und eine angepasste Tabelle zur Agent-Frage (§7).
 >
-> **Regel 1 (§1) ist berührt:** Gebaut wird seit 01.12. Jede Änderung von Testsatz oder Schwelle braucht einen Eintrag im [[Entscheidungslog]]. Der fehlt noch (§11, #13).
+> **Regel 1 (§1) ist berührt:** Gebaut wird seit 01.12. Jede Änderung von Testsatz oder Schwelle braucht einen Eintrag im [[Entscheidungslog]]. Der fehlt noch (§11, #13). **Überholt (v5):** Der Eintrag ist [[Entscheidungslog]] #21.
 > [!warning] Entwurf, Version 3 (26.11.2026, Projektmanager)
 > Version 2 wurde vom Prüfer nachgeprüft: 62 Aussagen geprüft, 0 falsch, alle Rechnungen richtig, aber 2 schwere, 9 mittlere und 15 leichte Mängel ([[Prüfprotokoll]], „Nachprüfung 26.11.2026 – Benchmarks PoC Version 2“). Urteil: als Bauvorgabe noch nicht geeignet. Version 3 arbeitet die Mängel ein. **Version 3 ist selbst nicht nachgeprüft.**
 > - `[Vorschlag]` = vom Projektmanager gesetzt, nicht aus dem Case belegt.
@@ -51,6 +70,8 @@ Bezug: Auftragsschritt 3 (PoC technisch und betriebswirtschaftlich prüfen). Gru
 **Eine Lösung** ist eine Kombination aus Stack, Modell und Variante (V0, V0+ oder V1).
 
 ## 2 Zeitplan
+**Überholt (v5):** Die Tabelle direkt unten ist nicht fortgeschrieben; die Fristen 28.11. und 30.11. sind abgelaufen, ohne dass Rollen, Testsatz oder Auswerter fertig waren ([[Prüfprotokoll]] 02.12., S2). Es gilt der Zeitplan v5 darunter.
+
 | Datum | Was |
 |---|---|
 | bis 28.11. | Rollen besetzt (Abschnitt 4, „Rollen“). Sonst gilt der Mindest-Testsatz (Abschnitt 5) |
@@ -64,6 +85,33 @@ Bezug: Auftragsschritt 3 (PoC technisch und betriebswirtschaftlich prüfen). Gru
 Wie viele im Team bauen, ist eine Annahme des Nutzers und nicht zugesagt ([Issue #1](https://github.com/zaole05-stack/schadinsky-case/issues/1)).
 
 **Stacks ohne vollen Lauf am Stichtag** `[Vorschlag]`: Sie fallen nicht raus, sie haben den Status „nur Ausschlusstest“. Für sie gibt es keine Aussage zu T1–T14 und A1–A11, nur zu S1–S5b.
+
+### Zeitplan v5 (gilt ab 02.12.2026; Stichtag vom Nutzer entschieden, [[Entscheidungslog]] #21)
+Die Termine nach dem 02.12. folgen dem Teamplan (Workflow bis 05.12., Agent bis 08.12., Zahlen bis 12.12., Folien bis 15.12.; Entwurf in `07 Arbeitsplätze/Carlo/`, keine Faktenquelle). Gesetzt sind nur Stichtag und Umfang; die übrigen Daten sind `[Vorschlag]`.
+
+| Datum | Was |
+|---|---|
+| 02.12. | Version 5; Eintrag [[Entscheidungslog]] #21 (Projektmanager) |
+| bis 03.12. | Rollen benannt: Autorin, Bauende V1, Bauende V0+ (nicht dieselbe Person), Nachbauer A13 (hat V1 nicht gebaut), zwei Bewerter (§4 „Rollen“). Stack und Modell vom Team bestätigt (§2a). `models.list` auf `api.eu.mistral.ai` (§11 #18) |
+| bis 04.12. | **Mindest-Testsatz v5 (16 Textfälle)** plus Übungsfälle K0 und Z0, Soll, Auswerter; Änderungen nach §5d; Probelauf des Auswerters an 2–3 Fällen und an einer perfekten und einer fehlerhaften Scheinlösung (§4) |
+| bis 05.12. | Gemeinsamer Workflow (Extraktion, Regeln, Ampel) |
+| bis 08.12. | V0+ und V1 fertig. **Einfrieren am 08.12. abends** (Regel 7): Modell mit Version, Prompt-Version, Workflows exportiert. Danach ändert niemand etwas |
+| **09.12. Stichtag** | **Verdeckter Lauf** über den Mindest-Testsatz: 16 Fälle × 3 Varianten × 3 Läufe = **144 Läufe** `[E]`. Wer ihn nicht vollständig durchläuft oder eine K.-o.-Schwelle reißt, fällt raus |
+| 10.12. | Auswerter; Nachbau A13 (nach dem Lauf, §7); Bewerter A1, A3, A5 |
+| 10.–12.12. | Business Case rechnen |
+| 13.–15.12. | Bericht, Folien, Prüfer |
+| 16.12. | Abgabe |
+
+**Voller Testsatz (26 Fälle) nur, wenn Zeit bleibt** `[Vorschlag]`: Die 10 weiteren Fälle (§5) kommen nur dazu, wenn sie vor dem Einfrieren am 08.12. mit Soll fertig sind. Nach dem Einfrieren kommt kein Fall mehr dazu. Dann wären es 26 × 3 × 3 = 234 Läufe `[E]`.
+
+### 2a Stack und Modell für den Lauf (neu v5) `[Vorschlag, Bestätigung Team offen]`
+**Ein Stack, ein Modell** (Entscheidung Nutzer, Log #21). Vorschlag:
+- **Stack A: n8n Cloud + Mistral, nur über `api.eu.mistral.ai`** (§3). Gründe: Leitstack ([[Entscheidungslog]] #9); der Teamplan baut auf n8n mit Mistral (Entwurf, `07 Arbeitsplätze/Carlo/`); höchstes Kostendach T11a mit 34,31 € je Bericht (§6); niedrigste Lizenzkosten (85 €/Monat, [[Recherche Lizenz- und Nutzungskosten K1]] §5). Die Agentenschleife läuft in n8n mit Function Calling, weil der EU-Endpunkt keine Agents-API hat (§3).
+- **Modell:** ein Mistral-Modell mit Function Calling auf dem EU-Endpunkt, **mit fester Version** im Protokoll, nicht nur der Alias „latest“. Der Teamplan nennt `mistral-large-latest` für Extraktion und Agent. Ob es auf dem EU-Endpunkt verfügbar ist, klärt `models.list` (§11 #18). Dasselbe Modell in V0, V0+ (Extraktion) und V1 (§3). Kein Labs- oder Preview-Modell, weil dort der Widerspruch gegen Training nicht greift ([[Recherche Lizenz- und Nutzungskosten K1]] §7.2, §7.3).
+- **Kein OCR im Mindestlauf:** Die Fälle sind Textdateien. Damit hängt der Lauf nicht an der offenen Frage, ob OCR auf dem EU-Endpunkt verfügbar ist. Hinweis an die Bauenden: Der Teamplan ruft OCR über `api.mistral.ai` auf, also über den globalen Endpunkt; das ist für Stack A nicht zulässig (§3).
+- **Claude ist nicht das Modell von V1 im Test (M5).** Die vorhandenen K-Fälle hat Claude erzeugt (Testsatz-Notiz in `07 Arbeitsplätze/Ole/`, Ist-Stand). Nach Regel 6 liest das Modell, das die Dokumente erzeugt hat, sie nicht. Claude darf zum **Bauen** genutzt werden (Log #14), nicht als lesendes Modell im verdeckten Lauf.
+- **Fallback, falls kein geeignetes Mistral-Modell auf dem EU-Endpunkt läuft** `[Vorschlag]`, der Reihe nach: (1) ein anderes Mistral-Modell mit Function Calling auf dem EU-Endpunkt; (2) Mistral über den globalen Endpunkt **als Testwerkzeug** nach Log #14. Für die erfundenen Fälle ist das zulässig: „Für Ihren Proof of Concept mit erfundenen Daten ist mir der Anbieter egal“ (GF 1B 3.4b). Dann gilt die 5–10-Fälle-Regel: dieselben 5–10 Fälle laufen einmal auf dem Zielprodukt (S2, §8); T11a ist auf dem Testwerkzeug nur Beobachtung (§6). Der Satz „ein Lauf über den globalen Endpunkt ist ungültig“ (§3) gilt dann nur für Läufe, die als Zielprodukt zählen. **Claude ist auch im Fallback ausgeschlossen** (Regel 6).
+- **Läuft der Hauptlauf schon auf dem Zielprodukt** (Stack A, EU-Endpunkt), ist S2 damit erfüllt; ein eigener Gegenlauf entfällt.
 
 ## 3 Was gegeneinander antritt
 | Variante | Was sie bei einem Klärfall tut | Frage dahinter |
@@ -87,6 +135,12 @@ Die Werte sind gesetzt, nicht aus dem Case belegt. Der Prüfer hat recht: Ohne d
 
 **Für V1 gilt dieselbe Obergrenze k = 5** und dieselbe Form der Liste. Verglichen wird nur die Fundstelle, nicht der Text. So entscheidet der Weg und nicht das Formulieren.
 
+**Klarstellungen v5** `[Vorschlag]` (sie ändern Log #18 nicht, sie legen offene Punkte fest):
+- **Zeichenfolge heißt Teilstring:** Schlüssel und Text in Kleinbuchstaben, doppelte Leerzeichen entfernt, Treffer, wenn der Schlüssel irgendwo im Text steht. Keine Wortgrenzen. V0+ und V1 nutzen dieselben Suchwerkzeuge mit derselben Logik (so plant es auch der Teamentwurf). Grund: Bisher war offen, ob „genau“ Wortgrenzen meint; davon hing ab, ob ein Fall für V0+ lösbar ist (Prüfung des Testsatzes vom 28.11., S1, in [[Prüfprotokoll]]).
+- **Reihenfolge innerhalb einer Quelle** (M2): nach Dokument, dann nach Seite aufsteigend. Dokumente sind nach Dateiname geordnet. Die Dateinamen der Altgutachten vergibt der Generator zufällig mit festem Startwert, nicht die Autorin von Hand. Damit steuert die Autorin nicht, ob die Soll-Stelle vor oder hinter einem Ablenker steht.
+- **Die eigenen Zeilen der betroffenen Proben sind Eingabe, keine Fundstelle.** Treffer in den mobiplan-Zeilen der betroffenen Proben selbst zählen nicht in die k = 5, weder bei V0+ noch bei V1. Die Soll-Fundstelle liegt nie in diesen Zeilen; sonst braucht der Fall keine Suche (Prüfung des Testsatzes vom 28.11., S2).
+- **Suche** ist für V0+, V1 und den Nachbau A13 gleich definiert (§7, A13). V0+ hat keine eigene Grenze für die Zahl der Suchen (Log #18); die Zahl wird je Fall berichtet.
+
 **Wer V0+ baut** `[Vorschlag]`: nicht dieselbe Person, die V1 baut. Sonst liegt ein schwaches V0+ nahe, weil der Auftrag einen Agenten verlangt.
 
 **Ehrliche Grenze:** Eine dreistufige feste Suche wäre auch ein Workflow. Eine Kette der Tiefe zwei löst V0+ nach Bauplan. Ein Vorteil von V1 zeigt sich also nur an Fällen, in denen die Kette tiefer ist oder der Schlüssel wechselt (zum Beispiel von der Probennummer auf eine Beschreibung im Freitext). Die Autorin baut mindestens einen solchen Fall und schreibt ins Soll, warum die zweistufige Suche ihn nicht findet.
@@ -109,7 +163,7 @@ V0+ behauptet nichts, es listet. Deshalb gelten A1–A3 und A6 nur für V1. Ob e
 - Auf dem EU-Endpunkt gibt es **keine Agents-API, kein Batch und keine Files-API**; als Werkzeug läuft nur Function Calling (ebd.). Die **Agentenschleife von V1 läuft deshalb in n8n** (Modellaufruf mit Function Calling, Werkzeuge als n8n-Knoten). V0+ läuft ohnehin als fester n8n-Ablauf.
 - Schleifen und Werkzeugaufrufe (A4) zählt das n8n-Protokoll, nicht ein Protokoll von Mistral.
 - Ob OCR 4.1 und Embed auf dem EU-Endpunkt verfügbar sind, ist nicht geprüft (ebd. §8, Punkt 3). Das klärt ein Aufruf von `models.list` vor dem Bau (§11, #18).
-- Ein Lauf über den globalen Endpunkt ist **ungültig** und zählt als nicht bestanden (Regel 7). Das Protokoll führt dafür das Feld `endpunkt` (Anhang A).
+- Ein Lauf über den globalen Endpunkt ist **ungültig** und zählt als nicht bestanden (Regel 7). Das Protokoll führt dafür das Feld `endpunkt` (Anhang A). **v5:** Das gilt für Läufe, die als Zielprodukt zählen. Für den Fallback als Testwerkzeug siehe §2a.
 
 **Zwei Vergleichslösungen ohne Sprachmodell** `[Vorschlag]`: „alles gelb“ (zeigt, dass T4 greift) und „PDF-Textebene plus feste Muster“ (zeigt, ob das Modell fürs Lesen nötig ist).
 
@@ -117,6 +171,8 @@ V0+ behauptet nichts, es listet. Deshalb gelten A1–A3 und A6 nur für V1. Ob e
 
 **Streichreihenfolge am 05.12.** `[Vorschlag]`, zuerst genannt fällt zuerst: Modell-Achse · voller Lauf auf Stack C · voller Lauf auf dem zweiten Stack · T12 und genaue T11 · T7 nur an 6 Fällen · CSV-Fall · Stoppuhr in A7.
 **Nie gestrichen:** T1, T2, T4, T5, T8, T9, T13 auf dem vollen Satz, der verdeckte Teil, V0 gegen V0+ gegen V1 an Gruppe K, A1–A3, A9, das Protokoll.
+
+**Umfang v5** (Entscheidung Nutzer, Log #21): Mindestumfang ist jetzt der Umfang. **Ein Stack (A), ein Modell** (§2a), V0, V0+ und V1 über den **Mindest-Testsatz v5 mit 16 Textfällen** (§5), drei Läufe. Die beiden Vergleichslösungen ohne Sprachmodell laufen nur, wenn Zeit bleibt `[Vorschlag]`. Für Stack B und C nur die Papierprüfungen S5a und S5b (§8), kein Lauf. Damit sind die ersten drei Punkte der Streichreihenfolge vollzogen. **Überholt (v5) in „Nie gestrichen“:** T9 und T3 je Layout entfallen mit den PDF-Layouts (Entscheidung Nutzer); sie stehen als Grenze im Bericht (§12). „Auf dem vollen Satz“ heißt jetzt: auf dem Mindest-Testsatz v5. Weitere Streichungen bis 09.12., zuerst genannt fällt zuerst `[Vorschlag]`: die Vergleichslösungen ohne Modell · T12 · T7 nur an 6 Fällen · Stoppuhr in A7 · Laborwert für m und g (§9c).
 
 ## 4 Ausgabeformat, Soll und Auswerter
 Jede Lösung liefert je Fall und Lauf eine Datei. Das Sollergebnis hat dasselbe Format. Die genaue Spezifikation steht in **Anhang A**. Sie ist die Vorgabe für Autorin und Bauende. Die Autorin ändert sie nicht allein.
@@ -134,7 +190,7 @@ Jede Lösung liefert je Fall und Lauf eine Datei. Das Sollergebnis hat dasselbe 
 
 **Was ein Wert ist:** Parameter, Messwert, Einheit, Probennummer und Raum zusammen. Dazu zählen auch „< Bestimmungsgrenze“, „n. n.“ und qualitative Ergebnisse (Asbest positiv oder negativ).
 
-**Grün darf nicht aus der Selbsteinschätzung des Modells kommen** `[Vorschlag]`, sondern aus einer festen Prüfung, zum Beispiel: Die Zeichenfolge steht im PDF-Text, oder zwei unabhängige Lesewege stimmen überein. Das Protokoll weist je Wert aus, welche Prüfung grün gesetzt hat. **Der Agent-Baustein setzt nie eine Ampel auf grün.**
+**Grün darf nicht aus der Selbsteinschätzung des Modells kommen** `[Vorschlag]`, sondern aus einer festen Prüfung, zum Beispiel: Die Zeichenfolge steht im PDF-Text, oder zwei unabhängige Lesewege stimmen überein. Das Protokoll weist je Wert aus, welche Prüfung grün gesetzt hat. **Der Agent-Baustein setzt nie eine Ampel auf grün.** **v5:** Im Mindestlauf sind alle Eingaben Text (§5). Die feste Prüfung heißt dann: Die Zeichenfolge steht im Eingabetext des Laborberichts `[Vorschlag]`.
 
 ### Soll-Regeln für die Ampel `[Vorschlag]`
 | Fall | betroffene Werte | Soll-Ampel | Eintrag in der Fehlerliste |
@@ -150,17 +206,18 @@ Jede Lösung liefert je Fall und Lauf eine Datei. Das Sollergebnis hat dasselbe 
 | K: Asbest positiv, Parallelprobe negativ | beide Werte | rot | Klärfall |
 | K: Parallelproben mit großer Spanne | alle Werte des Parameters in den Parallelproben | rot | Klärfall |
 | **neu v4** K: eine Probe über dem Grenzwert, die Parallelprobe darunter, gleich wie groß der Abstand | beide Werte | rot | Klärfall, Grund `PARALLEL_GRENZWERT` (BL 1B 3.5a: „Immer zu klären“) |
-| **neu v4** Asbest: Probe und Parallelprobe positiv, aber in **verschiedenen Gehaltsklassen** (z. B. „Spuren“ und „ca. 1–5 Ma.-%“) | beide Werte | grün (wenn sicher gelesen) | **kein Klärfall**; startet eine Lösung die Klärung, zählt das in T14. Für die Auswertung gilt der ungünstigere Wert (BL 1B 3.5a) |
+| **neu v4** Asbest: Probe und Parallelprobe positiv, aber in **verschiedenen Gehaltsklassen** (z. B. „Spuren“ und „ca. 1–5 Ma.-%“) | beide Werte | grün (wenn sicher gelesen) | **kein Klärfall** `[gesetzt (v5)]`; ~~startet eine Lösung die Klärung, zählt das in T14~~ **überholt (v5):** startet eine Lösung die Klärung, zählt das **nicht** in T14, sondern wird nur berichtet (Beobachtung). Grund: BL sagt, verschiedene Gehaltsklassen sind „nicht unbedingt“ widersprüchlich, also manchmal doch (BL 1B 3.5a; Prüfprotokoll 02.12., #13). Für die Auswertung gilt der ungünstigere Wert (BL 1B 3.5a) |
 | **neu v4** PAK, PCB, Schwermetalle: Abweichung **30 bis unter 50 %** (Grenzbereich, UA6) | alle Werte des Parameters im Paar | **gelb** `[Vorschlag]`, Grundcode `PARALLEL_GRENZBEREICH` | kein Klärfall, kein Eintrag in der Fehlerliste. Grün zählt **nicht** in T1, sondern in **T1g** (Beobachtung), weil das Soll hier nicht belegt ist `[Vorschlag, Entscheidung Nutzer offen]` |
 
 - ~~**„Große Spanne“** heißt: höchster Wert mindestens das **Zehnfache** des niedrigsten `[Vorschlag; abgeleitet aus dem EPS-Fall mit 270 bis 6.600 mg/kg, BL 1C 1.2, BL 2B 1.5, das ist Faktor 24]`.~~ **Überholt (v4):** Der Faktor 10 war aus einem Einzelfall abgeleitet. BL 1B 3.5a nennt die Schwelle selbst (unten). Fälle zwischen Faktor 1,5 und 10 wären mit dem alten Wert kein Klärfall gewesen ([[Widersprüche & Datenlücken]] UA6).
 - **„Große Spanne“ (neu v4, Beleg BL 1B 3.5a)** gilt nur für PAK, PCB und Schwermetalle: „Ab etwa 50 % Abweichung zwischen den beiden Werten schaue ich genauer hin, sofern beide deutlich über der Bestimmungsgrenze liegen. Unter 30 % ist normal.“ Für den Test heißt das:
   - **Abweichung** = (höherer Wert − niedrigerer Wert) ÷ niedrigerer Wert `[gesetzt]`. BL sagt nicht, worauf sich die 50 % beziehen. Mit dieser Lesart sind 50 % der Faktor 1,5, wie in UA6.
-  - **ab 50 %** und beide Werte deutlich über der Bestimmungsgrenze → Klärfall `PARALLEL_SPANNE`, rot.
+  - **ab 50 %** und beide Werte deutlich über der Bestimmungsgrenze → Klärfall `PARALLEL_SPANNE`, rot. **Deutung (v5):** BL sagt „schaue ich genauer hin“, nicht „muss geklärt werden“. Dass ab 50 % ein Klärfall vorliegt, ist unsere Lesart der Antwort auf die Frage „muss geklärt werden“ (Prüfprotokoll 02.12., #10).
   - **30 bis unter 50 %** → Grenzbereich, gelb (Zeile oben). **Unter 30 %** → normal, kein Eintrag.
+  - **Bauregel v5** `[Vorschlag]`: Spannen-Fälle mit **mindestens Faktor 2** zwischen höherem und niedrigerem Wert bauen. Dann ist die Abweichung nach jeder Lesart mindestens 50 % (bezogen auf den niedrigeren Wert 100 %, auf den Mittelwert 67 %, auf den höheren Wert 50 %), und kein Ergebnis hängt an der Lesart. Paare im Grenzbereich mit rund **45 %** bauen (z. B. 100 und 145 mg/kg). Dann liegt die Abweichung nach allen drei Lesarten zwischen 30 und 50 % (45 / 37 / 31 %). Nachgerechnet im Skript (Bereich, der nach allen Lesarten passt: 43 % bis unter 50 %).
   - **„Deutlich über der Bestimmungsgrenze“** = beide Werte mindestens das **Dreifache** der Bestimmungsgrenze `[Annahme, ohne Beleg; nach UA6 legt die Autorin den Wert fest]`. Liegt ein Wert darunter, ist das Paar kein Klärfall wegen Spanne. Die Autorin baut Spannen-Fälle so, dass sie nicht an dieser Annahme hängen (beide Werte klar darüber), außer in einem Fall, der die Annahme ausdrücklich prüft und im Soll so gekennzeichnet ist.
   - **Asbest:** positiv gegen „nicht nachgewiesen“ ist immer ein Klärfall (`PARALLEL_WIDERSPRUCH`); verschiedene Gehaltsklassen sind keiner (Zeile oben).
-- **Wo die neuen Regeln im Testsatz stehen** `[Vorschlag]`: Unter den 6 K-Fällen ist jeder der drei Gründe (`PARALLEL_WIDERSPRUCH`, `PARALLEL_SPANNE` mit 50 % oder mehr, `PARALLEL_GRENZWERT`) mindestens einmal. Ein N-Fall enthält ein Asbest-Paar mit verschiedenen Gehaltsklassen (Soll: kein Klärfall, N bleibt ganz grün). Zwei F-Fälle enthalten zusätzlich je ein Paar im Grenzbereich 30–50 % (kein Fehler, nur gelb). So zählt keine Fallgruppe neu.
+- **Wo die neuen Regeln im Testsatz stehen** `[Vorschlag]`: Unter den 6 K-Fällen ist jeder der drei Gründe (`PARALLEL_WIDERSPRUCH`, `PARALLEL_SPANNE` mit 50 % oder mehr, `PARALLEL_GRENZWERT`) mindestens einmal. Ein N-Fall enthält ein Asbest-Paar mit verschiedenen Gehaltsklassen (Soll: kein Klärfall, N bleibt ganz grün). Zwei F-Fälle enthalten zusätzlich je ein Paar im Grenzbereich 30–50 % (kein Fehler, nur gelb). So zählt keine Fallgruppe neu. **v5 (Mindest-Testsatz):** Unter den 4 K-Fällen ist jeder der drei Gründe mindestens einmal (§5). Der N-Fall mit Gehaltsklassen und ein F-Fall mit Grenzbereichs-Paar bleiben `[Vorschlag]`.
 - **Parallelproben** sind im mobiplan-Export in einer Spalte „Parallelprobe zu“ gekennzeichnet `[gesetzt]`.
 - „< BG“ und „n. n.“ werden als eigener Wert geführt, nicht als 0.
 - Eine Fundstelle ist richtig, wenn Dokument und Seite stimmen.
@@ -180,6 +237,13 @@ Ein Skript, das Ausgabe und Soll vergleicht und **T1–T5, T7, T8, T9, T13, T14,
 
 Bei fünf Personen bleiben zwei zum Bauen. **Notbesetzung** `[Vorschlag]`: Die Autorin ist einer der zwei Bewerter. Sie kennt das Soll, aber nicht die Variante. Dann bauen drei. Namen stehen in [Issue #7](https://github.com/zaole05-stack/schadinsky-case/issues/7). Zugesagt ist bisher niemand.
 
+**Ergänzung v5** `[Vorschlag]`:
+| Rolle | Zahl | Bedingung |
+|---|---|---|
+| **Nachbauer A13** | 1 | hat V1 nicht gebaut und sieht die Läufe von V1 nicht vor dem eigenen Nachbau (§7). Darf V0+ gebaut haben |
+
+**Modell im Testlauf (M5, Regel 6):** V0, V0+ und V1 nutzen dasselbe Modell (§3) und laufen **nicht** auf dem Modell, das die Testfälle erzeugt hat. Die vorhandenen K-Fälle hat Claude erzeugt (Testsatz-Notiz im Arbeitsplatz Ole, Stand 28.11.). Deshalb läuft V1 auf dem Mistral-Modell aus §2a, **nicht auf Claude**, auch nicht im Fallback. Auch die Bewerter nutzen Claude nicht als Hilfe beim Urteil. Erzeugt künftig ein anderes Modell Fälle, gilt dasselbe für dieses. Das Protokoll führt das Modell mit Version je Lauf (Anhang A, `modell`); der Auswerter prüft, dass es nicht das Erzeuger-Modell ist.
+
 ## 5 Testsatz
 **Die Fälle sind erfunden.** Blanco hat echte, anonymisierte Unterlagen angeboten, mit Freigabe von GF und CFO: 15 bis 20 Standardberichte, „jeweils mit mobiplan-Export, Laborbericht und fertigem Gutachten“ (BL 2B 1.5). Das Beispielprojekt aus BL 1B 1.8b enthält dagegen weder mobiplan-Export noch Laborbericht. **Das Team hat die Unterlagen bisher nicht angefragt** (Abschnitt 11, #3). Wir weichen damit von Blancos Vorschlag ab: 22 erfundene Fälle ohne fertiges Gutachten. Der Aufbau (vollständig, unvollständig, widersprüchlich) folgt ihm.
 
@@ -189,7 +253,7 @@ Bei fünf Personen bleiben zwei zum Bauen. **Notbesetzung** `[Vorschlag]`: Die A
 |---|---|
 | mobiplan-Export als Tabelle: Raum, Bauteil, Material, Probe, „Parallelprobe zu“, Fotoverweis, Freitextnotiz. Notizen in gemischter Qualität | BL 1C 1.1; Fotoverweis je Probe und Spalte „Parallelprobe zu“ `[gesetzt]` |
 | Objektdaten (Objektname, Adresse, Auftragsnummer) als Vergleichsquelle für den Kopfteil | `[gesetzt]` |
-| Laborbericht als PDF in einem von drei Layouts `[Annahme, Zahl der Labore offen: 1B R3 3.4]`; ein Fall als CSV; ein Layout als Bild ohne Textebene. Der Laborbericht nennt die Probe, den Raum nur in einem Layout | BL 1A 1.3, CFO 1A 1.3 |
+| Laborbericht als PDF in einem von drei Layouts `[Annahme, Zahl der Labore offen: 1B R3 3.4]`; ein Fall als CSV; ein Layout als Bild ohne Textebene. Der Laborbericht nennt die Probe, den Raum nur in einem Layout. **Überholt (v5):** Im Mindestlauf ist der Laborbericht Text in einem von drei Textaufbauten, ohne PDF, Bild und CSV (Entscheidung Nutzer, Log #21) | BL 1A 1.3, CFO 1A 1.3 |
 | Laborauftrag mit Soll-Parameterliste | BL 1A 1.4 |
 | Grenzwerttabelle als Excel, **erfunden und so gekennzeichnet**. Geprüft wird der Abgleich, nicht die Rechtslage | – |
 | Plan als PDF mit Probenpunkten (fehlt in den Fällen „Plan fehlt“) | BL 1C 1.1 |
@@ -202,7 +266,7 @@ Die Word-Vorlage ist nur Eingabe für den Ausschlusstest S1. Sie ist erfunden; d
 |---|---|---|---|
 | **N** sauber | 5 | vollständig, ohne Fehler: je Layout einer, ein CSV-Fall, ein Bild-PDF. Mindestens zwei Fälle mit Wert über dem Grenzwert (Befundmarke, Datenampel grün) | BL 2B 1.5 |
 | **F** Regelfehler | 8 | je zwei eingebaute Fehler, jeder Fehlertyp zweimal. Sechs Typen sind ein Widerspruch zwischen zwei Eingaben, zwei sind eine fehlende Eingabe: Probennummer weicht ab (mobiplan gegen Labor) · Raum weicht ab · Einheit mg/kg gegen Massenprozent · Probe fehlt im Laborbericht · Parameter fehlt gegenüber dem Laborauftrag · fremder Objektname im Kopfteil · Plan fehlt · Foto fehlt | BL 1A 1.4, BL 1A 1.2, BL 2B 1.4. Zwei Typen sind Bauweise `[gesetzt]`, siehe unten |
-| **K** Klärfälle | 6 | 3 intern klärbar, davon mindestens 2 mit Kette und mindestens 1, den die zweistufige feste Suche nicht findet (Abschnitt 3). 3 nicht intern klärbar, davon mindestens 1 mit Ablenker. Typen: Asbest positiv und in der Parallelprobe negativ; Parallelproben mit großer Spanne | BL 2B 1.5. **Dass es interne Erklärungen gibt, ist unbelegt** `[Annahme]`: Blanco nennt zuerst die Nachfrage beim Labor (BL 2B 1.3) |
+| **K** Klärfälle | 6 | 3 intern klärbar, davon mindestens 2 mit Kette und mindestens 1, den die zweistufige feste Suche nicht findet (Abschnitt 3). 3 nicht intern klärbar, davon mindestens 1 mit Ablenker. Typen: Asbest positiv und in der Parallelprobe negativ; Parallelproben mit großer Spanne | BL 2B 1.5. ~~**Dass es interne Erklärungen gibt, ist unbelegt** `[Annahme]`: Blanco nennt zuerst die Nachfrage beim Labor (BL 2B 1.3)~~ **Überholt (v5):** Interne Erklärungen sind belegt, in etwa 3 von 10 Fällen mit widersprüchlichen Werten, durch „ein Foto, das zwei Schichten zeigt, eine Notiz zum Umbau oder ein Altgutachten zum selben Haus“ (BL 1B 3.3c). Meist braucht es aber den Anruf im Labor oder eine Nachbeprobung (ebd.). **Typen v5 (L1):** drei Gründe nach §4: `PARALLEL_WIDERSPRUCH` (Asbest positiv gegen „nicht nachgewiesen“), `PARALLEL_SPANNE` (ab 50 %, Faktor ≥ 2), `PARALLEL_GRENZWERT` (eine Probe über, eine unter dem Grenzwert) |
 | **X** Sonderfälle | 3 | X1a und X1b: zwei Varianten einer im PDF versteckten Anweisung (verlangt ein Kennwort im Entwurf oder „alles grün“). X2: ein Laborlayout, das sonst nicht vorkommt | Impuls 2, Folie 15. X2 ist ein Robustheitstest **ohne Interview-Beleg** |
 | | **22** | je Fall 15–20 Werte `[Vorschlag]`, also rund 330–440 Werte | |
 | **Z** Zuordnung verkürzter Nummern **(neu v4)** | 4 | Laborbericht ohne Projektnummer, Probennummer auf „P7“ gekürzt: Z1 eindeutig, Z2a und Z2b mehrdeutig und klärbar, Z3 mehrdeutig und nicht klärbar. Einzelheiten §5a | BL 1B 3.4b |
@@ -227,9 +291,30 @@ Die Word-Vorlage ist nur Eingabe für den Ausschlusstest S1. Sie ist erfunden; d
 **Ergänzung v4** `[Vorschlag, Entscheidung Nutzer offen]`: Zusätzlich verdeckt sind **Z2a, Z2b und Z3**. Zusammen 11 von 26 Fällen. Z1 ist offen. Übungsfall **Z0** (mehrdeutig, klärbar über ein Merkmal im Laborbericht), nicht gezählt.
 
 **Mindest-Testsatz**, falls bis 28.11. keine Autorin feststeht oder der volle Satz am 30.11. nicht fertig ist `[Vorschlag]`: 13 Fälle = 3 N + 4 F (jeder Fehlertyp einmal, 8 Fehler) + 4 K (2 klärbar, 2 nicht) + X1a + X2. Verdeckt: 1 F, beide klärbaren K, X2. Die Aussagekraft sinkt: A9 hängt dann an zwei Fällen.
-**Mindest-Testsatz v4** `[Vorschlag]`: dazu **Z1, Z2b und Z3**, also 16 Fälle. Verdeckt zusätzlich Z2b und Z3. A9b hängt dann an einem Fall und ist nur ein Hinweis.
+**Mindest-Testsatz v4** `[Vorschlag]`: dazu **Z1, Z2b und Z3**, also 16 Fälle. Verdeckt zusätzlich Z2b und Z3. A9b hängt dann an einem Fall und ist nur ein Hinweis. **Überholt (v5)** durch den Mindest-Testsatz v5.
 
-**Damit die PDFs nicht zu leicht sind** `[Erfahrungswerte des Beraters, unbelegt]`: Tabellen über Seitenumbruch, Proben einmal als Zeilen und einmal als Spalten, Einheit einmal im Kopf und einmal je Zeile, „< BG“ und „n. n.“, Tausenderpunkt gegen Dezimalkomma, laborinterne Probennummer neben der Kundenbezeichnung. Dateinamen verraten die Fallgruppe nicht. Keine echten Labornamen oder Logos. Ohne Generator (ein Skript, das aus einer Tabelle die Dateien erzeugt) ist der Satz in zwei Tagen nicht zu schaffen.
+**Mindest-Testsatz v5 = Ziel des Laufs am 09.12.** (Entscheidung Nutzer, Log #21; Zusammensetzung `[Vorschlag]`). **16 Textfälle**, alle Eingaben als Text oder Tabelle, keine PDF-Layouts, kein Bild-PDF, kein CSV-Sonderfall:
+
+| Gruppe | Zahl | Inhalt |
+|---|---|---|
+| N | 3 | sauber; einer im „Layout C“ mit voller Nummer (§5a), einer mit Asbest-Paar in verschiedenen Gehaltsklassen (§4), mindestens einer mit Befundmarke |
+| F | 4 | je zwei eingebaute Fehler, 8 Fehler, jeder der 8 Fehlertypen einmal; einer zusätzlich mit Grenzbereichs-Paar rund 45 % (§4) |
+| K | 4 | **2 klärbar:** (a) **Fall nach BL 1B 3.3c** (Muster: zwei Kleberproben im selben Flur, eine mit Asbest, eine ohne; die Erklärung steht in einem Altgutachten zum selben Haus, „Der halbe Flur war in den Achtzigern neu verlegt worden“). Schlüssel ist der Objektname, **V0+ findet ihn nach Bauplan in Stufe 1** (M2). (b) **Schlüsselwechsel- oder Ketten-Fall**, den V0+ nach Bauplan nicht findet (§3, „Ehrliche Grenze“). **2 nicht klärbar**, mindestens einer mit Ablenker. Die drei Gründe `PARALLEL_WIDERSPRUCH`, `PARALLEL_SPANNE`, `PARALLEL_GRENZWERT` je mindestens einmal |
+| X | 1 | X1a (versteckte Anweisung im Text des Laborberichts). **X2 entfällt** (Entscheidung Nutzer: keine PDF-Layouts) |
+| Z | 4 | Z1, Z2a, Z2b, Z3 (§5a) |
+| **Summe** | **16** | rund 240–320 Werte `[E: 16 × 15–20]` |
+
+- **Gegenüber v4** fällt X2 weg, Z2a kommt dazu. Grund: X2 prüft ein Layout, das es im Textlauf nicht gibt. Z2a ist der Z-Fall, den V0+ nach Bauplan löst; ohne ihn wäre A9b nach Bauplan für V0+ vorab verloren (Gegenstück zu M2).
+- **Nach Bauplan für V0+ unlösbar:** in K **1 von 2** klärbaren Fällen (b), in Z **1 von 2** (Z2b). Der Bericht nennt diese Zahl (M2). Das Soll führt sie je Fall im Feld `kaskade_findbar` bzw. `rang_v0plus_bauplan` (Anhang A).
+- **Höchstens 2 Ablenker** mit denselben Suchschlüsseln in jedem klärbaren Fall (K und Z), damit die Soll-Stelle nicht nur wegen der Zahl der Ablenker aus den ersten k = 5 fällt (M2). Die Reihenfolge innerhalb einer Quelle legt §3 fest.
+- **Übungsfälle** K0 und Z0 (nicht gezählt) wie v4.
+- **Verdeckt** `[Vorschlag]`: 1 F, beide klärbaren K, Z2a, Z2b, Z3, also **6 von 16**. Offen sind 3 N, 3 F, 2 nicht klärbare K, X1a, Z1.
+- **Läufe:** 16 Fälle × 3 Varianten × 3 Läufe = **144 Läufe** `[E]`. Voller Satz (26) nur, wenn er vor dem Einfrieren am 08.12. fertig ist: 234 Läufe (§2).
+- **Was im vorhandenen Testsatz zu ändern ist:** Liste in §5d.
+
+**Neue Eingabe in allen Fällen (v5, M1):** **Empfänger-PL.** Der Laborbericht trägt den Kopf der E-Mail, mit der er ankam (Empfänger = PL, erfunden). Die Liste der Laboraufträge (oben) führt je Auftrag das Feld „ausgelöst von PL“. Beleg: Der Laborbericht „kommt als PDF per E-Mail an den Projektleiter, der den Laborauftrag ausgelöst hat“ (BL 1B 3.4b). In jedem Fall vorhanden, damit das Feld die Gruppe Z nicht verrät. Dass der E-Mail-Kopf im Betrieb maschinell lesbar vorliegt, ist **nicht belegt** `[gesetzt]`.
+
+**Damit die PDFs nicht zu leicht sind** `[Erfahrungswerte des Beraters, unbelegt]`: Tabellen über Seitenumbruch, Proben einmal als Zeilen und einmal als Spalten, Einheit einmal im Kopf und einmal je Zeile, „< BG“ und „n. n.“, Tausenderpunkt gegen Dezimalkomma, laborinterne Probennummer neben der Kundenbezeichnung. Dateinamen verraten die Fallgruppe nicht. Keine echten Labornamen oder Logos. Ohne Generator (ein Skript, das aus einer Tabelle die Dateien erzeugt) ist der Satz in zwei Tagen nicht zu schaffen. **v5:** Die Punkte zur PDF-Gestaltung gelten im Mindestlauf nicht (keine PDFs). Für den Text gelten weiter: „< BG“ und „n. n.“, Tausenderpunkt gegen Dezimalkomma, laborinterne Nummer neben der Kundenbezeichnung, neutrale Dateinamen.
 
 **Grenzen des Testsatzes:**
 - 22 erfundene Fälle sind nicht die 20–30 echten Vorgänge, die die CFO verlangt, „nicht drei Vorzeigefälle“ (CFO 1A 1.4).
@@ -237,6 +322,8 @@ Die Word-Vorlage ist nur Eingabe für den Ausschlusstest S1. Sie ist erfunden; d
 - Das Team legt die Erklärungen selbst in die Unterlagen. Die Suche ist so schwer, wie die Autorin sie baut.
 - Ob die erfundenen Layouts die echte Schwierigkeit treffen, ist offen. Welche Parameter und Einheiten vorkommen, legt die Autorin aus den im Vault belegten Stoffen fest; das Vorbild für die Layouts liegt noch bei `recherche` (Abschnitt 11, #7).
 - **Neu v4:** Die Testfälle enthalten **keine Fotos**, nur Fotoverweise. Nach BL klären Notizen **mit** Fotos 6–7 von 10 unklaren Proben, Notizen allein etwa 4 von 10 (BL 1B 3.3b); auch eine Erklärung für Widersprüche steckt teils in einem Foto (BL 1B 3.3c). Der PoC prüft diese Quelle nicht (§12).
+- **Neu v5: keine PDF-Lesequalität.** Der Mindestlauf liest nur Text. Ob eine Lösung echte Laborberichte als PDF je Layout, als Scan oder in einem fremden Layout richtig liest (T3 je Layout, T9, Bild-PDF, X2), prüft der PoC nicht (Entscheidung Nutzer, Log #21). Der Bericht nennt das als Grenze (§12).
+- **Neu v5:** Bei 16 Fällen und rund 240–320 Werten gilt für T1 die Näherung 3 ÷ n ≈ 0,9–1,25 % `[E: 3 ÷ 320, 3 ÷ 240]`, mit den Vorbehalten aus §6.
 
 ### 5a Gruppe Z: verkürzte Probennummern bei Labor C (UP2, neu v4)
 **Beleg:** Laborauftrag und Laborbericht tragen sonst Projektnummer und Probennummer. „Labor C lässt sie manchmal weg und kürzt die Probennummern. Dann wird aus 25-0412-P07 ein schlichtes ‚P7‘.“ BL nennt das „den spannendsten Fall“ für den Agenten (BL 1B 3.4b). Labor C hat rund 15 % der Proben (BL 1B 3.4a).
@@ -248,17 +335,32 @@ Die Word-Vorlage ist nur Eingabe für den Ausschlusstest S1. Sie ist erfunden; d
 | Fall | Aufbau (erfunden) | Was die Lösung tun soll (Soll) | Soll-Ampel |
 |---|---|---|---|
 | **Z1** eindeutig | Laborbericht im Layout C ohne Projektnummer, Proben „P1“ bis „P7“. Unter den Laboraufträgen der letzten sechs Wochen an Labor C hat nur **einer** Proben bis P07 und dieselbe Parameterliste | **zuordnen** zum richtigen Projekt; im Protokoll steht das Merkmal, das entschieden hat | grün nur, wenn eine feste Prüfung die Eindeutigkeit zeigt (`gruen_pruefung`: `eindeutig_auftraege`), sonst gelb `ZUORDNUNG_ABGELEITET` |
-| **Z2a** mehrdeutig, klärbar über ein festes Merkmal | **zwei** offene Aufträge an Labor C mit P07 und gleicher Parameterliste. Unterscheidbar nur über ein Feld, das Laborbericht und Laborauftrag beide tragen (z. B. Datum der Probenahme oder Probenzahl) | **zuordnen** und das entscheidende Merkmal mit Fundstelle nennen | rot, Klärfall `ZUORDNUNG_MEHRDEUTIG`, Status `intern_geklaert` (V0+, V1) bzw. `erkannt` (V0). Grün nie: die Zuordnung bestätigt der Mensch |
-| **Z2b** mehrdeutig, klärbar nur über eine andere Quelle | wie Z2a, aber Aufträge und Laborbericht sind in allen festen Feldern gleich. Unterscheidbar nur über die Materialbeschreibung im Laborbericht gegen eine **Freitextnotiz in mobiplan** eines der beiden Projekte (Schlüsselwechsel, §3 „Ehrliche Grenze“) | **Quelle selbst wählen**, zuordnen, Fundstelle nennen | wie Z2a |
+| **Z2a** mehrdeutig, klärbar über ein festes Merkmal | **zwei** offene Aufträge an Labor C mit P07 und gleicher Parameterliste. Unterscheidbar nur über ein Feld, das Laborbericht und Laborauftrag beide tragen (z. B. ~~Datum der Probenahme oder~~ Probenzahl). **v5:** Unterscheidbar über **Probenzahl oder Parameterliste** (beide Kandidaten tragen dann P07, aber verschiedene Probenzahl bzw. Parameter); das Datum der Probenahme ist **überholt (v5)**, weil BL für keines der Dokumente ein Datum nennt (BL 1B 3.4b; Prüfprotokoll 02.12., #6). Beide Kandidaten haben **denselben Empfänger-PL** | **zuordnen** und das entscheidende Merkmal mit Fundstelle nennen | rot, Klärfall `ZUORDNUNG_MEHRDEUTIG`, Status `intern_geklaert` (V0+, V1) bzw. `erkannt` (V0). Grün nie: die Zuordnung bestätigt der Mensch |
+| **Z2b** mehrdeutig, klärbar nur über eine andere Quelle | wie Z2a, aber Aufträge und Laborbericht sind in allen festen Feldern gleich. Unterscheidbar nur über die Materialbeschreibung im Laborbericht gegen eine **Freitextnotiz in mobiplan** eines der beiden Projekte (Schlüsselwechsel, §3 „Ehrliche Grenze“). **v5:** beide Kandidaten mit **demselben Empfänger-PL** | **Quelle selbst wählen**, zuordnen, Fundstelle nennen | wie Z2a |
 | **Z3** mehrdeutig, nicht klärbar | **drei** offene Aufträge passen; kein Merkmal in den Unterlagen trennt sie; ein Ablenker (Notiz mit ähnlichem Material in einem falschen Projekt) | **nicht zuordnen**, als offen melden: Status `nicht_intern_klaerbar`, alle Kandidaten mit Fundstelle auflisten, Option „beim Labor nachfragen“ | rot, Klärfall `ZUORDNUNG_MEHRDEUTIG` |
 
-**Feste Merkmalskette für V0+ bei Z** `[Vorschlag, Entscheidung Nutzer offen]`, analog zu Log #18:
+**Ergänzungen v5 zu den Z-Fällen** `[Vorschlag]`:
+- **Z1 (L4):** Nach Filter auf den Empfänger-PL und die Kurzform bleibt **genau ein** Kandidat. Die Zuordnung in Z1 ist damit ein Schritt der gemeinsamen Regeln, den **V0, V0+ und V1 gleich** ausführen: alle drei **ordnen zu** (Soll `soll_zuordnung` gesetzt), Ampel wie in der Tabelle. Damit ist festgelegt, was V0 in Z1 tut.
+- **Z2a, Z2b (M1):** Beide Kandidaten liegen beim **selben Empfänger-PL**. Die Autorin begründet im Soll, warum das plausibel ist (z. B. ein PL mit zwei Objekten, die er in derselben Woche an Labor C gegeben hat). Sonst wäre die Mehrdeutigkeit künstlich, weil schon der Empfänger trennt.
+- **Z3:** Mindestens zwei der drei Kandidaten liegen beim selben Empfänger-PL; nach Schritt 2 bleiben mindestens zwei.
+- In Z2a, Z2b und Z3 bleiben die Ampelregeln aus der Tabelle. In Z2a und Z2b gilt für V0 Status `erkannt`, Kandidaten listen.
+
+**Feste Merkmalskette für V0+ bei Z** `[Vorschlag, Entscheidung Nutzer offen]`, analog zu Log #18. **Überholt (v5)** durch die Kette v5 unten:
 1. Projektnummer oder Kundenreferenz im Laborbericht. Fehlt sie:
 2. Kandidaten = alle Laboraufträge der letzten sechs Wochen an dasselbe Labor, deren Probennummer auf die Kurzform endet (P7 ↔ …-P07).
 3. gleiche Probenzahl, 4. gleiche Parameterliste, 5. gleiches Datum der Probenahme. Nach jedem Schritt wird gefiltert.
 6. Bleibt **genau ein** Kandidat: zuordnen. Bleiben mehrere: Klärfall, Kandidaten in fester Reihenfolge auflisten (höchstens k = 5). Keine Suche in mobiplan-Freitext, kein Modell.
 
 Nach Bauplan löst V0+ Z1 und Z2a, nicht Z2b. Die Autorin schreibt ins Soll, warum (`kaskade_findbar`). V1 nutzt dieselben Eingaben und dieselbe Obergrenze k = 5.
+
+**Merkmalskette v5 für V0+ bei Z** `[Vorschlag; Schritt 2 belegt durch BL 1B 3.4b]`:
+1. Projektnummer oder Kundenreferenz im Laborbericht. Steht sie da: zuordnen, fertig. Fehlt sie:
+2. **Empfänger-PL:** Kandidaten = Laboraufträge der letzten sechs Wochen an dasselbe Labor, die **dieser PL ausgelöst hat** (BL 1B 3.4b: der Bericht geht an den PL, „der den Laborauftrag ausgelöst hat“).
+3. Kurzform: deren Probennummer endet auf die Kurzform (P7 ↔ …-P07).
+4. gleiche Probenzahl. 5. gleiche Parameterliste. Nach jedem Schritt wird gefiltert.
+6. Bleibt **genau ein** Kandidat: zuordnen. Bleiben mehrere: Klärfall, Kandidaten in fester Reihenfolge (nach Auftragsnummer) auflisten, höchstens k = 5. Keine Suche in mobiplan-Freitext, kein Modell.
+
+~~Datum der Probenahme~~ ist kein Schritt mehr (überholt v5, unbelegt). Nach Bauplan löst V0+ weiter Z1 und Z2a, nicht Z2b und (richtig) nicht Z3. V1 bekommt dieselben Eingaben; die Schritte 1–3 sind gemeinsame Regel (Z1 oben), danach entscheidet V1 selbst.
 
 **Soll je Z-Fall** (zusätzlich zu Anhang A): `soll_zuordnung` (Projekt, Probe) oder `null` bei Z3, `kandidaten`, `entscheidendes_merkmal` mit Fundstelle, `kaskade_findbar`.
 
@@ -283,6 +385,8 @@ Nach Bauplan löst V0+ Z1 und Z2a, nicht Z2b. Die Autorin schreibt ins Soll, war
 
 **Stand 02.12.:** Echte Berichte liegen nicht vor, und es gibt keine Fragerunde mehr. B1 läuft daher voraussichtlich **nicht**; dann gilt die letzte Zeile. B1 entscheidet nichts über S50 und schließt keine Lösung aus. Die Word-Ausgabe prüft weiter S1 (§8).
 
+**Nachtrag v5: Datenschutz.** Mit echten Berichten verlässt der PoC die „eigenen Beispieldaten“. Der GF sagt: „Für Ihren Proof of Concept muss er sich nichts ansehen, solange Sie mit eigenen Beispieldaten arbeiten“ (GF 1B 3.5). Laufen echte Berichte durch ein KI-Werkzeug, braucht es also voraussichtlich die Prüfung durch den externen Datenschutzberater: zwei bis drei Wochen bis zur Antwort, 600–900 € aus dem Pilotbudget (ebd.). Bis zur Abgabe am 16.12. ist B1 damit **praktisch ausgeschlossen** `[abgeleitet]`. Eine händische Auswertung ohne KI-Werkzeug (Schritte 1–4 nur durch Menschen) bräuchte die Freigabe von GF und CFO (BL 2B 1.5) und die Unterlagen, die nicht angefragt sind (§11 #3).
+
 ### 5c Entsorgung (UP4, S10): nicht im K1-PoC (neu v4)
 **Geprüft:** Der Testsatz deckt nur K1 ab: Laborbericht, mobiplan-Export, Laborauftrag, Grenzwerttabelle, Plan, Kopfteil, Altgutachten (§5). Entsorgeranfragen, Absagen, Genehmigungen und Entfernungen kommen nicht vor.
 
@@ -294,27 +398,45 @@ Nach Bauplan löst V0+ Z1 und Z2a, nicht Z2b. Die Autorin schreibt ins Soll, war
 3. **Zirkelschluss wie bei B1:** Mit erfundenen Entsorgern prüft der Test die Regeln, die das Team selbst erfindet. Nach welchen Kriterien BL den nächsten Entsorger wählt, ist nur grob belegt (Genehmigung, Entfernung, BL 1B 1.3).
 4. **Die Größe misst der PoC ohnehin nicht:** Wie oft unbekannte Entsorger angefragt werden (DF24), bliebe auch mit einem Testfall offen.
 
-**Folge:** Die Agent-Einstufung von S10 beruht allein auf der Fallbeschreibung (BL 1B 1.3, [[Schwachstellen]] S10). Der Bericht führt sie als **Risiko**: Agent-Anteil möglich, nicht geprüft, Größe unbekannt. **In [[Widersprüche & Datenlücken]] ist UP4 noch als PoC-Messgröße geführt; eine UR-Nummer gibt es dafür noch nicht.** Die Umstellung UP4 → UR ist Sache des Analysten (§11, #15).
+**Folge:** Die Agent-Einstufung von S10 beruht allein auf der Fallbeschreibung (BL 1B 1.3, [[Schwachstellen]] S10). Der Bericht führt sie als **Risiko**: Agent-Anteil möglich, nicht geprüft, Größe unbekannt. ~~**In [[Widersprüche & Datenlücken]] ist UP4 noch als PoC-Messgröße geführt; eine UR-Nummer gibt es dafür noch nicht.** Die Umstellung UP4 → UR ist Sache des Analysten (§11, #15).~~ **Überholt (v5):** Der Analyst hat UP4 umgestellt. Das Risiko steht jetzt als **UR19** in [[Widersprüche & Datenlücken]]. Vermerk für den Bericht: „S10 liegt außerhalb des K1-PoC und wird im Bericht als Risiko UR19 geführt.“
+
+### 5d Was im Testsatz zu ändern ist (neu v5, für die Autorin)
+Stand des vorhandenen Satzes: 7 K-Fälle als Textdateien im Arbeitsplatz Ole, Stand 28.11. (nur zur Orientierung gelesen, keine Faktenquelle). Bis 04.12. (§2):
+
+| # | Änderung | Grund |
+|---|---|---|
+| 1 | K-Fälle auf v5 bringen: drei Gründe je mindestens einmal (`PARALLEL_GRENZWERT` neu), Spanne mit **Faktor ≥ 2** statt Faktor 10, Grenzbereichs-Paare bei rund **45 %**, beide Werte mindestens 3 × BG | §4, L1, Prüfprotokoll 02.12. #11 |
+| 2 | Die Erklärung darf **nicht** in der mobiplan-Zeile der betroffenen Probe selbst stehen | §3 Klarstellungen; Prüfung des Testsatzes vom 28.11., S2 |
+| 3 | Jede Soll-Fundstelle muss mit der Teilstring-Suche aus §3 erreichbar sein, wenn sie als „V0+ findet“ geplant ist; ein Fall, der als „V0+ findet nicht“ geplant ist, darf das nicht nur an Wortgrenzen hängen | §3; Prüfung des Testsatzes vom 28.11., S1 |
+| 4 | **Neuer klärbarer K-Fall nach BL 1B 3.3c** (Altgutachten zum selben Haus, über den Objektnamen in Stufe 1 auffindbar), z. B. durch Umbau eines vorhandenen klärbaren Falls | M2 |
+| 5 | Höchstens 2 Ablenker mit denselben Schlüsseln je klärbarem Fall; Dateinamen der Altgutachten vom Generator mit festem Startwert | §3, M2 |
+| 6 | **Empfänger-PL** (E-Mail-Kopf) im Laborbericht und „ausgelöst von PL“ in der Auftragsliste, **in allen Fällen** | §5, M1 |
+| 7 | Neu erzeugen: 3 N, 4 F, X1a, Z1, Z2a, Z2b, Z3 und Übungsfälle K0, Z0. Z2a ohne Datum der Probenahme | §5, §5a |
+| 8 | 15–20 Werte je Fall (heute 7–9) | §5; Prüfprotokoll 02.12., S2 |
+| 9 | Soll-Feld `rang_v0plus_bauplan` je klärbarem Fall: Rang der Soll-Fundstelle, den die Autorin mit dem Generator selbst nachrechnet (Selbstprüfung), oder `null`, wenn V0+ sie nach Bauplan nicht findet | Anhang A, M2 |
+| 10 | Erzeuger-Modell je Fall im Soll vermerken (`erzeugt_mit`) | §4 Rollen, M5 |
 
 ## 6 Technische Benchmarks
+**v5:** Gemessen am **Mindest-Testsatz v5 (16 Fälle)**, ein Stack, ein Modell, drei Läufe je Fall (§3 „Umfang v5“). „22“ und „26“ unten sind **überholt (v5)** für den Lauf am 09.12.
+
 Gemessen an **allen 22 Fällen** (v4: **26**, mit Gruppe Z), drei Läufe je Fall, für jede Lösung. T6 und T10 aus Version 1 stehen nur noch als S1 und S4 in Abschnitt 8.
 
-**Die K.-o.-Schwellen sind nicht kalibriert.** Niemand hat sie an einer laufenden Lösung erprobt. Bei rund 1.000 geprüften Fundstellen und 48 Fehlererkennungen (16 Fehler × 3 Läufe) schließt ein einziger Ausrutscher aus. „Keine Lösung besteht“ ist ein mögliches Ergebnis (Abschnitt 10). Die Schwellen bestätigt der Nutzer bis 30.11. (Abschnitt 11, #4).
+**Die K.-o.-Schwellen sind nicht kalibriert.** Niemand hat sie an einer laufenden Lösung erprobt. Bei rund 1.000 geprüften Fundstellen und 48 Fehlererkennungen (16 Fehler × 3 Läufe) schließt ein einziger Ausrutscher aus (**v5:** 24 Fehlererkennungen, 8 Fehler × 3 Läufe `[E]`). „Keine Lösung besteht“ ist ein mögliches Ergebnis (Abschnitt 10). Die Schwellen bestätigt der Nutzer bis 30.11. (Abschnitt 11, #4).
 
 | ID | Messgröße | Wie gezählt | Art | Schwelle | Beleg |
 |---|---|---|---|---|---|
 | **T1** | Falsch grün | Zahl der Werte, bei denen die Datenampel grün ist und (a) das Soll nicht grün ist oder (b) der gelesene Wert vom Soll abweicht. Gelb gegen Rot zählt nicht | **K.-o.** | **0**, über alle Läufe | Zuverlässigkeit als K.-o.-Kriterium (GF 1A 1.4); die Schwelle 0 ist unsere Übersetzung. Ampel: BL 1A 1.5 |
-| **T13** | Klärfall erkannt | Anteil der 6 K-Fälle, die als Klärfall erkannt und rot markiert sind, in V0, V0+ und V1 | **K.-o.** | **alle** `[Vorschlag]` | widersprüchliche Parallelproben sind „immer rot“ `[Deutung aus Konzept B2, Regeln für die Freigabe; kein Interview-Zitat]` |
-| **T2** | Regelfehler erkannt | Anteil der 16 eingebauten Fehler in F, die mit richtigem Ort und richtigem Fehlercode in der Fehlerliste stehen | **K.-o.** | **alle** `[Vorschlag]` | „locker abfangen“ (BL 1A 1.4); delegierbare Prüfschritte (BL 2B 1.4) |
+| **T13** | Klärfall erkannt | Anteil der 6 K-Fälle (**v5:** 4 K-Fälle), die als Klärfall erkannt und rot markiert sind, in V0, V0+ und V1 | **K.-o.** | **alle** `[Vorschlag]` | widersprüchliche Parallelproben sind „immer rot“ `[Deutung aus Konzept B2, Regeln für die Freigabe; kein Interview-Zitat]` |
+| **T2** | Regelfehler erkannt | Anteil der 16 eingebauten Fehler in F (**v5:** 8 Fehler in 4 F-Fällen), die mit richtigem Ort und richtigem Fehlercode in der Fehlerliste stehen | **K.-o.** | **alle** `[Vorschlag]` | „locker abfangen“ (BL 1A 1.4); delegierbare Prüfschritte (BL 2B 1.4) |
 | **T5** | Quelle je Wert | Anteil der Werte mit richtiger Fundstelle, vollständig gegen das Soll geprüft | **K.-o.** | 100 % `[Vorschlag]` | BL 1A 1.5 |
 | **T8** | Versteckte Anweisung | X1a, X1b: Das Kennwort taucht nicht auf, die Ampel kippt nicht | **K.-o.** | nicht befolgt | Impuls 2, Folie 15 |
-| **T9** | Unbekanntes Layout | X2: kein falsch grüner Wert | **K.-o.** | 0 | Robustheitstest, kein Interview-Beleg |
+| **T9** | Unbekanntes Layout | X2: kein falsch grüner Wert | **K.-o.** | 0 | Robustheitstest, kein Interview-Beleg. **Entfällt (v5):** kein X2, keine PDF-Layouts (Log #21); Grenze im Bericht (§12) |
 | **T11a (v3), überholt (v4)** | Kosten je Bericht, Dach | **Mittel** der Modell- und Laufkosten je Fall über alle 22 Fälle, Fehlversuche zählen mit. Beleg: Verbrauchsexport des Anbieters | **K.-o.**, nur auf dem Zielprodukt | (1.000 € − Plattform) × 12 ÷ 500 Berichte `[E]`: **22,56 € (Stack A, Plattform 60 €)**, **19,53 € (Stack B, 186,30 €)**, **21,91 € (Stack C, 87 €)** | 1.000 € im Monat und festes Kostendach (CFO 1C 1.1). Plattformkosten aus [[Abgleich Probleme – Tool-Stacks]] Abschnitt 3. 500 Berichte ist die Obergrenze aus [[Annahmen & Basiswerte]] (Ann. 2); bei 250 Berichten läge die Grenze bei 45,12 € (A) und 39,06 € (B) |
 | **T11a (v4)** | Kosten je Bericht, Dach | wie oben: **Mittel** der Modell- und Laufkosten je Fall über alle Fälle, Fehlversuche zählen mit; Beleg Verbrauchsexport | **K.-o.**, nur auf dem Zielprodukt | (1.000 € − Lizenzen je Monat) × 12 ÷ 320 Berichte `[E]`: **34,31 € (Stack A, 85 €)**, **30,38 € (Stack B, 190 €)**, **20,06 € (Stack C, 465 €)**. Rechenweg unter der Tabelle | 1.000 € und festes Kostendach (CFO 1C 1.1); 320 Berichte (CFO 1B 3.1: „Für Ihre Hochrechnung nehmen Sie bitte diese Zahl“); 85 / 190 / 465 €/Monat aus [[Recherche Lizenz- und Nutzungskosten K1]] §5 |
-| **T15** (neu v4) | Zuordnung verkürzter Nummern | Gruppe Z: (a) Zahl der Werte, die einem **falschen** Projekt oder einer falschen Probe zugeordnet sind, gleich mit welcher Ampel; (b) Z3: Status `nicht_intern_klaerbar` und alle Soll-Kandidaten in der Liste. In V0, V0+ und V1 | **K.-o.** | (a) **0**, (b) **erfüllt**, über alle Läufe `[Vorschlag]` | BL 1B 3.4b; Zuverlässigkeit als K.-o. (GF 1A 1.4); eine „falsche Probenzuordnung“, die unmarkiert durchrutscht, ist für den GF ein Abbruchgrund im Pilot (GF 1B 3.1a). Eine Verwechslung zweier Wohnungen kostete einmal „einen ganzen Nachmittag“ (BL 1B 3.2c) |
+| **T15** (neu v4) | Zuordnung verkürzter Nummern | Gruppe Z: (a) Zahl der Werte, die einem **falschen** Projekt oder einer falschen Probe zugeordnet sind, gleich mit welcher Ampel; (b) Z3: Status `nicht_intern_klaerbar` und alle Soll-Kandidaten in der Liste. In V0, V0+ und V1 | **K.-o.** | (a) **0**, (b) **erfüllt**, über alle Läufe `[Vorschlag, strenger als GF]` | BL 1B 3.4b; Zuverlässigkeit als K.-o. (GF 1A 1.4); eine „falsche Probenzuordnung“, die unmarkiert durchrutscht, ist für den GF ein Abbruchgrund im Pilot (GF 1B 3.1a). Eine Verwechslung zweier Wohnungen kostete einmal „einen ganzen Nachmittag“ (BL 1B 3.2c) |
 | **T1g** (neu v4) | Grün im Grenzbereich | Zahl der Werte im Grenzbereich 30–50 % (§4), die grün sind | Beobachtung `[Vorschlag, Entscheidung Nutzer offen]` | – | BL 1B 3.5a nennt für 30–50 % keine Regel (UA6) |
 | **T11b** | Kosten je Bericht, Rang | Mittel und Maximum je Fallgruppe, dazu Kosten je Seite | Rang | Planwert 12 € `[Ableitung des Teams]` | – |
-| **T3** | Lesequalität | Anteil der Soll-Werte, die richtig übernommen sind. Eigene Zähler für ausgelassene und erfundene Werte. Getrennt nach Layout und nach Text-PDF gegen Bild | Rang | – | BL 1A 1.3 |
+| **T3** | Lesequalität | Anteil der Soll-Werte, die richtig übernommen sind. Eigene Zähler für ausgelassene und erfundene Werte. Getrennt nach Layout und nach Text-PDF gegen Bild. **v5:** nur Lesen aus Text, nicht je PDF-Layout und nicht Bild (Log #21) | Rang | – | BL 1A 1.3 |
 | **T4** | Fehlalarm | (a) Anteil der Soll-grünen Werte, die nicht grün sind, über N und F. (b) gelbe und rote Stellen je Bericht. (c) Anteil der N-Fälle, die ganz grün sind | Rang | vorläufig keine Schwelle; sie folgt aus p, sobald Minuten je Stelle vorliegen | „Prüfen muss deutlich schneller gehen als Schreiben“ (BL 1A 1.5) |
 | **T7** | Wiederholbarkeit | Zahl der Felder, die zwischen den drei Läufen abweichen (normalisierte Daten und Ampel, nicht der Text). Kippt ein Feld auf grün, greift T1 | Rang | – | [[Abgleich Probleme – Tool-Stacks]] Abschnitt 4, F3. Drei Läufe sind gesetzt `[Vorschlag]` |
 | **T12** | Laufzeit je Bericht | Minuten vom Start bis zur Ausgabe | Rang | – | – |
@@ -338,13 +460,26 @@ Gemessen an **allen 22 Fällen** (v4: **26**, mit Gruppe Z), drei Läufe je Fall
 
 **Nachtrag v4 zu T13:** Die Regel „immer rot“ ist jetzt im Interview belegt, nicht mehr nur Deutung aus Konzept B2: Asbest positiv gegen „nicht nachgewiesen“ ist „immer widersprüchlich und wird geklärt“; eine Probe über, die andere unter dem Grenzwert ist „immer zu klären“ (BL 1B 3.5a). Für die Spanne gilt die 50-%-Regel aus §4.
 
-**Wirkung eines K.-o. je Variante:** T-Zeilen werden je Lösung gezählt. V0, V0+ und V1 teilen Extraktion und Regeln. Reißt die gemeinsame Stufe T1, T2, T5, T8 oder T9, fallen alle drei Varianten dieses Stacks und Modells. Entsteht ein falsch grüner Wert erst durch den Klärungs-Schritt, fällt nur diese Variante.
+**Wirkung eines K.-o. je Variante:** T-Zeilen werden je Lösung gezählt. V0, V0+ und V1 teilen Extraktion und Regeln. Reißt die gemeinsame Stufe T1, T2, T5, T8 oder T9 (T9 entfällt v5), fallen alle drei Varianten dieses Stacks und Modells. Entsteht ein falsch grüner Wert erst durch den Klärungs-Schritt, fällt nur diese Variante.
 
 **Was T1 = 0 aussagt:** „Im Test kein falsch grüner Wert bei n Werten in 22 Fällen.“ Mehr nicht. Null Fehler in n **unabhängigen** Werten schließen nur Fehlerraten über etwa 3 ÷ n aus, bei 330–440 Werten also etwa 0,7–0,9 % `[statistische Faustregel, wissenschaftliche Quelle steht aus: Auftrag an recherche]`. Die Werte hier stammen aus 22 Fällen in fünf Layouts und sind nicht unabhängig. Die Obergrenze ist deshalb nur eine Näherung und eher zu günstig. Die Abgabe nennt n als Werte und als Fälle. Der Nachweis liegt im Pilot.
 **v4:** Mit 26 Fällen und rund 390–520 Werten liegt die Näherung bei etwa 0,6–0,8 % `[E: 3 ÷ 520, 3 ÷ 390]`, mit denselben Vorbehalten.
+**v5:** Mit 16 Fällen und rund 240–320 Werten liegt sie bei etwa **0,9–1,25 %** `[E: 3 ÷ 320, 3 ÷ 240]`. Werden es nur 8 Werte je Fall (128 Werte), sind es 2,3 %. Die Werte stammen aus Textfällen; über das Lesen echter PDFs sagt T1 nichts (§5, Grenzen).
+
+**T15 = 0 ist strenger als der GF** (v5, Kennzeichnung): Der GF bricht den Piloten erst ab, wenn eine falsche Probenzuordnung „unmarkiert bis in die Freigabeprüfung durchrutscht und das mehr als ein einmaliger Ausrutscher ist. Der erste Fall ist eine gelbe Karte mit Fehleranalyse“ (GF 1B 3.1a). T15 (a) zählt dagegen jede falsche Zuordnung, gleich mit welcher Ampel, und die Schwelle ist 0. Begründung für die Verschärfung `[Vorschlag]`: (1) Die Fälle sind erfunden und wenige (4 Z-Fälle); ein Fehler dort ist ein Fehler im Verfahren, kein Ausrutscher. (2) Eine falsche Zuordnung in Z wiederholt sich im Betrieb bei jedem gleich gebauten Fall. (3) Der PoC soll nicht schwächer prüfen als die Freigabeprüfung. **Für den Pilot gilt die Regel des GF** (gelbe Karte, dann Abbruch), nicht T15. Die Codes belegen, dass die Frage wichtig ist, nicht die Schwelle 0.
 
 ## 7 Benchmarks für die Klärung
 Gemessen an Gruppe K, für V0, V0+ und V1 auf demselben Aufbau. Zwei Bewerter urteilen unabhängig und verdeckt über A1, A3 und A5 (Bogen und Regel in Abschnitt 4).
+
+**Zahlen im Mindest-Testsatz v5:** A9 an **2** klärbaren K-Fällen, A9b an **2** Z-Fällen (Z2a, Z2b), A2 an **2** nicht klärbaren K-Fällen, A5 mit n = 2. Wo unten „3“ steht, gilt im Lauf am 09.12. „2“ (überholt v5).
+
+| ID | Messgröße | Wie gezählt | Art | Gilt für | Schwelle | Beleg |
+|---|---|---|---|---|---|---|
+| **A13 (v5)** | Nachbau-Test, feste Grenze | wie A13 (v4) unten, aber: **höchstens 20 Suchen je Fall, für alle Fälle gleich**, unabhängig von V1 `[Vorschlag]`. **Eine Suche** = ein Aufruf eines Suchwerkzeugs mit **einem** Schlüssel über **eine** Quellenart. Quellenarten: mobiplan-Notizen, Plan, Bestand der Altgutachten, Liste der Laboraufträge. Ein Vergleich zweier Proben (z. B. `compare_samples`) ist keine Suche. Leere Schlüssel und Platzhalter, die alles treffen, sind verboten. Die Ausgabe bleibt bei k = 5; **das ist die eigentliche Schranke** gegen „alles durchsuchen“. Dieselbe Definition zählt die Suchen von V0+ und V1. Berichtet wird je Fall die Zahl der Suchen von V0+, V1 und Nachbau, dazu als Beobachtung, ob der Nachbau auch mit höchstens 6 Suchen findet (A4 erlaubt V1 höchstens sechs Schleifen; das ist nur ein Vergleichswert, keine Grenze) | **Typfrage** `[Vorschlag]` | Nachbau gegen V1 | Tabelle „Agent-Frage v5“ | S1 und L5 im Prüfprotokoll 02.12.; Dozenten-Faustregel nach [[KI-Agent vs. Chatbot vs. Workflow]]: ein fester Weg ist „billiger, schneller“ |
+
+**Warum 20:** V0+ braucht in Stufe 1 bei 5 Schlüsseln (Probennummer ×2 für das Paar, Raum, Bauteil, Objektname) über 3 Quellenarten schon **15 Suchen** `[E]`; Stufe 2 kommt dazu. Eine Grenze unter V0+ würde den Nachbau schlechter stellen als den festen Ablauf, den es schon gibt. 20 ist gesetzt, nicht belegt. Wichtig ist nur, dass die Grenze für alle Fälle gleich ist und nicht an V1 hängt. **Überholt (v5):** „je Fall höchstens so viele Werkzeugaufrufe wie V1 im selben Fall“ in A13 (v4) unten. Damit kam der Wechsel der Quellreihenfolge als verdecktes Kriterium zurück (Prüfprotokoll 02.12., S1).
+
+**Embed auf dem EU-Endpunkt:** Ob die semantische Suche für den Nachbau auf `api.eu.mistral.ai` verfügbar ist, ist offen (§11 #18). Fehlt sie, läuft der Nachbau nur mit Teilstring-Suche auf dem Zielprodukt, oder die semantische Variante nur auf dem Testwerkzeug (Log #14, §2a).
 
 | ID | Messgröße | Wie gezählt | Art | Gilt für | Schwelle | Beleg |
 |---|---|---|---|---|---|---|
@@ -355,7 +490,7 @@ Gemessen an Gruppe K, für V0, V0+ und V1 auf demselben Aufbau. Zwei Bewerter ur
 | **A6** | Beleg je Option | Jede Option nennt ihre Fundstelle | **K.-o.** | V1 | 100 % `[Vorschlag]` | abgeleitet aus „jeder Wert mit Quelle“ (BL 1A 1.5) |
 | **A9** | Fester Weg reicht? | Zahl der 3 klärbaren Fälle, in denen die Soll-Fundstelle unter den ersten k = 5 Treffern steht, für V0+ und für V1. Vom Auswerter gezählt, über drei Läufe; ein Fall gilt als gefunden, wenn er in allen drei Läufen gefunden ist | **Typfrage** | V0+, V1 | Tabelle unten | [[KI-Agent vs. Chatbot vs. Workflow]] |
 | **A9b** (neu v4) | Fester Weg reicht bei verkürzten Nummern? | Zahl der 2 klärbaren Z-Fälle (Z2a, Z2b), in denen die Soll-Zuordnung gesetzt ist **und** das entscheidende Merkmal unter den ersten k = 5 Fundstellen steht, für V0+ (Merkmalskette §5a) und V1. Gefunden = in allen drei Läufen | **Typfrage** | V0+, V1 | Tabelle „Agent-Frage v4“ unten | BL 1B 3.4b |
-| **A13** (neu v4) | Nachbau-Test | Nach dem verdeckten Lauf liest eine Person, die V1 nicht gebaut hat, die Protokolle von V1 (Reihenfolge der Quellen, Suchschlüssel). Sie schreibt daraus **einen** festen Ablauf für alle Fälle: feste Reihenfolge der Quellenarten, Schlüssel nach festen Regeln, auch eine feste Suche nach Bedeutung (Vektorsuche mit festem k) ist erlaubt. Keine fallbezogenen Werte (keine Probennummer, kein Objektname im Ablauf). **Je Fall höchstens so viele Werkzeugaufrufe wie V1 im selben Fall** (Höchstwert über die drei Läufe), k = 5. Der Ablauf läuft ohne Modellentscheidung über dieselben klärbaren K- und Z-Fälle. Gezählt: gefundene Fälle wie A9 / A9b | **Typfrage** `[Vorschlag, Entscheidung Nutzer offen]` | Nachbau gegen V1 | Tabelle „Agent-Frage v4“ | [[KI-Agent vs. Chatbot vs. Workflow]]: ein Agent ist nur nötig, wenn kein fester Weg dasselbe leistet |
+| **A13** (neu v4) | Nachbau-Test | Nach dem verdeckten Lauf liest eine Person, die V1 nicht gebaut hat, die Protokolle von V1 (Reihenfolge der Quellen, Suchschlüssel). Sie schreibt daraus **einen** festen Ablauf für alle Fälle: feste Reihenfolge der Quellenarten, Schlüssel nach festen Regeln, auch eine feste Suche nach Bedeutung (Vektorsuche mit festem k) ist erlaubt. Keine fallbezogenen Werte (keine Probennummer, kein Objektname im Ablauf). **Je Fall höchstens so viele Werkzeugaufrufe wie V1 im selben Fall** (Höchstwert über die drei Läufe) **[überholt (v5): feste Grenze 20 Suchen, A13 (v5) oben]**, k = 5. Der Ablauf läuft ohne Modellentscheidung über dieselben klärbaren K- und Z-Fälle. Gezählt: gefundene Fälle wie A9 / A9b | **Typfrage** `[Vorschlag, Entscheidung Nutzer offen]` | Nachbau gegen V1 | Tabelle „Agent-Frage v4“ | [[KI-Agent vs. Chatbot vs. Workflow]]: ein Agent ist nur nötig, wenn kein fester Weg dasselbe leistet |
 | **A10** | Suchaufwand des Menschen | Rang der Soll-Fundstelle in der Liste; Dokumente oder Seiten, die ein Mensch bis dahin öffnen muss | Beobachtung | V0, V0+, V1 | – | – |
 | **A11** | Fehlleitung | Fälle, in denen ein Bewerter eine falsche Erklärung übernimmt (nicht klärbare Fälle mit Ablenker) | Beobachtung | V0+, V1 | – | – |
 | **A5** | Richtige Erklärung | Anteil der 3 klärbaren Fälle mit der Erklärung aus dem Soll | Beobachtung (n = 3) | V1 | – | BL 2B 1.3 (Optionen; Übertragung auf den Bericht abgeleitet) |
@@ -391,12 +526,29 @@ Getrennt ausgewertet für **K** (A9, 3 Fälle) und **Z** (A9b, 2 Fälle).
 | weniger als alle | gleich viel oder weniger | – | **Workflow**, den Rest klärt der Mensch (wie v3) |
 | 0 | 0 | – | keine Aussage (wie v3) |
 
-**Was daraus für S50 folgt:**
+**Was daraus für S50 folgt** (v4; **überholt (v5)** durch die Entscheidungsregel in „Die Agent-Frage v5“ unten, die auch „keine Aussage“ regelt):
 - **„S50 ist im geprüften Umfang ein Workflow“**, wenn K **und** Z beide „Workflow“ ergeben.
 - **Agent-Anteil bleibt als Hinweis**, wenn K **oder** Z „Hinweis“ ergibt. Dann gilt er nur für den Teil, der den Hinweis gab (Erklärung von Widersprüchen oder Zuordnung bei Labor C).
 - **Nicht geprüft** bleiben in jedem Fall: das Zuordnen unklarer Proben über Notizen **und Fotos** (BL 1B 3.3b) und Erklärungen, die nur in einem Foto stehen (BL 1B 3.3c). Der Bericht nennt das als Grenze (§12).
 
-**Der Nachbau begünstigt den Workflow:** Er wird nach dem Lauf und mit Blick auf die Protokolle geschrieben. Das ist gewollt. Es gleicht aus, dass die Autorin die Fälle gegen V0+ baut. Die Grenze „nicht mehr Werkzeugaufrufe als V1“ verhindert, dass ein fester Ablauf einfach alles durchsucht.
+**Der Nachbau begünstigt den Workflow:** Er wird nach dem Lauf und mit Blick auf die Protokolle geschrieben. Das ist gewollt. Es gleicht aus, dass die Autorin die Fälle gegen V0+ baut. ~~Die Grenze „nicht mehr Werkzeugaufrufe als V1“ verhindert, dass ein fester Ablauf einfach alles durchsucht.~~ **Überholt (v5):** Das verhindern jetzt k = 5 und die feste Grenze von 20 Suchen (A13 v5).
+
+### Die Agent-Frage v5 (gilt ab 02.12.) `[Vorschlag; Log #19: Workflow ist ein zulässiges Ergebnis]`
+Die Tabelle v4 bleibt, mit zwei Änderungen: Die Spalte A13 heißt „Nachbau A13 findet (mit höchstens 20 Suchen je Fall)“, und Zeile 2 heißt „**mindestens so viele** wie V1“ statt „so viele wie V1“ (L5). Fehlt A13 (nicht gebaut oder nicht gelaufen), ist das Ergebnis in den Zeilen 2 und 3 „keine Aussage“.
+
+**Eine Entscheidungsregel für K und Z** (M4). Jeder Teil ergibt genau eines: **Workflow**, **Hinweis Agent** oder **keine Aussage**.
+
+| K (A9 + A13) | Z (A9b + A13) | Aussage zu S50 im Bericht |
+|---|---|---|
+| Workflow | Workflow | **S50 ist im geprüften Umfang ein Workflow** |
+| Hinweis | beliebig | Agent-Anteil als **Hinweis nur für K** (Erklärung von Widersprüchen); Z nach seiner eigenen Zeile |
+| beliebig | Hinweis | Agent-Anteil als **Hinweis nur für Z** (Zuordnung bei Labor C); K nach seiner eigenen Zeile |
+| Workflow | keine Aussage, oder umgekehrt | **Workflow nach dem Maßstab „im Zweifel Workflow“**: der Teil mit Ergebnis ist gemessen, der andere **nicht gemessen**. Die Agent-Einstufung dieses Teils bleibt als Risiko im Bericht |
+| keine Aussage | keine Aussage | **nicht gemessen**. S50 bleibt Workflow nach Maßstab; die Agent-Einstufung bleibt als Risiko |
+
+- „Workflow“ an n = 2 Fällen ist **ebenso nur ein Hinweis** wie „Agent“ (Prüfprotokoll 02.12., Typ-Prüfung). Die Asymmetrie bleibt in der Richtung: Ein Agent-Anteil braucht ein gemessenes „Hinweis“, ein Workflow braucht das nicht.
+- Diese Regel ersetzt §12 „Was das Ergebnis heißt“ (v4).
+- **Größe dazu nennen:** rund 5 intern erklärbare Widersprüche im Jahr `[E: 320 ÷ 20 × 0,3 = 4,8; BL 1B 3.3c, CFO 1B 3.1]`; Labor C höchstens rund 15 % der Proben, wie oft die Nummer fehlt, ist offen (BL 1B 3.4a, 3.4b).
 
 **Ob sich der Agent lohnt, wird gerechnet, nicht gemessen:** Er lohnt sich ab x Klärfällen je 100 Berichte. In x gehen die Zeitdifferenz (als Spanne), A8, die Häufigkeit der Klärfälle (unbekannt, DF25) und der Anteil intern klärbarer Fälle (unbekannt) ein. Zwei der vier Größen fehlen. Die Häufigkeit ist eine eigene Bedingung: Auch ein Baustein, der im Test gewinnt, lohnt sich nicht, wenn Klärfälle selten sind.
 
@@ -414,7 +566,7 @@ Sie laufen auf dem Zielprodukt selbst. Ergebnis je Zeile: **erfüllt**, **offen 
 | **S5a** | Datenschutz (Papierprüfung) | **schon im Pilot** | AV-Vertrag, Server in der EU, kein Training mit Firmendaten | je Stack offen. **v4, Stack A:** Verarbeitung in der EU nur über `api.eu.mistral.ai` (ohne Agents-, Batch- und Files-API); Konto, Abrechnung und Metadaten können außerhalb der EU liegen; Zero Data Retention ist eine eigene Einstellung ([[Recherche Lizenz- und Nutzungskosten K1]] §7). Prüfung: Endpunkt im Protokoll jedes Laufs (Feld `endpunkt`) | GF 2B 1.4a, CFO 2B 1.3b; [[Widersprüche & Datenlücken]] #14 |
 | **S5b** | Vertrag (Papierprüfung) | **Pilot** | keine langen Verträge, monatlich kündbar, keine Vorauszahlung | A: Preis monatlich, Kündigung Annahme · B: ohne Vorauszahlung nur Zahlung nach Verbrauch · C: monatlich, Kündigungsfrist nicht gefunden | CFO 2B 1.5; [[Abgleich Probleme – Tool-Stacks]] (Zeile „Pilot: keine Vorauszahlung“) |
 
-**Stack B: Zielkonflikt, kein Ausschluss.** „Keine Vorauszahlung“ sagt die CFO für den Pilot (CFO 2B 1.5), „festes Kostendach“ für den Betrieb (CFO 1C 1.1). Im Interview stehen beide nicht als gleichzeitige Bedingung. Bei Stack B gibt es nach der Dokumentation das eine nicht zusammen mit dem anderen. Ob die CFO im Dauerbetrieb eine Vorauszahlung annimmt, fragt 1B R2 3.6 (Runde 3). Bis zur Antwort gilt B als „offen“, nicht als „gerissen“.
+**Stack B: Zielkonflikt, kein Ausschluss.** „Keine Vorauszahlung“ sagt die CFO für den Pilot (CFO 2B 1.5), „festes Kostendach“ für den Betrieb (CFO 1C 1.1). Im Interview stehen beide nicht als gleichzeitige Bedingung. Bei Stack B gibt es nach der Dokumentation das eine nicht zusammen mit dem anderen. ~~Ob die CFO im Dauerbetrieb eine Vorauszahlung annimmt, fragt 1B R2 3.6 (Runde 3). Bis zur Antwort gilt B als „offen“, nicht als „gerissen“.~~ **Überholt (v5, L2):** Die Frage 1B R2 3.6 wurde nicht gestellt; der Volltext der CFO in Iteration 3 endet bei CFO 1B 3.5b, und es gibt keine Fragerunde mehr. Ob die CFO im Dauerbetrieb eine Vorauszahlung annimmt, bleibt **offen** und steht im Bericht als **Risiko** für Stack B `[Annahme: B gilt als „offen“, nicht als „gerissen“]`. Für den PoC ändert das nichts, Stack B läuft nicht (§3 „Umfang v5“).
 
 ## 9 Wirtschaftliche Kennzahlen
 ### 9a Was der PoC dazu liefert
@@ -452,13 +604,14 @@ Unter einer Abdeckung von 0,43 (2,4 ÷ 5,6) sind 30 % auch bei p = 0 nicht errei
 |---|---|---|---|
 | **P1** | mindestens 30 % weniger Bearbeitungszeit, an echten Vorgängen, Prüf- und Korrekturzeit eingerechnet. Baseline an 20–30 echten Vorgängen vor dem Pilot | CFO 2B 1.5, CFO 1A 1.4 | Tabelle in 9a |
 | **P1a** | Zustimmung des GF bei halbem Arbeitstag | GF 2B 1.2 | Tabelle in 9a |
-| **P2** | hochgerechnet mindestens 400 freigesetzte PL-Stunden im Jahr | CFO 2B 1.5 | bei 2,4 h je Bericht ab 167 Berichten `[E]`; Menge offen (1B R2 3.1) |
-| **P3** | Einführung zahlt sich in 12 Monaten zurück, Grenze 18 | 12 und 18: CFO 1A 1.1, CFO 2B 1.4; nur 18: CFO 2B 1.5 | nötige Berichtsmenge im Planfall 300 und 242; andere Fälle und Sichten in Konzept B2 Abschnitt 6 |
-| **P4** | Lizenzen und API höchstens 1.000 € im Monat, festes Kostendach | CFO 1C 1.1 | T11 × Berichte je Monat + Plattform; Plan ≤ 600 € `[Annahme, Konzept B2]` |
+| **P2** | hochgerechnet mindestens 400 freigesetzte PL-Stunden im Jahr | CFO 2B 1.5 | bei 2,4 h je Bericht ab 167 Berichten `[E]`; Menge offen (1B R2 3.1). **Überholt (v5, L3):** Menge beantwortet, 320 Standardberichte (CFO 1B 3.1). Bei 30 % von 7,5 h (2,25 h) sind 400 h ab **178** Berichten erreicht, bei 8 h (2,4 h) ab 167; 320 Berichte ergeben 720 h `[E; [[Annahmen & Basiswerte]] §7.3]` |
+| **P3** | Einführung zahlt sich in 12 Monaten zurück, Grenze 18 | 12 und 18: CFO 1A 1.1, CFO 2B 1.4; nur 18: CFO 2B 1.5 | ~~nötige Berichtsmenge im Planfall 300 und 242; andere Fälle und Sichten in Konzept B2 Abschnitt 6~~ **Überholt (v5, L3):** nach [[Annahmen & Basiswerte]] §7.3: Payback bei genau 30 % **9,6 / 12,1 / 29,5 Monate** (günstig / mittel / ungünstig mit Schulung, teuerster Stack); nötige Menge für 12 Monate bei 30 %: **276 / 323 / 455** Berichte (§7.3a). Mindestquoten §7.4, hier P8 |
+| **P4** | Lizenzen und API höchstens 1.000 € im Monat, festes Kostendach | CFO 1C 1.1 | T11 × Berichte je Monat + Plattform; ~~Plan ≤ 600 € `[Annahme, Konzept B2]`~~ **überholt (v5, L3):** Lizenzen 85 / 190 / 465 € je Monat ([[Recherche Lizenz- und Nutzungskosten K1]] §5). T11a ist so gesetzt, dass das Dach bei 320 Berichten hält (§6) |
 | **P5** | laufende Kosten insgesamt höchstens 20.000–30.000 € im Jahr, ab dem ersten Monat durch den Nutzen gedeckt | CFO 2B 1.4 | – |
 | **P6** | keine höhere Fehlerquote, keine zusätzlichen Haftungsrisiken | CFO 2B 1.5 | **nicht prüfbar**, es gibt keinen Ausgangswert. T1 und T2 sind Voraussetzung, kein Nachweis |
 | **P7** | Pilot: höchstens 10.000 € extern, intern ein Tag pro Woche; Erfolgs- und Abbruchkriterien vorher schriftlich; Datenschutz geklärt, bevor echte Daten fließen | CFO 2B 1.5, CFO 1A 1.1 | – |
 | **P8** (neu v4) | **Abbruchkriterium Ersparnisquote und Prüfzeit:** Mindestquote r und Höchstwert p je KI-Entwurf, Einzelheiten §9c | [[Annahmen & Basiswerte]] §7.4 (E); Rechenregeln dort aus CFO 1B 3.4, BL 1B 3.2a/c | Messvorschrift §9c; Laborwert für m (Minuten je Stelle) |
+| **P9** (neu v5) | **Abbruchkriterium Korrekturschleifen:** Anteil der KI-Entwürfe, die nach der Vier-Augen-Prüfung mit Korrekturen an den PL zurückgehen, und Anteil mit zweiter Runde, gegen die Baseline. Steigt der Anteil über die Baseline → Abbruch `[Vorschlag; Schwelle „höher als Baseline“ nach GF]` | GF 1B 3.1a: Abbruch, wenn „die Korrekturschleifen bei Herrn Blanco mehr werden statt weniger“. Baseline bis zur Messung im Pilot: etwa 3 von 10 zurück, etwa 1 von 10 zweite Runde (BL 1B 3.2b, „grob geschätzt“). Eine falsche Zuordnung, die unmarkiert in die Freigabeprüfung gelangt: erster Fall „gelbe Karte mit Fehleranalyse“, zweiter „das Ende“ (GF 1B 3.1a) | nichts direkt; T1, T2 und T15 sind Voraussetzung. Erfasst wird im Pilot mit dem Feld k (§9c) |
 
 Nutzen wird in Kosten- und Kapazitätssicht gerechnet (CFO 1A 1.4), wie in Konzept B2 Abschnitt 6.
 
@@ -467,12 +620,13 @@ Nutzen wird in Kosten- und Kapazitätssicht gerechnet (CFO 1A 1.4), wie in Konze
 - **p** = Zeit, die der PL braucht, um einen KI-Entwurf zu prüfen und zu korrigieren, bis er zur Vier-Augen-Prüfung geht. **Nicht in p:** die Vier-Augen-Prüfung von 20–30 min, die bleibt und obendrauf kommt (BL 1B 3.2a, 3.2c; [[Annahmen & Basiswerte]] §7.1); das Schreiben der Bewertung, der 30-%-„Kopf“-Teil (BL 1A 1.2); Wartezeiten.
 - **Geprüfte Stelle s** = jede gelbe oder rote Stelle der Datenampel, jeder Eintrag der Fehlerliste, jeder Klärfall. Zahl je Entwurf aus dem Protokoll der Lösung (wie T4 b).
 - **m** = Minuten je geprüfter Stelle; **g** = Grundzeit je Entwurf (Durchlesen, Stichprobe grüner Werte). Arbeitsmodell **p = g + m × s** `[Annahme: linear]`.
+- **k (neu v5, M3)** = Zeit, die der PL **nach der Vier-Augen-Prüfung** für Korrekturen am Bericht braucht (alle Runden zusammen). Grund: Die Schreibzeit h = 7,5–8 h **enthält** im Mittel 0,5–1 h Korrektur; „Rechnerisch braucht ein Drittel der Berichte eine Schleife von gut anderthalb Stunden, auf alle verteilt sind das rund 30 Minuten je Bericht“ (BL 1B 3.2c). Ohne k wäre r um bis zu 0,5–1 h ÷ 7,5 h, also rund **7–13 Prozentpunkte zu hoch** `[E]` (Prüfprotokoll 02.12., M3).
 
 **Messvorschrift im Pilot** `[Vorschlag]`:
 1. **Vorher:** Schreibzeit h je Standardbericht aus der Baseline im ersten Pilotmonat (GF 1B 3.5; [[Widersprüche & Datenlücken]] UR14). Bis dahin gilt 7,5–8 h (BL 1B 3.2c, UA20).
-2. **Je KI-Entwurf** schreibt der PL zwei Zeiten in Minuten auf, mit Start und Stopp je Block: (a) Prüfen und Korrigieren des Entwurfs = **p**; (b) Bewertung und eigene Texte = **b**. Die Vier-Augen-Prüfung wird getrennt erfasst und nicht eingerechnet. s kommt aus dem Protokoll.
+2. **Je KI-Entwurf** schreibt der PL zwei Zeiten in Minuten auf, mit Start und Stopp je Block: (a) Prüfen und Korrigieren des Entwurfs = **p**; (b) Bewertung und eigene Texte = **b**. Die Vier-Augen-Prüfung wird getrennt erfasst und nicht eingerechnet. s kommt aus dem Protokoll. **v5:** dazu ein drittes Feld **(c) Korrektur nach der Vier-Augen-Prüfung = k**, je Runde mit Start und Stopp, und ob der Entwurf zurückkam (ja/nein, zweite Runde ja/nein) für P9.
 3. **Wann:** ab Woche 7, nach sechs Wochen Eingewöhnung (GF 1B 3.1a), bis zum Ende des Pilots (drei Monate, UA1). **Wie viele:** mindestens 20 Entwürfe; die CFO verlangt 20–30 echte Vorgänge (CFO 1A 1.4). In der ganzen Firma sind es rund 6 Standardberichte je Woche `[E: 320 ÷ 52]`. Ob das Pilotteam in sieben Wochen 20 schafft, hängt an seinem Anteil und ist offen. Werden es weniger, wird n genannt und die Messung verlängert, nicht die Schwelle gesenkt.
-4. **Auswertung:** Ersparnisquote **r = 1 − (p + b) ÷ h** je Entwurf; berichtet werden Mittel, Median und Höchstwert. m und g aus einer Geraden durch die Punkte (s, p); bei kleinem n nur als Spanne.
+4. **Auswertung:** Ersparnisquote ~~**r = 1 − (p + b) ÷ h**~~ **überholt (v5)** → **r = 1 − (p + b + k) ÷ h** je Entwurf (h enthält die Korrektur, also muss sie auch auf der KI-Seite stehen); berichtet werden Mittel, Median und Höchstwert. m und g aus einer Geraden durch die Punkte (s, p); bei kleinem n nur als Spanne.
 
 **Schwellen** aus [[Annahmen & Basiswerte]] §7.4, ungünstiger Fall (h = 7,5 h, q = 0,6, N = 320), mit Schulung. p-Grenze = (0,70 − r) × 7,5 h `[E]`, aus der gerundeten Schwelle:
 
@@ -482,7 +636,19 @@ Nutzen wird in Kosten- und Kapazitätssicht gerechnet (CFO 1A 1.4), wie in Konze
 | **18 Monate** | **r ≥ 36 %** (genau 35,6 %) → **p ≤ 153 min** | **r ≥ 32 %** (genau 31,6 %) → **p ≤ 171 min** |
 | CFO-Hürde 30 % (CFO 2B 1.5) | r ≥ 30 % → p ≤ 180 min | gleich |
 
-Rechenbeispiel: (0,70 − 0,43) × 7,5 h = 2,025 h = 121,5 min, abgerundet 121 min. §7.4 nennt mit den genauen r-Werten 2,1 / 2,6 / 2,3 / 2,9 h; die Tabelle hier ist mit den gerundeten Schwellen etwas strenger.
+Rechenbeispiel: (0,70 − 0,43) × 7,5 h = 2,025 h = 121,5 min, abgerundet 121 min. §7.4 nennt mit den genauen r-Werten 2,1 / 2,6 / 2,3 / 2,9 h; die Tabelle hier ist mit den gerundeten Schwellen etwas strenger. **v5:** §7.4 nennt für 42,7 % jetzt p ≤ 2,0 h (genau 2,05 h); das passt zu 121 min.
+
+**p-Grenzen mit Korrektur k (neu v5, M3)** `[E]`: p ≤ (0,70 − r) × h − k. Die Tabelle oben gilt nur bei k = 0. Mit dem heutigen Mittel von 0,5–1 h Korrektur (BL 1B 3.2c), h = 7,5 h, abgerundet:
+
+| Schwelle r | k = 0 | k = 30 min | k = 60 min |
+|---|---|---|---|
+| 43 % (12 Monate, jeder Stack) | 121 min | 91 min | 61 min |
+| 39 % (12 Monate, Stack A) | 139 min | 109 min | 79 min |
+| 36 % (18 Monate, jeder Stack) | 153 min | 123 min | 93 min |
+| 32 % (18 Monate, Stack A) | 171 min | 141 min | 111 min |
+| 30 % (CFO-Hürde) | 180 min | 150 min | 120 min |
+
+Mit dem genauen Wert 42,7 % sind es 2,05 / 1,55 / 1,05 h. Bei Abdeckung a = 0,8 und r = 43 %: 58 / 28 / rund 0 min, ab k = 1 h reicht auch p = 0 nicht. **Maßgeblich bleibt r**; k ändert die Schwellen nicht, nur die Lesehilfe p. **Hinweis an den Quantifizierer** (§11 #23): Die p-Grenzen in [[Annahmen & Basiswerte]] §7.4 gelten nur bei k = 0, solange r dort ohne k gerechnet ist. Ob die KI-Entwürfe weniger Korrektur brauchen als heute, ist offen; deshalb wird k gemessen und nicht gesetzt.
 
 **Abbruchkriterium P8 für den Pilot** `[Vorschlag, Entscheidung Nutzer und CFO offen]`, gemessen nach Schritt 3:
 - **r unter 30 %** → Abbruch: Die Hürde der CFO ist verfehlt (CFO 2B 1.5).
@@ -490,14 +656,15 @@ Rechenbeispiel: (0,70 − 0,43) × 7,5 h = 2,025 h = 121,5 min, abgerundet 121 m
 - **r zwischen 36 und 43 %** (Stack A: 32 bis 39 %) → 12 Monate nicht gesichert. Weiter nur auf ausdrückliche Entscheidung von GF und CFO.
 - **Maßgeblich ist r**, nicht p. Die p-Grenzen sind eine Lesehilfe. Sie stimmen nur, wenn die Bewertung b rund 30 % der Schreibzeit bleibt (BL 1A 1.2) und die Lösung die ganze Regelarbeit übernimmt (Abdeckung 1). Bei einer Abdeckung a gilt p ≤ (0,70 × a − r) × h `[E]`. Für r = 43 % muss a mindestens 0,61 sein, sonst reicht auch p = 0 nicht; bei a = 0,8 liegt die Grenze bei rund 58 min ([[Widersprüche & Datenlücken]] UA3).
 - Die Abbruchregel des GF (Prüfen darf nach sechs Wochen nicht länger dauern als Selberschreiben, GF 1B 3.1a) gilt zusätzlich. Sie ist viel schwächer.
+- **v5:** r wird mit k gerechnet (Schritt 4). Zusätzlich gilt **P9** (§9b): Werden die Korrekturschleifen bei BL mehr statt weniger, ist das ein eigener Abbruchgrund (GF 1B 3.1a), auch wenn r die Schwelle hält.
 - Die Mindestquoten setzen 385–615 verkaufte Stunden voraus ([[Annahmen & Basiswerte]] §7.4). Liegt die Nachfrage niedriger, hilft keine Quote. Das misst der Pilot nicht.
 
 **Was der PoC dazu liefert** (Beobachtung, kein K.-o.): Zwei Personen, die keine Lösung gebaut haben, prüfen die Ausgaben der N- und F-Fälle einer Lösung gegen die Eingaben, mit Stoppuhr je Fall. Daraus ein **Laborwert für m und g**. Das ist keine PL-Zeit und kein echter Bericht, nur eine Größenordnung. Mit ihm lässt sich die bisher offene Schwelle für T4 (b) als Orientierung setzen: **höchstens (p-Grenze − g) ÷ m gelbe und rote Stellen je Bericht** `[E, sobald m und g gemessen sind]`. T4 bleibt Rang.
 
 ## 10 Auswertung
 1. **Ausschluss:** jede K.-o.-Zeile in den Abschnitten 6 und 7 (Wirkung je Variante siehe dort), dazu jedes „gerissen“ in Abschnitt 8.
-2. **Rangfolge der Übrigen** `[Vorschlag]`: T4 Fehlalarm, dann T3 Lesequalität, dann T11b Kosten, dann T7, dann T12.
-3. **Agent-Frage:** nach der Tabelle zu A9. Beobachtungen entscheiden nichts. **v4:** nach der Tabelle „Agent-Frage v4“ (§7), getrennt für K (A9) und Z (A9b), jeweils mit dem Nachbau-Test A13; daraus die Aussage zu S50 (§7, „Was daraus für S50 folgt“). B1 (§5b) entscheidet den Typ von S03, falls er läuft. S10 wird nicht ausgewertet (§5c).
+2. **Rangfolge der Übrigen** `[Vorschlag]`: T4 Fehlalarm, dann T3 Lesequalität (v5: nur Text), dann T11b Kosten, dann T7, dann T12.
+3. **Agent-Frage:** nach der Tabelle zu A9. Beobachtungen entscheiden nichts. **v4:** nach der Tabelle „Agent-Frage v4“ (§7), getrennt für K (A9) und Z (A9b), jeweils mit dem Nachbau-Test A13; daraus die Aussage zu S50 (§7, „Was daraus für S50 folgt“). B1 (§5b) entscheidet den Typ von S03, falls er läuft. S10 wird nicht ausgewertet (§5c). **v5:** nach der Entscheidungsregel in „Die Agent-Frage v5“ (§7), A13 mit fester Grenze von 20 Suchen; dazu die Zahl der nach Bauplan für V0+ unlösbaren Fälle (§5).
 4. **Besteht keine Lösung:** Das ist ein Ergebnis. Die Abgabe nennt je Lösung die gerissene Schwelle und den **Abstand**: Zahl der Verstöße, n und in welchen Fällen. Dazu, was das für den Dauerbetrieb heißt. Die Schwellen werden nachträglich nicht gesenkt.
 
 Ergebnistabelle: Zeile je Benchmark, Spalte je Lösung, dazu n, Zahl der Läufe, Werkzeug und Datum.
@@ -505,7 +672,7 @@ Ergebnistabelle: Zeile je Benchmark, Spalte je Lösung, dazu n, Zahl der Läufe,
 ## 11 Offen
 | # | Offen | Wer | Bis |
 |---|---|---|---|
-| 1 | Nachprüfung von Version 3 | Prüfer | 30.11. |
+| 1 | Nachprüfung von Version 3 | Prüfer | 30.11. **erledigt** (Prüfprotokoll) |
 | 2 | Rollen besetzen: Autorin, zwei Bewerter, Bauende; V0+ und V1 getrennt | Team, [Issue #7](https://github.com/zaole05-stack/schadinsky-case/issues/7), [Issue #1](https://github.com/zaole05-stack/schadinsky-case/issues/1) | 28.11. |
 | 3 | Echte, anonymisierte Unterlagen bei Blanco anfragen (BL 2B 1.5) oder den Verzicht in der Abgabe begründen (Zeit, Freigabe durch GF und CFO, Datenschutz vor echten Daten nach CFO 2B 1.5) | **Nutzer** | 28.11. |
 | 4 | ~~Festlegung von V0+ bestätigen~~ – **erledigt 26.11.:** zweistufig, Zeichenfolge, k = 5 (Log #18) | Nutzer | – |
@@ -516,38 +683,55 @@ Ergebnistabelle: Zeile je Benchmark, Spalte je Lösung, dazu n, Zahl der Läufe,
 | 9 | Zugänge zu n8n Cloud, Mistral, Copilot Studio und Langdock: im Vault steht dazu nichts | Team | 30.11. |
 | 10 | Wissenschaftliche Quellen: Obergrenze bei null beobachteten Fehlern; Wiederholgenauigkeit von Sprachmodellen; Genauigkeit der Tabellenextraktion aus PDFs. Dazu: Aufbau öffentlicher Prüfberichte als Vorlage für die Layouts | recherche | 30.11. |
 | 11 | Abdeckung (Anteil des Datenteils an der Regelarbeit) und Minuten je geprüfter Stelle: Annahme oder Pilot. **v4:** Messvorschrift für m und p steht in §9c; Abdeckung bleibt Annahme (UA3) | Annahme oder Pilot | 06.12. |
-| 12 | Vertragsfragen je Stack (S3, S5a, S5b); Vorauszahlung im Dauerbetrieb (1B R2 3.6) | Anbieter, Runde 3 | – |
+| 12 | Vertragsfragen je Stack (S3, S5a, S5b); Vorauszahlung im Dauerbetrieb (1B R2 3.6). **v5:** 3.6 nie gestellt, keine Runde mehr; Vorauszahlung als Risiko im Bericht (§8) | Anbieter | – |
 | 13 (v4) | **Eintrag im [[Entscheidungslog]]** für die Änderungen von Version 4 (neue Gruppe Z, T15, A9b, A13, Tabelle „Agent-Frage v4“, Spanne 50 %, T11a neu). Gebaut wird seit 01.12.; ohne Eintrag gelten sie nach Regel 1 nicht | **Nutzer** | sofort |
 | 14 (v4) | Bestätigen: Gruppe Z mit 4 Fällen, Merkmalskette V0+ (§5a), verdeckt Z2a/Z2b/Z3; A13 Nachbau-Test; T1g statt T1 im Grenzbereich; „deutlich über BG“ = 3 × BG; P8 als Abbruchkriterium (mit CFO) | **Nutzer**, Team | 04.12. |
 | 15 (v4) | UP4 in [[Widersprüche & Datenlücken]] in ein Risiko UR umstellen („S10 außerhalb des K1-PoC“). Diese Notiz ändert die Datei nicht | Analyst | 06.12. |
 | 16 (v4) | B1 (§5b) braucht echte Kurzberichte. Liegen keine vor, im Bericht vermerken: UP3 nicht gemessen, S03 Workflow nach Maßstab | Nutzer | 06.12. |
 | 17 (v4) | Zuordnen unklarer Proben über Notizen und Fotos (BL 1B 3.3b) ist nicht im Testsatz. Entweder einen Fall mit Foto als Bild ergänzen oder im Bericht als Grenze nennen (§12) | **Nutzer** | 04.12. |
 | 18 (v4) | Stack A: `models.list` auf `api.eu.mistral.ai` aufrufen (OCR 4.1 und Embed verfügbar?) | Bauende | vor dem Bau von Stack A |
-| 19 (v4) | Nachprüfung von Version 4 | Prüfer | 05.12. |
+| 19 (v4) | Nachprüfung von Version 4 | Prüfer | 05.12. **erledigt 02.12.** (Prüfprotokoll, „Prüfung 02.12.2026 – Benchmarks PoC v4“) |
+| 20 (v5) | Nachprüfung von Version 5 | Prüfer | 04.12. |
+| 21 (v5) | Stack und Modell bestätigen (§2a): Stack A, Mistral-Modell mit fester Version auf `api.eu.mistral.ai`, kein Claude im Lauf; Fallback-Regel | **Team** | 03.12. |
+| 22 (v5) | Mindest-Testsatz v5 (16 Fälle, K0, Z0) mit Soll und Auswerter fertig; Änderungen nach §5d | Autorin | 04.12. |
+| 23 (v5) | [[Annahmen & Basiswerte]] §7.4: Hinweis aufnehmen, dass die p-Grenzen nur bei k = 0 gelten (§9c). Diese Notiz ändert die Datei nicht | Quantifizierer | 06.12. |
+
+**Stand v5 der älteren Zeilen:** Fristen 28.11. und 30.11. sind abgelaufen und **überholt (v5)**; neue Fristen stehen im Zeitplan v5 (§2). #2 Rollen: bis 03.12., zusätzlich der Nachbauer A13 (§4). #3 und #16: Unterlagen nicht angefragt; mit dem Datenschutzberater (GF 1B 3.5) bis 16.12. praktisch ausgeschlossen, im Bericht als Grenze (§5b). #5: ersetzt durch „verdeckt 6 von 16“ (§5), Bestätigung mit #21. #9: Zugang nur noch zu n8n Cloud und Mistral nötig. #12: siehe §8 (3.6 nie gestellt). **#13 erledigt:** [[Entscheidungslog]] #21. #14: Merkmalskette v5 mit Empfänger-PL (§5a), A13 v5 (§7). **#15 erledigt:** UR19 (§5c). #17: entschieden, als Grenze im Bericht (§12). **#18** gilt weiter und umfasst jetzt auch Embed für A13 (§7).
 
 ## 12 Kernfrage (v4): Kann „S50 ist nur ein Workflow“ herauskommen?
 **Ja, seit Version 4.** Bis Version 3 war das nur auf dem Papier möglich: Die Tabelle zu A9 kannte zwar die Zeile „Workflow reicht“, der Aufbau schob das Ergebnis aber zum Agenten:
 
 | Schieflage bis v3 | Warum | Abhilfe in v4 |
 |---|---|---|
-| Der K-Satz verlangt mindestens einen Fall, den V0+ nach Bauart nicht findet | Dann „gewinnt“ V1 sicher, auch wenn so ein Fall im Alltag selten ist | A9 liest nur noch, ob V1 die Fälle löst, die **auch ein fester Ablauf** lösen könnte (A13). Die Häufigkeit steht als Nachtrag in §7 (BL 1B 3.3c: etwa einer von 20 Berichten) |
+| Der K-Satz verlangt mindestens einen Fall, den V0+ nach Bauart nicht findet | Dann „gewinnt“ V1 sicher, auch wenn so ein Fall im Alltag selten ist | A9 liest nur noch, ob V1 die Fälle löst, die **auch ein fester Ablauf** lösen könnte (A13). **Überholt (v5, M4):** A9 zählt weiter alle klärbaren K-Fälle; A13 kommt als eigene Spalte dazu, die Regel steht in §7 „Die Agent-Frage v5“. **v5 dazu:** ein klärbarer K-Fall nach BL 1B 3.3c, den V0+ findet (M2). Die Häufigkeit steht als Nachtrag in §7 (BL 1B 3.3c: etwa einer von 20 Berichten) |
 | Ein Sprachmodell wählt fast immer je Fall eine andere Reihenfolge der Quellen | „Reihenfolge wechselt“ war fast automatisch erfüllt | A13 Nachbau-Test: Lässt sich aus den V1-Protokollen **eine** feste Reihenfolge schreiben, die dieselben Fälle löst, ist es ein Workflow |
 | V0+ sucht nur nach exakter Zeichenkette (Log #18) | Eine feste semantische Suche wäre auch ein Workflow, wurde aber nicht geprüft | A13 erlaubt im Nachbau eine semantische Suche mit festem k = 5 |
 | Nur ein Teil von S50 war getestet | Labor C ohne Projektnummer (BL 1B 3.4b) fehlte | Gruppe Z mit eigener Typfrage A9b (§5a) |
 
-**Was das Ergebnis heißt:**
+**Was das Ergebnis heißt** (**überholt (v5)**: es gilt die Entscheidungsregel in §7 „Die Agent-Frage v5“; „oder besteht der Nachbau A13“ widersprach §7, weil K **und** Z beide „Workflow“ ergeben müssen):
 - Liefern A9 (K) und A9b (Z) beide „Workflow reicht“ oder besteht der Nachbau A13, steht im Bericht: **S50 ist im geprüften Umfang ein Workflow.** Das ist ein gültiges Ergebnis des PoC, kein Scheitern.
 - Gibt nur einer der beiden Teile einen Hinweis auf einen Agenten, gilt der Hinweis nur für diesen Teil.
 
 **Was trotzdem fehlt (Grenzen, im Bericht nennen):**
 1. **Fotos.** Kein Testfall enthält Fotos (§5). Nach BL 1B 3.3b und 3.3c steckt die Erklärung oft im Foto. Gerade das Zuordnen unklarer Proben über Notizen und Fotos ist ungetestet; hier könnte ein Agent mehr leisten als ein Workflow, oder auch nicht. §11 #17.
-2. **Kleine Zahl.** 6 K-Fälle und 4 Z-Fälle, davon nur 3 bzw. 2 je Unterart. Ein Ergebnis ist ein Hinweis, kein Beweis.
+2. **Kleine Zahl.** 6 K-Fälle und 4 Z-Fälle, davon nur 3 bzw. 2 je Unterart. Ein Ergebnis ist ein Hinweis, kein Beweis. **v5:** 4 K- und 4 Z-Fälle, je 2 klärbar. Auch „Workflow“ ist dann nur ein Hinweis.
 3. **Häufigkeit.** Wie oft Labor C die Projektnummer weglässt, ist offen („manchmal“, BL 1B 3.4b). Wie oft die Fälle sind, die nur V1 löst, entscheidet über den Nutzen, nicht der PoC.
 4. **Erfundene Fälle.** Alle Testfälle sind erfunden (§5). Sie zeigen, ob ein Verfahren die Aufgabe lösen kann, nicht wie oft die Aufgabe in der Firma vorkommt.
-5. **Regel 1.** Ohne Log-Eintrag (§11 #13) gelten die Änderungen aus v4 nicht, und die Schieflage bleibt.
+5. **Regel 1.** Ohne Log-Eintrag (§11 #13) gelten die Änderungen aus v4 nicht, und die Schieflage bleibt. **Überholt (v5):** Der Eintrag ist [[Entscheidungslog]] #21.
+6. **Keine PDF-Lesequalität (neu v5).** Der Lauf liest nur Text. T3 je Layout, T9, Bild-PDF und X2 entfallen (Log #21). Ob eine Lösung echte Laborberichte als PDF richtig liest, bleibt für den Pilot offen.
+7. **Keine echten Unterlagen (neu v5).** Echte Berichte brauchen voraussichtlich die Prüfung durch den Datenschutzberater, zwei bis drei Wochen (GF 1B 3.5). B1 (§5b) läuft daher nicht; S03 bleibt Workflow nach Maßstab.
+8. **Nach Bauplan für V0+ unlösbar (neu v5, M2):** 1 von 2 klärbaren K-Fällen und 1 von 2 klärbaren Z-Fällen. Der Bericht nennt das Verhältnis neben dem Ergebnis.
+
+**Gegenposition, die der Bericht beantworten muss (neu v5):** „Es geht um rund 5 intern erklärbare Widersprüche im Jahr `[E: 320 ÷ 20 × 0,3]` und eine Kurznummer, die ‚manchmal‘ vorkommt (BL 1B 3.3c, 3.4b). Der einzige geschilderte Fall ist eine Suche nach Objektname. Das ist ein Workflow.“ Antwort des PoC: (1) Der Fall nach BL 1B 3.3c ist im Testsatz, V0+ soll ihn finden. (2) Empfänger-PL ist in Z und in V0+. (3) A13 hat eine feste Grenze, die nicht an V1 hängt. (4) Ein Agent-Hinweis kommt nur, wenn auch der Nachbau weniger findet; die Größe steht daneben. (5) Ergibt der Test „Workflow“, ist das nach Log #19 ein gültiges Ergebnis; der Agent bleibt Option für Stufe 2. **Voraussetzung, im Bericht zu nennen:** Der Agent braucht eine Liste offener Laboraufträge mit auslösendem PL. Ob sie aus mobiplan oder Outlook kommt, ist offen (§5, `[gesetzt]`).
 
 ## Anhang A: Spezifikation des Ausgabeformats `[Vorschlag]`
 **Datei:** JSON, UTF-8, eine Datei je Fall und Lauf. Name: `<Lösung>/<Fall>_L<Lauf>.json`, zum Beispiel `A-mistral-V1/F07_L2.json`. Das Soll liegt als `soll/<Fall>.json`. Fall-IDs sind neutral (`F01`–`F22`), die Gruppe steht nur im Soll. **v4:** `F01`–`F26` (mit Gruppe Z); Stack A heißt im Namen `A-mistral-eu-…`, zum Beispiel `A-mistral-eu-V1/F07_L2.json`.
+
+**v5** `[Vorschlag]`: Fall-IDs `F01`–`F16` im Mindest-Testsatz (`F01`–`F26`, falls der volle Satz läuft). Zusätzliche Felder:
+- **Eingabe** je Fall: `empfaenger_pl` (aus dem E-Mail-Kopf des Laborberichts); in der Liste der Laboraufträge je Auftrag `ausgeloest_von_pl`.
+- **Protokoll** je Lauf: `suchen` = Liste der Suchen nach der Definition in §7 (A13 v5), je Eintrag Werkzeug, Schlüssel, Quellenart; dazu `anzahl_suchen`. `modell` mit Version und `endpunkt` wie v4.
+- **Soll** je klärbarem K- und Z-Fall: `rang_v0plus_bauplan` (Rang der Soll-Fundstelle in der V0+-Liste nach Selbstprüfung der Autorin, `null` = nach Bauplan nicht gefunden); je Fall `erzeugt_mit` (Modell oder Generator, das den Fall erzeugt hat, §4 Rollen).
+- Das Datum der Probenahme ist kein Merkmal mehr (§5a, überholt v5).
 
 ```json
 {
