@@ -401,6 +401,23 @@ Alle Werte E. Zum Vergleich der günstige Fall: 25,8 % für 12, 20,1 % für 18 M
 - **Bedingung Nachfrage:** Jede Mindestquote setzt 385–615 verkaufte Stunden voraus. Das liegt über der Untergrenze von 290 h. Liegt die Nachfrage dort, reicht keine Ersparnisquote für 12 oder 18 Monate. Die Quote ist dann nicht das Problem (§7.4a).
 - Alle Mindestquoten gelten bei Abdeckung a = 1 als Rechenwert; welche Abdeckung sie voraussetzen, zeigt §7.3a.
 
+**Hinweis Korrektur k (Nachtrag 02.12.2026, Prüfprotokoll N9, [[Benchmarks PoC]] §9c):** Die p-Grenzen oben (z. B. p ≤ 2,0 h) gelten **nur bei k = 0**. k ist die Zeit, die der PL nach der Vier-Augen-Prüfung für Korrekturen braucht. Die Schreibzeit h = 7,5–8 h **enthält** im Mittel 0,5–1 h Korrektur (G, BL 1B 3.2c, Volltext geprüft). Also muss k auch auf der KI-Seite stehen: r = 1 − (p + b + k) ÷ h, daraus p ≤ (0,70 − r) × h − k (E). Die Mindestquoten r selbst ändern sich nicht, nur die Lesehilfe p. Ob KI-Entwürfe weniger Korrektur brauchen als heute, ist offen; k wird im Pilot gemessen, nicht gesetzt.
+
+p-Grenzen in Minuten, h = 7,5 h (G, BL 1B 3.2c), b = 30 % von h (G, BL 1A 1.2), a = 1 (A), r auf ganze Prozent aufgerundet wie in §9c, Ergebnis abgerundet. Alle p-Werte E:
+
+| Schwelle r (aus Tabelle oben) | k = 0 | k = 0,5 h | k = 1 h |
+|---|---|---|---|
+| 43 % (12 Monate, teuerster Stack mit Schulung; genau 42,7 %) | 121 min | 91 min | 61 min |
+| 39 % (12 Monate, Stack A mit Schulung; genau 38,7 %) | 139 min | 109 min | 79 min |
+| 38 % (12 Monate, teuerster Stack ohne Schulung; genau 37,9 %) | 144 min | 114 min | 84 min |
+| 36 % (18 Monate, teuerster Stack mit Schulung; genau 35,6 %) | 153 min | 123 min | 93 min |
+| 34 % (12 Monate, Stack A ohne Schulung; genau 33,9 %) | 162 min | 132 min | 102 min |
+| 32 % (18 Monate, Stack A mit Schulung; genau 31,6 %) | 171 min | 141 min | 111 min |
+| 31 % (18 Monate, teuerster Stack ohne Schulung; genau 30,7 %) | 175 min | 145 min | 115 min |
+| 30 % (CFO-Hürde, CFO 2B 1.5; bindend bei 18 Monaten, Stack A ohne Schulung, rechnerisch 26,7 %) | 180 min | 150 min | 120 min |
+
+Rechenbeispiel: (0,70 − 0,43) × 450 min − 30 min = 121,5 − 30 = 91,5 → 91 min. Mit dem genauen Wert 42,7 % sind es 2,05 / 1,55 / 1,05 h. Die Zeilen 43 / 39 / 36 / 32 / 30 % stimmen mit [[Benchmarks PoC]] §9c überein; 38 %, 34 % und 31 % ergänzen die Spalten ohne Schulung. Bei 8 h statt 7,5 h steigt jede Grenze um (0,70 − r) × 30 min, also um 8–12 min.
+
 ### 7.4a Nachfrage als Schwelle und Entscheidungstor
 
 Die CFO zählt nur verkaufte Stunden (CFO 1B 3.4b, 3.5b). Die Nachfrage ist deshalb eine eigene Schwelle neben der Ersparnisquote. Sie wird hier nur gerechnet und benannt.
