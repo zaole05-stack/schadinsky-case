@@ -7,6 +7,274 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung Benchmarks PoC v5.2, 02.12.2026 ([[Benchmarks PoC]], Version 5.2)
+
+**Prüfgegenstand:** Version 5.2 von [[Benchmarks PoC]] (922 Zeilen, nicht committet), Unterschied zu v5.1 per `git diff`. Bezug: Auftragsschritt 3, die Benchmarks sollen „Agent oder Workflow“ ehrlich entscheidbar machen. Grundlage ist mein Abschnitt zu v5.1 unten (V1–V7) und die Entscheidung des Nutzers, die semantische Suche ganz zu streichen. Geprüft gegen den Volltext Iteration 3 (GF, CFO), [[Entscheidungslog]] #21 und #22, [[Recherche Lizenz- und Nutzungskosten K1]] (Z66, Z93, Z171, Z196, P22) und [[KI-Agent vs. Chatbot vs. Workflow]]. Die P9-Zahlen habe ich mit einem eigenen Skript nachgerechnet (exakte Binomial- und hypergeometrische Verteilung, Scratchpad, nicht im Vault). Zur Ablage des Testsatzes habe ich `git ls-files` angesehen, nur als Hinweis auf die Ablage, nicht als Faktenquelle. Eine Online-Prüfung der n8n-Doku war nicht möglich; was ich über n8n sage und nicht im Vault steht, ist als `[Annahme Prüfer]` markiert. Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026. **Schwere:** schwer / mittel / leicht.
+
+**Urteil: Einfrieren am 08.12. möglich, aber nur, wenn W1–W3 vorher erledigt sind.** V1, V2, V4, V5 und V7 sind behoben. V3 und V6 sind teilweise behoben. Das Streichen der semantischen Suche ist sauber durchgezogen: Keine Stelle lässt Embed, `nur_semantisch_findbar`, das Testwerkzeug für A13 oder „für alle Fälle gleich“ als gültig stehen. Es gibt nur Reste ohne Markierung, die durch spätere v5.2-Stellen schon ersetzt sind (W6). Alle neuen Zahlen stimmen. Neu oder offen sind drei Punkte, die das Einfrieren betreffen:
+- **W1:** Der Status widerspricht sich selbst. v5.2 nennt sich Bauvorgabe, obwohl der Log-Eintrag fehlt.
+- **W2:** Wo der verdeckte Testsatz liegt, ist nicht geregelt. Der bisherige Satz liegt samt Soll im gemeinsamen GitHub-Repo.
+- **W3:** Ob die Rangprüfung abgeschottet werden kann, ist nicht belegt.
+
+Stichprobe: 7 von 7 neuen Tatsachenbehauptungen in v5.2 (alle), dazu 6 nachgerechnete Zahlen. Neue Interview-Aussagen bringt v5.2 nur zu P9 (GF 1B 3.1a).
+
+| # | Datei | Aussage (kurz) | Code / Quelle | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Benchmarks Z742–750 | „Herr Blanco, Frau von Alexingen und ich unterschreiben es“ | GF 1B 3.1a | belegt | wörtlich so (Volltext GF It. 3, Z40). Bezieht sich auf alle Abbruchgründe der Liste, also auch auf die Korrekturschleifen | – |
+| 2 | Z743 | GF sagt nur „mehr werden statt weniger“, nicht „deutlich“ | GF 1B 3.1a | belegt | Volltext Z35. Richtig als unsere Deutung gekennzeichnet. Zu beachten: „statt weniger“ heißt, der GF erwartet, dass die Schleifen **sinken**. „Deutlich mehr“ entfernt sich also doppelt von seinem Satz | im Text ergänzen: Der GF erwartet einen Rückgang (W4) |
+| 3 | Z744 | höchstens rund 24 Standardberichte im ersten Pilotmonat `[E: 6 je Woche × 4]` | CFO 1B 3.1 (320 Standardberichte im Jahr) | abgeleitet | 320 ÷ 52 ≈ 6,2 je Woche, die Rechnung stimmt. An der Stelle fehlt aber der Code | Code CFO 1B 3.1 an Z744 ergänzen |
+| 4 | Z14, Z790 | Log #22 hält „Ja, einarbeiten“ des Nutzers fest | Entscheidungslog #22 | belegt | so im Log | – |
+| 5 | Z14, Z790 | „Log #22 ist die Bestätigung nach §11 #25“, also ist v5.2 Bauvorgabe | Log #22 | abgeleitet, mit Widerspruch | #22 sagt selbst: „Alles Neue `[Vorschlag]`“. Außerdem beschreibt #22 genau die Regeln, die v5.2 streicht (semantisch als Zusatz, sonst „keine Aussage“). #22 kann v5.2 also nicht tragen | W1 |
+| 6 | Z457 (überholt-Teil) | n8n Cloud speichert Ausführungen samt Eingabedaten | Recherche K1 Z171, Z196, P22 | belegt | „Ausführungsprotokolle des Workflows“ bleiben liegen | – |
+| 7 | Z457 (b), Z48 | Das Speichern der Ausführungsdaten ist in n8n abschaltbar (P22) | Recherche K1 Z196, P22 | abgeleitet, zu weit | Die Recherche sagt nur: „Speichern **erfolgreicher** Läufe auf ‚Do not save‘“. Über fehlgeschlagene und **manuell** gestartete Ausführungen sagt der Vault nichts. Die Autorin wird WF2 voraussichtlich von Hand im Editor starten | W3 |
+
+Zählung: 4 belegt, 3 abgeleitet (davon 2 mit Mangel), 0 unbelegt, 0 falsch.
+
+**Nachgerechnet (P9 v5.2), alles richtig:**
+- Clopper-Pearson, einseitig, obere 95-%-Grenze: bei 6/20 → 50,8 % („rund 51 %“), bei 2/20 → 28,3 % („rund 28 %“).
+- Exakter Fisher-Test, einseitig 5 %, 20 gegen 20: Bei 6/20 in der Baseline ist 13 die kleinste Schwelle (p = 0,028; bei 12 wäre p = 0,056). Bei 2/20 ist es 8 (p = 0,032; bei 7 wäre p = 0,064).
+- „Mit fester Baseline 10 bzw. 5“ stimmt mit P9 v5.1 überein.
+- Zusätzlich: Weg (b) ergibt mit p = 0,508 bzw. 0,283 die Schwellen **15** bzw. **10** (je ≤ 5 %).
+
+### 1. Stand der Mängel V1–V7
+
+| Mangel v5.1 | Stand | Fundstelle v5.2 | Befund |
+|---|---|---|---|
+| V1 Infrastrukturregel legt Z2b vorab fest | **behoben** (durch Streichen) | Z535–536, Z539–542, Z459, Z600, Z845 | Die Regel „keine Aussage“ und das Feld `nur_semantisch_findbar` sind überholt. Der Vorrang der Regel in Z600 ist gestrichen, der Vorrang 0/0 bleibt. Z2b kann jetzt jedes Ergebnis haben. Neue Folgefrage: W4 und W5 |
+| V2 Ausweg Testwerkzeug | **behoben** | Z534–535, Z539 Nr. 1, Z542 Nr. 4, Z783 | Es gibt keine Wahl mehr, also kann auch keine Wahl nach dem Lauf das Ergebnis bestimmen. Der Nachbau läuft auf demselben Stack wie V1 (Z542). Der Fallback (2) in §2a (Z137, Z198, Z487) betrifft das Modell von V1 und nicht A13. Er widerspricht dem nicht |
+| V3 Leck bei der Rangprüfung K(a), kein Puffer | **teilweise** | Z48, Z121–122, Z457, Z796, Z847 | Der Puffer ist da: V0+ ist bis 07.12. fertig. Die Anpassungen werden protokolliert (`anpassungen`). Die Abschottung steht aber nur auf dem Papier, und Tarif und Rechte sind nicht belegt (W3). Den größeren Leckweg, die Ablage des Testsatzes, regelt v5.2 gar nicht (W2) |
+| V4 Grenze nur zum Nachbilden | **behoben** | Z526, Z522, Z598, Z541, Z846 | max(20; V0+ + 5), mit der Begründung „gleiche Regel, nicht gleiche Zahl“. Z522 und Z598 sind als überholt markiert. Zur Fairness siehe Prüffrage 2b; Rest in W7 |
+| V5 P9: Baseline wie ein genauer Wert, Unterzeichner | **behoben** | Z677, Z725–727, Z742–751 | Unterzeichner GF, CFO und BL; „deutlich“ ist als Deutung gekennzeichnet; Fisher oder Konfidenzgrenze als Wahl vor dem Pilot. Zahlen stimmen. Rest: Die Trennschärfe ist nicht beziffert (W4) |
+| V6 Status unklar | **teilweise** | Z14, Z16, Z790, Z794 | Die Regel zu `[Vorschlag]` (Z16) ist klar und brauchbar. Der Status selbst widerspricht sich aber (W1) |
+| V7 Fundstelle in Tabellen | **behoben** | Z174, Z255, Z354, Z848, Z902 | Eine Regel für alle drei Tabellen. Sie gilt auch für das Entdoppeln und die Rangprüfung (Z174) |
+
+### 2. Neue Mängel aus v5.2
+
+**(a) Überholte Stellen gegen gültigen Text.** Ich habe nach „Embed“, „semantisch“, „Vektor“, „Testwerkzeug“, „für alle Fälle gleich“ und „höchstens 20 Suchen“ gesucht. Keine Stelle lässt diese Begriffe als gültig stehen, ohne dass eine spätere v5.2-Stelle sie ausdrücklich ersetzt. Es bleiben Reste ohne Markierung an Ort und Stelle (W6): Z23, Z520, Z841, Z842 und Z758. „Testwerkzeug“ in Z137, Z198 und Z487 gehört zum Modell-Fallback in §2a und ist korrekt.
+
+**(b) Begünstigt max(20; V0+ + 5) eine Seite?** Ja, den Workflow, und das ist gewollt. Die Grenze liegt immer bei mindestens V0+ + 5 und nie unter 20. Bindend wird das „+ 5“ erst ab 16 Suchen von V0+. V1 hat höchstens 6 Schleifen (A4). Der Nachbau hat also fast immer mehr Suchen als V1. Das liegt auf der Linie der Beweislast („im Zweifel Workflow“, Z572) und ist nicht unfair gegen V1. Die Regel „gleiche Regel, nicht gleiche Zahl“ ist zulässig, weil die Grenze vor dem Nachbau feststeht und nicht an V1 hängt. Zwei Reste:
+- Z595 behauptet, die Begünstigung des Workflows sei „kleiner als in v4–v5.1“. Das stimmt nur zur Hälfte: Das Embed fällt weg, aber das Budget steigt um 5. Die Netto-Richtung ist offen.
+- Ein Nachbau, der in einem Fall an die Grenze stößt und deshalb weniger findet als V1, liefert einen „Hinweis Agent“ aus dem Budget, nicht aus der Sache. Ob so ein Fall normal zählt, ist nicht vorab festgelegt (W7).
+
+**(c) Reicht die Abschottung der Rangprüfung?** Nein, aus zwei Gründen:
+- **n8n (W3):** Der Vault belegt nur, dass sich das Speichern **erfolgreicher** Läufe abschalten lässt (Recherche K1 Z196, P22). Für fehlgeschlagene und manuell gestartete Ausführungen gibt es keinen Beleg. `[Annahme Prüfer, nach meinem Wissen über n8n, nicht im Vault belegt: Für fehlgeschlagene und manuelle Ausführungen gibt es eigene Schalter, und Eigentümer und Admins einer n8n-Instanz sehen alle Projekte samt Ausführungen.]` Trifft das zu, schottet ein „eigenes Projekt“ auf der Team-Instanz nichts ab, sobald jemand aus dem Bauteam Eigentümer oder Admin ist. Eine „eigene Instanz“ heißt bei n8n Cloud ein zweites Abo, denn Pro wird je Instanz abgerechnet (Recherche K1 Z66, Z93: 60 €/Monat). Das ist weder geplant noch im Budget. §11 #31 erkennt die Frage, lässt sie aber offen. `ausfuehrungen_geloescht` beruht auf der Selbstauskunft der Autorin und hat keinen Nachweis.
+- **Ablage (W2), schwerer als n8n:** Der bisherige Testsatz liegt samt Soll-Dateien im gemeinsamen GitHub-Repo (`07 Arbeitsplätze/Ole/Konzepte/Testsätze/…/soll/*.json`, laut `git ls-files`). Die Benchmarks regeln nicht, wo der Mindest-Testsatz v5 mit den 6 verdeckten Fällen, dem Soll, `rang_v0plus_wf2` und `anpassungen` liegt. Liegt er wie bisher im Repo, nützt die Abschottung in n8n nichts.
+
+| # | Schwere | Stelle | Mangel | Vorschlag |
+|---|---|---|---|---|
+| W1 | **mittel (blockiert das Einfrieren)** | Z14, Z16, Z790, Z794 | **Der Status widerspricht sich.** Z14 sagt: „v5.2 gilt als **Bauvorgabe** nach Log #21 und #22“. Im selben Absatz und in §11 #29 heißt es: Ohne Log-Eintrag „gelten die Änderungen nach Regel 1 nicht“ (§1 Z84). #22 trägt v5.2 nicht: Dort steht „Alles Neue `[Vorschlag]`“, und #22 beschreibt die gestrichenen Regeln als gültig. Formal gilt damit heute v5.1 mit Embed-Zusatz und „keine Aussage“. Genau das wollte der Nutzer streichen. Die neue Frist für V0+ (07.12.) betrifft die Bauenden schon jetzt | Z14 ändern in: „Bauvorgabe ab Log #29; bis dahin Entwurf“. #29 bis 03.12. eintragen (Inhalt unten, Prüffrage 6) |
+| W2 | **schwer (bestand schon vor v5.2, wird jetzt fällig)** | §5 Z344, §5d #11 Z457, §4 Rollen | **Für den verdeckten Testsatz fehlt eine Ablageregel.** Der bisherige Satz mit Soll liegt im gemeinsamen Repo, das alle Bauenden lesen. Für die 6 verdeckten Fälle (Z344), das Soll und die Felder `rang_v0plus_wf2` und `anpassungen` ist nicht geregelt, wo sie liegen. Werden sie wie bisher committet, ist der Lauf am 09.12. nicht verdeckt, und A9, A9b und A13 sagen nichts | Regel in §4 oder §5d: Verdeckte Fälle und das gesamte Soll liegen bis nach dem Lauf **außerhalb** des Repos und des Vaults, nur bei Autorin und Bewertern. Ins Repo kommen sie erst nach dem 10.12. Die Bauenden bekommen nur die offenen Fälle. Prüfen, ob die vorhandenen Soll-Dateien in `07 Arbeitsplätze/Ole` Fälle enthalten, die in den Mindest-Testsatz v5 übernommen werden sollen. Wenn ja: Diese Fälle gelten als offen, nicht als verdeckt |
+| W3 | mittel | Z48, Z457 (b), Z796, Z847 | **Die Abschottung der Rangprüfung ist nicht belegt.** Die Quelle trägt nur das Abschalten bei erfolgreichen Läufen. „Eigenes Projekt“ schützt nicht vor Eigentümern und Admins `[Annahme Prüfer]`. Eine „eigene Instanz“ kostet ein zweites Abo, das nicht eingeplant ist. Die Löschung ist nicht nachweisbar | Bis 05.12. festlegen, statt „Instanz **oder** Projekt“ offen zu lassen. Variante 1: eine n8n-Instanz, auf die nur die Autorin Zugriff hat, z. B. lokal `[Annahme Prüfer: n8n ist selbst betreibbar; im Vault nicht belegt]`, mit importiertem WF2-Export und dem Mistral-Schlüssel für den Lauf. Variante 2: Ist die Autorin selbst Eigentümerin der Team-Instanz, ein Projekt nur für sie, mit abgeschaltetem Speichern für erfolgreiche, fehlgeschlagene und manuelle Läufe. Die Schalter vorher in P22 nachlesen und die Fundstelle in der Recherche nachtragen. `ausfuehrungen_geloescht` durch einen Screenshot der leeren Ausführungsliste belegen |
+| W4 | mittel (vor dem Pilot, nicht vor dem PoC) | Z746–748 | **Die Trennschärfe von P9 v5.2 ist nicht beziffert, und P9 schlägt dann praktisch nie an.** Nachgerechnet bei fester Baseline 6/20 und Schwelle 13: Steigt der Rücklauf mit KI auf 40 %, bricht P9 nur in 2 % der Piloten ab; bei 50 % in 13 %, bei 60 % in 42 %. Zweite Runde (Baseline 2/20, Schwelle 8): bei 20 % in 3 %, bei 30 % in 23 %. Weg (b) ist noch schwächer (Schwellen 15 und 10). Dazu ist das Beispiel mit 20 Baseline-Berichten optimistisch: Im Pilotteam entstehen weniger als die 24 für die ganze Firma (Z744). Der GF will aber abbrechen, wenn die Schleifen nicht **sinken** (GF 1B 3.1a) | Die Werte in Z748 nennen. GF, CFO und BL sollen wissen, dass P9 in dieser Form fast nur noch eine Verdopplung erkennt. Vor dem Pilot entscheiden, ob P9 dann noch Abbruchkriterium ist oder über mehr Entwürfe bzw. einen längeren Zeitraum läuft. Das entscheiden die drei, nicht der PoC |
+| W5 | mittel | Z543 Nr. 5 (letzter Satz), Z826, Z602–610 | **„Die Deutung fällt im Zweifel zugunsten des Workflows aus“ ist nicht als Regel gefasst.** Die Entscheidungsregel (Z602–610) liefert für Z2b oder K(b) weiter das Etikett „Hinweis Agent“, und das jetzt leichter (Nr. 5, erster Teil). Wie dieser Hinweis im Bericht eingeschränkt wird, steht nirgends. Damit ist die Deutung nach dem Lauf frei | Vor dem Einfrieren festlegen, wie das Ergebnis im Bericht heißt: „Hinweis Agent (gegen Teilstring und festen LLM-Schritt; Workflow mit semantischer Suche nicht geprüft, §12 Grenze 9)“. Den Satz „im Zweifel zugunsten des Workflows“ entweder in diese Formulierung überführen oder streichen. Gegenposition 1 unten |
+| W6 | leicht | Z23, Z520, Z758, Z841, Z842 | **Reste ohne Markierung an Ort und Stelle.** Z23 („für alle Fälle gleich (20 Suchen)“) und Z520 („für alle Fälle gleich“ im Text der Zeile A13 (v5)) sind nicht als überholt markiert. Z841 nennt `grenze_suchen` = max(20; V0+), Z842 `nur_semantisch_findbar`. Beide sind erst in Z845 und Z846 ersetzt. Z758 ist unklar formuliert: „keine Regel ‚keine Aussage‘ … (**überholt (v5.2)**)“ lässt offen, was überholt ist. Keiner der Reste gilt noch, aber wer quer liest, stolpert darüber | An jeder dieser Stellen „überholt (v5.2)“ ergänzen. Z758 umformulieren: „die Regel ‚keine Aussage‘ bei fehlendem Embed ist überholt (v5.2)“ |
+| W7 | leicht | Z526, Z541, Z595 | **Was gilt, wenn der Nachbau an die Grenze stößt, ist nicht festgelegt, und Z595 ist zu glatt.** Siehe Prüffrage 2b | Protokollfeld `grenze_erreicht` (ja/nein). Vorab festlegen, ob ein Fall mit „Nachbau findet weniger als V1“ **und** `grenze_erreicht = ja` normal zählt. Ich empfehle: Er zählt normal und wird im Bericht ausgewiesen, damit nicht wieder eine Abflussregel entsteht. Die Reihenfolge, in der der Nachbau an der Grenze abbricht, muss fest sein. Z595: „Netto-Richtung offen“ |
+| W8 | leicht (bestand schon vor v5.2) | §5d #11 Z457, Z393 | **Die Rangprüfung mit WF2 gilt nur für K-Fälle.** Z2a ist ebenfalls „V0+ löst nach Bauplan“ (Z393) und verdeckt, wird aber nicht mit dem echten V0+ gegengeprüft. Dasselbe Muster wie N2, nur in Gruppe Z | Z2a in #11 aufnehmen, oder als Grenze nennen: „Z2a nur nach Bauplan geprüft“ |
+
+### 3. Macht das Streichen den Agent-Nachweis leichter oder schwerer?
+
+**Der Bearbeiter hat recht, was die Rechnung angeht, und die Vorgabe des Projektmanagers hat recht, was die Beweiskraft angeht. v5.2 sagt beides, verbindet es aber nicht mit einer Regel (W5).**
+- **Rechnerisch leichter: stimmt, in beiden möglichen Lagen.** Hätte der EU-Endpunkt Embed gehabt, hätte der Nachbau in v5.1 ein Werkzeug mehr gehabt als V1. Das fällt jetzt weg, der Nachbau findet höchstens gleich viel, und „weniger als V1“ (Zeile 3, „Hinweis“) wird wahrscheinlicher. Hätte er Embed nicht gehabt, hätte die Regel „keine Aussage“ gegriffen. Sie war ein Abfluss, über den ein Agent-Signal in Z2b verschwand. Auch das fällt weg. In beiden Fällen ist das Etikett „Hinweis Agent“ jetzt leichter zu erreichen.
+- **In der Sache schwerer: stimmt auch, aber anders, als Z543 es sagt.** Ein „Nachweis“ im Sinn von „kein fester Weg reicht“ war mit n = 2 je Gruppe nie erreichbar. Jetzt deckt das Ergebnis nur noch die Aussage „Teilstring plus fester LLM-Schritt reicht nicht“ (Z826). Der Hinweis wird also häufiger und schwächer zugleich. Der Satz „Damit ist der Agent-Nachweis in der Sache eher schwerer“ vermischt beides. Gefährlich ist das Etikett: Es landet als „Hinweis Agent“ im Bericht, und die Einschränkung steht nur als Grenze daneben.
+- **Was für den Bearbeiter spricht:** Der Nachbau hat dasselbe Modell wie V1 und darf einen festen Schritt „Begriffe und Synonyme ziehen“ oder einen festen Materialvergleich einbauen (Z540). Damit nutzt er Bedeutung über dasselbe Mittel wie V1. Der Vergleich lautet jetzt sauber: Agent gegen den besten festen Ablauf **mit denselben Werkzeugen**. Gemessen wird so die Eigenschaft, die den Agenten ausmacht, nämlich die Wahl des nächsten Schritts. Eine Vektorsuche hätten beide nicht. Das ist eine Grenze des Umfangs und kein Strohmann, solange der Nachbau seine Möglichkeiten auch ausschöpft.
+- **Wo der Strohmann-Vorwurf greift:** Z540 sagt „darf“, nicht „muss“. Lässt der Nachbauer den LLM-Schritt weg oder baut ihn schwach, ist der Workflow ein Strohmann, und niemand prüft das. Dazu kommt: Die Entscheidung zum Streichen fiel, nachdem die Prüfung gezeigt hatte, dass die semantische Suche nur dem Workflow helfen konnte. Von außen sieht das nach einer Wahl zugunsten des Agenten aus, auch wenn der Grund Vereinfachung war.
+
+**Stärkste Gegenposition für TP 1:** „Ihr habt den Strohmann-Workflow gebaut. Z2b ist so konstruiert, dass Teilstring scheitert und nur Bedeutung hilft. Das Erste, was ein Praktiker dafür baut, ist eine Vektorsuche in einem festen Ablauf, und genau die habt ihr gestrichen, nachdem euer Prüfer gezeigt hatte, dass sie nur dem Workflow nützt. Euer Agent gewinnt nicht, weil er plant, sondern weil sein Sprachmodell Synonyme bildet. Das kann ein fester Ablauf auch.“
+
+**Wie entkräften, vor dem Einfrieren:**
+1. In A13 v5.2 Nr. 2 „darf“ zu „muss“ machen, wo es nötig ist: Zeigen die Protokolle von V1 einen Schlüsselwechsel über Bedeutung (z. B. ein Material- oder Synonymbegriff, der nicht in den Eingaben steht), **muss** der Nachbau an dieser Stelle einen festen LLM-Schritt enthalten. Eine zweite Person, die V1 nicht gebaut hat, bestätigt vor dem Lauf des Nachbaus, dass er die Protokolle ausschöpft.
+2. Das Etikett nach W5 vorab festlegen.
+3. Im Bericht den Grund für das Streichen nennen: einheitlicher Stack und keine Regel, die vorab ein Ergebnis festlegt (Prüfprotokoll v5.1, V1/V2). Dazu das Datum der Entscheidung, also vor jedem Lauf.
+4. **Optional, Entscheidung des Nutzers:** nach dem Lauf eine **nicht zählende** Beobachtung, ob eine Vektorsuche die Soll-Stelle von Z2b und K(b) unter die ersten 5 bringt. Das widerspricht „ganz streichen“ nur, wenn sie zählt. Findet sie die Stelle, heißt der Hinweis im Bericht ausdrücklich „durch semantische Suche ersetzbar“. Ohne diese Beobachtung bleibt der Einwand stehen und wird nur offen genannt (Grenze 9).
+
+### 4. P9 v5.2: Rechnung und Beleg
+
+- Die Rechnungen stimmen, siehe „Nachgerechnet“ oben: Clopper-Pearson 50,8 % und 28,3 %, Fisher-Schwellen 13 (p = 0,028) und 8 (p = 0,032).
+- Der Beleg „Herr Blanco, Frau von Alexingen und ich unterschreiben es“ (GF 1B 3.1a) steht wörtlich im Volltext GF Iteration 3, Z40, und gilt für die ganze Liste der Abbruchgründe.
+- Rest: W4 (Trennschärfe) und der Code an Z744.
+
+### 5. Neue Tatsachenbehauptungen
+
+Siehe Tabelle oben: 4 belegt, 3 abgeleitet, 0 unbelegt, 0 falsch. Mängel bei Nr. 5 (W1) und Nr. 7 (W3); bei Nr. 3 fehlt der Code.
+
+### 6. Status: Kann v5.2 ohne Log-Eintrag Bauvorgabe sein?
+
+**Nein.** Nach §1 Regel 1 (Z84) ändert niemand Testfälle, Messgrößen oder Schwellen ohne Eintrag im [[Entscheidungslog]]. v5.2 ändert alle drei: A13, die Grenze, Soll-Felder, Fristen und die Fundstelle. Log #22 deckt v5.1 und hält „Alles Neue `[Vorschlag]`“ fest. Bis #29 eingetragen ist, ist v5.2 ein Entwurf mit Entscheidung des Nutzers, keine Bauvorgabe.
+
+**Was in #29 gehört:**
+1. Datum, Entscheider (Nutzer mit Projektmanager), Anlass: Prüfprotokoll v5.1, V1–V7, und diese Prüfung (W1–W8).
+2. **Semantische Suche gestrichen**, für V0+, V1 und Nachbau, auf jedem Werkzeug. Entfallen: A13 v5.1 Nr. 4–6, der Ausweg über das Testwerkzeug, der Vorrang der Infrastrukturregel, die Felder `nur_semantisch_findbar`, `nachbau_suchart` und `nachbau_werkzeug`. `models.list` nur noch für das Chat-Modell. Verworfene Alternative: V1 und V2 einzeln reparieren (Nr. 5 begrenzen, Feld mechanisch setzen). Folge: Grenze 9 und das Etikett nach W5.
+3. **Nachbau:** LLM-Schritt auf festem Weg, gegebenenfalls Pflicht nach Gegenposition 1; Grenze max(20; V0+ + 5), 20 und 5 gesetzt; Regel für `grenze_erreicht` (W7).
+4. **Rangprüfung K(a):** V0+ fertig bis 07.12.; **welche** Umgebung (nicht „Instanz oder Projekt“, W3); Ausführungsdaten; Felder `anpassungen` und `ausfuehrungen_geloescht` mit Nachweis.
+5. **Ablage des verdeckten Testsatzes und des Solls** außerhalb des Repos bis nach dem Lauf (W2).
+6. **Fundstelle in Tabellen** = Dokument und Zeile.
+7. **Status:** Was ist Bauvorgabe, was bleibt `[Vorschlag]` (Stack und Modell, Zahlenwert 20, Zusammensetzung des Testsatzes, wie Z16)? Ausdrücklich: Das „Alles Neue `[Vorschlag]`“ aus #22 ist für den PoC ersetzt.
+8. **P9 v5.2** nur als Vorschlag für den Pilot. Unterzeichner GF, CFO und BL (GF 1B 3.1a). Die Trennschärfe nach W4 wird genannt.
+9. Prüfstand: v5.2 geprüft am 02.12., Urteil siehe unten.
+
+### Typ-Prüfung
+
+- V1 ist ein Agent-Kandidat, V0+ ein Workflow.
+- Der Nachbau mit festem LLM-Schritt ist weiter richtig als „Workflow mit KI-Extraktion“ eingestuft. Leitfrage „Steht der Lösungsweg vorher fest?“: ja, denn Stelle, Prompt und Modell sind fest, und es gibt weder Wahl des Werkzeugs noch eine Schleife (Z531).
+- Ich habe keinen Fall gefunden, in dem ein Workflow als Agent verkauft wird.
+- Neu ist die umgekehrte Gefahr: Ein „Hinweis Agent“, der nur gegen einen schwachen Nachbau zustande kommt, würde als Agent-Beleg gelesen (W5, Gegenposition 1).
+
+### Konsistenz
+
+- **Log #21 und #22:** #22 beschreibt v5.1, v5.2 weicht davon ab (W1). #21 ist unberührt.
+- **Log #14:** Der Konflikt aus V2 ist weg, Fallback §2a stimmig.
+- **Log #18:** V0+ unverändert, ohne Grenze, nur Teilstring (Z155, Z170).
+- **Regel „neueste Information gilt“:** Sie ist eingehalten. Überholte Stellen sind bis auf W6 markiert, und an keiner Stelle gilt alter Text gegen neuen.
+- **Zahlen nachgerechnet:** P9 (oben); die Grenze ist stetig bei V0+ = 15 (20 = 15 + 5); 144 Läufe unverändert.
+- **Problem-IDs:** keine Abweichung.
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| „Hinweis Agent“ in Z2b oder K(b) | „Strohmann-Workflow: Vektorsuche gestrichen, nachdem sie nur dem Workflow half; der Nachbau hat den LLM-Schritt nicht ausgeschöpft.“ | Siehe Abschnitt 3: LLM-Schritt verpflichtend machen, Zweitprüfung des Nachbaus, Etikett vorab (W5), optional eine nicht zählende Beobachtung mit Vektorsuche |
+| Verdeckter Lauf | „Eure verdeckten Fälle samt Soll lagen im gemeinsamen Repo.“ | W2: Ablageregel vor dem 04.12., Nachweis über die Git-Historie, dass keine verdeckten Fälle vor dem 10.12. committet wurden |
+| K(a) „V0+ findet“ | „Die Autorin hat K(a) so lange umgebaut, bis V0+ ihn fand.“ | `anpassungen` mit Rang vorher und nachher (vorhanden), Zahl der Anpassungen im Bericht (Z825). Die Soll-Stelle bleibt unverändert |
+| P9 als Abbruchkriterium | „Euer Kriterium erkennt eine Verschlechterung von 30 auf 50 % in 13 % der Piloten. Das ist Schmuck, kein Abbruch.“ | W4: Trennschärfe nennen, GF, CFO und BL entscheiden vor dem Pilot. Der Zeiteffekt läuft über k in P8 |
+| Grenze max(20; V0+ + 5) | „Der Nachbau bekommt dreimal so viele Suchen wie der Agent Schleifen.“ | Gewollt (Beweislast beim Agenten, Z572). Im Bericht so begründen. `grenze_erreicht` ausweisen (W7) |
+
+### Wer nachbessern muss
+
+- **Projektmanager (Benchmarks PoC):** W1 (Status in Z14), W5 (Etikett), W6, W7, W8; W4 vor dem Pilot; A13 v5.2 Nr. 2 „muss“ (Gegenposition 1); Code an Z744.
+- **Nutzer:** Log #29 bis 03.12. (Inhalt oben); Entscheidung zur nicht zählenden Beobachtung mit Vektorsuche (optional).
+- **Autorin:** W2 (Ablage außerhalb des Repos), W3 (Umgebung für die Rangprüfung, Nachweis der Löschung).
+- **Bauende:** W3 (WF2-Export bis 07.12.; klären, wer Eigentümer und Admin der n8n-Instanz ist); `models.list` für das Chat-Modell bis 03.12.
+- **Recherche (Analyst):** P22 nachlesen. Gelten die Schalter auch für fehlgeschlagene und manuelle Läufe? Sehen Eigentümer und Admins alle Projekte? Dann Z196 der Recherche ergänzen.
+
+### Urteil: Einfrieren am 08.12.
+
+**Ja, möglich**, wenn vorher erledigt ist:
+1. **bis 03.12.:** Log #29 eingetragen, Z14 angepasst (W1).
+2. **bis 04.12., mit dem Testsatz:** Ablageregel für verdeckte Fälle und Soll in Kraft; keine verdeckten Fälle im Repo (W2).
+3. **bis 05.12.:** Umgebung für die Rangprüfung festgelegt, Schalter in P22 geprüft (W3). Etikett „Hinweis Agent“ und die Pflicht zum LLM-Schritt im Nachbau festgelegt (W5, Gegenposition 1).
+4. **07.12.:** V0+ fertig und exportiert. **08.12.:** Rangprüfung mit Nachweis, dann Einfrieren.
+
+W6–W8 sind leicht und können bis zum Einfrieren mitlaufen. W4 betrifft den Pilot, nicht den PoC.
+
+## Nachprüfung 02.12.2026 – Benchmarks PoC v5.1 ([[Benchmarks PoC]], Version 5.1)
+
+**Prüfgegenstand:** Version 5.1 von [[Benchmarks PoC]] (876 Zeilen, nicht committet) nach der Nachprüfung von v5 (Abschnitt darunter, N1–N10). Geprüft gegen den Volltext Iteration 3 (BL, GF, CFO), [[Entscheidungslog]] #14, #18, #19, #21 und #22, [[Annahmen & Basiswerte]] §7.4 und [[KI-Agent vs. Chatbot vs. Workflow]]. Die P9-Schwellen habe ich mit der exakten Binomialverteilung nachgerechnet. Zur Orientierung, nicht als Faktenquelle, habe ich `07 Arbeitsplätze/Carlo/` (Baupläne) und den Testsatz in `07 Arbeitsplätze/Ole/` angesehen. Die Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026. **Schwere:** S = schwer, M = mittel, L = leicht.
+
+**Urteil: Bauvorgabe bedingt.** Der Bau darf weiterlaufen. N2, N3, N6–N9 und der Rest von M4 sind behoben, N4 und N5 im Kern auch. Alle 13 geprüften Aussagen sind belegt, und alle nachgerechneten Zahlen stimmen. Neue schwere Mängel gibt es nicht. N1 ist aber nur teilweise behoben: Mit dem LLM-Schritt hat der Nachbau jetzt dieselben Mittel wie V1, denn V1 hat ebenfalls keine semantische Suche. Die Regel „fehlt Embed → keine Aussage“ (A13 v5.1 Nr. 5) hat damit keinen Grund mehr. Sie kippt den Fehler aus N1 in die Gegenrichtung: Z2b kann ohne Embed kein „Hinweis Agent“ mehr ergeben, gleich wie V1 abschneidet (V1). Dazu kommen der Ausweg über das Testwerkzeug, der nicht vorab festgelegt ist (V2), und ein mögliches Leck des verdeckten Falls K(a) bei der Rangprüfung in n8n (V3). V1–V3 müssen vor dem Einfrieren am Abend des 08.12. geklärt sein.
+
+Stichprobe: 13 von rund 40 Interview-Aussagen. v5.1 bringt keine neuen Aussagen. Vorrang hatten die Stellen, die v5.1 neu stützen: P9, Empfänger-PL, K(a), Fallback und Datenschutz.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Benchmarks Z654, Z703 | 3 von 10 gehen mit Korrekturen zurück, 1 von 10 in eine zweite Runde | BL 1B 3.2b | belegt | wörtlich so | – |
+| 2 | Z703 | „Grob geschätzt, gezählt hat das bisher keiner“ | BL 1B 3.2 (vorab) | belegt | Die Vorbemerkung steht vor 3.2a und gilt für alle Teilfragen; der Code BL 1B 3.2 stimmt | – |
+| 3 | Z654, Z716 | Abbruch, wenn die Korrekturschleifen bei BL „mehr werden statt weniger“ | GF 1B 3.1a | belegt | wörtlich so | – |
+| 4 | Z654, Z715 | falsche Zuordnung: erster Fall gelbe Karte, zweiter das Ende | GF 1B 3.1a | belegt | – | – |
+| 5 | Z663 | „Rechnerisch braucht ein Drittel der Berichte eine Schleife …“ | BL 1B 3.2c | belegt | wörtlich so | – |
+| 6 | Z321 | K(a): zwei Kleberproben im selben Flur, Altgutachten, „Der halbe Flur war in den Achtzigern neu verlegt worden“ | BL 1B 3.3c | belegt | wörtlich so | – |
+| 7 | Z346 | 4 von 10 Berichten mit Klärpunkt, Kopfzerbrecher 1 von 10; Widerspruch 1 von 20, davon 3 von 10 intern erklärbar | BL 1B 3.3a, 3.3c | belegt | – | – |
+| 8 | Z334, Z383 | Laborbericht geht per E-Mail an den PL, „der den Laborauftrag ausgelöst hat“ | BL 1B 3.4b | belegt | – | – |
+| 9 | Z354 | „P7“ statt 25-0412-P07, „spannendster Fall“ | BL 1B 3.4b | belegt | – | – |
+| 10 | Z354 | Labor C rund 15 % der Proben | BL 1B 3.4a | belegt | – | – |
+| 11 | Z125, Z519 | „Für Ihren Proof of Concept mit erfundenen Daten ist mir der Anbieter egal“ | GF 1B 3.4b | belegt | Der Satz geht weiter: „Für den Piloten mit echten Daten: nein.“ v5.1 nutzt ihn nur für den PoC, also richtig | – |
+| 12 | Z413 | PoC ohne Prüfung durch den Datenschutzberater, solange mit eigenen Beispieldaten; zwei bis drei Wochen; 600–900 € aus dem Pilotbudget | GF 1B 3.5 | belegt | – | – |
+| 13 | Z231, Z489 | 50 % / 30 %; „Immer zu klären“ bei über/unter Grenzwert | BL 1B 3.5a | belegt | – | – |
+
+Zählung: 13 belegt, 0 abgeleitet, 0 unbelegt, 0 falsch.
+
+### Stand der Mängel aus v5
+
+| Mangel v5 | Stand | Befund |
+|---|---|---|
+| N1 A13 zu eng oder nicht festgelegt | **teilweise** | LLM-Schritt auf festem Weg erlaubt, mit richtigen Bedingungen (Z515). Die Suchart ist festgelegt (Z517). Neu entstanden sind V1 und V2 |
+| N2 K(a) Bauplanlösbarkeit | **behoben** | Abnahme bei Rang ≤ 5 mit dem echten WF2, entdoppelt (Z158, Z321, Z443). Zur praktischen Seite siehe V3 |
+| N3 Eingaben für Z2b | **behoben** | Auftragsliste und Kandidaten-mobiplan liegen in allen 16 Fällen bei, als eigene Quellenart. Die Zählregel steht, die Werkzeuge nehmen die Projektnummer als Parameter (Z280, Z336–340). Antwort auf die Prüffrage unten |
+| N4 P9 | **behoben** | Schwellen exakt nachgerechnet, siehe Konsistenz. Rest für den Pilot: V5 |
+| N5 Grenze unter V0+ | **behoben, mit Rest** | max(20; Suchen V0+). Der Mangel S1 kehrt dadurch nicht zurück, siehe V4 |
+| N6 Fallback gegen Log #14 | **behoben** | S2 und T11a stehen auf „offen“, das Zielprodukt ist ungeklärt, der Vorbehalt steht im Bericht (Z126) |
+| N7 T8 X1b | **behoben** | Z460 |
+| N8 Z1 zwei Fassungen | **behoben** | Tabellenzeile und Ergänzung sagen jetzt beide „nach Schritt 3“. Der zweite Auftrag mit P07 liegt bei einem anderen PL (Z362, Z368) |
+| N9 §7.4 ohne k | **behoben** | [[Annahmen & Basiswerte]] Z404–416, mit Tabelle für k = 0 / 0,5 / 1 h; Werte nachgerechnet (z. B. 38 % → 144 min, 34 % → 162, 31 % → 175) |
+| N10 Teamplan: globaler Endpunkt, `-latest` | **nicht behoben** (betrifft den Bau, nicht die Datei) | `Bauplan n8n Bericht-Workflow.md` Z81 ruft weiter `api.mistral.ai/v1/ocr` auf. Z56 und Z193 sowie `Bauplan Agent V1.md` Z54 nennen weiter `mistral-large-latest`. Prüfen, ob der n8n-Knoten „Mistral Cloud Chat Model“ den EU-Endpunkt überhaupt einstellen lässt; sonst HTTP-Knoten |
+| M4-Rest Vorrang 0/0 | **behoben** | Z577; auch für die Tabelle v3 |
+
+### Antworten auf die Prüffragen
+
+**N5: Ist max(20; Suchen von V0+) fair? Macht das S1 rückgängig?** Nein, S1 kehrt nicht zurück. S1 bestand darin, dass die Grenze an V1 hing, also am Prüfling selbst; so kam der Wechsel der Quellenreihenfolge verdeckt als Kriterium zurück. V0+ ist ein fester Ablauf, und der Nachbau tritt gegen V1 an, nicht gegen V0+. Die Regel ist für alle Fälle gleich, der Zahlenwert nicht. Das ist zulässig, muss aber auch so begründet werden. Z508 sagt weiterhin „Wichtig ist nur, dass die Grenze für alle Fälle gleich ist“, und Z575 nennt die Spalte noch „mit höchstens 20 Suchen je Fall“. Beides ist nicht als überholt markiert. Ein Rest bleibt (V4): Die Grenze erlaubt dem Nachbau nur, V0+ nachzubilden, nicht V0+ plus einen Zusatzschritt. Liegt V0+ in einem Fall über 20 Suchen, bleibt für den Zusatzschritt (z. B. Kandidaten-mobiplan) nichts übrig. Das trifft gerade die Ketten-Fälle mit vielen Treffern in Stufe 2.
+
+**N1: Ist der LLM-Schritt auf festem Weg im Nachbau richtig eingestuft?** Ja. Die Leitfrage lautet: Steht der Weg vorher fest? Stelle, Prompt und Modell sind fest; das Modell wählt weder Werkzeug noch Quelle noch Abbruch, und es gibt keine Schleife (Z515). Damit ist der Schritt nach [[KI-Agent vs. Chatbot vs. Workflow]] ein „Workflow mit KI-Extraktion“. Daraus folgt aber V1: Mit dem LLM-Schritt hat der Nachbau dieselben Mittel wie V1, nämlich Teilstring-Werkzeuge und Modell. V1 bekommt keine semantische Suche (Z518). Findet V1 eine Stelle, die nur über die Bedeutung erreichbar ist, dann über Schlüssel, die das Modell selbst erzeugt. Das kann der Nachbau mit einem festen Schritt „Begriffe und Synonyme ziehen“ auch. Ein fehlendes Embed ist also kein struktureller Nachteil des Nachbaus mehr. Scheitert der feste Schritt, wo der offene Weg trifft, ist das genau das Signal, das A13 messen soll. Nr. 5 macht daraus „keine Aussage“. **Ausweg über das Testwerkzeug:** Nach Log #14 müssen dieselben Fälle einmal auf dem Zielprodukt laufen. Ohne Embed auf dem EU-Endpunkt geht das nicht; es ist dasselbe Muster wie N6. Ergibt der Nachbau auf dem Testwerkzeug „Workflow“, dann beschreibt das Ergebnis einen Workflow, der auf Stack A nicht baubar ist. Außerdem legt v5.1 nicht fest, wann Nr. 5 gilt („keine Aussage“) und wann der Ausweg („zählt normal“). Wird das erst nach dem Lauf gewählt, entscheidet die Wahl über das Ergebnis (V2). **`nur_semantisch_findbar`:** Ja, das ist ein Einfallstor, aber eines, das gegen den Agenten wirkt, nicht für ihn. „Mit keinem Schlüssel aus den Eingaben als Teilstring erreichbar“ (Z445) lässt offen, welche Schlüssel gemeint sind: die fünf festen Schlüssel von V0+? jedes Wort im Laborbericht? Die Autorin entscheidet das selbst. Z2b ist nach seiner Bauart („Kleber“ gegen „Bitumenmasse“) wahrscheinlich „ja“. Fehlt Embed, kann Z dann höchstens „keine Aussage“ ergeben. Nach der Entscheidungsregel wird daraus „Workflow nach Maßstab“, und zwar gleich, was V1 leistet.
+
+**N3: Verrät jetzt noch etwas die Gruppe? Ändert sich die Lösbarkeit für V0+?** Kein Hinweis auf die Gruppe gefunden, der über das hinausgeht, was die Aufgabe selbst verrät: In Z fehlt die Projektnummer im Laborbericht, und genau das ist die Aufgabe. Auftragsliste, Empfänger-PL und Kandidaten-mobiplan liegen in allen Fällen bei (Z280, Z296, Z334, Z336). Die Lösbarkeit für V0+ ändert sich nicht, weil V0+ die Kandidaten-mobiplan nicht durchsucht (Z338). Z2b bleibt nach Bauplan für V0+ unlösbar, offen erklärt. Eine Nebenwirkung, vertretbar: Ablenker in den Kandidaten-mobiplan (Z337) treffen nur V1 und den Nachbau, nicht V0+. Das begünstigt den Workflow und sollte im Bericht neben „1 von 2 unlösbar“ stehen.
+
+**N4: Stimmen die P9-Schwellen, und sollte P9 Abbruch oder Beobachtung sein?** Die Rechnung stimmt (exakte Binomialverteilung):
+- n = 20: P(X ≥ 10 | p = 0,3) = 0,048 und P(Y ≥ 5 | p = 0,1) = 0,043, zusammen höchstens 9,1 %.
+- n = 25: 4,4 / 3,3 / 7,7 %.
+- n = 30: 4,0 / 2,6 / 6,6 %.
+- Es sind jeweils die kleinsten Schwellen mit höchstens 5 %.
+- Vergleichswerte: P(X ≥ 7) = 39,2 %, P(Y ≥ 3) = 32,3 %, P(X ≥ 9) = 11,3 %, P(Y ≥ 4) = 13,3 %.
+- Trennschärfe: 24,5 / 58,8 / 87,2 % bei 40 / 50 / 60 % Rücklauf, 37 / 76 % bei 20 / 30 % zweiter Runde.
+- Y ist eine Teilmenge von X. Die Summe als Obergrenze gilt trotzdem.
+
+Als Abbruchkriterium ist die Regel vertretbar, als Beobachtung allein nicht. Der GF nennt steigende Korrekturschleifen ausdrücklich als Abbruchgrund, und die Gründe werden „vor dem Start“ aufgeschrieben und unterschrieben (GF 1B 3.1a). Eine reine Beobachtung wiche davon ab. Die schwache Trennschärfe ist offen ausgewiesen (Z714), der Trend läuft zusätzlich als Beobachtung (Z716), und der Zeiteffekt steckt in r (P8). „Deutlich mehr“ ist aber unsere Auslegung von „mehr werden“ und muss als Deutung gekennzeichnet sein. Der Rest steht in V5.
+
+### Neue und verbliebene Mängel (nach Schwere)
+
+| # | Schwere | Stelle | Mangel | Vorschlag |
+|---|---|---|---|---|
+| V1 | **M (wichtigster Punkt)** | Z519–520, Z445, Z577 | **Die Infrastrukturregel hat keinen Grund mehr und legt Z2b im Voraus fest.** Nach Nr. 1 hat der Nachbau dieselben Mittel wie V1 (Teilstring und Modell); V1 hat kein Embed. Nr. 5 macht aus „Nachbau mit festem Weg findet weniger als V1“, also dem gesuchten Agent-Signal, „keine Aussage“, sobald der Fall `nur_semantisch_findbar = ja` trägt und Embed fehlt. Das Feld setzt die Autorin nach eigenem Ermessen („Schlüssel aus den Eingaben“ ist nicht bestimmt). Z2b wird nach seiner Bauart wahrscheinlich „ja“ sein. Dann ist für Z ohne Embed ein „Hinweis Agent“ unmöglich, was immer V1 leistet: N1 mit umgekehrtem Vorzeichen | Nr. 5 streichen, oder eine Bedingung vorschalten: Nr. 5 gilt nur, wenn der Nachbau einen festen Schritt zur Erweiterung der Begriffe per LLM hatte und trotzdem nur mit semantischer Suche hätte finden können. `nur_semantisch_findbar` mechanisch festlegen: Der Generator prüft, ob irgendein Wort mit mindestens 4 Zeichen aus den Eingaben eines Falls als Teilstring an der Soll-Stelle vorkommt. So entfällt das Ermessen der Autorin |
+| V2 | M | Z519 (Ausweg), Z518 | **Ausweg über das Testwerkzeug: nicht vorab festgelegt und im Widerspruch zu Log #14.** Wann Nr. 5 gilt und wann der Ausweg, ist offen; wird das nach dem Lauf entschieden, bestimmt die Wahl das Ergebnis. Ein Gegenlauf auf dem Zielprodukt ist ohne Embed auf dem EU-Endpunkt nicht möglich (wie N6). Ein „Workflow“ mit semantischer Suche ist dann auf Stack A nicht baubar | Bis 03.12., gleich nach `models.list`, festlegen und protokollieren: entweder Ausweg oder Nr. 5, nicht beides. Bei Ausweg ins Ergebnis schreiben: „Workflow setzt semantische Suche voraus; auf Stack A (EU) nicht verfügbar; Zielprodukt für diesen Teil offen“ |
+| V3 | M | Z110, Z443 | **Die Rangprüfung mit WF2 kann den verdeckten Fall K(a) verraten, und für sie gibt es keinen Puffer.** n8n Cloud speichert Ausführungen samt Eingabedaten. Lässt die Autorin K(a) durch den WF2 der Bauenden laufen, können V0+- und V1-Bauende den Fall in den Ausführungen sehen. „Die Bauenden sehen nur Rang ≤ 5 ja/nein“ ist so nicht gesichert. V0+ ist am 08.12. fällig, Rangprüfung, Anpassung und Neuprüfung liegen am selben Abend wie das Einfrieren | WF2 exportieren und in einer eigenen Instanz oder einem eigenen Projekt laufen lassen, auf das nur die Autorin Zugriff hat, ohne gespeicherte Ausführungsdaten; oder die Ausführungen danach löschen und das protokollieren. V0+ bis 07.12. abends fertig |
+| V4 | L–M | Z510, Z508, Z575 | **Die Grenze max(20; V0+) lässt nur das Nachbilden zu, nicht mehr.** Liegt V0+ über 20, hat der Nachbau kein Budget für einen Zusatzschritt, gerade in den Ketten-Fällen. Z508 („für alle Fälle gleich“) und Z575 (Spalte „höchstens 20 Suchen“) sind nicht nachgezogen | Grenze = max(20; Suchen V0+ + 5) `[Vorschlag]`, oder ausdrücklich erlauben, dass der Nachbau seine Zusatzschritte vor Stufe 2 legt. Z508 und Z575 als überholt (v5.1) markieren; Begründung „gleiche Regel, nicht gleiche Zahl“ |
+| V5 | L (vor dem Pilot) | Z703–717 | **P9: Die gemessene Baseline wird wie ein genauer Wert behandelt; die Unterzeichner fehlen.** Im ersten Pilotmonat entstehen bei rund 6 Berichten je Woche in der ganzen Firma nur wenige Baseline-Berichte. „Mit dem gemessenen Wert neu rechnen“ unterstellt, dass dieser Wert genau ist. Entwürfe desselben PL sind nicht unabhängig, der Fehlalarm liegt dann höher. Laut GF 1B 3.1a unterschreiben GF, CFO und BL die Abbruchgründe; v5.1 nennt nur „Nutzer und GF“ | Statt Vergleich gegen eine feste Baseline einen Zwei-Stichproben-Vergleich (exakter Test nach Fisher) oder die obere Konfidenzgrenze der Baseline nutzen. „Deutlich“ als Deutung des GF-Satzes kennzeichnen. Unterzeichner: GF, CFO, BL |
+| V6 | L | Z14, Z32, §11 #25, Log #22 | **Status von v5.1 unklar.** Log #22 hält „Nutzer (‚Ja, einarbeiten‘)“ fest. v5.1 führt alles als `[Vorschlag]`, und §11 #25 verlangt noch die Bestätigung mit Log-Eintrag. Z14 nennt nur Log #21 | Festhalten, ob #22 die Bestätigung nach #25 ist. Wenn ja: #25 erledigt, Z14 um #22 ergänzen. Wenn nein: ausdrücklich offen lassen, bis 04.12. |
+| V7 | L | Z158, Z340 | **Fundstelle in mobiplan nicht einheitlich.** Entdoppelt wird nach „Dokument und Seite“. Für die Kandidaten-mobiplan gilt „die Zeile wie die Seite“. Für das mobiplan des eigenen Projekts, ebenfalls eine Tabelle, fehlt die Angabe | eine Regel für alle Tabellen: Fundstelle = Dokument und Zeile |
+
+### Baubarkeit bis zum Einfrieren am 08.12.
+
+**Bedingt baubar.** Kritischer Pfad:
+- **03.12.:** Rollen besetzen (seit 28.11. offen, §11 #2); `models.list` auf dem EU-Endpunkt (§11 #18; Zugang nach §11 #9 nicht belegt); Entscheidung zu V2.
+- **04.12.:** Testsatz mit Kandidaten-mobiplan und Auftragsliste in allen Fällen (der Generator muss erweitert werden).
+- **05.12.:** Werkzeuge Auftragsliste und Kandidaten-mobiplan, Protokollfelder `llm_schritte`, `anzahl_suchen`, `grenze_suchen`.
+- **07.12. statt 08.12.:** V0+ fertig.
+- **08.12.:** Rangprüfung K(a) unter den Bedingungen aus V3; Einfrieren.
+
+Der Nachbau läuft erst am 10.12. und hängt nicht am Einfrieren; die Suchart muss aber am 08.12. feststehen (Z110). Ohne die Rangprüfung zählt K(a) nach Z443 als „für V0+ unlösbar“. Das ist ein offener Ausweg, kein Risiko für den Lauf. Für den Lauf selbst entscheidend sind V0+ und die Rollen.
+
+### Typ-Prüfung
+
+V1 ist ein Agent-Kandidat, V0+ ein Workflow. Der Nachbau mit LLM-Schritt auf festem Weg ist richtig als „Workflow mit KI-Extraktion“ eingestuft, gemessen an der Leitfrage „Steht der Lösungsweg vorher fest?“. Keinen Fall gefunden, in dem ein Workflow als Agent verkauft wird. Mit V1 gibt es jetzt umgekehrt einen Fall, in dem ein mögliches Agent-Signal vorab zu „keine Aussage“ wird. Das ist kein Verstoß gegen die Methodik, macht den Test aber für Z möglicherweise nicht mehr ergebnisoffen.
+
+### Konsistenz
+
+- **Log #14:** Ausweg in A13 Nr. 5, siehe V2. Fallback §2a jetzt stimmig (N6).
+- **Log #18:** V0+ bleibt unverändert, ohne Grenze, ohne Modell, nur Teilstring (Z155, Z159).
+- **Log #19, #21, #22:** stimmen inhaltlich überein; zum Status V6.
+- **Annahmen §7.4:** stimmt mit §9c überein (121/91/61 … 180/150/120 min).
+- **Nachgerechnet, alles richtig:**
+  - P9 für n = 20/25/30 (siehe oben).
+  - Merkmalskette Z höchstens 4 Suchen (Z339).
+  - 15 Suchen in Stufe 1 von V0+ (5 Schlüssel × 3 Quellenarten).
+  - 144 Läufe.
+- **Nicht nachgezogen:** Z508, Z575 (V4); Z14 (V6).
+- **Problem-IDs:** keine Abweichung. Die Regel „neueste Information gilt“ ist eingehalten; überholte Stellen sind gekennzeichnet, außer den genannten.
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Z ergibt „Workflow“ oder „keine Aussage“ | „Euer Test konnte für Z2b gar kein Agent-Signal liefern: Ohne Embed habt ihr es per Regel zu ‚keine Aussage‘ gemacht, obwohl V1 auch kein Embed hatte.“ | V1 beheben: Nr. 5 streichen oder begrenzen, `nur_semantisch_findbar` mechanisch festlegen, vor dem Einfrieren |
+| „Workflow reicht“ über den Nachbau auf dem Testwerkzeug | „Euer Workflow braucht eine semantische Suche, die es auf eurem Zielprodukt nicht gibt.“ | V2: Wahl vorab protokollieren; den Vorbehalt zum Zielprodukt ins Ergebnis schreiben |
+| K(a) „V0+ findet“ (Rang ≤ 5) | „Die Autorin hat den Fall so lange umgebaut, bis V0+ ihn fand, und die Bauenden haben den verdeckten Fall in n8n gesehen.“ | Jede Anpassung mit Datum und Grund im Soll protokollieren; V3: getrennte Instanz, Ausführungen gelöscht, mit Nachweis |
+| P9 als Abbruchkriterium | „Eure Regel erkennt einen Anstieg von 30 auf 40 % nur in einem von vier Piloten.“ | Steht schon offen in Z714. Ergänzen: Für den Zeiteffekt sorgt P8 über k; für die Qualität gelten zusätzlich die GF-Regel zur falschen Zuordnung und die Trendbeobachtung. Baseline mit Konfidenzgrenze (V5) |
+| Agent-Anteil insgesamt | „Rund 5 erklärbare Widersprüche im Jahr; das trägt keinen Agenten.“ | steht in §12 (Z788); im Bericht unverändert so nennen |
+
+### Wer nachbessern muss
+
+- **Projektmanager (Benchmarks PoC):** V1, V2 (Festlegungsregel), V4, V6, V7; V5 vor dem Pilot.
+- **Autorin:** V1 (Feld `nur_semantisch_findbar` nach der mechanischen Regel), V3 (Rangprüfung nur in einer abgeschotteten Instanz).
+- **Bauende (Carlo):** N10 (EU-Endpunkt und feste Modellversion im Bauplan; prüfen, ob der n8n-Knoten den EU-Endpunkt einstellen lässt), V3 (V0+ bis 07.12., Export von WF2), `models.list` bis 03.12.
+- **Nutzer:** V2 (Ausweg ja oder nein, bis 03.12.), V6 (Status von Log #22).
+
 ## Nachprüfung 02.12.2026 – Benchmarks PoC v5 ([[Benchmarks PoC]], Version 5)
 
 **Prüfgegenstand:** Version 5 von [[Benchmarks PoC]] (808 Zeilen, nicht committet) nach der Prüfung von v4 (Abschnitt darunter). Geprüft habe ich gegen den Volltext Iteration 3 (BL, GF, CFO), gegen [[Entscheidungslog]] #14, #18, #19 und #21, [[Annahmen & Basiswerte]] §7.1–7.4, [[Recherche Lizenz- und Nutzungskosten K1]] §4, §5, §7 und §8 sowie [[KI-Agent vs. Chatbot vs. Workflow]]. Zur Orientierung, nicht als Faktenquelle, habe ich außerdem `07 Arbeitsplätze/Carlo/Bauplan Agent V1.md` und `Bauplan n8n Bericht-Workflow.md` gelesen. Die Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026. **Schwere:** S = schwer, M = mittel, L = leicht.
