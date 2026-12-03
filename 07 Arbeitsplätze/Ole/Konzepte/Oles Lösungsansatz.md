@@ -1,7 +1,7 @@
 ---
 typ: arbeitsstand
 tags: [phase-3, lösungsansatz, ranking, einsatzbereiche, ole]
-stand: 2026-11-28
+stand: 2026-12-02
 status: entwurf
 ---
 
@@ -252,7 +252,37 @@ Folge für 4.1: Stufe A spart nach den ersten 30 Berichten Prüfzeit. Wie viel, 
 
 Die [[Testsätze]] vom 28.11. (Klärfälle, SBB-Nachforderung) prüfen nur den Agent-Teil und ruhen ebenfalls. Für den Workflow fehlen die Fallgruppen N, F und X.
 
+### 4.4 Stand nach Runde 3 (brainstorm, 02.12.2026)
+**Geht allen älteren Zahlen und Abläufen in 4.1–4.3 vor.** Abschnitte darüber sind nicht umgeschrieben.
+
+**Entschieden (Ole, 02.12.2026):** Der Ansatz bleibt eigenständig, nicht als Baustein im Team-PoC. Stufe B wird breiter geschnitten (Bericht-Entwurf statt nur Laborwerte). PoC-Umfang „Muss + Soll“. Einwand PM (einmal notiert): Der breite Schnitt deckt fachlich dieselbe Strecke wie V0 im Team ([[Benchmarks PoC]], #21); Unterschied sind Betriebs-Stack, Gegenleser mit Prüfnachweis und Schwellenrechnung.
+
+**Neue Rechenbasis (E, Teambasis [[Annahmen & Basiswerte]] §7):** 320 Standardberichte (CFO 1B 3.1), netto 72 € je verkaufter h, 60–70 % verkauft → 43–50 € je freigesetzter h (CFO 1B 3.4b), Payback ab Dauerbetrieb (CFO 1B 3.4a), Einführung ~22.000 € (CFO 1B 3.4b). Laufend mit Power Automate: 156 € Lizenz + 3.000 € Betreuung + 5.000 € interne Kontrolle + 2.730 € Pflege Blanco (GF 1B 3.2a) = ~10.900 €/Jahr, **ohne KI-Guthaben** (Preis unbekannt). Nötige Nettoersparnis je Bericht: 400 PL-h 75 min; Payback 18 Monate 95–111 min; **12 Monate 122–143 min** = 27–32 % des ganzen Berichts (7,5 h, BL 1B 3.2c). Ersetzt Schwellen und Pilotgröße aus 4.3. Stufe A allein höchstens 160–320 h/Jahr (Korrektur 0,5–1 h je Bericht, BL 1B 3.2c).
+
+**Stufe B, breiter Schnitt** (Regelarbeit nach BL 1A 1.2; Kopf-Teil bleibt beim Menschen: Probenahmestrategie, Grenzfälle, Handlungsempfehlung, Sanierungskonzept als leere, markierte Felder)
+
+| # | Baustein | Ampel | PoC |
+|---|---|---|---|
+| B1 | Laborwerte übernehmen, Grenzwertvergleich inkl. Parallelproben-Regeln (BL 1B 3.5a) | wie bisher | Muss |
+| B2 | Probenliste/Raumbuch aus mobiplan-Export (BL 1A 1.3, BL 1C 1.1) | Rot bei nicht zuordenbarer Probe | Muss |
+| B4 | Kopfteil: Objekt, Datum, Auftraggeber, Projekt-/Berichts-/Abrufnummer (BL 1B 3.4b) | Rot bei Widerspruch | Muss |
+| B7 | Vollständigkeit: alle Proben, alle Fotos (BL 1A 1.2) | Rot | Muss |
+| B3 | Abfallschlüssel nur in eindeutigen Fällen (BL 1A 1.2) | Grenzfall/Spiegeleintrag immer Gelb | Soll |
+| B5 | Textbaustein je Befund vorschlagen, nur SharePoint-Fassung (BL 1B 3.1) | immer Gelb, PL bestätigt | Soll |
+| B6 | Fotos je Raum/Probe einsetzen | Rot bei fehlendem Foto | nur Konzept (Bilder in Word-Aktion nicht recherchiert) |
+
+Die Schwelle 27–32 % misst erst der Pilot; sie wird Abbruchkriterium neben den sieben Kriterien des GF (GF 1B 3.1a, ersetzt den Zähler „auf null“: zweiter unmarkierter Fehler = Ende).
+
+**Weitere Folgen aus Runde 3**
+- Stack Betrieb: kein bedingter Zugriff (CFO 1B 3.2b) → MFA-Hindernis der Word-Aktion fällt weg; Vorlagen, Bausteine, Grenzwerttabelle in SharePoint (CFO 1B 3.2a). Business Standard ohne Premium, Copilot, Azure (CFO 1B 3.2c, 3.2e) → Premium, KI-Guthaben, ggf. Document Intelligence in die Kosten. **K.-o. offen:** EU-Verarbeitung und kein Training beim KI-Baustein (GF 1B 3.4a). Zustimmung der größten Wohnungsbaugesellschaft vor dem Pilot (CFO 1B 3.3).
+- Eingang: Laborbericht per Mail an den auslösenden PL (BL 1B 3.4b), kein gemeinsames Postfach; Projektordner auf dem Dateiserver (CFO 1B 3.2a), Zugriff eines Cloud-Flows nicht geklärt. Labor C ohne Projektnummer, „P7“ → eigene Regel. Labore A und B (~80 % der Proben) könnten CSV liefern (BL 1B 3.4a).
+- Grenzwerttabelle: Versionsstand in jedes Ergebnis (GF 1B 3.2b); veraltete Tabelle = Abbruch (GF 1B 3.1a).
+- Pilot: 3 Monate (CFO 1B 3.5b), 6 Wochen Eingewöhnung (GF 1B 3.1a); 30 voll geprüfte Berichte füllen ihn vermutlich ganz (E, ~80 Berichte/Quartal firmenweit). Vorlauf: Datenschutzberater 2–3 Wochen, 600–900 € aus den 10.000 € (GF 1B 3.5); Anfrage beim Versicherer (GF 1B 3.1b).
+- PoC mit erfundenen Daten: Anbieter egal (GF 1B 3.4b). PoC-Ausgabe als Word über Code-Baustein (python-docx), weil HWR-Konto ohne Premium/Guthaben und Langflow Word nicht ohne Code füllt; Lücke zum Betriebs-Stack im Bericht nennen.
+
 ## 5 Offen
 - Prüfer und Personas (GF, CFO, BL) einholen, sobald Abschnitt 4 steht.
 - Codes GF 2B 1.2, GF 2B 1.1 und CFO 2B 1.2 sind aus den Vault-Notizen übernommen; der Wortlaut ist im Volltext geprüft, die Zuordnung der Codes nicht.
-- Antworten aus Runde 3 (Berichtsmenge, Prüfzeit) einarbeiten, sobald sie da sind.
+- ~~Antworten aus Runde 3 einarbeiten~~ → 4.4 (02.12.2026). [[Vergleichsseite Laborwerte-Workflow]] noch nicht nachgezogen.
+- Recherche: EU-Verarbeitung und Preis KI-Guthaben Power Automate; Zugriff Cloud-Flow auf lokalen Dateiserver; Bilder in der Word-Aktion.
+- Regeltabellen für B3 (Abfallschlüssel) und B5 (Baustein je Befund) entwerfen; Testfälle für B2–B7 (wer sie schreibt, baut nicht).

@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 
+Stand 2026-12-03: Ole will im Unterricht einen **Zwischenstand des PoC** zeigen (darf roh sein). Vorschlag PM: Durchstich F00 (PDF → Lesen → Ampel → Word-Entwurf + Prüfblatt). Ole will als Lesemodell **Claude API** nehmen (100 $ Guthaben) – widerspricht Bauplan-Regel „Lesemodell nicht Claude“ (Benchmarks Regel 6, M5); Einwand einmal genannt, Leser austauschbar bauen.
+
 Stand 2026-12-02 (nachts): Nachbesserungen Analyst/Quantifizierer/Recherche fertig. Prüfer: Benchmarks v4 **noch keine Bauvorgabe** (S1 Aufrufgrenze A13 bevorzugt Agent, S2 Zeitplan/Testsatz, M1 Empfänger-PL fehlt in V0+). Agent-Anteil trägt Payback nicht (24–56 h/Jahr, PoC-Teil 2,5–5 h). Mistral DPA (ab 27.07.2026): Training außer Opt-out (von mir gegengeprüft). Offen beim Nutzer: Log-Eintrag v4 + Stichtag ~09.12. + Mindest-Testsatz 16, wer baut Z, Matrix-Punkte (K1 3,70).
 
 Stand 2026-12-02 (spät, Ole): **Oles Laborwerte-Workflow bleibt eigenständig** (nicht in Team-PoC; mein Einwand einmal notiert). Stufe B breit geschnitten (B1–B7, PoC Muss B1/B2/B4/B7 + Soll B3/B5, B6 nur Konzept), Schwelle 12 Mon. 122–143 min netto je Bericht. Festgehalten in Oles Lösungsansatz 4.4. Vergleichsseite noch nicht nachgezogen.
