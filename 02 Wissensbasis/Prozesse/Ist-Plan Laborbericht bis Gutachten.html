@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ist-Plan: Laborbericht bis Gutachten-Entwurf</title>
+<style>
+  :root{--ink:#1d2433;--mut:#5b6475;--line:#d9dee7;--bg:#f6f7fa;--card:#fff;--acc:#1f5fbf;--gap:#b3261e;--gapbg:#fdf0ef;--prof:#7a4fb5;--mus:#0f7b6c;--warn:#8a5a00;--warnbg:#fff6e0}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  header{padding:28px 32px 12px;max-width:1150px;margin:auto}
+  h1{margin:0 0 6px;font-size:24px}
+  .sub{color:var(--mut);margin:0 0 14px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}
+  .legend span b{color:var(--ink)}
+  .tag{display:inline-block;padding:0 6px;border-radius:4px;font-size:12px;font-weight:600;white-space:nowrap}
+  .t-int{background:#e8effa;color:var(--acc)}
+  .t-mus{background:#e3f4f1;color:var(--mus)}
+  .t-team{background:#fff1e0;color:#a35a00}
+  .t-prof{background:#f1eaf9;color:var(--prof)}
+  nav.flow{max-width:1150px;margin:8px auto 0;padding:0 32px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  nav.flow a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 12px;text-decoration:none;color:var(--ink);font-size:13px}
+  nav.flow a:hover{border-color:var(--acc)}
+  nav.flow i{color:var(--mut);font-style:normal}
+  main{max-width:1150px;margin:auto;padding:16px 32px 60px}
+  section.step{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:18px 0;overflow:hidden}
+  .head{display:flex;gap:14px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line);background:#fbfcfe}
+  .num{font-size:22px;font-weight:700;color:var(--acc);min-width:30px}
+  .head h2{margin:0;font-size:18px}
+  .who{margin-left:auto;font-size:13px;color:var(--mut)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .cell{padding:12px 18px;border-bottom:1px solid var(--line)}
+  .cell:nth-child(odd){border-right:1px solid var(--line)}
+  .cell.full{grid-column:1/-1;border-right:0}
+  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600;margin-bottom:4px}
+  ul{margin:0;padding-left:18px}
+  li{margin:2px 0}
+  .warn{background:var(--warnbg)}
+  .warn .lbl{color:var(--warn)}
+  .gap{background:var(--gapbg)}
+  .gap .lbl{color:var(--gap)}
+  textarea{width:100%;min-height:62px;margin-top:8px;font:inherit;font-size:14px;padding:8px;border:1px dashed #c9a19d;border-radius:6px;background:#fff;resize:vertical}
+  textarea:focus{outline:2px solid var(--acc);border-style:solid}
+  .bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 32px;display:flex;gap:12px;align-items:center;justify-content:center}
+  button{font:inherit;padding:7px 16px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+  button.sec{background:#fff;color:var(--acc)}
+  #msg{color:var(--mus);font-size:13px}
+  .scope{font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin:10px 0 0}
+  @media (max-width:800px){.grid{grid-template-columns:1fr}.cell:nth-child(odd){border-right:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ist-Plan: Eingang Laborbericht bis Gutachten-Entwurf des PL</h1>
+  <p class="sub">Schadinsky GmbH · Ist-Schritte 7–13 · Stand 05.12.2026 · <b>nur bestätigte Quellen</b>, keine Annahmen</p>
+  <div class="legend">
+    <span><span class="tag t-int">BL 1B 3.4b</span> Interview (Iteration 1 oder 3)</span>
+    <span><span class="tag t-mus">Muster</span> Muster-Kurzbericht KB 25-0815 (Aufbau belastbar, Werte erfunden)</span>
+    <span><span class="tag t-prof">Prof</span> Vorgabe des Professors, gilt als gesetzt (Entscheidungslog #26)</span>
+    <span><span class="tag t-team">Team</span> Aussage aus dem Team, nicht bestätigt</span>
+    <span><b style="color:var(--gap)">Rot</b> = fehlt, bitte ergänzen</span>
+  </div>
+  <p class="scope">Vorlauf (bauAV-Auftrag, Begehung in mobiplan, Laborauftrag) liefert nur Eingangsdaten. Danach (Vier-Augen-Prüfung, Freigabe, Versand) nicht Teil dieses Plans.</p>
+</header>
+
+<nav class="flow">
+  <a href="#s7">7 Eingang</a><i>→</i><a href="#s8">8 Ablage</a><i>→</i><a href="#s9">9 Zuordnung</a><i>→</i><a href="#s10">10 Werte übertragen</a><i>→</i><a href="#s11">11 Grenzwertvergleich</a><i>→</i><a href="#s12">12 Klärfall</a><i>→</i><a href="#s13">13 Gutachten schreiben</a>
+</nav>
+
+<main>
+
+<section class="step" id="s0">
+  <div class="head"><span class="num">0</span><h2>Eingangsdaten aus dem Vorlauf</h2><span class="who">liefern Input für 7–13</span></div>
+  <div class="grid">
+    <div class="cell"><div class="lbl">bauAV (Auftrag)</div><ul>
+      <li>Projekt mit Projektnummer, z. B. 25-0412 <span class="tag t-int">BL 1B 3.4b</span>; jeder Abruf eigene Auftragsnummer <span class="tag t-int">CFO 1B 3.1</span></li>
+      <li>Quelle der Auftragsdaten; Kopplung mit mobiplan über Projekt- bzw. Auftrags-ID <span class="tag t-prof">Prof</span></li>
+      <li>Kein Feld „Berichtstyp“ <span class="tag t-int">CFO 1B 3.1</span></li>
+      <li>Stammdaten fürs Deckblatt (AG, Abrufnummer, Objekt, Lage, Bearbeiter, Prüfer) kommen aus der bauAV <span class="tag t-mus">Muster</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">mobiplan (Begehung)</div><ul>
+      <li>Gebäude, Geschoss, Raum, Bauteil, Material, Probennummer, Fotos (JPEG), Probenpunkt auf PDF-Grundriss, Freitext <span class="tag t-int">BL 1C 1.1</span></li>
+      <li>Probendaten und Probennummern gehen über die Schnittstelle in die bauAV <span class="tag t-int">BL 1C 1.1</span></li>
+      <li>Export nach Excel, Fotos als Bilddateien, PDF-Bericht <span class="tag t-int">BL 1C 1.1</span>; je Standardbericht ein mobiplan-Export <span class="tag t-int">BL 2B 1.5</span></li>
+    </ul></div>
+    <div class="cell full"><div class="lbl">Laborauftrag</div><ul>
+      <li>Ausgelöst vom PL, als PDF per Mail ans Labor <span class="tag t-int">BL 1B 3.4b</span> <span class="tag t-int">BL 1B 1.1c</span></li>
+      <li>Enthält Projektnummer und Probennummern, z. B. 25-0412-P07 <span class="tag t-int">BL 1B 3.4b</span></li>
+      <li>Je Parameter ein Labor: A Asbest/KMF ~50 %, B Chemie ~30 %, C Ausweich/Express ~15 %, D Spezielles ~5 %; Sonderlabore für Raumluft <span class="tag t-int">BL 1B 3.4a</span>; mobile Labore <span class="tag t-prof">Prof</span></li>
+    </ul></div>
+    <div class="cell full warn"><div class="lbl">Widerspruch: Was kommt von mobiplan in der bauAV an?</div><ul>
+      <li>„Probendaten und Probennummern“ <span class="tag t-int">BL 1C 1.1</span></li>
+      <li>„mit Fotos, Raumbuch und Probenliste“ <span class="tag t-int">BL Iteration 1, Dokumente</span></li>
+      <li>„Probendaten und Fotos“ <span class="tag t-int">CFO Iteration 1, IT-Systeme</span></li>
+      <li>Freitext und Probenpunkt auf dem Grundriss: nirgends als „in der bauAV“ genannt</li>
+    </ul></div>
+    <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
+      <li>Welche Felder hat der Laborauftrag genau (Parameter je Probe, Raum, Probenbezeichnung, Kundendaten)?</li>
+      <li>Welche Felder der bauAV gibt es tatsächlich (Baujahr, Vorhaben des Kunden, Abrufnummer)?</li>
+    </ul><textarea data-step="0 Vorlauf" placeholder="Deine Ergänzung (mit Quelle) …"></textarea></div>
+  </div>
+</section>
+
+<section class="step" id="s7">
+  <div class="head"><span class="num">7</span><h2>Laborbericht kommt an</h2><span class="who">Empfänger: der PL, der den Laborauftrag ausgelöst hat <span class="tag t-int">BL 1B 3.4b</span></span></div>
+  <div class="grid">
+    <div class="cell"><div class="lbl">Input · woher · Format</div><ul>
+      <li>Prüfbericht je Labor; ein Projekt hat mehrere Labore, Befunde kommen zeitversetzt <span class="tag t-prof">Prof</span></li>
+      <li>PDF per Mail an den PL; Labor A zusätzlich im Kundenportal <span class="tag t-int">BL 1B 3.4b</span></li>
+      <li>Jedes Labor eigenes Layout <span class="tag t-int">BL 1A 1.3</span></li>
+      <li>Drei Formate möglich: PDF per Mail, CSV/Excel per Mail, direkt über die bauAV <span class="tag t-prof">Prof</span></li>
+      <li>„Direkt über die bauAV“ heißt: das Labor trägt die Werte selbst in die bauAV ein <span class="tag t-team">Team</span></li>
+      <li>Welches Labor welches Format nutzt, ist egal: alle Wege müssen gehen <span class="tag t-team">Team, Soll</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Output · wohin</div><ul>
+      <li>Prüfbericht im Postfach des PL <span class="tag t-int">BL 1B 3.4b</span> → weiter zu Schritt 8</li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Pflichtinhalte des Prüfberichts</div><ul>
+      <li>Auftragsnummer des Labors, unsere Projektnummer als Kundenreferenz, unsere Probennummer, Labornummer je Probe <span class="tag t-int">BL 1B 3.4b</span></li>
+      <li>Probeneingang, Prüfzeitraum, Akkreditierung, Probenbezeichnung, Verfahren, Ergebnis <span class="tag t-mus">Muster</span></li>
+      <li>Asbest als Gehaltsklasse (n. n., Spuren, ca. 1–5 Ma.-% …); Chemie als Zahl mit Einheit und Bestimmungsgrenze <span class="tag t-mus">Muster</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Dauer</div><ul>
+      <li>Standard 5–10 Werktage, Express 1–3 Tage, Deklarationsanalysen 2–3 Wochen <span class="tag t-int">BL 1B 1.1d</span></li>
+    </ul></div>
+    <div class="cell full warn"><div class="lbl">Probleme</div><ul>
+      <li>Labor C lässt die Projektnummer manchmal weg und kürzt auf „P7“ <span class="tag t-int">BL 1B 3.4b</span></li>
+      <li>CSV/Excel von A und B möglich, „nie konsequent genutzt“ <span class="tag t-int">BL 1A 1.3</span> – widerspricht den drei Formaten <span class="tag t-prof">Prof</span>; neueste Information gilt</li>
+    </ul></div>
+    <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
+      <li>Welches Labor liefert welches Format? Wie sehen CSV/Excel aus (Spalten)?</li>
+      <li>Wie gelangen Werte „direkt über die bauAV“ ins System?</li>
+      <li>Gibt es Teilberichte, Nachlieferungen, korrigierte Prüfberichte?</li>
+      <li>Wer sieht die Mail, wenn der PL fehlt? Wer nutzt das Portal von Labor A?</li>
+      <li>Was liefern mobile Labore und Luftmessungen, in welchem Format?</li>
+    </ul><textarea data-step="7 Eingang" placeholder="Deine Ergänzung (mit Quelle) …"></textarea></div>
+  </div>
+</section>
+
+<section class="step" id="s8">
+  <div class="head"><span class="num">8</span><h2>Ablage im Projektordner</h2><span class="who">PL <span class="tag t-int">BL 1B 3.4b</span></span></div>
+  <div class="grid">
+    <div class="cell"><div class="lbl">Input</div><ul>
+      <li>Prüfbericht aus der Mail <span class="tag t-int">BL 1B 3.4b</span></li>
+      <li>Vollständigkeit: oft weiß es der PL einfach; wahrscheinlich Excel-Liste „diese Proben sind raus, die müssen zurückkommen“ <span class="tag t-team">Team</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Output · wohin</div><ul>
+      <li>Projektordner <span class="tag t-int">BL 1B 3.4b</span>, auf dem Dateiserver im Büro, ein Ordner je Projekt <span class="tag t-int">CFO 1B 3.2a</span></li>
+    </ul></div>
+    <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
+      <li>Unterordner? Dateiname (umbenannt oder Labor-Name)?</li>
+      <li>Was wird bei CSV/Excel und bei Werten in der bauAV abgelegt?</li>
+      <li>Woran erkennt der PL, dass alle Prüfberichte eines Projekts da sind?</li>
+    </ul><textarea data-step="8 Ablage" placeholder="Deine Ergänzung (mit Quelle) …"></textarea></div>
+  </div>
+</section>
+
+<section class="step" id="s9">
+  <div class="head"><span class="num">9</span><h2>Zuordnung Probe ↔ Raum, Bauteil, Material, Foto</h2><span class="who">PL <span class="tag t-int">GF 1A 1.1</span></span></div>
+  <div class="grid">
+    <div class="cell"><div class="lbl">Input · woher</div><ul>
+      <li>Probennummer im Prüfbericht <span class="tag t-int">BL 1B 3.4b</span></li>
+      <li>Raum, Bauteil, Material, Fotos, Probenpunkt aus mobiplan <span class="tag t-int">BL 1C 1.1</span> (über bauAV oder Export, siehe Widerspruch in 0)</li>
+      <li>Der PL trägt aus allen Quellen zusammen; das ist der große Zeitaufwand <span class="tag t-team">Team</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Output · wohin</div><ul>
+      <li>Tab. 1 Probenübersicht: Probe, Geschoss/Raum, Bauteil, Material, Probenart, Parameter, Bilder <span class="tag t-mus">Muster</span></li>
+      <li>Anlage 2 Fotodoku, Anlage 3 Grundriss mit Probenahmestellen <span class="tag t-mus">Muster</span>; Pläne aus AutoCAD Lite <span class="tag t-int">BL 1B 1.1c</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Regel</div><ul>
+      <li>Probennummer ist der rote Faden: Probenübersicht, Ergebnistabelle, Bewertung, Empfehlung, Fotodoku, Grundriss müssen zusammenpassen <span class="tag t-mus">Muster</span></li>
+    </ul></div>
+    <div class="cell warn"><div class="lbl">Probleme</div><ul>
+      <li>„Probe 14 laut Labor in Raum 0.21, im Bericht 0.12“ <span class="tag t-int">BL 1A 1.4</span></li>
+      <li>Freitext in mobiplan von ausführlich bis „s. Foto“ <span class="tag t-int">BL 1C 1.1</span></li>
+    </ul></div>
+    <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
+      <li>Woher nimmt der PL die Daten konkret: bauAV-Ansicht, mobiplan-Excel-Export oder mobiplan-PDF?</li>
+      <li>Wie löst der PL heute einen Bericht ohne Projektnummer („P7“)?</li>
+      <li>Grundriss in Anlage 3: aus mobiplan (PDF mit Probenpunkt) oder in AutoCAD Lite neu gezeichnet?</li>
+    </ul><textarea data-step="9 Zuordnung" placeholder="Deine Ergänzung (mit Quelle) …"></textarea></div>
+  </div>
+</section>
+
+<section class="step" id="s10">
+  <div class="head"><span class="num">10</span><h2>Werte übertragen</h2><span class="who">PL <span class="tag t-int">GF 1A 1.1</span></span></div>
+  <div class="grid">
+    <div class="cell"><div class="lbl">Input</div><ul>
+      <li>Alle Prüfberichte eines Projekts (mehrere Labore) <span class="tag t-prof">Prof</span> <span class="tag t-mus">Muster</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Tätigkeit · Output</div><ul>
+      <li>Werte von Hand aus dem PDF in Tabellen und Word-Bericht abtippen <span class="tag t-int">GF 1A 1.1</span> <span class="tag t-int">BL 1A 1.1</span></li>
+      <li>Tab. 2 fasst die Ergebnisse aller Prüfberichte zusammen: Probe, Raum, Bauteil/Material, Parameter, Ergebnis, Einheit, Verfahren, Bemerkung <span class="tag t-mus">Muster</span></li>
+    </ul></div>
+    <div class="cell full warn"><div class="lbl">Probleme</div><ul>
+      <li>„Abschreiben, kein Prozess“ <span class="tag t-int">GF 1A 1.1</span></li>
+      <li>Einheiten verwechselt, mg/kg gegen Ma.-% <span class="tag t-int">BL 1A 1.4</span></li>
+      <li>Mehrere Parameter einer Probe aus verschiedenen Laboren gehören zusammen (P02: Asbest bei A, PAK bei B) <span class="tag t-mus">Muster</span></li>
+    </ul></div>
+    <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
+      <li>Gibt es einen Excel-Zwischenschritt, oder direkt in die Word-Tabelle?</li>
+      <li>Was passiert bei CSV/Excel oder Werten in der bauAV: kopieren oder trotzdem abtippen?</li>
+      <li>Welche Einzelstoffe werden übernommen (z. B. BaP als Bemerkung)?</li>
+    </ul><textarea data-step="10 Werte übertragen" placeholder="Deine Ergänzung (mit Quelle) …"></textarea></div>
+  </div>
+</section>
+
+<section class="step" id="s11">
+  <div class="head"><span class="num">11</span><h2>Grenzwertvergleich</h2><span class="who">PL <span class="tag t-int">GF 1A 1.1</span></span></div>
+  <div class="grid">
+    <div class="cell"><div class="lbl">Input · woher</div><ul>
+      <li>Grenzwerttabelle in Excel, gepflegt von BL <span class="tag t-int">BL 1A 1.3</span></li>
+      <li>Verbindliche Fassung in SharePoint, per OneDrive synchronisiert; lokale Kopien bekommen Änderungen nicht mit <span class="tag t-int">CFO 1B 3.2a</span> <span class="tag t-int">BL 1B 3.5b</span></li>
+      <li>Grenzwerte hängen von Ort, Objekt und Nutzung ab, ggf. nur Berlin <span class="tag t-prof">Prof</span></li>
+      <li>Substanz- und Luftproben: unterschiedliche Verfahren <span class="tag t-prof">Prof</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Output · wohin</div><ul>
+      <li>Beurteilungswert und Bewertung je Wert in Tab. 2; Ampel rot = nachgewiesen/überschritten, gelb = fachliche Bewertung nötig, grün = kein Nachweis/unterschritten <span class="tag t-mus">Muster</span></li>
+      <li>Stand der Grenzwerttabelle im Bericht (Kap. 3.3, 4, 7) <span class="tag t-mus">Muster</span></li>
+      <li>Abfallschlüssel als Vorschlag in Tab. 3 <span class="tag t-mus">Muster</span>; in eindeutigen Fällen regelbar <span class="tag t-int">BL 1A 1.2</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Regeln</div><ul>
+      <li>PAK gefährlich ab 100 mg/kg in Berlin und Brandenburg <span class="tag t-int">GF 1C 1.4</span></li>
+      <li>Asbest: jeder Nachweis = asbesthaltig, abfallrechtlich gefährlich ab 0,1 Ma.-% <span class="tag t-mus">Muster</span></li>
+      <li>Alle Parameter einer Probe bewerten: Asbest „Spuren“, aber PAK 2.800 mg/kg → gefährlich wegen PAK <span class="tag t-mus">Muster</span></li>
+      <li>Spiegeleinträge sind Urteil, hängen an Vollzugshinweisen der Senatsverwaltung <span class="tag t-int">BL 2B 1.2</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Pflege</div><ul>
+      <li>5–8 geänderte Zeilen im Jahr, alle paar Jahre großer Umbau (2023 Ersatzbaustoffverordnung); Info per Mail und Montagsrunde <span class="tag t-int">BL 1B 3.5b</span></li>
+    </ul></div>
+    <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
+      <li>Wie bildet die Tabelle Ort, Objekt und Nutzung ab (Spalten, Blätter)? Eine oder mehrere Tabellen?</li>
+      <li>Enthält sie Abfallschlüssel und Luftwerte?</li>
+      <li>Wie markiert der PL Überschreitungen heute im Bericht?</li>
+    </ul><textarea data-step="11 Grenzwertvergleich" placeholder="Deine Ergänzung (mit Quelle) …"></textarea></div>
+  </div>
+</section>
+
+<section class="step" id="s12">
+  <div class="head"><span class="num">12</span><h2>Klärfall (Nebenschleife)</h2><span class="who">PL, BL als Ansprechpartner <span class="tag t-int">BL 1B 1.7b</span></span></div>
+  <div class="grid">
+    <div class="cell"><div class="lbl">Auslöser · Häufigkeit</div><ul>
+      <li>Rund 4 von 10 Standardberichten mit Klärpunkt, 1 von 10 „echter Kopfzerbrecher“ <span class="tag t-int">BL 1B 3.3a</span></li>
+      <li>Widersprüchliche Werte bei rund 1 von 20 <span class="tag t-int">BL 1B 3.3c</span></li>
+      <li>Parallelproben: Asbest positiv gegen „n. n.“ immer klären; PAK/PCB/Schwermetalle ab ~50 % Abweichung; einer über, einer unter Grenzwert immer klären <span class="tag t-int">BL 1B 3.5a</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Mittel · Ausgang</div><ul>
+      <li>mobiplan-Notizen, Fotos, Altgutachten, Telefon mit Kollege, Probenehmer oder Labor <span class="tag t-int">BL 1B 3.3b</span> <span class="tag t-int">BL 1B 3.3c</span></li>
+      <li>Nachfrage beim Labor, Nachbeprobung, Rückstellprobe, ungünstigster Wert <span class="tag t-int">BL 2B 1.3</span></li>
+      <li>Nachanalyse: 1 h Organisation plus 2 Wochen Warten <span class="tag t-int">BL 1C 1.3</span></li>
+    </ul></div>
+    <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
+      <li>Wird das Klärergebnis dokumentiert, und wo?</li>
+      <li>Wer entscheidet zwischen „ungünstigster Wert“ und Nachbeprobung?</li>
+    </ul><textarea data-step="12 Klärfall" placeholder="Deine Ergänzung (mit Quelle) …"></textarea></div>
+  </div>
+</section>
+
+<section class="step" id="s13">
+  <div class="head"><span class="num">13</span><h2>Gutachten schreiben (Entwurf des PL)</h2><span class="who">„Der Projektleiter schreibt“ <span class="tag t-int">BL 2B 1.4</span></span></div>
+  <div class="grid">
+    <div class="cell"><div class="lbl">Input · woher</div><ul>
+      <li>Word-Vorlage und rund 120 Textbausteine aus SharePoint, daneben lokale Kopien <span class="tag t-int">BL 1B 3.1</span> <span class="tag t-int">CFO 1B 3.2a</span></li>
+      <li>Altgutachten auf dem Server, Windows-Suche, „meistens fragt man dann doch einen Kollegen“ <span class="tag t-int">BL Iteration 1</span></li>
+      <li>Tab. 1 und 2 aus Schritt 9–11, Fotos, Grundriss, Stammdaten aus der bauAV <span class="tag t-mus">Muster</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Output · Format</div><ul>
+      <li>Kurzbericht in Word, Ausgabe als Word und PDF <span class="tag t-prof">Prof</span></li>
+      <li>Layout wie das Original mit Kopf- und Fußzeile und AGB <span class="tag t-prof">Prof</span></li>
+      <li>Weiter an die Vier-Augen-Prüfung (Fachkoordinator) <span class="tag t-mus">Muster</span> <span class="tag t-int">BL 2B 1.4</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Aufbau (Pflichtinhalte)</div><ul>
+      <li>Deckblatt: Berichtsnr., AG, Abrufnr., Objekt, Lage, AN, Bearbeiter, Prüfer, Datum, Prüfvermerk, Foto</li>
+      <li>1 Anlass · 2 Objekt · 3 Vorgehen und Probenahme (Tab. 1) · 4 Ergebnisse (Tab. 2) · <b>5 Bewertung · 6 Empfehlung (Tab. 3) = Urteil des PL</b> · 7 Hinweise und Grenzen</li>
+      <li>Anlagen: 1 Laborberichte, 2 Fotodoku, 3 Grundriss <span class="tag t-mus">Muster</span></li>
+      <li>Gutachten trägt Projektnummer, Berichtsnummer, Abruf- oder Bestellnummer <span class="tag t-int">BL 1B 3.4b</span></li>
+    </ul></div>
+    <div class="cell"><div class="lbl">Dauer</div><ul>
+      <li>Gut ein Arbeitstag <span class="tag t-int">BL 1B 1.2</span>; 7,5–8 h inkl. 0,5–1 h Korrektur, ohne Prüfzeit <span class="tag t-int">BL 1B 3.2c</span></li>
+      <li>~70 % Regelarbeit, ~30 % Kopf <span class="tag t-int">BL 1A 1.2</span></li>
+      <li>2–3 Wochen Liegezeit, „weil die Baustellen vorgehen“ <span class="tag t-int">BL 1B 1.1b</span></li>
+    </ul></div>
+    <div class="cell full warn"><div class="lbl">Probleme</div><ul>
+      <li>Copy-and-paste: Kita-Gutachten mit zweimal „Turnhalle“ <span class="tag t-int">BL 1A 1.4</span></li>
+      <li>Veralteter Baustein aus lokaler Kopie, vom Kunden gefunden <span class="tag t-int">BL 1B 3.1</span></li>
+    </ul></div>
+    <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
+      <li>AGB: Wortlaut und Stelle im Gutachten?</li>
+      <li>Wer vergibt die Berichtsnummer, wo?</li>
+      <li>Woher kommt das Vorhaben des Kunden (Abrufschreiben, bauAV)?</li>
+      <li>Wo wird der Entwurf abgelegt, und wie geht er an den Prüfer?</li>
+      <li>Wie kommt der Original-Prüfbericht in Anlage 1?</li>
+    </ul><textarea data-step="13 Gutachten schreiben" placeholder="Deine Ergänzung (mit Quelle) …"></textarea></div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="head"><span class="num">+</span><h2>Sonstiges / fehlender Schritt</h2></div>
+  <div class="grid"><div class="cell full gap"><div class="lbl">Ergänzung</div><textarea data-step="Sonstiges" placeholder="Fehlt ein ganzer Schritt? Hier eintragen …"></textarea></div></div>
+</section>
+
+</main>
+
+<div class="bar">
+  <button onclick="copyAll()">Ergänzungen kopieren</button>
+  <button class="sec" onclick="clearAll()">Leeren</button>
+  <span id="msg"></span>
+</div>
+
+<script>
+  const KEY='istplan-laborwerte-ergaenzungen';
+  const tas=[...document.querySelectorAll('textarea')];
+  const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+  tas.forEach(t=>{t.value=saved[t.dataset.step]||'';t.addEventListener('input',save)});
+  function save(){const o={};tas.forEach(t=>{if(t.value.trim())o[t.dataset.step]=t.value});localStorage.setItem(KEY,JSON.stringify(o))}
+  function text(){return tas.filter(t=>t.value.trim()).map(t=>'Schritt '+t.dataset.step+':\n'+t.value.trim()).join('\n\n')}
+  async function copyAll(){const s=text();const m=document.getElementById('msg');
+    if(!s){m.textContent='Noch keine Ergänzungen.';return}
+    try{await navigator.clipboard.writeText(s);m.textContent='Kopiert – in den Chat einfügen.'}
+    catch(e){prompt('Kopieren:',s)}}
+  function clearAll(){if(confirm('Alle Ergänzungen löschen?')){tas.forEach(t=>t.value='');save()}}
+</script>
+</body>
+</html>

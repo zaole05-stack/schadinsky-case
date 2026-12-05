@@ -164,7 +164,7 @@ Offene Zellen aus [[Dokumentenfluss]] (Stand 25.11.2026: 172 von 210 Zellen bele
 
 **Anzahl (Stand 02.12.2026, nach Nachbesserung):** 22 Annahmen, 5 PoC-Messgrößen, 19 Risiken (UR17 fasst neun kleine Prozesslücken zusammen; UP4 ist seit 02.12. Risiko UR19, die Zeile UP4 bleibt nur als Verweis). Zuordnung der alten Ränge: Tabelle am Ende des Abschnitts.
 
-**Nachtrag 05.12.2026:** 32 Risiken. UR20–UR32 kommen aus der Lückenliste von [[Ist-Prozess Laborwerte bis Gutachten]] (L1, L3–L14); UR27 ist geklärt; L2 ist UR7. Prof-Feedback vom 05.12. gilt als gesetzt ([[Entscheidungslog]] #26); offen ist nur, was er nicht sagt.
+**Nachtrag 05.12.2026:** 32 Risiken. UR20–UR32 kommen aus der Lückenliste von [[Ist-Prozess Laborwerte bis Gutachten]] (L1, L3–L14); L2 ist UR7. Prof-Feedback vom 05.12. gilt als gesetzt ([[Entscheidungslog]] #26); offen ist nur, was er nicht sagt.
 
 ### 1 Annahmen (fehlende Zahlen)
 
@@ -234,7 +234,7 @@ Offene Zellen aus [[Dokumentenfluss]] (Stand 25.11.2026: 172 von 210 Zellen bele
 | UR24 | Teilbefunde, Nachlieferungen, korrigierte Prüfberichte und ihre Kennzeichnung ([[Ist-Prozess Laborwerte bis Gutachten]] L6, 05.12.) | zeitversetzte Befunde gesetzt (Prof 05.12.); Korrekturberichte nicht belegt | Werte können doppelt oder veraltet eingehen | im Soll-Workflow Versionen je Probe und Parameter führen; neuester Bericht gilt [Annahme] |
 | UR25 | Sammelpostfach oder Vertretung für Laborberichte ([[Ist-Prozess Laborwerte bis Gutachten]] L7, 05.12.) | Bericht geht an den auslösenden PL (BL 1B 3.4b); Labor A zusätzlich Portal | Eingangskanal des Workflows unklar | Sammelpostfach als Voraussetzung des Dauerbetriebs nennen [Annahme] |
 | UR26 | Woran erkennt der PL, dass alle Laborberichte da sind; Dateinamen und Unterordner ([[Ist-Prozess Laborwerte bis Gutachten]] L8, 05.12.) | offen | Startsignal für den Vergleich fehlt | im Soll-Workflow Abgleich beauftragte gegen gelieferte Proben je Projekt [Annahme] |
-| UR27 | ~~Welchen mobiplan-Ausgang nutzt der PL heute~~ **Geklärt 05.12.2026:** bauAV-Ansicht (Nutzer; [[Ist-Prozess Laborwerte bis Gutachten]] L9) | Export je Standardbericht existiert (BL 2B 1.5) | Zuordnungsquelle | bauAV als Quelle für Raum, Bauteil, Material, Foto |
+| UR27 | Welche Quelle nutzt der PL wofür in Schritt 9 (bauAV-Ansicht, mobiplan-Excel, mobiplan-PDF)? ([[Ist-Prozess Laborwerte bis Gutachten]] L9) | Laut Nutzer trägt er aus allen zusammen (05.12.2026); widersprüchlich, was von mobiplan in der bauAV ankommt (BL 1C 1.1 gegen BL/CFO Iteration 1) | Zuordnungsquelle | Alle drei Quellen als Eingang des Workflows vorsehen |
 | UR28 | Wie bildet die Grenzwerttabelle Ort, Objekt und Nutzung ab? ([[Ist-Prozess Laborwerte bis Gutachten]] L10, 05.12.) | Abhängigkeit gesetzt (Prof 05.12.); Tabellenaufbau offen | Regelwerk des Vergleichs | im PoC eigene Testtabelle mit Spalten für Ort, Objekt, Nutzung, ggf. nur Berlin (Prof 05.12.) |
 | UR29 | Wortlaut und Stelle der AGB im Gutachten ([[Ist-Prozess Laborwerte bis Gutachten]] L11, 05.12.) | AGB gehören dazu (Prof 05.12.); im Muster nicht enthalten | Layout des Ausgangs | als fester Anhang aus der Vorlage annehmen |
 | UR30 | Bekommt der Kunde Word und PDF, über welchen Kanal? ([[Ist-Prozess Laborwerte bis Gutachten]] L12, 05.12.) | Word und PDF gesetzt (Prof 05.12.); „alles als PDF raus“ (BL 1B 1.1c); Kanal offen | Ausgangsformat | beide Formate erzeugen, Kanal E-Mail annehmen; Versand bleibt beim Menschen |
