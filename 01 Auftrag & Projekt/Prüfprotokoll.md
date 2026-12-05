@@ -7,6 +7,88 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 05.12.2026 – [[Grenzwerte Berlin Brandenburg – Entscheidungslogik]] (Recherche-Agent, Stand 05.12.2026)
+
+**Prüfgegenstand:** Drei Kernergebnisse (Z. 13–16), Quellenstufen (Z. 18), Tabellen 1a–1e (Z. 31–92), Kasten „Boden ≠ Abfall“ (Z. 95), Entscheidungsbaum (Z. 99–131), Merkmal-Tabelle (Z. 139–147) und Case-Belege (Z. 191). **Geprüft gegen:** Q1 als Text (pdftotext -layout; dazu eine zweite, tabellentreue Extraktion `vh2022.md` im Scratchpad für die verschobene HBCD-Zeile), Merkblatt 2 und 4 (`99 Quellen/Behörden & Recht/`, nur gelesen), TRGS 519 und 521 (Texte aus der Recherche), Volltext GF und BL Iteration 1, Muster KB. Online-Stichproben: BBodSchV Anl. 2 (Q21), ErsatzbaustoffV Anl. 1 (Q11), LfU Bayern (Q4), VO (EU) 2022/2400 (Q7), Senatsseite Asbest (Q17). **Nicht geprüft:** Q5, Q6, Q10, Q12 (§ 19 ErsatzbaustoffV), Q13, Q14, Q15, Q16 (VV TB Bln, Formblatt Asbest-Richtlinie), Q18, Q19, Q20. PAK-Werte in Tab. 1 und 4 hat der Projektmanager schon bestätigt und ich habe sie nicht wiederholt.
+
+**Urteil: Keine falsche Zahl. Alle 23 geprüften Zahlenwerte stimmen mit der Quelle überein.** Die Mängel liegen in der Deutung: Kernergebnis 2 ist zugespitzt und widerspricht der eigenen Tabelle (Z. 31). In Z. 147 wird die gesetzte Vorgabe des Dozenten umgedeutet, ohne dass das gekennzeichnet ist. Das Urteil „stimmt nicht“ bei Vermietung/Eigentum ist stärker, als der Beleg trägt. Ein Verwertungsweg für Boden (BBodSchV §§ 6–8) fehlt.
+
+Stichprobe: 40 Aussagen (alle Kernaussagen Z. 14–16, Tabellen Z. 31–60 vollständig mit Ausnahme von Z. 44 und Z. 59, eine Auswahl aus 1c–1e, alle 5 Merkmale und die Case-Belege).
+**Ergebnis:** 26 belegt · 12 abgeleitet (davon 5 ohne Kennzeichnung oder zu stark formuliert) · 2 unbelegt · 0 falsch.
+
+| # | Datei | Aussage (kurz) | Code/Quelle | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Z. 14 | „Die wichtigste Frage ist … der Zweck“ | – | abgeleitet | Eigene Gewichtung aus 1a–1e. Sachlich gedeckt, aber die Wertung „wichtigste“ ist nicht als Schluss gekennzeichnet | `[abgeleitet]` ergänzen |
+| 2 | Z. 14 | Eigene Werte je Zweck, oft für denselben Stoff | Q1, Q8, Q16, Q21 | abgeleitet | Gedeckt, z. B. Asbest: 0,1 % Abfall (Q1 Tab. 1, TRGS 519 Nr. 18) gegen 500 F/m³ Raumluft (TRGS 519 Nr. 14.5) | – |
+| 3 | Z. 15 | GF und Muster: PAK gefährlich ab 100 mg/kg in BE/BB | GF 1C 1.4; Muster KB 25-0815 | belegt | GF wörtlich: gilt „in beiden ab 100 mg/kg als gefährlich“; Muster Z. 44 ebenso | – |
+| 4 | Z. 15 | 100 mg/kg „stimmt **nur** für nicht mineralische Abfälle“ | Q1 | abgeleitet, **zu stark** | Widerspricht Z. 31 der eigenen Notiz und Q1 Schritt 1: Tab. 1 (100 mg/kg OS) gilt für **alle** Abfälle. Tab. 4 kommt bei mineralischen Abfällen **zusätzlich** hinzu und ist strenger. Außerdem ist Tab. 4 eine **Vermutungsregel** für HP 14 terrestrisch („besteht die Vermutung“, Q1 Nr. 3.3 Schritt 5). Die Ist-Prozess-Notiz Z. 37 formuliert das schon korrekt | Neu fassen: „gilt für alle Abfälle; für mineralische Abfälle greift zusätzlich die strengere Vermutungsschwelle aus Tab. 4“ |
+| 5 | Z. 15 | Bauschutt 20, Boden 30 mg/kg TS | Q1 Tab. 4 | belegt | vom PM schon bestätigt; Abgrenzung Boden ≤ 50 Vol.-% mineralische Fremdbestandteile steht in Q1 Schritt 5 | – |
+| 6 | Z. 15, 45, 47 | Bayern 1.000 mg/kg, auch für Boden und mineralische Abfälle, kein Gebrauch der Abweichungsbefugnis | Q4 | belegt | LfU-PDF wörtlich: „16 PAK nach EPA im Feststoff) von 1.000 mg/kg“, Werte „auch für Bodenmaterial und mineralische Abfälle“. Grundlage sind die LAGA-Hinweise, Stand 02/2024 | – |
+| 7 | Z. 15 | Länderunterschied „sogar größer als im Interview genannt“ | – | abgeleitet | Zulässig, aber verglichen werden OS (Bayern Feststoff) und TS (BE/BB Tab. 4) und nur die PAK-Summe. Einzelstoffe nach LAGA-Hinweisen Tab. 2 (z. B. BaP) sind nicht verglichen | Bezugsbasis nennen; BaP-Schwelle in Bayern prüfen oder Aussage abschwächen |
+| 8 | Z. 16 | Bundesland ändert den Grenzwert | Q1, Q4; GF 1C 1.4 | belegt | – | – |
+| 9 | Z. 16 | Nutzung, Größe, Lage, Eigentum ändern die Abfall-Grenzwerte nicht | Q1 | abgeleitet | Negativbefund nachvollzogen: Tab. 1–4 unterscheiden nur nach Abfallart, nicht nach Nutzung oder Eigentum. Einschränkung (Vornutzung → Regelvermutung, Anl. III Nr. 149) nennt die Notiz selbst in Z. 141 | – |
+| 10 | Z. 16 | Merkmale ändern Pflichten, Zuständigkeit, Verwertungsweg | Q2 MB 2/4 | belegt | MB 4: > 500 m³ / > 20 t, 20 t je Jahr und Schlüssel, Bezirk oder im WSG Ref. II C; MB 2: private Haushalte von der Nachweisführung ausgenommen. § 19 ErsatzbaustoffV nicht geprüft | – |
+| 11 | Z. 16, 127 | „Nur beim Boden“ hängen Werte direkt von der Nutzung ab | Q21 | abgeleitet | BBodSchV-Werte geprüft und korrekt. „Nur“ hängt an der Definition von „Wert“: Die Raumnutzung verschiebt bei Asbest die Punktzahl und damit die Dringlichkeitsstufe. Die PCB-Richtlinie bezieht sich auf dauerhaft genutzte Räume (Z. 81) | Definition „Wert“ offenlegen |
+| 12 | Z. 31 | Tab. 1 gilt für alle Abfälle, Schritt 1 | Q1 S. 14 | belegt | – | – |
+| 13 | Z. 33–34 | Asbest/Keramikfasern 1.000, KMF 10.000 mg/kg OS, HP 7 | Q1 Tab. 1 | belegt | – | – |
+| 14 | Z. 35 | Schwermetalle Tab. 1, Summenregel 2.500 / 1.000 | Q1 Tab. 1, Schritt 2 | belegt | Kleinigkeit: Zink steht in Q1 unter „Weitere Stoffe“, nicht unter „Schwermetalle nach AVV“ | optional |
+| 15 | Z. 36 | Tab. 4 = Werte der höchsten Materialklasse ErsatzbaustoffV | Q1 Schritt 5; Q11 | belegt | RC-3 = 20, BM-F3 = 30 / 0,5 online bestätigt | – |
+| 16 | Z. 37–38 | PCB7 0,5; Pb 700, As 150, Cd 10, Zn 1.200 mg/kg TS | Q1 Tab. 4 | belegt | – | – |
+| 17 | Z. 39 | PCB gesamt 50 mg/kg OS = PCB6 10 | Q1 Tab. 3.1 | belegt | – | – |
+| 18 | Z. 40 | HBCD 30.000 mg/kg OS, HP 10 | Q1 Tab. 3.2 | belegt | In der Layout-Extraktion verschoben. Die tabellentreue Extraktion zeigt HBCD „HP 10“ **ohne** X (das X gehört zu PCP). Damit stimmt auch Z. 55 | – |
+| 19 | Z. 41 | Bauschutt aus Anlagen mit WGK ≥ 2 gefährlich | Q1 Anl. III Tab. 2 Nr. 149 | belegt | Beispiele Galvanik, Kfz, Gaswerk stehen so drin; „Regelvermutung“ = Q1 Nr. 3.2 | – |
+| 20 | Z. 42 | KMF aus Abriss gefährlich, aus Neubau nicht | Q1 Nr. 167 | belegt | – | – |
+| 21 | Z. 43 | Asbest-Abfall gefährlich über 0,1 % | Q8 Nr. 18 | belegt | – | – |
+| 22 | Z. 47 | BE/BB „inhaltsgleich abgestimmt“ | Q1 S. 1 | belegt | Änderung 06.10.2023 betrifft nur Hg/Tl im Eluat; für PAK ohne Belang (offener Punkt 2 korrekt) | – |
+| 23 | Z. 55 | HBCD POP-Grenze 500 mg/kg, Überprüfung auf ≤ 200 bis 30.12.2027 | Q7 | belegt | 200 ist ein Ziel für eine mögliche Absenkung, kein geltender Wert. Die Notiz sagt das richtig | – |
+| 24 | Z. 56 | Berlin: Annahmeanalysen reichen nicht für die Einstufung | Q2 MB 4 | belegt | – | – |
+| 25 | Z. 57–58 | RC-1/2/3 10/15/20; BM-0 3, BM-0* 6, BM-F2 9, BM-F3 30 | Q11 | belegt | BM-F0* und BM-F1 (je 6 / 0,15) fehlen. Unvollständig, aber nicht falsch | Zeile ergänzen |
+| 26 | Z. 60 | Überschreitung Tab. 4 → Wiedereinbau generell ausgeschlossen | Q2 MB 4 | belegt | – | – |
+| 27 | Z. 67 | Asbest-Erkundung bei Baubeginn vor 31.10.1993 | Q2 MB 4 | belegt | – | – |
+| 28 | Z. 68–71 | TRGS 519 10.000 / 100.000 F/m³, 4 Personenstunden; TRGS 521 1996/2000, 50.000 F/m³, Ausgabe 05/2026 | Q8, Q9 | belegt | Stände (01/2014, geändert 28.02.2025; Mai 2026) stimmen | – |
+| 29 | Z. 89–92 | BBodSchV BaP 0,5/1/1/5; PCB6 0,4/0,8/2/40; Pb/As; PAK15 0,2 µg/l | Q21 | belegt | alle Werte online bestätigt | – |
+| 30 | Z. 95 | Haufwerk wird nach VH 2022 und ErsatzbaustoffV bewertet, nicht nach Nutzung der Herkunftsfläche | Q2 MB 4 S. 4–5 | abgeleitet, **unvollständig** | MB 4 belegt nur die Bewertung nach VH. Es fehlt der Verwertungsweg, bei dem Bodenmaterial auf oder in eine durchwurzelbare Bodenschicht gebracht wird. Dafür gelten BBodSchV §§ 6–8 mit Vorsorgewerten (eigene Kenntnis, in dieser Prüfung nicht am Normtext nachgeprüft). Lage und Nutzung des **Einbauorts** zählen dort | Prüfen und ergänzen oder ausdrücklich ausschließen |
+| 31 | Z. 141 | Gewerbe/privat: „stimmt teilweise“ | Q1 Nr. 149; Q21; MB 2; Q13 | abgeleitet | Teile (1) und (3) belegt (MB 2: „mit Ausnahme privater Haushalte“). Teil (2) setzt „Gewerbe“ (Auftraggeber) mit „Gewerbegrundstück“ (Flächennutzung) gleich. Das ist ein Schluss, kein Beleg. Q13 Abs. 4 nicht geprüft | Gleichsetzung kennzeichnen |
+| 32 | Z. 142 | Kita/Schule: „stimmt teilweise“ | Q16, Q20, Q21 | abgeleitet | BBodSchV-Spalte belegt. 25 Punkte im Formblatt (Q16) und „Kinder eingerechnet“ (Q20) habe ich nicht geprüft. Urteil durch die übrigen Belege gedeckt | – |
+| 33 | Z. 143 | Größe: „stimmt nicht (für Werte)“ | MB 4; Q8 | abgeleitet | Alle genannten Pflichten belegt (MB 4 Z. 48, 128, 275; TRGS 519). Urteil gedeckt | – |
+| 34 | Z. 144 | Lage: „stimmt teilweise“ | Q1, Q4, Q12, MB 4 | abgeleitet | (a) belegt. (b) Zuständigkeit Berlin belegt; die stärkere Case-Quelle fehlt: GF 1C 1.4 (BB: LfU für gefährliche, untere Abfallbehörde für nicht gefährliche Abfälle, „jeder Landkreis tickt etwas anders“). (c) angreifbar, siehe #30 | GF 1C 1.4 als Beleg ergänzen; (c) nach Prüfung von #30 anpassen |
+| 35 | Z. 145 | Vermietung/Eigentum: „**stimmt nicht**“ | Q17; Q13 | abgeleitet, **zu stark** | Das Zitat aus Q17 stimmt wörtlich. Es spricht aber von **Nutzungsart**, nicht von Eigentumsform, und trägt das Urteil deshalb nicht. Q17 unterscheidet nicht zwischen Miete und Eigentum (geprüft). Mietrecht wurde nicht recherchiert (Z. 145, 161). Zulässig ist nur „kein Beleg gefunden“ | Urteil ändern in „kein Beleg gefunden (Mietrecht nicht recherchiert)“ |
+| 36 | Z. 147 | Die Vorgabe des Dozenten „Ort, Objekt, Nutzung“ muss als Material/Abfallart und Raum-/Flächennutzung gelesen werden | Prof 05.12. | **unbelegt** | Deutung einer gesetzten Vorgabe ([[Entscheidungslog]] #26), ohne Kennzeichnung und ohne Rückfrage. Der Ist-Prozess (L10, UR28) lässt den Aufbau der Tabelle ausdrücklich offen | Als `[Deutung, ungeprüft]` kennzeichnen; über L10 klären |
+| 37 | Z. 137 | Team-Behauptung (Gewerbe/privat, Größe, Lage, Vermietung/Eigentum) | – | **unbelegt** | Im Vault steht keine Herkunft (Person, Datum); der Satz steht nur in dieser Notiz | Herkunft angeben (z. B. „Nutzer 05.12.2026“) |
+| 38 | Z. 141 | Private Haushalte von der Nachweisführung ausgenommen | Q2 MB 2 | belegt | – | – |
+| 39 | Z. 145 | Asbest-Richtlinie „unabhängig von deren Nutzungsart“ | Q17 | belegt | wörtlich auf der Senatsseite | – |
+| 40 | Z. 191 | BL 2B 1.2: Spiegeleinträge nach Vollzugshinweisen | BL 2B 1.2 | belegt | Volltext BL Z. 428, Abschnitt 2B R3 1.2 | – |
+
+**Quellenstufen A/B/C:** Korrekt. Alle 21 Quellen sind amtlich, Normsetzer oder öffentlich-rechtliche Einrichtungen, also Stufe A. Dazu zählen auch Q5 (LAGA), Q19 (DGUV/IFA) und Q20 (UBA). B- und C-Quellen kommen nicht vor. Kleinigkeit: „alle Quellen am 05.12.2026 abgerufen“ passt nicht zu Q2, die als lokale Datei vorliegt.
+
+**Lösungsvorschläge statt Fakten** (Z. 11 verspricht „keine Lösungsvorschläge“):
+- Z. 101: Der Entscheidungsbaum gibt die „Reihenfolge, in der der PL sie beantworten **muss**“ vor. Die Reihenfolge ist aus dem Regelwerk abgeleitet und nicht der belegte Ist-Ablauf des PL. Niemand aus dem Case hat sie beschrieben. Das ist ein Soll-Konstrukt und muss als solches gekennzeichnet werden. Bundesland steht als Frage 8 am Ende, obwohl es laut Kernergebnis 3 den Wert ändert.
+- Z. 113: „Der Laborbericht muss dazu passen“ ist eine Handlungsanweisung (leicht).
+- Z. 153: „ein fachlicher Befund, kein Agentenproblem“ ist eine Bewertung für die Problemanalyse, keine Recherche (leicht).
+- Z. 49 ist dagegen zulässig: eine Wenn-dann-Aussage aus belegten Werten.
+
+### Typ-Prüfung
+In der Notiz wird nichts als Agent, Workflow oder „ohne KI“ eingestuft, also gibt es dazu nichts zu prüfen. Hinweis für spätere Konzepte: Der Entscheidungsbaum (Abschnitt 2) ist ein vorab festgelegter Regelpfad. Wer ihn im PoC umsetzt, baut nach der Leitfrage „Steht der Lösungsweg vorher fest?“ einen **Workflow**, keinen Agenten.
+
+### Konsistenz
+- [[Ist-Prozess Laborwerte bis Gutachten]] Z. 37 formuliert es korrekt: 100 mg/kg OS gelten für alle Abfälle, Tab. 4 kommt zusätzlich hinzu. Kernergebnis 2 („nur für nicht mineralische“) weicht davon ab, siehe #4.
+- L10 stimmt mit Ist-Prozess L10 und [[Widersprüche & Datenlücken]] UR28 überein.
+- [[Widersprüche & Datenlücken]] Z. 74 führt „PAK-Schwelle 100 mg/kg = GF 1C 1.4 ✓, kein Widerspruch“. Das ist nach dieser Recherche unvollständig. Zwischen den Interviews gibt es zwar keinen Widerspruch, aber zwischen Case-Aussage und Rechtslage bei mineralischen Abfällen. Der Eintrag sollte auf die Notiz verweisen.
+- Regel „neueste Information gilt“: Die Vorgabe Prof 05.12. wird nicht überschrieben, aber umgedeutet (#36). Bei einer gesetzten Vorgabe ist das nicht zulässig, solange niemand es bestätigt hat.
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Kernergebnis 2: 100 mg/kg reicht nicht, Bauschutt 20 mg/kg TS | „Schadinsky beprobt vor allem Kleber, Estrich, Dämmung (Muster P02 = Kleber, nicht mineralisch). Wie oft fällt überhaupt Bauschutt oder Boden im Sinne von Tab. 4 an? Und Tab. 4 ist nur eine widerlegbare Vermutung.“ | Frage an BL (zu L10): Führt die Grenzwerttabelle Tab. 4? Welcher Anteil der Proben ist mineralischer Abfall? Formulierung „Vermutung“ übernehmen |
+| Merkmal-Tabelle / Z. 147: Nutzung heißt nicht Gewerbe/privat | „Der Dozent hat gesetzt, dass Grenzwerte von Ort, Objekt und Nutzung abhängen. Ihr deutet die Vorgabe um, bis sie zu eurer Recherche passt.“ | BL oder Dozent um ein konkretes Beispiel bitten: Welche Spalten oder Blätter hat die Grenzwerttabelle für Objekt und Nutzung (L10/UR28)? Bis dahin als Deutung kennzeichnen |
+| Z. 95 / Lage (c): Herkunftsfläche ändert nichts | „Bodenaushub, der in eine durchwurzelbare Bodenschicht verwertet wird, fällt unter BBodSchV §§ 6–8. Dann zählen Vorsorgewerte und Einbauort.“ | §§ 6–8 BBodSchV am Normtext prüfen; klären, ob Schadinsky solche Verwertungen bewertet |
+| Kernergebnis 2: Unterschied „größer als im Interview“ | „Ihr vergleicht OS mit TS und nur die PAK-Summe. Außerdem arbeitet Schadinsky nur in BE/BB (GF 1C 1.4), Bayern ist für den Case egal.“ | Bezugsbasis offenlegen, BaP-Regel in Bayern (LAGA-Hinweise 02/2024 Tab. 2) prüfen; den Bayern-Vergleich nur als Beleg für den Länderunterschied nutzen, nicht als Projektthema |
+| Vermietung/Eigentum „stimmt nicht“ | „Fehlender Beleg ist kein Gegenbeweis. Die Quelle Q17 steht selbst unter ‚Wissen für Vermieter‘, Mietrecht habt ihr nicht recherchiert.“ | Urteil auf „kein Beleg gefunden“ ändern oder Mietrecht (Pflichten des Vermieters bei Asbest/PCB) mit amtlicher Quelle prüfen |
+
+**Nachbessern:** der Recherche-Agent (Verantwortlicher der Notiz): #4, #35, #36, #37, Z. 101 kennzeichnen, #30 prüfen, #34 GF 1C 1.4 ergänzen, #25 ergänzen. Der Projektmanager trägt in [[Widersprüche & Datenlücken]] Z. 74 einen Verweis nach.
+
+---
+
 ## Prüfung 05.12.2026 – Kapitel Dauerbetrieb ([[Kapitel Dauerbetrieb – Textbausteine]], Stand 05.12.2026)
 
 **Prüfgegenstand:** Textbausteine des Projektmanagers für Auftragsschritt 4 (Abgabe 16.12.2026), Abschnitte 1–13, „Was noch fehlt“ und Persona-Notiz. Geprüft wurden alle 38 Interview-Codes (rund 120 Fundstellen) und die beiden Verweise „CFO Iteration 1“. Grundlage: die Volltexte Iteration 1 und 3 (GF, CFO, BL). Iteration 2 hat keinen Volltext; diese Codes habe ich gegen die Zusammenfassungen und [[Leitplanken für KI-Agenten]] geprüft. Außerdem geprüft gegen: [[EU AI Act – Einordnung PoC]], Checkliste K1–K8/E1–E9, KI-Governance (Folien 2 und 4), Impuls 3 (Folie 22), [[Widersprüche & Datenlücken]] (#2, #8, UA1, UR5, UR25), [[Benchmarks PoC]] (A4, Anhang A), [[Bewertungsmatrix]] (K1) und das Entscheidungslog #23–#26. Rechnungen nachgerechnet. Zeilenangaben (Z) beziehen sich auf das Kapitel am 05.12.2026. **Schwere:** schwer / mittel / leicht.
