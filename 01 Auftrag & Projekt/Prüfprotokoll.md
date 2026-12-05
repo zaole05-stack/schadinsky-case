@@ -7,6 +7,140 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 05.12.2026 – Kapitel Dauerbetrieb ([[Kapitel Dauerbetrieb – Textbausteine]], Stand 05.12.2026)
+
+**Prüfgegenstand:** Textbausteine des Projektmanagers für Auftragsschritt 4 (Abgabe 16.12.2026), Abschnitte 1–13, „Was noch fehlt“ und Persona-Notiz. Geprüft wurden alle 38 Interview-Codes (rund 120 Fundstellen) und die beiden Verweise „CFO Iteration 1“. Grundlage: die Volltexte Iteration 1 und 3 (GF, CFO, BL). Iteration 2 hat keinen Volltext; diese Codes habe ich gegen die Zusammenfassungen und [[Leitplanken für KI-Agenten]] geprüft. Außerdem geprüft gegen: [[EU AI Act – Einordnung PoC]], Checkliste K1–K8/E1–E9, KI-Governance (Folien 2 und 4), Impuls 3 (Folie 22), [[Widersprüche & Datenlücken]] (#2, #8, UA1, UR5, UR25), [[Benchmarks PoC]] (A4, Anhang A), [[Bewertungsmatrix]] (K1) und das Entscheidungslog #23–#26. Rechnungen nachgerechnet. Zeilenangaben (Z) beziehen sich auf das Kapitel am 05.12.2026. **Schwere:** schwer / mittel / leicht.
+
+**Urteil: kein schwerer Mangel, 6 mittlere, 12 leichte.** Keine falsche Tatsache, kein falsches Zitat. Alle Rechnungen stimmen. Die Mängel sind:
+- drei Codes, die auf die falsche Stelle zeigen,
+- vier Übertragungen vom Pilot auf den Dauerbetrieb, die nicht gekennzeichnet sind,
+- zwei `[offen]`-Stellen, die der Vault schon beantwortet (UA1, UR5),
+- eine fehlende Typ-Festlegung (Workflow oder Agent),
+- fehlende Eckpunkte zu IT-Sicherheit und zum Eingangskanal.
+
+Stichprobe: 46 von 46 Einträgen (38 Codes, teils nach Verwendung getrennt, plus 2 Verweise ohne Code). Vollprüfung, keine Stichprobe.
+**Ergebnis:** 39 belegt · 4 abgeleitet (ohne Kennzeichnung) · 3 unbelegt (Code zeigt woandershin) · 0 falsch.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Kap. Z.23, 48, 65, 66 | Darf-Liste; Vollbetrieb ausgeschlossen | GF 1A 1.2 | belegt | | |
+| 2 | Z.125, 282 | „Keine neue Insel“ | GF 1A 1.3 | belegt | | |
+| 3 | Z.105 | Haus soll nicht am GF hängen | GF 1B 1.5a | belegt | | |
+| 4 | Z.270 | ein internes Projekt zur Zeit | GF 1B 1.6a | belegt | | |
+| 5 | Z.75, 201, 202 | Freigabekriterien; Korrekturschleifen; Nutzung durch PL | GF 1B 3.1a | belegt | | |
+| 6 | Z.180 | Abbruchkriterien „gelten im Dauerbetrieb weiter“ | GF 1B 3.1a | abgeleitet | GF nennt sie für den Pilot. Die Übertragung ist nicht gekennzeichnet → M2 | `[Vorschlag]` setzen |
+| 7 | Z.63, 66, 73 | Berufshaftpflicht; jeder Bericht von einem Ingenieur unterschrieben | GF 1B 3.1b | belegt | | |
+| 8 | Z.86–88, 98, 103, 226 | Pflege 3–4 h/Monat; „keinen IT-Mann“ | GF 1B 3.2a | belegt | | |
+| 9 | Z.89, 105, 118, 144 | Vertretung; letzter freigegebener Stand in jedem Entwurf | GF 1B 3.2b | belegt | Z.105 lässt aus, dass der GF den Vertreter schon im Blick hat (Kollege aus dem Abfallmanagement) → L7 | |
+| 10 | Z.243, 264 | mündliche KI-Regel | GF 1B 3.3a | belegt | | |
+| 11 | Z.45, 123, 255, 264 | allgemeines Werkzeug getrennt; Agent schreibt keine E-Mail | GF 1B 3.3b | belegt | | |
+| 12 | Z.72 | „Fehlt eins davon, ist das Thema durch.“ | GF 1B 3.4a | belegt | | |
+| 13 | Z.62, 177 | PoC mit erfundenen Daten | GF 1B 3.4b | belegt | | |
+| 14 | Z.63, 71, 210 | Datenschutzberater: 600–900 €, 2–3 Wochen, AVV/TOM/Löschkonzept | GF 1B 3.5 | belegt | | |
+| 15 | Z.197, 199 | „Arbeitstag … einen halben“; Durchlaufzeit | GF 2B 1.2 | belegt | | |
+| 16 | Z.38–40, 42, 44, 122 | Ausgeschlossen: Bewertung, Abfallschlüssel, Unterschrift, Behörden, Preise | GF 2B 1.3 | belegt | | |
+| 17 | Z.41 | „Repräsentativität der Probenahme beurteilen“ | GF 2B 1.3 | **unbelegt** | Steht nicht bei GF 2B 1.3. Blanco nennt es als nicht delegierbar (BL 2B 1.4). Der Fehler ist aus Leitplanken §1 übernommen → M1 | Code auf BL 2B 1.4 ändern |
+| 18 | Z.26 | „Alles, was das Haus verlässt … geht über einen Menschen“ | GF 2B 1.3 | abgeleitet | Der Wortlaut stammt aus GF 1A 1.2 → L1 | GF 1A 1.2 ergänzen |
+| 19 | Z.43 | Versand an Kunden oder Behörden | GF 2B 1.3 | abgeleitet | „Behörden“ ist belegt, „Kunden“ nicht (GF 1A 1.2) → L1 | GF 1A 1.2 ergänzen |
+| 20 | Z.79, 115 | Pilot höchstens drei Monate; keine Eingriffe in bauAV/DATEV | GF 2B 1.4a | belegt | | |
+| 21 | Z.46 | Dauerbetrieb: keine Änderung in bauAV/DATEV | GF 2B 1.4a | abgeleitet | Der GF sagt „während des Piloten“. Für den Dauerbetrieb trägt CFO 2B 1.3a, die daneben steht → L5 | Übertragung kennzeichnen |
+| 22 | Z.90, 97 | Entscheider; ohne Okay der CFO keine Unterschrift | GF 2B 1.4b | belegt | | |
+| 23 | Z.55, 58, 271 | Stufenplan; weiter / anpassen / stoppen | GF 2B 1.5 | belegt | Dass der Workflow zur zweiten Stufe gehört, ist ein eigener Schluss und nicht gekennzeichnet → L6 | |
+| 24 | Z.76 | 20–30 Vorgänge | CFO 1A 1.4 | belegt | | |
+| 25 | Z.232 | kein Azure-Abo; sonst Kostenposten | CFO 1B 3.2e | belegt | | |
+| 26 | Z.63, 74 | Zustimmung der Auftraggeber | CFO 1B 3.3 | belegt | | |
+| 27 | Z.235 | 12 Monate ab Start des Dauerbetriebs | CFO 1B 3.4a | belegt | | |
+| 28 | Z.226–235 | netto; Pflege als eigener Posten; 22.000 € | CFO 1B 3.4b | belegt | | |
+| 29 | Z.64, 103, 162, 197, 200, 224 | 5 %, gut 80 h, ~5.000 €; Stichproben durch Blanco | CFO 1B 3.4c | belegt | Die CFO nennt Blanco ausdrücklich für Stichproben und Freigabe von Regeländerungen. Die Zuordnung zu Blanco ist damit gedeckt | |
+| 30 | Z.226 | 65 €/h für Blanco | CFO 1B 3.4d | belegt | | |
+| 31 | Z.79, 204–208 | vier Messgrößen; dreimonatiger Pilot | CFO 1B 3.5b | belegt | Bei B2B fehlt „und deren Umsatz“ → L8 | |
+| 32 | Z.154, 203, 222 | höchstens 1.000 €/Monat | CFO 1C 1.1 | belegt | | |
+| 33 | Z.63, 76, 212 | vier Wochen Zeitaufschreibung | CFO 2B 1.2 | belegt | | |
+| 34 | Z.27, 28, 46, 115, 116, 121 | „Lesend grundsätzlich ja, schreibend nur mit Freigabe“ | CFO 2B 1.3a | belegt | | |
+| 35 | Z.218, 223–225, 243 | 20–30 T€; Posten 12/3/5/5 T€ | CFO 2B 1.4 | belegt | | |
+| 36 | Z.64, 197, 198, 200 | ≥30 %, ≥400 h, Fehlerquote nicht höher | CFO 2B 1.5 | belegt | | |
+| 37 | Z.79 | CFO: Pilot über sechs Monate | „CFO Iteration 1“ | belegt | Inhalt stimmt (CFO 1A 1.1), aber ohne Code → M5 | CFO 1A 1.1 |
+| 38 | Z.155 | Pilot monatlich kündbar, keine Vorauszahlung | „CFO Iteration 1“ | **unbelegt** | In Iteration 1 nicht gefunden. Die Stelle ist CFO 2B 1.5 → L3 | Code auf CFO 2B 1.5 ändern |
+| 39 | Z.120, 144 | Word-Vorlage; Fundstelle je Wert; Vier-Augen mit Blanco | BL 1A 1.5 | belegt | | |
+| 40 | Z.64, 103 | Vier-Augen mit „erfahrenem Kollegen“; Stichproben mit ihnen teilen | BL 1A 1.5 | **unbelegt** | BL 1A 1.5 nennt nur Blanco. Die zwei erfahrenen Kollegen stehen in BL 1B 3.2a → L2 | BL 1B 3.2a ergänzen |
+| 41 | Z.77, 119 | nur SharePoint; vor dem Pilot aufräumen | BL 1B 3.1 | belegt | | |
+| 42 | Z.141 | Labor C, „P7“ | BL 1B 3.4b | belegt | | |
+| 43 | Z.142 | Asbest positiv / „nicht nachgewiesen“ | BL 1B 3.5a | belegt | | |
+| 44 | Z.118, 175 | 5–8 Zeilen; freigegebene Tabelle | BL 1B 3.5b | belegt | | |
+| 45 | Z.48, 65 | Fristen delegierbar | BL 2B 1.4 | belegt | | |
+| 46 | Z.177 | anonymisierte echte Fälle | BL 2B 1.5 | belegt | | |
+
+**Rechnungen (alle richtig):**
+- 3–4 h × 12 × 65 € = 2.340–3.120 €.
+- 36–48 h + 80 h = 116–128 h. „Gut 80“ ist CFO-Wortlaut; genau sind 5 % von 1.650 h = 82,5 h.
+- 12 + 3 + 5 + 5 + 3,12 = 28,12 T€, also „höchstens rund 28 T€“.
+
+Bewertet man die Kontrolle mit Blancos Satz (82,5 h × 65 €), ergibt sich ≈ 5,4 T€. Die Summe steigt dann auf ≈ 28,5 T€ und liegt weiter im Rahmen.
+
+### Mängel
+
+**Mittel**
+
+| # | Abschnitt | Mangel | Fundstelle | Korrekturvorschlag |
+|---|---|---|---|---|
+| M1 | §2, Z.41 | „Repräsentativität der Probenahme beurteilen“ steht unter GF 2B 1.3. Bei der Abgabe fällt ein falscher Code auf | BL 2B 1.4 (Blanco: Repräsentativität und Grenzfälle der Einstufung nicht delegierbar) | Code auf BL 2B 1.4 ändern. Denselben Fehler in [[Leitplanken für KI-Agenten]] §1 nachziehen (Verantwortlicher der Leitplanken) |
+| M2 | §8, Z.180–187 | „Die Abbruchkriterien des Piloten gelten im Dauerbetrieb weiter (GF 1B 3.1a)“ klingt wie eine Aussage des GF. Er hat sie aber für den Pilot gesetzt. Zwei Kriterien passen nicht auf den Dauerbetrieb: „die 10.000 € extern reichen nicht“ (Pilotbudget) und „nach sechs Wochen Eingewöhnung“ | GF 1B 3.1a | Als `[Vorschlag]` kennzeichnen. Die zwei Kriterien für den Dauerbetrieb umformulieren oder streichen, z. B. statt Pilotbudget das Kostendach CFO 1C 1.1 |
+| M3 | §9, Z.212 | „`[offen]` Fehlerquote heute … Ohne Baseline“. Es gibt eine Schätzung: etwa 3 von 10 Berichten gehen mit Korrekturen zurück, etwa 1 von 10 in eine zweite Runde („gezählt hat das bisher keiner“). UR5 sagt, diese Schätzung ist der Vergleichswert | BL 1B 3.2b; [[Widersprüche & Datenlücken]] UR5 | Schätzung als Ausgangswert nennen (als Schätzung gekennzeichnet). Den Vorschlag, Korrekturen in der Zeitaufschreibung mitzuerfassen, beibehalten |
+| M4 | §6–§7, Z.153 | „höchstens sechs Schleifen je Fall (Benchmarks A4)“. A4 ist ein K.-o.-Kriterium nur für V1, die Agent-Variante. Das Kapitel legt nirgends fest, was im Dauerbetrieb läuft: ein fester Workflow (V0/V0+) oder ein Workflow mit eng begrenztem Agenten für Klärfälle (Bewertungsmatrix K1, Log #23: bei Gleichstand Workflow). Systemprompt, Eskalation und Schleifengrenze behandeln das System still als Agenten | [[Benchmarks PoC]] A4; [[Bewertungsmatrix]] K1; Log #23(3) | Am Anfang von §6 oder §1 den Typ festlegen: Workflow mit LLM-Extraktion; Agentenanteil nur für Klärfälle, abhängig vom PoC-Ergebnis. A4 nur auf diesen Anteil beziehen |
+| M5 | §3, Z.79 | Pilotdauer als `[offen]` und „strittig“. Der Vault hat dafür die Annahme UA1 (3 Monate) unter Widerspruch #2. Nach der Regel „neueste Information gilt“ zählt außerdem CFO 1B 3.5b („dreimonatiger Pilot“) vor CFO 1A 1.1. Dazu kommt der Verweis „CFO Iteration 1“ ohne Code | [[Widersprüche & Datenlücken]] #2/UA1; CFO 1B 3.5b; CFO 1A 1.1 | „3 Monate (Annahme UA1, gestützt auf GF 2B 1.4a und CFO 1B 3.5b)“; den Widerspruch in einem Satz nennen; Code CFO 1A 1.1 |
+| M6 | ganzes Kapitel | Es fehlen Eckpunkte: (a) IT-Sicherheit und Zugänge, also wer API-Schlüssel und Dienstkonten hält und wie sie gesichert sind. Im Kapitel kommt das nicht vor, obwohl KI-Governance (Folie 4, Phase 2) IT-Sicherheit verlangt. (b) Ablauf bei einem Vorfall: ein Datenschutzvorfall ist Abbruchkriterium (Z.185), aber es fehlt, wer was meldet (Governance, operative Ebene „Vorfälle melden“). (c) Eingangskanal: UR25 verlangt ein Sammelpostfach als Voraussetzung für den Dauerbetrieb `[Annahme]`. (d) Rückgabe oder Löschung der Daten bei Vertragsende oder Anbieterwechsel; Z.71 nennt nur die Prüfung des Löschkonzepts | KI-Governance Folie 4; [[Widersprüche & Datenlücken]] UR25; CFO 1B 3.3 (Rückgabe/Löschung „über das Vertragsende hinaus“) | Je ein bis zwei Sätze in §4/§5 (Zugänge, Vorfall), §3 (Sammelpostfach als Voraussetzung) und §7 (Ausstieg), passend gekennzeichnet |
+
+**Leicht**
+
+| # | Abschnitt | Mangel | Korrekturvorschlag |
+|---|---|---|---|
+| L1 | §1 Z.26; §2 Z.43 | Wortlaut „verlässt das Haus“ und „Versand an Kunden“ stammen aus GF 1A 1.2, nicht aus GF 2B 1.3 | GF 1A 1.2 ergänzen |
+| L2 | §3 Z.64; §4 Z.103 | „erfahrene Kollegen“ ist mit BL 1A 1.5 belegt. Richtig ist BL 1B 3.2a: 6 von 10 prüft Blanco, den Rest zwei erfahrene Kollegen | BL 1B 3.2a ergänzen |
+| L3 | §7 Z.155 | „CFO Iteration 1“ für „monatlich kündbar, keine Vorauszahlung“ | CFO 2B 1.5 |
+| L4 | §8 | Datierung „Prof 05.12.“ für Log #24. Laut Log kam die Rückmeldung „vor dem 05.12.“ | an Log #24/#26 angleichen |
+| L5 | §2 Z.46 | GF 2B 1.4a gilt „während des Piloten“. Die Übertragung auf den Dauerbetrieb ist ein Schluss; CFO 2B 1.3a trägt sie | `[abgeleitet]` oder GF-Code nur für den Pilot |
+| L6 | §3 Z.55 ff. | „Der Workflow gehört zur zweiten Stufe“ ist nicht gekennzeichnet. GF-Stufe 1 (interner Assistent, auch E-Mail-Entwürfe) wird übersprungen und überschneidet sich mit dem allgemeinen Werkzeug (§12) | `[abgeleitet]`; ein Satz, warum Stufe 1 hier im allgemeinen Werkzeug aufgeht |
+| L7 | §4 Z.105 | „Vertreter wird benannt“. Der GF hat schon einen im Blick: den Kollegen mit rund 20 Jahren im Abfallmanagement (GF 1B 3.2b) | ergänzen |
+| L8 | §9 Z.206 | B2B ohne „und deren Umsatz“. Es fehlt auch der CFO-Satz, kürzere Startzeiten seien „kein Ertrag“. Z.197 stellt GF-Ziel (halber Tag ≈ 50 %) und CFO-Kriterium (≥30 %) nebeneinander, ohne zu sagen, welches entscheidet | Umsatz ergänzen; „Go-Kriterium ist ≥30 % (CFO); GF-Erwartung höher“ |
+| L9 | §10 | Es fehlt CFO 2B 1.4: „laufende Kosten ab dem ersten Monat des Dauerbetriebs gedeckt“. Die interne Kontrolle ist mit dem PL-Satz gerechnet, obwohl Blanco prüft (65 €/h → ≈ 5,4 T€) | Satz ergänzen; Satzwahl nennen |
+| L10 | §11 | „minimales Risiko“ ist die Einteilung der Vorlesung. Die Leitlinien zu Art. 6 sind laut Einordnungsnotiz erst ein Entwurf. Es fehlen die Neuprüfung der Risikoklasse bei neuem Zweck (wichtig für GF-Stufe 3 Abfallmanagement, §13) und Art. 50 Abs. 2 auch für vorbefüllten Fließtext, nicht nur für Bewertungstexte | „nach der Einteilung der Vorlesung“; ein Satz zur Neuprüfung |
+| L11 | §4 Z.101 | Von den vier Formen (Impuls 3, Folie 22) werden nur CoE und Task Force verworfen. Stabsstelle und Programm fehlen | Je ein Halbsatz |
+| L12 | §4 Z.93; Checkliste | „17–18 Mitarbeitende“ ohne Quelle (Widerspruch #1). Checkliste K6 (Gedächtnis) ist nicht angesprochen | Quelle/Widerspruch #1 nennen; ein Satz zu K6 |
+
+**Markierungen:** `[errechnet]` (Z.228) und `[abgeleitet]` (Z.103, 175) stimmen. Ohne Kennzeichnung sind die Schlüsse in M2, L5, L6 und Zeile 19. Zwei `[offen]` sind keine echten Lücken mehr (M3, M5). Die übrigen `[offen]` sind echte Lücken: Z.177, 233, 247, 261/262.
+
+### Typ-Prüfung
+
+Leitfrage: Steht der Lösungsweg vorher fest? Ja: Laborwerte lesen, Tabelle vergleichen, Ampel setzen, Word-Entwurf füllen. Das ist ein **Workflow**. Das Kapitel nennt das System nie ausdrücklich Agent, behandelt es aber in §6/§7 so (Systemprompt, „Hinweis Agent“, Schleifengrenze aus A4) → M4. Das ist kein Etikettenschwindel, aber eine Lücke: wer das Kapitel liest, weiß nicht, ob ein Agent im Dauerbetrieb läuft. Für den Auftrag („Einsatzbereiche für KI-Agenten“) muss das Kapitel klar sagen, wo der Agentenanteil liegt (Klärfälle) und dass er nur bleibt, wenn der PoC ihn rechtfertigt (Log #23(3)).
+
+### Konsistenz
+
+- **AI Act (§11) gegen [[EU AI Act – Einordnung PoC]]:**
+  - Stimmt überein: Art. 4 und die Daten, VO 2026/1744, „wohl Anbieter“, die Liste dessen, was keine Pflicht ist, und dass weder Anhang I noch Anhang III greift.
+  - Abweichungen nur in L10.
+- **Vorlesung:**
+  - Stimmt überein: drei Ebenen (Governance Folie 2), Lebenszyklus (Folie 4, mit Testsatz, Least Privilege, Traces) und die vier Organisationsformen (Impuls 3, Folie 22).
+  - Lücken: Folie 4 Phase 2 IT-Sicherheit (M6), K6 (L12) und die zwei fehlenden Organisationsformen (L11).
+- **[[Widersprüche & Datenlücken]]:**
+  - #8 (Pflege und Kontrolle getrennt, Doppelzählung als Restrisiko) ist richtig umgesetzt (Z.228).
+  - Nicht beachtet: #2/UA1 (M5), UR5 (M3), UR25 (M6), #1 (L12).
+- **[[Leitplanken für KI-Agenten]]:** Leitplanken und Kapitel stimmen überein. Den falschen Code in §1 (M1) hat das Kapitel aus den Leitplanken übernommen.
+- **Zahlen:** Alle Zahlen stimmen mit den Volltexten überein:
+  - 1.000 €/Monat, 20–30 T€, 12/3/5/5 T€, 65 €/h, gut 80 h, 22.000 €,
+  - ≥30 %, ≥400 h, ≤18 Monate, 73 → 80 %, 600–900 €.
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Der Laborwerte-Workflow wird in den Dauerbetrieb überführt (Kapitel insgesamt) | „Der Lösungsweg steht fest, also ist das ein Workflow, kein KI-Agent. Damit verfehlt euer Schritt 4 den Auftrag.“ | Den Typ offen nennen (M4). Den Agentenanteil benennen (Klärfälle, Entscheidung nach V1 gegen V0+ im PoC). Begründen, warum die Eckpunkte für den Dauerbetrieb für beide Typen gelten und für den Agentenanteil zusätzliche Grenzen bekommen |
+| Die Linienorganisation reicht (§4) | „Alles hängt an Blanco: rund 120–130 h im Jahr Pflege und Kontrolle, dazu Testsatz und 6 von 10 Prüfungen. Vertreten wird er vom GF, der nicht mehr der Engpass sein will (GF 1B 1.5a). Impuls 3 verlangt zentrale Koordination.“ | Blancos Zeit gegenrechnen: welche Prüfzeit gewinnt er (BL 1B 3.2a), welche Last kommt hinzu? Die Linie gegen alle vier Formen von Folie 22 begründen (L11). Den benannten Vertreter einsetzen statt des GF (L7). Offene Frage für die nächste Runde: Kann Blanco Stichproben an die zwei Kollegen abgeben? |
+| „Keine höhere Fehlerquote“ wird überwacht (§9) | „Ihr habt keinen Ausgangswert. Wie wollt ihr ‚nicht höher‘ messen?“ | Die Schätzung aus BL 1B 3.2b als Ausgangswert nehmen (M3). In den vier Wochen Zeitaufschreibung Korrekturen mitzählen (schon vorgeschlagen, Z.212) |
+| Die Kosten des Dauerbetriebs liegen im Rahmen, höchstens rund 28 T€ (§10) | „Im Rahmen der 20–30 T€ heißt nicht gedeckt. 400 h × 72 € × 60–70 % ergeben nur rund 17–20 T€ Nutzen. Das deckt 28 T€ laufende Kosten nicht, geschweige denn 22 T€ Einführung in 12 Monaten (CFO 1B 3.4a/b, CFO 2B 1.4).“ | Im Business Case zeigen, ab welchen freigesetzten Stunden der Nettonutzen positiv wird. Im Kapitel auf CFO 2B 1.4 hinweisen (L9). Das ist kein Mangel des Kapitels, sondern eine offene Frage an den Business Case |
+| Eckpunkte vollständig | „Wer hält die Schlüssel, was passiert bei einem Datenleck, wie kommen die Laborberichte ins System, wie kommt ihr wieder raus?“ | M6 nachtragen. Sammelpostfach als `[Annahme]` nach UR25 |
+
+**Nachbessern:** Projektmanager (Autor des Kapitels) für M1–M6 und L1–L12. Zusätzlich den Code-Fehler aus M1 in [[Leitplanken für KI-Agenten]] §1 nachziehen; das macht, wer die Leitplanken verantwortet.
+
 ## Prüfung 05.12.2026 – Ist-Prozess Laborwerte bis Gutachten ([[Ist-Prozess Laborwerte bis Gutachten]], Stand 05.12.2026)
 
 **Prüfgegenstand:** neue Notiz des Projektmanagers, Grundlage für Auftragsschritt 3 (Soll-Workflow Laborwerte → Grenzwertvergleich → Gutachten). Geprüft: alle 16 Zeilen der Prozesstabelle, die Datenschutz-Tabelle, das Mermaid-Diagramm, alle Stolpersteine und Annahmen, alle Lücken L1–L13 und DF3/DF15/DF16. Gegen die Volltexte Iteration 1 und 3 (GF, CFO, BL; Iteration 2 hat keinen Volltext), das Muster-PDF `Mustergutachten_Schadstofferkundung_25-0815.pdf` (mit pdftotext gelesen), Case-Intro und OnePager (nur „eigenes Labor“), [[Muster – Kurzbericht Schadstofferkundung]], [[Dokumentenfluss]] (Abschnitt Schadstoffbericht), [[Widersprüche & Datenlücken]] (#10, #11, DF3, DF6, DF15, DF16, UR7) und [[Schwachstellen]] (S01–S09, S50–S52). Zeilenangaben (Z) beziehen sich auf die Notiz am 05.12.2026. **Schwere:** schwer / mittel / leicht.

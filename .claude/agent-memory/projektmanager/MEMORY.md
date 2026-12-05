@@ -14,3 +14,4 @@
 - [Entscheidung akzeptieren](feedback_entscheidung_akzeptieren.md) — nach endgültiger Entscheidung nicht erneut widersprechen, Einwand einmal notieren
 - [Testberichte A–E](project_testberichte_ae.md) — Oles Gemini-Prüfberichte, Herkunft je Fall, Soll fehlt noch
 - [Oles Bereich](feedback_ole_bereich.md) — ab 05.12. Ole-Ordner/Python nur auf Oles Wunsch; Team-Flow in n8n
+- [Team](project_team.md) — Carlo, Elouan, Ole, Flo; Paketvorschlag P1–P4 n8n-PoC (05.12.)
