@@ -204,6 +204,7 @@ Diese Fragen standen in [[Fragen 1B – Gesamtliste]] oder [[Fragen 1B Runde 3 �
 | GL R3 3.22 | BL | Wer legt den Laborauftrag an, Auswahl der Parameter (DF6) | offen, nicht gestellt | – |
 | GL R3 3.23 | BL | Parameterliste je Abfallart | offen, nicht gestellt | – |
 | GL R3 3.24 | BL | Anteil unbekannter Entsorger je Fraktion (DF24) | offen, nicht gestellt | – |
+| PoC Ole (03.12.2026) | BL | **Parallelprobe in mobiplan:** a) Woran erkennt man im mobiplan-Export, dass eine Probe die Parallelprobe einer anderen ist: eigenes Feld, nur Notiz oder gar nicht? b) In welchem Format exportieren Sie aus mobiplan (z. B. Excel, CSV, PDF)? Grund: Der PoC nimmt ein eigenes Feld „Parallelprobe zu“ und CSV an; ohne festes Feld findet die Parallelproben-Regel (BL 1B 3.5a) die Paare nicht. | vorgemerkt, nicht gestellt | BL 1A (mobiplan „lässt sich exportieren“, feste Struktur Raum/Bauteil/Material); BL 1B 3.3b (Notizen reichen oft nicht) |
 
 **Aus Iteration 2 weiterhin nie gestellt** (in Fassung 1 bewusst nicht übernommen, Gründe dort): GF 1B 2.2, CFO 1B 2.2, CFO 1B 2.6, BL 1B 2.1 (Zeitverteilung), BL 1B 2.3, BL 1B 2.4, BL 1B 2.5, BL 1B 2.6. Themen überschneiden sich teils mit den offenen Fragen oben (BL 1B 2.1 ≈ GL R3 3.13; BL 1B 2.5 ≈ GL R3 3.18; BL 1B 2.6 ≈ GL R3 3.16).
 

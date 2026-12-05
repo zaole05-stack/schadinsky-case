@@ -18,6 +18,11 @@ Alle Originale liegen unverändert in `99 Quellen/`. Spalte „Stufe“: **A** B
 | IuKWI_WS2627_Business Benefit Intro.pdf / Intro II.pdf | Business Benefit | [[Business Benefit & AI Benefit Matrix]] | A |
 | IuKWI_WS2627_Impuls1.pdf | Analyse & Ansatzpunkte | [[Impuls 1 – Analyse & Ansatzpunkte]] | A |
 | IuK@WI WS2627_Impuls2.pdf | KI-Agents: Bausteine & Tools | [[Impuls 2 – KI-Agents (Bausteine & Tools)]] | A (Tool-Preise C) |
+| IuK@WI WS2627_Impuls3.pdf | Einbettung KI-Agent: Agent-Loop, Prozesssteuerung, MCP, Verankerung (erhalten 05.12.2026) | [[Impuls 3 – Einbettung KI-Agent]] | A |
+| IuKWI_WS2627 Agent Checkliste.pdf | Grenzen und Checkliste für KI-Agenten (erhalten 05.12.2026) | [[Checkliste für KI-Agenten]] | A |
+| IuKWI_WS2627 KI Governance.pdf | KI-Governance, EU AI Act, Lebenszyklus (erhalten 05.12.2026) | [[KI-Governance & EU AI Act]] | A (Fristen gegen Gesetzestext geprüft: [[EU AI Act – Einordnung PoC]]) |
+| Musterdokumente/Mustergutachten_Schadstofferkundung_25-0815.pdf | Muster-Kurzbericht nach Schadinsky-Standardvorlage mit Lesehilfe; Daten erfunden (erhalten 05.12.2026) | [[Muster – Kurzbericht Schadstofferkundung]] | A (Aufbau), Werte erfunden |
+| Musterdokumente/Muster_Auftrag_Entsorger_F03.pdf | Muster-Auftrag Bauherr an Entsorger mit Lesehilfe; Daten erfunden (erhalten 05.12.2026) | [[Muster – Auftrag an Entsorger]] | A (Ablauf), Werte erfunden |
 | Template Fragen Runde 2.docx | Versandformat Iteration 2: je Gruppe 5 Fragen an GF, CFO und Blanco, 15 insgesamt | `04 Interviews/Iteration 2/` | – |
 
 ## Interviews Iteration 1

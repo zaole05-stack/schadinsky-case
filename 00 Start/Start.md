@@ -30,10 +30,10 @@ Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mita
 **02 Wissensbasis** (Phase Verstehen)
 - Unternehmen: [[Schadinsky GmbH – Profil]] · [[Kennzahlen & Finanzen]] · [[Leistungen & Kundengruppen]] · [[Personal & Kapazität]]
 - Personen: [[Ernie Schadinsky]] · [[Gisela von Alexingen]] · [[Matteo Blanco]]
-- Prozesse: [[Dokumentenfluss]] · [[Prozess – Projekt End-to-End]] · [[Prozess – Schadstoffbericht]] · [[Prozess – Abfallmanagement & Entsorgung]] · [[Prozess – Angebot bis Zahlung]]
+- Prozesse: [[Dokumentenfluss]] · [[Prozess – Projekt End-to-End]] · [[Prozess – Schadstoffbericht]] · [[Prozess – Abfallmanagement & Entsorgung]] · [[Prozess – Angebot bis Zahlung]] · [[Ist-Prozess Laborwerte bis Gutachten]] · Muster des Dozenten: [[Muster – Kurzbericht Schadstofferkundung]] · [[Muster – Auftrag an Entsorger]]
 - IT & Daten: [[IT-Systeme & Daten]]
-- Extern: [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]] · [[Behörden, Register & Schnittstellen]] · [[Berliner Vorgaben Bauabfall (Merkblätter 2 & 4)]] · [[Leitfaden Rückbau- und Entsorgungskonzept]] · [[Pohland & Kühl 2025 – Abfallmanagement am Bau]]
-- Methodik: [[KI-Agent vs. Chatbot vs. Workflow]] · [[Business Benefit & AI Benefit Matrix]] · [[Enterprise AI Playbook (Stanford 2026)]] · [[Impuls 1 – Analyse & Ansatzpunkte]] · [[Impuls 2 – KI-Agents (Bausteine & Tools)]]
+- Extern: [[Business Network & Akteure]] · [[Nachweisverfahren – 3 Szenarien]] · [[Praxisbeispiel EPS-Dämmung mit HBCD]] · [[Marktdaten Abfall & Bau]] · [[Behörden, Register & Schnittstellen]] · [[Berliner Vorgaben Bauabfall (Merkblätter 2 & 4)]] · [[Leitfaden Rückbau- und Entsorgungskonzept]] · [[Pohland & Kühl 2025 – Abfallmanagement am Bau]] · [[EU AI Act – Einordnung PoC]]
+- Methodik: [[KI-Agent vs. Chatbot vs. Workflow]] · [[Business Benefit & AI Benefit Matrix]] · [[Enterprise AI Playbook (Stanford 2026)]] · [[Impuls 1 – Analyse & Ansatzpunkte]] · [[Impuls 2 – KI-Agents (Bausteine & Tools)]] · [[Impuls 3 – Einbettung KI-Agent]] · [[Checkliste für KI-Agenten]] · [[KI-Governance & EU AI Act]]
 - Nachschlagen: [[Glossar]] · [[Quellenverzeichnis]]
 
 **03 Interviews**
@@ -43,7 +43,7 @@ Ingenieurbüro für Gebäudeschadstoffe in Berlin, gegründet 1997, 17–18 Mita
 
 **04 Probleme:** [[Schwachstellen]] · [[Problemnetz]] · [[Widersprüche & Datenlücken]] · [[Offene Fragen Iteration 2]]
 
-**05 Lösungsansätze:** 1 Ideen: [[Kandidaten Einsatzbereiche]] · 2 Auswahl: [[Leitplanken für KI-Agenten]] · [[Bewertungsmatrix]] · [[Annahme Standardberichte pro Jahr]] · 3 Konzept & PoC: [[Konzept B2 – Bürozeit der PL senken]] (Entwurf) · [[Baustein – Wissensbasis mit Pflege-Agent]] (Entwurf, dynamischer Baustein) · 4 Dauerbetrieb: *noch leer*
+**05 Lösungsansätze:** 1 Ideen: [[Kandidaten Einsatzbereiche]] · 2 Auswahl: [[Leitplanken für KI-Agenten]] · [[Bewertungsmatrix]] · [[Annahme Standardberichte pro Jahr]] · 3 Konzept & PoC: [[Konzept B2 – Bürozeit der PL senken]] (Entwurf) · [[Baustein – Wissensbasis mit Pflege-Agent]] (Entwurf, dynamischer Baustein) · 4 Dauerbetrieb: [[Prüfraster Dauerbetrieb]] (Entwurf)
 
 **06 Abgabe:** Bericht · Folien TP 1 · Vorbereitung TP 2 (*noch leer*)
 

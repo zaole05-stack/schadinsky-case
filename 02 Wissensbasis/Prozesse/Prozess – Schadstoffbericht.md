@@ -62,4 +62,13 @@ quelldateien:
 - Widersprüchliche Fälle (Asbest positiv/negativ in Parallelprobe; EPS/HBCD 270–6.600 mg/kg)
 - Anonymisierung durch Blanco + Kollege; Bundesobjekte komplett raus; Freigabe GF + CFO
 
+## Aufbau des Kurzberichts laut Muster (Dozent, 05.12.2026)
+Der Dozent hat einen Muster-Kurzbericht nach Schadinsky-Standardvorlage geliefert (`Muster KB 25-0815`, Daten erfunden). Belastbar sind Aufbau und Regeln, nicht die Werte. Kurz:
+- Fester Rahmen, variabel sind Probenliste, Analysenergebnisse und Bewertung. **Probennummer** ist der rote Faden durch den ganzen Bericht (u. a. Probenliste, Laborbericht, Ergebnistabelle, Bewertung).
+- Asbest wird als **Gehaltsklasse** angegeben, nicht als Zahl; PAK gegen 100 mg/kg (passt zu GF 1C 1.4).
+- Kap. 5 Bewertung und Kap. 6 Empfehlung sind Urteil des PL, der Rest weitgehend Übertrag (passt zu „Regel vs. Urteil“ oben).
+- Kurzbericht statt Kataster: rund ein Arbeitstag (passt zu BL 1B 1.2).
+
+Details und PoC-Bezug (Layoutvorlage, offener Übungsfall mit Soll): [[Muster – Kurzbericht Schadstofferkundung]]
+
 Siehe auch: [[Kandidaten Einsatzbereiche]], [[Problemnetz]] (Kette 1: B1, B3, B10)

@@ -32,3 +32,8 @@ Hier entwickle ich Ideen und Konzepte, bevor sie ins gemeinsame Projekt gehen. D
 
 ## Herkunft
 Der Bereich lag bis 28.11.2026 unter `05 Lösungsansätze/Oles Lösungsansatz/` und ist am selben Tag hierher verschoben worden. Ältere Pfadangaben im [[Prüfprotokoll]] meinen diesen Ordner.
+
+## PoC-Dateien (Stand 05.12.2026)
+- `PoC/Laborwerte-Workflow erklärt.html`: Erklärseite zum Laborwerte-Workflow
+- `PoC/laborwerte/`: Python-Durchstich (lesen, lauf, schritte)
+- `PoC/langflow/`: Langflow-Flow (`Laborwerte-Workflow.json`) und Bauskript; seit [[Entscheidungslog]] #24 abgelöst durch den gemeinsamen n8n-PoC

@@ -41,7 +41,7 @@ tags: [analyse, dokumentenfluss, prozesse, verständnis]
 | 8 | Versand und Kundenbesprechung | freigegebener Bericht (BL 1B 1.1a) | Bericht als PDF an den Kunden, Besprechung (BL 1B 1.1a/c) | E-Mail mit PDF (BL 1B 1.1c) | **Lücke DF15** (BL 1B 1.1a Schritt 7 „Interne Prüfung durch mich, Versand und Besprechung mit dem Kunden“ lässt offen, ob BL oder der PL versendet) | **Lücke DF15** | je Bericht (BL 1B 1.1a) | BL 1B 1.1a/c |
 | 9 | Klärfall: unklare Probe, fehlender Parameter oder widersprüchliche Laborwerte | Klärpunkte: Raum unklar, Parameter fehlt, Befund passt nicht zum Baujahr (BL 1B 3.3a); widersprüchliche Parallelproben (GF 2B 1.7, BL 2B 1.5). Regeln: Asbest positiv gegen „n. n.“ immer klären; Gehaltsklassen nicht unbedingt, dann gilt der ungünstigere Wert; PAK, PCB, Schwermetalle ab rund 50 % Abweichung genauer hinsehen, wenn beide deutlich über der Bestimmungsgrenze liegen, unter 30 % normal; ein Wert über, einer unter dem Grenzwert immer klären (BL 1B 3.5a) | unklare Probe zugeordnet: mit Notizen und Fotos in 6–7 von 10 Fällen, mit Notizen allein in etwa 4 von 10, sonst Anruf beim Probenehmer (BL 1B 3.3b); widersprüchliche Werte: Erklärung in eigenen Unterlagen (Foto mit zwei Schichten, Umbau-Notiz, Altgutachten) in etwa 3 von 10 Fällen, sonst Rückfrage beim Labor oder Nachbeprobung (BL 1B 3.3c); bei unterschiedlichen Asbest-Gehaltsklassen gilt der ungünstigere Wert ohne Klärung (BL 1B 3.5a); bei anderen Widersprüchen ist „mit dem ungünstigsten Wert rechnen“ eine Option neben Nachfrage, Rückstellprobe und Trennung der Materialien (BL 2B 1.3) | mobiplan-Notizen und -Fotos, Altgutachten auf dem Dateiserver, Telefon zu Probenehmer und Labor (BL 1B 3.3b/c) | PL (**Annahme**: BL sagt „wir“, BL 2B 1.3); Abwägung mit Erfahrung (GF 2B 1.7) | Schleife 2–3 Wochen (BL 1B 1.1d); Nachanalyse 1 h Organisation plus 2 Wochen Warten (BL 1C 1.3) | etwa 4 von 10 Standardberichten mit Klärpunkt, 1 von 10 „echter Kopfzerbrecher“; widersprüchliche Werte bei etwa 1 von 20 (BL 1B 3.3a/c); Bezug der Quote für unklare Proben siehe Widerspruch #11 | GF 2B 1.7; BL 2B 1.5, 1B 1.1d, 1C 1.3, 2B 1.3, 1B 3.3a–c, 3.5a |
 
-Grundlage: [[Prozess – Schadstoffbericht]], [[Prozess – Projekt End-to-End]]
+Grundlage: [[Prozess – Schadstoffbericht]], [[Prozess – Projekt End-to-End]]. Aufbau des Ergebnisdokuments (Muster des Dozenten, 05.12.2026): [[Muster – Kurzbericht Schadstofferkundung]]
 
 ## Abfallmanagement & Entsorgung
 | # | Schritt | Input | Output | System | Rolle | Dauer | Häufigkeit | Quelle |
@@ -59,6 +59,11 @@ Grundlage: [[Prozess – Schadstoffbericht]], [[Prozess – Projekt End-to-End]]
 | 11 | Unterschriftsfahrt | Anruf des Fahrers auf der Baustelle (BL 1B 1.5) | Unterschrift auf dem Schein (BL 1B 1.5) | Papier oder Signatur vor Ort (BL 1B 1.5) | ein Kollege des Büros (BL 1B 1.5) | rund 1,5 h Fahrt für 30 Sekunden Unterschrift (BL 1B 1.5) | ein- bis zweimal im Monat (BL 1B 1.5) | BL 1B 1.5 |
 
 Grundlage: [[Prozess – Abfallmanagement & Entsorgung]], [[Nachweisverfahren – 3 Szenarien]]
+
+> [!note] Ergänzung 05.12.2026 (Muster des Dozenten, keine Interviewquelle)
+> - **Schritt 5 / DF20 teilweise beantwortet:** Laut `Muster EA F03` erteilt der Bauherr den Auftrag als Schreiben; der Entsorger bestätigt per Formular an die Vergabe, Kopie an Schadinsky. Ob das im Unternehmen immer so läuft, ist nicht belegt.
+> - **Ein Schritt fehlt in der Tabelle:** Auftragsbestätigung des Entsorgers (zwischen 5 und 6), Dauer und Häufigkeit nicht beziffert. Die Rechnungsprüfung steht schon in Schritt 9; das Muster präzisiert sie als Regel „Rechnung = Wiegescheine × Einheitspreise“. Die Zeile trägt der `analyst` bei der nächsten Aktualisierung nach.
+> - Details: [[Muster – Auftrag an Entsorger]]
 
 ## Angebot bis Zahlung
 | # | Schritt | Input | Output | System | Rolle | Dauer | Häufigkeit | Quelle |

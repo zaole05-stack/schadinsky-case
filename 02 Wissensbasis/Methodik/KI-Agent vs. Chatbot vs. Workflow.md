@@ -38,4 +38,4 @@ Begriffsabgrenzung aus der Vorlesung (Pohland, Folie „Was ist ein AI Agent?“
 > [!tip] Vorauswahl-Baum
 > Impuls 2 enthält einen Entscheidungsbaum mit fünf Fragen, u. a. „Sind 90 % Genauigkeit akzeptabel?“ → [[Impuls 2 – KI-Agents (Bausteine & Tools)]]
 
-Siehe auch: [[Kandidaten Einsatzbereiche]], [[Business Benefit & AI Benefit Matrix]], [[Vorgehensmodell]]
+Siehe auch: [[Kandidaten Einsatzbereiche]], [[Business Benefit & AI Benefit Matrix]], [[Vorgehensmodell]], [[Impuls 3 – Einbettung KI-Agent]] (CoT vs. ReAct)

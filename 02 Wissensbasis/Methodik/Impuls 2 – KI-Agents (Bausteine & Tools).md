@@ -89,4 +89,4 @@ Wegen der Freigabepflicht (GF 2B 1.3) ist bei Schadinsky höchstens **Level 2–
 ## Architekturfrage (Folie 38)
 **Cascading Functionality** (ein Agent, viele Funktionen) gegen **Multi-Agent** (Orchestrator verteilt an Spezialagenten). Für einen PoC mit 10 T€ spricht vieles für einen Agenten mit mehreren Werkzeugen [Deutung].
 
-Siehe auch: [[KI-Agent vs. Chatbot vs. Workflow]], [[Impuls 1 – Analyse & Ansatzpunkte]], [[Kandidaten Einsatzbereiche]]
+Siehe auch: [[KI-Agent vs. Chatbot vs. Workflow]], [[Impuls 1 – Analyse & Ansatzpunkte]], [[Impuls 3 – Einbettung KI-Agent]], [[Kandidaten Einsatzbereiche]]

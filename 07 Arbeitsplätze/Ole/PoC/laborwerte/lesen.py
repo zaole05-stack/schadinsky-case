@@ -124,6 +124,14 @@ def lies_claude(pdf: Path, client=None, modell: str = "claude-opus-5-5", effort:
         import anthropic  # Schlüssel nur aus der Umgebungsvariable ANTHROPIC_API_KEY
         client = anthropic.Anthropic()
     daten = base64.standard_b64encode(Path(pdf).read_bytes()).decode("ascii")
+    format_ = {"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}}
+    # Ältere SDK-Fassungen (z. B. in Langflow) kennen output_config noch nicht: dann roh mitschicken.
+    import inspect
+    try:
+        kennt = "output_config" in inspect.signature(client.messages.create).parameters
+    except (TypeError, ValueError):
+        kennt = False
+    extra = {"output_config": format_} if kennt else {"extra_body": {"output_config": format_}}
     antwort = client.messages.create(
         model=modell,
         max_tokens=16000,
@@ -135,7 +143,7 @@ def lies_claude(pdf: Path, client=None, modell: str = "claude-opus-5-5", effort:
                 {"type": "text", "text": "Lies diesen Laborbericht nach dem Schema ab."},
             ],
         }],
-        output_config={"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}},
+        **extra,
     )
     if antwort.stop_reason not in ("end_turn", "stop_sequence"):
         raise LeseFehler(f"Modell hat nicht sauber beendet: stop_reason={antwort.stop_reason}")

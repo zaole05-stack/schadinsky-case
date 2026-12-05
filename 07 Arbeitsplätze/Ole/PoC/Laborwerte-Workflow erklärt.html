@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laborwerte-Workflow – Schritt für Schritt (PoC Gruppe 1B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2430; --muted:#5b6675; --line:#e3e7ee; --bg:#f6f8fb; --card:#fff;
+    --ki:#7c3aed; --ki-bg:#f3eefe; --code:#0f766e; --code-bg:#e9f6f4;
+    --rot:#c62828; --rot-bg:#ffe3e3; --gelb:#8a6d00; --gelb-bg:#fff4c2; --gruen:#1b7a3a; --gruen-bg:#dcf3e3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+  h1,h2,h3{font-family:Outfit,Nunito,sans-serif;line-height:1.2;margin:0 0 .5em}
+  h1{font-size:2rem} h2{font-size:1.45rem;margin-top:2.2rem} h3{font-size:1.15rem}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+  .lead{font-size:1.1rem;color:var(--muted);max-width:760px}
+  .meta{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:middle}
+  .tag.ki{background:var(--ki-bg);color:var(--ki)} .tag.code{background:var(--code-bg);color:var(--code)}
+  .tag.rot{background:var(--rot-bg);color:var(--rot)} .tag.gelb{background:var(--gelb-bg);color:var(--gelb)} .tag.gruen{background:var(--gruen-bg);color:var(--gruen)}
+  /* Ablauf */
+  .flow{display:flex;gap:8px;align-items:stretch;overflow-x:auto;padding:8px 0 4px}
+  .flow a{flex:1 0 120px;text-decoration:none;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 10px 12px;font-size:.88rem;position:relative}
+  .flow a b{display:block;font-family:Outfit;font-size:1.3rem}
+  .flow a.ki{border-color:var(--ki);background:var(--ki-bg)}
+  .flow .pfeil{align-self:center;color:var(--muted);font-size:1.2rem}
+  .legende{font-size:.85rem;color:var(--muted);margin-top:6px}
+  /* Prinzipien */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .box h3{font-size:1rem;margin-bottom:.3em}
+  .box p{margin:0;font-size:.93rem;color:var(--muted)}
+  /* Schritte */
+  .schritt{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--code);border-radius:12px;padding:18px 20px;margin:16px 0}
+  .schritt.ki{border-left-color:var(--ki)}
+  .schritt header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .schritt header .nr{font-family:Outfit;font-weight:700;font-size:1.6rem;color:var(--code)}
+  .schritt.ki header .nr{color:var(--ki)}
+  .schritt header h3{margin:0}
+  .felder{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;font-size:.95rem}
+  .felder dt{font-weight:700;color:var(--muted)}
+  .felder dd{margin:0}
+  .felder ul{margin:0;padding-left:1.1em}
+  code{font-family:Consolas,ui-monospace,monospace;font-size:.88em;background:#eef1f5;padding:1px 5px;border-radius:4px}
+  .quelle{font-size:.82rem;color:var(--muted);white-space:nowrap}
+  .beispiel{background:var(--bg);border-radius:8px;padding:8px 12px;font-size:.9rem;margin-top:4px}
+  table{border-collapse:collapse;width:100%;background:var(--card);font-size:.9rem;border-radius:10px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#eef1f5;font-family:Outfit;font-weight:600}
+  td.rot{background:var(--rot-bg)} td.gruen{background:var(--gruen-bg)} td.gelb{background:var(--gelb-bg)}
+  .hinweis{border:1px solid #f0d58a;background:#fffaf0;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .hinweis h3{font-size:1rem}
+  .klein{font-size:.85rem;color:var(--muted)}
+  h1,h2,h3{overflow-wrap:anywhere;hyphens:auto}
+  .tabelle{overflow-x:auto}
+  @media (max-width:640px){h1{font-size:1.5rem}.felder{grid-template-columns:1fr}.felder dt{margin-top:6px}}
+  @media print{body{background:#fff}.schritt,.box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="meta">Case Schadinsky · Gruppe 1B · Zwischenstand PoC · 03.12.2026 · Testdaten erfunden (Fall F00)</p>
+<h1>Laborwerte-Workflow: vom Laborbericht zum Berichtsentwurf</h1>
+<p class="lead">Eine Labor-PDF geht rein. Raus kommen ein Word-Entwurf des Schadstoffberichts und ein Prüfblatt, auf dem nur steht, was die Projektleitung klären muss. <strong>Nur ein Schritt nutzt KI: das Ablesen.</strong> Alles danach ist fester Code. Gleiche Eingabe, gleiches Ergebnis.</p>
+
+<h2>Der Ablauf auf einen Blick</h2>
+<div class="flow">
+  <a href="#s1"><b>1</b>Unterlagen laden</a><span class="pfeil">→</span>
+  <a href="#s2" class="ki"><b>2</b>KI liest den Laborbericht</a><span class="pfeil">→</span>
+  <a href="#s3"><b>3</b>Werte verstehen, Proben zuordnen</a><span class="pfeil">→</span>
+  <a href="#s4"><b>4</b>Ampel: Grenzwert, Parallelproben</a><span class="pfeil">→</span>
+  <a href="#s5"><b>5</b>Kopf und Vollständigkeit</a><span class="pfeil">→</span>
+  <a href="#s6"><b>6</b>Word-Entwurf und Prüfblatt</a><span class="pfeil">→</span>
+  <a href="#s7"><b>7</b>Anzeige im Chat</a>
+</div>
+<p class="legende"><span class="tag ki">KI</span> Claude über die Anthropic-API &nbsp; <span class="tag code">fester Code</span> Python-Paket <code>laborwerte</code>, ohne KI. In Langflow ist jeder Schritt ein Kasten; zwischen den Kästen wandert ein „Zustand“ (ein Datenpaket mit allen Werten und Hinweisen).</p>
+
+<h2>Fünf Grundregeln</h2>
+<div class="grid">
+  <div class="box"><h3>KI liest nur ab</h3><p>Claude überträgt, was gedruckt ist. Claude bewertet nichts, rechnet nichts um, entscheidet nichts.</p></div>
+  <div class="box"><h3>Regeln stehen im Code</h3><p>Grenzwerte, Parallelproben, Vollständigkeit: feste Regeln, die man prüfen und testen kann (47 Tests).</p></div>
+  <div class="box"><h3>Im Zweifel rot</h3><p>Was nicht eindeutig ist, wird rot. Die Ampel wird nur hochgestuft, nie zurück auf grün.</p></div>
+  <div class="box"><h3>Ampel ≠ Befund</h3><p>Die Ampel sagt, ob man den <em>Daten</em> trauen kann. Ob ein Schadstoff über dem Grenzwert liegt, steht getrennt als „Befund“.</p></div>
+  <div class="box"><h3>Der Mensch urteilt</h3><p>Probenahmestrategie, Grenzfälle, Handlungsempfehlung, Sanierungskonzept bleiben leer für die PL <span class="quelle">(BL 1A 1.2)</span>.</p></div>
+</div>
+
+<h2>Schritt für Schritt</h2>
+
+<section class="schritt" id="s1">
+  <header><span class="nr">1</span><h3>Fall-Unterlagen laden</h3><span class="tag code">fester Code</span></header>
+  <dl class="felder">
+    <dt>Was passiert</dt><dd>Liest die Unterlagen des Projekts: Probenahmeplan aus mobiplan (Probe, Raum, Bauteil, Material, Parallelprobe, Foto), Laborauftrag (welche Probe auf welchen Stoff), Objektdaten (Name, Adresse, Auftragsnummer), Grenzwerttabelle. Fehlt der Tabelle ein Stand, gibt es sofort einen roten Hinweis.</dd>
+    <dt>Womit</dt><dd>Python-Standardbibliothek (CSV, Text) · <code>einlesen.py</code></dd>
+    <dt>Wieso so</dt><dd>Der Workflow vergleicht den Laborbericht mit dem, was <em>eigentlich</em> sein müsste. Ohne Soll kein Abgleich. mobiplan ist die Quelle für Probenliste und Räume <span class="quelle">(BL 1A 1.3, BL 1C 1.1)</span>. Eine Grenzwerttabelle ohne Stand kann veraltet sein; das soll niemand übersehen.</dd>
+    <dt>Relevanz</dt><dd>Grundlage für Baustein B2 (Probenliste) und B7 (Vollständigkeit). Im Betrieb kämen die Dateien aus SharePoint <span class="quelle">(CFO 1B 3.2a)</span>.</dd>
+    <dt>Einstellbar</dt><dd>PoC-Ordner, Eingaben-Ordner, Fall (z. B. <code>F00</code>)</dd>
+  </dl>
+  <div class="beispiel"><strong>F00:</strong> 6 Proben, 9 Auftragszeilen, 3 Grenzwerte (PAK, PCB, Asbest). Grenzwerttabelle ohne Stand → <span class="tag rot">rot</span> GRENZWERTE_OHNE_STAND.</div>
+</section>
+
+<section class="schritt ki" id="s2">
+  <header><span class="nr">2</span><h3>KI-Schritt: Laborbericht lesen</h3><span class="tag ki">KI</span></header>
+  <dl class="felder">
+    <dt>Was passiert</dt><dd>Die PDF geht an Claude. Zurück kommt JSON nach festem Schema: Kopf (Objekt, Auftrag, Labor, Bestimmungsgrenzen) und je Tabellenzeile Probe, Parameter, Ergebnis <em>wie gedruckt</em>, Einheit, Seite. Bricht die Antwort ab oder ist sie kein gültiges JSON → <span class="tag rot">rot</span> LESEFEHLER, dann fehlen alle Werte und Schritt 5 meldet sie.</dd>
+    <dt>Womit</dt><dd>Anthropic Messages API: PDF als Dokument, strukturierte Ausgabe (JSON-Schema), Modell wählbar (Opus, Sonnet, Haiku 5.5) · <code>lesen.py</code>. Kosten je Lauf werden aus den Tokens berechnet und mitgeschrieben.</dd>
+    <dt>Wieso so</dt><dd>Laborberichte sehen je Labor anders aus (Layout, Spalten, Mehrseitigkeit, Querformat). Feste Ableseregeln würden an jedem neuen Layout brechen; ein Sprachmodell liest auch unbekannte Layouts. Das Schema zwingt die Antwort in eine feste Form, und die Fundstelle (Seite) macht jede Zahl nachprüfbar. Die KI bewertet bewusst nicht, weil Bewerten nachvollziehbar und wiederholbar sein muss.</dd>
+    <dt>Relevanz</dt><dd>Hier entsteht der Zeitgewinn beim Übertragen und hier liegt das Risiko (falsch abgelesen). Darum gibt es den <em>Referenzleser</em>: Er liest die Textfassung ohne KI. Gleiche Prüfblätter = richtig gelesen.</dd>
+    <dt>Einstellbar</dt><dd>Leser (<code>claude</code> / <code>referenz</code>), PDF-Pfad, Modell, API-Schlüssel, Effort (erweitert). Anweisung und Schema stehen im Code, damit Python-Lauf und Langflow gleich lesen.</dd>
+  </dl>
+  <div class="beispiel"><strong>F00:</strong> 9 Werte auf Seite 2–3, Auftrag 2026-0417, Bestimmungsgrenze PAK/PCB 0,5 mg/kg.</div>
+</section>
+
+<section class="schritt" id="s3">
+  <header><span class="nr">3</span><h3>Werte verstehen und Proben zuordnen</h3><span class="tag code">fester Code</span></header>
+  <dl class="felder">
+    <dt>Was passiert</dt><dd>
+      <ul>
+        <li>Text wird Bedeutung: „12,4“ → Zahl 12,4 · „4.800“ → 4800 · „&lt; 0,5“ → unter Bestimmungsgrenze · „n. n.“ → nicht nachgewiesen · „nachgewiesen“, „Spuren“, „ca. 1–5 Ma.-%“ → nachgewiesen.</li>
+        <li>Mehrdeutiges wie „1.5“ (Punkt ohne drei Ziffern danach) → <span class="tag rot">rot</span> WERT_UNLESBAR.</li>
+        <li>Jeder Wert bekommt seinen Raum aus mobiplan. Labor schreibt „P7“, passt nur P-007 → <span class="tag gelb">gelb</span> PROBE_KURZFORM. Passt keine oder mehrere → <span class="tag rot">rot</span> PROBE_UNBEKANNT.</li>
+      </ul></dd>
+    <dt>Womit</dt><dd>Python (reguläre Ausdrücke) · <code>werte.py</code>, <code>zuordnung.py</code></dd>
+    <dt>Wieso so</dt><dd>Das deutsche Zahlenformat ist eine typische Fehlerquelle (Komma, Tausenderpunkt). Ein falsch zugeordneter Wert landet im falschen Raum des Berichts. Beides soll fester Code entscheiden, nicht die KI.</dd>
+    <dt>Relevanz</dt><dd>Baustein B1 (Werte übernehmen) und B2 (Probenliste) · zielt auf Berichtsfehler (Problem B3a).</dd>
+    <dt>Einstellbar</dt><dd>Nichts im Flow (Regeln im Code).</dd>
+  </dl>
+</section>
+
+<section class="schritt" id="s4">
+  <header><span class="nr">4</span><h3>Ampel: Grenzwert, doppelte Werte, Parallelproben</h3><span class="tag code">fester Code</span></header>
+  <dl class="felder">
+    <dt>Was passiert</dt><dd>
+      <ul>
+        <li><strong>Grenzwert:</strong> Befund erst <em>über</em> dem Grenzwert; gleich ist kein Befund. Bei Asbest: nachgewiesen = Befund. Falsche Einheit oder Stoff ohne Grenzwert → <span class="tag rot">rot</span>.</li>
+        <li><strong>Doppelt:</strong> zwei Werte für dieselbe Probe und denselben Stoff → <span class="tag rot">rot</span>.</li>
+        <li><strong>Parallelproben</strong> (Original und Parallelprobe, Paar aus mobiplan): positiv gegen negativ → <span class="tag rot">rot</span> · eine Seite über, eine unter dem Grenzwert → <span class="tag rot">rot</span> · Abweichung ab 50 % → <span class="tag rot">rot</span> · 30 bis unter 50 % → <span class="tag gelb">gelb</span>. Abweichung = (höher − niedriger) ÷ niedriger. Nahe der Bestimmungsgrenze (unter 3 × BG) zählt die Abweichung nicht.</li>
+      </ul></dd>
+    <dt>Womit</dt><dd>Python · <code>ampel.py</code> · Grenzwerte aus <code>grenzwerte.csv</code></dd>
+    <dt>Wieso so</dt><dd>Die Parallelproben-Regeln kommen vom Fachingenieur <span class="quelle">(BL 1B 3.5a)</span>. Die Grenze 3 × BG ist eine <strong>Annahme</strong> des Teams: Nahe der Bestimmungsgrenze schwanken Messwerte stark, eine Prozent-Abweichung sagt dort wenig.</dd>
+    <dt>Relevanz</dt><dd>Kern von Baustein B1. Hier entscheidet sich, was die PL wirklich ansehen muss und was nicht.</dd>
+    <dt>Einstellbar</dt><dd>Im Flow nichts. Grenzwerte in <code>grenzwerte.csv</code>, Schwellen oben in <code>ampel.py</code> (<code>SPANNE_ROT = 0.5</code>, <code>SPANNE_GELB = 0.3</code>, <code>BG_FAKTOR = 3</code>).</dd>
+  </dl>
+  <div class="beispiel"><strong>F00:</strong> P-032 ist Parallelprobe zu P-031. P-031 Asbest „nachgewiesen“, P-032 „nicht nachgewiesen“ → beide <span class="tag rot">rot</span> PARALLEL_WIDERSPRUCH. P-034 PCB 86 mg/kg über 50 → Befund, Daten aber stimmig → <span class="tag gruen">grün</span>.</div>
+</section>
+
+<section class="schritt" id="s5">
+  <header><span class="nr">5</span><h3>Kopf und Vollständigkeit prüfen</h3><span class="tag code">fester Code</span></header>
+  <dl class="felder">
+    <dt>Was passiert</dt><dd>
+      <ul>
+        <li>Objekt und Auftragsnummer im Laborbericht gegen die Objektdaten → Abweichung <span class="tag rot">rot</span> KOPF_WIDERSPRUCH.</li>
+        <li>Textbaustein aus einem Altbericht nennt ein fremdes Objekt → <span class="tag rot">rot</span>.</li>
+        <li>Beauftragter Wert fehlt → <span class="tag rot">rot</span> PROBE_FEHLT · Wert ohne Auftrag → <span class="tag gelb">gelb</span> NICHT_BEAUFTRAGT · Probe ohne Foto → <span class="tag rot">rot</span> FOTO_FEHLT.</li>
+      </ul></dd>
+    <dt>Womit</dt><dd>Python · <code>formal.py</code></dd>
+    <dt>Wieso so</dt><dd>Falsche Kopfdaten (Objekt, Auftrags- und Berichtsnummern) sind ein bekannter Fehler <span class="quelle">(BL 1B 3.4b)</span>. Vollständigkeit (alle Proben, alle Fotos) gehört zur Regelarbeit, die ein Werkzeug übernehmen kann <span class="quelle">(BL 1A 1.2)</span>.</dd>
+    <dt>Relevanz</dt><dd>Bausteine B4 und B7 · zielt auf Berichtsfehler (B3a) und Laborauftragsfehler (B3b).</dd>
+    <dt>Einstellbar</dt><dd>Nichts im Flow.</dd>
+  </dl>
+  <div class="beispiel"><strong>F00:</strong> Kopf passt, alle 9 beauftragten Werte da, alle Fotos eingetragen → keine Hinweise.</div>
+</section>
+
+<section class="schritt" id="s6">
+  <header><span class="nr">6</span><h3>Word-Entwurf und Prüfblatt</h3><span class="tag code">fester Code</span></header>
+  <dl class="felder">
+    <dt>Was passiert</dt><dd>
+      <ul>
+        <li><strong>Entwurf:</strong> Angaben zum Objekt · Probenahme · Probenliste · Ergebnisse und Bewertung (Tabelle mit Ampelfarbe und Fundstelle „Datei, S. n“) · Abfallrechtliche Einstufung · Bewertung und Empfehlung. Vier Felder bleiben als <code>[PL füllt: …]</code> leer.</li>
+        <li><strong>Prüfblatt:</strong> nur rote und gelbe Punkte, rot oben, mit Ort und Grund.</li>
+        <li><strong>JSON</strong> mit allen Werten und Hinweisen für die spätere Auswertung.</li>
+      </ul></dd>
+    <dt>Womit</dt><dd>python-docx · <code>ausgabe.py</code>, <code>schritte.py</code></dd>
+    <dt>Wieso so</dt><dd>Der Entwurf übernimmt Regelarbeit; das fachliche Urteil bleibt beim Menschen <span class="quelle">(BL 1A 1.2)</span>. Das Prüfblatt zeigt, wo die PL hinschauen muss, statt den ganzen Bericht gegenzulesen. Die Fundstelle macht jede Zahl in Sekunden prüfbar.</dd>
+    <dt>Relevanz</dt><dd>Hier entsteht der Nutzen für den Business Case: weniger Abtippen, weniger Gegenlesen. Ein Standardbericht dauert rund 7,5 h <span class="quelle">(BL 1B 3.2c)</span>; für Payback in 12 Monaten müsste der Workflow netto 27–32 % davon sparen (Rechnung in „Oles Lösungsansatz“, Abschnitt 4.4). <strong>Gemessen ist das noch nicht.</strong></dd>
+    <dt>Einstellbar</dt><dd>Ausgabe-Ordner</dd>
+  </dl>
+</section>
+
+<section class="schritt" id="s7">
+  <header><span class="nr">7</span><h3>Anzeige im Chat</h3><span class="tag code">Langflow</span></header>
+  <dl class="felder">
+    <dt>Was passiert</dt><dd>Prüfblatt und alle Werte erscheinen als Tabelle im Langflow-Playground.</dd>
+    <dt>Womit</dt><dd>Langflow-Standardbaustein „Chat Output“</dd>
+    <dt>Wieso so</dt><dd>Für die Demo: Ergebnis sofort sichtbar, ohne Word zu öffnen.</dd>
+  </dl>
+</section>
+
+<h2>Ergebnis für den Übungsfall F00</h2>
+<div class="tabelle"><table>
+  <tr><th>Probe</th><th>Raum</th><th>Parameter</th><th>Ergebnis</th><th>Befund</th><th>Ampel</th><th>Fundstelle</th></tr>
+  <tr><td>P-030</td><td>1.02</td><td>Asbest</td><td>nicht nachgewiesen</td><td>nein</td><td class="gruen">grün</td><td>S. 2</td></tr>
+  <tr><td>P-031</td><td>1.04</td><td>Asbest</td><td>nachgewiesen</td><td>ja</td><td class="rot">rot · PARALLEL_WIDERSPRUCH</td><td>S. 2</td></tr>
+  <tr><td>P-032</td><td>1.04</td><td>Asbest</td><td>nicht nachgewiesen</td><td>nein</td><td class="rot">rot · PARALLEL_WIDERSPRUCH</td><td>S. 2</td></tr>
+  <tr><td>P-033</td><td>1.06</td><td>PAK (EPA 16)</td><td>12,4 mg/kg</td><td>nein</td><td class="gruen">grün</td><td>S. 2</td></tr>
+  <tr><td>P-033</td><td>1.06</td><td>PCB (Summe 6)</td><td>&lt; 0,5 mg/kg</td><td>nein</td><td class="gruen">grün</td><td>S. 2</td></tr>
+  <tr><td>P-034</td><td>1.08</td><td>PCB (Summe 6)</td><td>86 mg/kg</td><td>ja</td><td class="gruen">grün</td><td>S. 2</td></tr>
+  <tr><td>P-034</td><td>1.08</td><td>PAK (EPA 16)</td><td>3,1 mg/kg</td><td>nein</td><td class="gruen">grün</td><td>S. 3</td></tr>
+  <tr><td>P-035</td><td>1.09</td><td>Asbest</td><td>nicht nachgewiesen</td><td>nein</td><td class="gruen">grün</td><td>S. 3</td></tr>
+  <tr><td>P-035</td><td>1.09</td><td>PAK (EPA 16)</td><td>n. n.</td><td>nein</td><td class="gruen">grün</td><td>S. 3</td></tr>
+</table></div>
+<p class="klein">Dazu ein roter Hinweis: Grenzwerttabelle ohne Stand. Prüfblatt also: 3 × rot, 0 × gelb. Gelesen mit dem Referenzleser (ohne KI).</p>
+
+<h2>Werkzeuge im Überblick</h2>
+<div class="tabelle"><table>
+  <tr><th>Werkzeug</th><th>Wofür</th><th>Wo</th></tr>
+  <tr><td>Claude (Anthropic-API)</td><td>Laborbericht-PDF ablesen, JSON nach Schema</td><td>Schritt 2</td></tr>
+  <tr><td>Python 3.12</td><td>alle Regeln: Werte, Zuordnung, Ampel, Kopf, Vollständigkeit</td><td>Schritte 1, 3–6</td></tr>
+  <tr><td>python-docx</td><td>Word-Entwurf und Prüfblatt erzeugen</td><td>Schritt 6</td></tr>
+  <tr><td>pytest</td><td>47 Tests, eine pro Regel, plus Gesamtlauf</td><td>Entwicklung</td></tr>
+  <tr><td>Langflow 1.13</td><td>Ablauf sichtbar machen und starten; jeder Kasten ruft denselben Python-Code auf</td><td>Demo</td></tr>
+</table></div>
+
+<h2>Warum das ein Workflow ist und kein Agent</h2>
+<p>Der Lösungsweg steht vorher fest: immer dieselben Schritte in derselben Reihenfolge. Die KI wählt keine Werkzeuge und plant nichts; sie liest an genau einer Stelle ab. Nach der Faustregel aus der Vorlesung („Ein Agent lohnt sich erst, wenn der Lösungsweg vorher nicht feststeht“) ist das ein <strong>Workflow mit KI-Leseschritt</strong>. Das ist gewollt: Ein Schadstoffbericht muss nachvollziehbar und wiederholbar sein.</p>
+
+<div class="hinweis">
+  <h3>Was noch fehlt und offen ist</h3>
+  <ul>
+    <li><strong>Nicht gebaut:</strong> Abfallschlüssel je Probe (B3), Textbausteine je Befund (B5), Fotos im Bericht (B6). Im Entwurf stehen Platzhalter.</li>
+    <li><strong>Nicht gemessen:</strong> Zeitersparnis und Kosten je Lauf mit Claude. Der Claude-Lauf ist gebaut, aber noch nicht gegen die echte API gelaufen.</li>
+    <li><strong>Offen:</strong> Ob Claude im Messlauf lesen darf. Claude hat die Testdaten mit erzeugt; ein unabhängiges Lesemodell wäre sauberer.</li>
+    <li><strong>K.-o.-Kriterium für echte Daten:</strong> EU-Verarbeitung und kein Training beim KI-Baustein <span class="quelle">(GF 1B 3.4a)</span>. Im PoC laufen nur erfundene Testdaten.</li>
+  </ul>
+</div>
+
+<p class="klein">Code: <code>07 Arbeitsplätze/Ole/PoC/</code> · Flow: <code>PoC/langflow/Laborwerte-Workflow.json</code> · Bauplan: <code>Konzepte/Bauplan Laborwerte-Workflow.md</code></p>
+</div>
+</body>
+</html>

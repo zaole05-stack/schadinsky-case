@@ -69,6 +69,13 @@ tags: [glossar, abkürzungen]
 | **RFA** | Röntgenfluoreszenzanalyse (Vor-Ort-Messgerät, Wunsch von Blanco) |
 | **RV** | Rahmenvertrag (Abrufe von Wohnungsbaugesellschaften) |
 | **TRGS 505 / 519 / 521** | Technische Regeln für Gefahrstoffe: Blei / Asbest / Faserstäube (KMF) |
+| **TRGS 551** | Technische Regel für Gefahrstoffe: Teer und andere Pyrolyseprodukte (PAK) |
+| **VDI 3866 / VDI 3876** | Probenahme und Analytik Asbest; Blatt 5 = Gehaltsklassen (n. n., Spuren, ca. 1–5 … über 50 Ma.-%); VDI 3876 = niedrige Nachweisgrenze für Putze, Spachtel, Fliesenkleber |
+| **PSF** | Putze, Spachtelmassen und Fliesenkleber (Asbest-Verdachtsgruppe) |
+| **BG** | Bestimmungsgrenze eines Laborverfahrens |
+| **BaP / PAK (16 EPA)** | Benzo[a]pyren / Summe der 16 PAK nach US-EPA-Liste |
+| **Fraktionsblatt** | Blatt je Abfallfraktion im Entsorgungskonzept; Vertragsbestandteil beim Auftrag an den Entsorger |
+| **XRechnung / ZUGFeRD** | Formate der E-Rechnung |
 | **VDI 6202** | Schadstoffbelastete bauliche Anlagen; Blatt 3 = Asbesterkundung |
 
 ## Betriebswirtschaft & KI
@@ -79,5 +86,10 @@ tags: [glossar, abkürzungen]
 | **DB** | Deckungsbeitrag |
 | **PoC** | Proof of Concept |
 | **RAG** | Retrieval-Augmented Generation: KI antwortet auf Basis eigener Dokumente mit Quellen |
+| **MCP** | Model Context Protocol: offenes Protokoll, wie KI-Anwendungen Werkzeuge und Daten anderer Systeme finden und nutzen (Hub statt 1:1) |
+| **ReAct / CoT** | Agent-Muster Denken–Handeln–Beobachten / Chain-of-Thought (Schritt für Schritt ohne Werkzeug) |
+| **CoE** | Center of Excellence: zentrale Einheit für Standards und Bewertung von KI-Anwendungen |
+| **OOS** | Out of Scope: was der Agent ausdrücklich nicht tut |
+| **AI Act** | EU-Verordnung über KI, vier Risikoklassen; Art. 4 KI-Kompetenz gilt seit 02.02.2025 |
 
 Siehe auch: [[Nachweisverfahren – 3 Szenarien]], [[Business Network & Akteure]]

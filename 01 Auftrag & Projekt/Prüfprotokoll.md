@@ -7,6 +7,200 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 05.12.2026 – Ist-Prozess Laborwerte bis Gutachten ([[Ist-Prozess Laborwerte bis Gutachten]], Stand 05.12.2026)
+
+**Prüfgegenstand:** neue Notiz des Projektmanagers, Grundlage für Auftragsschritt 3 (Soll-Workflow Laborwerte → Grenzwertvergleich → Gutachten). Geprüft: alle 16 Zeilen der Prozesstabelle, die Datenschutz-Tabelle, das Mermaid-Diagramm, alle Stolpersteine und Annahmen, alle Lücken L1–L13 und DF3/DF15/DF16. Gegen die Volltexte Iteration 1 und 3 (GF, CFO, BL; Iteration 2 hat keinen Volltext), das Muster-PDF `Mustergutachten_Schadstofferkundung_25-0815.pdf` (mit pdftotext gelesen), Case-Intro und OnePager (nur „eigenes Labor“), [[Muster – Kurzbericht Schadstofferkundung]], [[Dokumentenfluss]] (Abschnitt Schadstoffbericht), [[Widersprüche & Datenlücken]] (#10, #11, DF3, DF6, DF15, DF16, UR7) und [[Schwachstellen]] (S01–S09, S50–S52). Zeilenangaben (Z) beziehen sich auf die Notiz am 05.12.2026. **Schwere:** schwer / mittel / leicht.
+
+**Urteil: ein schwerer Mangel (I1, eine falsche Lücke).** Keine falsche Tatsache, kein falscher Code. Alle 33 Codes und alle wörtlichen Zitate habe ich im Volltext gefunden. Auch die besonders zu prüfenden Codes (BL 1B 1.8a/b, GF 1B 1.2b, CFO 1C 1.2, CFO 1A 1.2, BL 1B 1.7a, BL 2B 1.1, BL 1A 1.1/1.2, BL 1B 1.6a, BL 1B 1.1c, GF 1B 1.4a/b) zeigen auf die richtige Person und die richtige Antwort. Die Mängel liegen bei Lücken, die zum Teil schon beantwortet sind, bei drei Aussagen ohne Kennzeichnung und bei einem ungenauen Zitat.
+
+Stichprobe: alle Aussagen, 148 von 148 (137 Sachaussagen mit Quelle und Stolpersteine, 11 Annahmen und Ableitungen), dazu 16 Lücken. Ergebnis: **belegt 137 · abgeleitet 10 (davon 3 ohne Kennzeichnung oder zu weit) · unbelegt 1 · falsch 0.** Lücken: 12 echt, 1 falsch (L1), 3 teilweise beantwortet (L2, L5, L9).
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| I1 | Ist-Prozess Z26, Z126 | L1: Ob die Abruf-/Bestellnummer des Kunden in der bauAV steht, ist offen | Muster KB 25-0815, Lesehilfe | **falsche Lücke (schwer)** | Die Lesehilfe des Musters nennt als Quelle für das Deckblatt (mit „Abrufnummer“) „Stammdaten aus der Auftragsverwaltung (bauAV)“ und für Kap. 1 „bauAV, Abruf des Kunden“. Die eigene Notiz [[Muster – Kurzbericht Schadstofferkundung]] Z23 und Z68 hält das schon fest. Dazu kommt CFO 1B 3.1: „jeder Abruf hat eine eigene Auftragsnummer“ | L1 schließen: „Abrufnummer kommt laut Muster aus den bauAV-Stammdaten (Muster KB 25-0815, Lesehilfe)“. Offen bleibt nur, wie das Feld in der bauAV heißt und ob man es exportieren kann. Das ist ein Detail für den Soll |
+| I2 | Z29, Z127 | L2: Wer wählt Labor, Parameter und Express? | BL 1B 3.4a/b; W&D DF6 | **Lücke teilweise falsch (mittel)** | Die Rolle ist beantwortet: Der PL löst den Laborauftrag aus (BL 1B 3.4b). [[Widersprüche & Datenlücken]] DF6 sagt: „Rolle geschlossen 02.12.“ Auch die Laborwahl je Parameter ist belegt (A Asbest/KMF, B Chemie, C Ausweich und Express, BL 1B 3.4a). Die Zeile Z29 nennt beides selbst und setzt danach „Wer … wählt“ trotzdem als Lücke | L2 einengen auf: „Nach welcher Regel werden Parameterumfang und Express gewählt? (UR7)“. „Wer“ streichen |
+| I3 | Z31, Z130 | L5: „Mobile Labore: in keiner Quelle erwähnt“; Vor-Ort-Messungen offen | BL 1B 1.1d, BL 1B 1.1a (Schritt 9), BL 1B 3.4a, BL 2B 1.7 | **Lücke teilweise beantwortet (mittel)** | Mobile Labore kommen tatsächlich nirgends vor. Messungen vor Ort sind aber belegt: „Messinstitute für die Freigabemessungen nach einer Asbestsanierung … Ergebnis nach ein paar Tagen“ (BL 1B 1.1d), Freigabemessung (BL 1B 1.1a, Schritt 9), Sonderlabore „für Sonderfälle wie Raumluftmessungen“ (BL 1B 3.4a). Alle gehören zur Sanierung, nicht zum Erkundungsbericht. Die Messinstitute fehlen in der Notiz | in Z31 und L5 ergänzen: Vor-Ort- und Raumluftmessungen gibt es, über Messinstitute und Sonderlabore, aber in der Sanierungsphase. Für den Kurzbericht ist kein solcher Eingang belegt. L5 einengen auf „im Kurzbericht?“ |
+| I4 | Z34, Z134 | L9: Welchen mobiplan-Ausgang nutzt der PL? | BL 2B 1.5, BL 1A 1.3 | echte Lücke, Hinweis fehlt (leicht) | BL schlägt Testfälle „jeweils mit mobiplan-Export, Laborbericht und fertigem Gutachten“ vor (BL 2B 1.5). Ein Export je Standardbericht ist also vorhanden. Welches Format der PL beim Schreiben nutzt, bleibt offen | Hinweis BL 2B 1.5 in L9 aufnehmen |
+| I5 | Z40 | Versand „PDF per E-Mail (BL 1B 1.1c: ‚alles als PDF raus‘)“ | BL 1B 1.1c | **unbelegt (mittel)** | BL 1B 1.1c belegt nur „PDF“. „Per Mail“ steht dort bei Angebot, Auftrag und Laborauftrag, nicht beim Gutachten. Die Notiz widerspricht sich außerdem selbst, denn L12 fragt nach dem Kanal. Derselbe Mangel steht in [[Dokumentenfluss]] Schadstoffbericht Schritt 8 („E-Mail mit PDF“) | „PDF (BL 1B 1.1c); Kanal [Annahme: E-Mail; L12]“. Im Dokumentenfluss gleich korrigieren |
+| I6 | Z36 | Grenzwertvergleich ergibt „Beurteilungswert, markierte Überschreitung (BL 2B 1.4)“ | BL 2B 1.4 | abgeleitet, zu weit (mittel) | In BL 2B 1.4 steht „Grenzwertvergleich mit Markierung aller Überschreitungen“ in der Liste dessen, was man **an einen Agenten delegieren könnte**. Das ist ein Soll und kein heutiger Ablauf. Heute belegt sind nur „vergleichen“ (BL 1A 1.1) und bei der Prüfung „Werte gegen Grenzwerte“ (BL 2B 1.4). Die Ampel stammt aus dem Muster. Gleiche Stelle im Dokumentenfluss Schritt 5 | „→ Bewertung je Wert (BL 1A 1.1); im Muster Ampel und Stand der Tabelle“. „Markierte Überschreitung“ streichen oder als Soll kennzeichnen |
+| I7 | Z27 | „Fehlende Kundeninfos (Baujahr, Pläne) und nicht organisierter Zugang → zweite Begehung, 3–4 h“ | BL 1C 1.3 | abgeleitet, zu weit (mittel) | Im Volltext führt nur der Zugang zur zweiten Begehung („Die Mieter sind nicht da, also zweite Begehung“). Fehlende Kundeninfos stehen dort als eigener Punkt, ohne Folge | Satz trennen: fehlende Kundeninfos (BL 1C 1.3); nicht organisierter Zugang → zweite Begehung, 3–4 h (BL 1C 1.3) |
+| I8 | Z108 | Stolperstein 9 unter „Belegt“: „Klärregeln nur im Kopf von BL (BL 1B 3.3a, 1B 3.5a)“ | BL 1B 3.5a, 2B 1.4 | abgeleitet ohne Kennzeichnung (mittel) | BL 1B 3.5a nennt die Regeln, sagt aber nicht, dass sie nur im Kopf stehen. „Nur im Kopf“ sagt BL 2B 1.4 über die **Prüf-Checkliste**. S52 hält das als Schluss fest | „Klärregeln nicht schriftlich festgelegt [abgeleitet aus BL 1B 3.5a, 2B 1.4; S52]“ |
+| I9 | Z28 | Zitat „im Keller … öfter, als man denkt“ | BL 1B 1.2 | belegt, Zitat ungenau (mittel) | Der Volltext lautet „im Keller ohne Steckdose öfter vor, als man denkt“. Die Auslassung verschluckt auch das „vor“, das nach „öfter“ steht | wörtlich „im Keller ohne Steckdose öfter vor, als man denkt“ |
+| I10 | Z74–76, Z116 | Diagramm: „Alle Berichte da? → nein, warten → ja → Zuordnung“ | Annahme A2 | Annahme als Ablauf gezeichnet (mittel) | A2 nennt zwei gleichwertige Möglichkeiten (warten oder mit dem ersten Teilbericht anfangen). Das Diagramm zeigt nur die erste und markiert nur L8, nicht A2 | Knoten G mit „Annahme A2“ beschriften oder den Pfad „mit Teilbericht beginnen“ gestrichelt ergänzen |
+| I11 | Z28, Z95 | Papier bei leerem Akku gestrichelt; Legende: „Gestrichelt = belegt, aber selten, oder nicht belegt“ | BL 1B 1.2 | leicht | BL sagt „öfter, als man denkt“, also nicht selten. Die Legende fasst außerdem zwei verschiedene Bedeutungen in einem Linientyp zusammen | Legende trennen (gestrichelt = Nebenweg; „?“ im Knoten = Lücke) |
+| I12 | Z28 | Begehung: „Zusammensetzung offen (DF16)“ | Muster KB 25-0815, Kap. 3.1 | echte Lücke, Hinweis fehlt (leicht) | Im Muster nehmen eine Projektleiterin und ein Probenehmer an der Begehung teil („sachkundig nach TRGS 519 Anlage 3“). Die Namen sind erfunden, die Rollen zeigen aber den Aufbau | als Hinweis zu DF16 ergänzen, Lücke offen lassen |
+| I13 | Z37 | Klärfall: „PL [Annahme: BL sagt ‚wir‘, BL 2B 1.3]“ | BL 1B 3.3c, BL 1B 1.7b | Annahme vertretbar, Begründung unvollständig (leicht) | In BL 1B 3.3c spricht BL in der Ich-Form („finde ich die Erklärung“). Nach BL 1B 1.7b fragen die Kollegen bei Fachfragen meist bei ihm nach („Matteo, kurze Frage …“). BL als Klärinstanz fehlt in Schritt 12 und im Diagramm | in Schritt 12 ergänzen: Rückfrage bei BL (BL 1B 1.7b), BL 1B 3.3c in Ich-Form |
+| I14 | Z29, Z105 | „Parameter vergessen → fällt **oft** erst beim Entsorger auf“ | BL 1A 1.4 | belegt, leicht überzeichnet (leicht) | Im Volltext steht: „das merkt man erst, wenn der Entsorger danach fragt“. Ein „oft“ kommt nicht vor (das gleiche „oft“ steht auch in S08) | „oft“ streichen |
+| I15 | Z109 | Stolperstein 10: „Bericht liegt 2–3 Wochen, weil Baustellen vorgehen“ | BL 1B 1.1b | belegt, Bezug fehlt (leicht) | Die Zahl stammt aus dem 24-WE-Projekt, einem Gutachten mit Kataster und damit nach #10 kein Standardbericht. In Z38 steht das richtig, im Stolperstein fehlt der Bezug | „(24-WE-Projekt, Kataster)“ ergänzen |
+| I16 | Z39, Z88 | Diagramm: Prüfer „BL oder erfahrener PL“ | BL 1B 3.2a, 2B 1.4 | leicht | Im Volltext heißt es „zwei erfahrene Kollegen“ bzw. „ein erfahrener Kollege“. Ob diese Kollegen PL sind, sagt der Volltext nicht | „erfahrener Kollege“ |
+| I17 | Z32, Z117 | A3: Fällt der PL aus, sehen andere den Laborbericht nicht | BL 1B 3.4b | Annahme, Gegenbeleg fehlt (leicht) | Labor A stellt den Bericht zusätzlich in ein Kundenportal (rund 50 % der Proben). Wer darauf zugreifen kann, ist offen | A3 einschränken: „außer Labor A (Portal, Zugriff offen)“ |
+
+**Geprüft und ohne Befund:** Schritte 1, 4, 6, 8, 10, 13, 14 und 16 vollständig. Alle Zahlen stimmen: 1.000 Aufträge, 320/60/90/45, 3.500 Proben, die Laboranteile 50/30/15/5, 5–10 Werktage, Express 1–3 Tage mit 50–100 % Aufpreis, 3.500 € für 30 Proben, 7,5–8 h, 20–30 min, 3 bzw. 1 von 10, 4 bzw. 1 von 10, 1 von 20, 6–7 bzw. 4 von 10, 3 von 10, 5–8 Zeilen, PAK 100 bzw. 1.000 mg/kg, 1.000 Eingangsrechnungen mit 5 h je Woche, 3–4 Wochen. Die Zahlen aus dem Muster stimmen ebenfalls: 3–15 Proben, zwei Labore für sechs Proben, Prüfberichte vom 21.08. und 25.08., P02 mit Spuren und 2.800 mg/kg, Layout von Deckblatt, Kopf- und Fußzeile, Anlagen 1–3, Ampel, Stand 07/2025. Das eigene Labor ist belegt: Case-Intro „Schadstofferkundung mit eigenem Labor“, OnePager „akkreditierte Partnerlabore und eigenes Labor“, CFO 2B 1.6, GF 1B 1.1a. Die Datenschutz-Tabelle ist vollständig belegt (CFO 1B 3.3, BL 2B 1.7, GF 1B 1.7a, BL 2B 1.5). Diese Lücken sind echt, im Volltext findet sich nichts: L3 (nur „Kurier oder wir bringen sie selbst“), L4, L6, L7 (nur „Outlook-Postfächer“, CFO 1A 1.3), L8, L10 (bei „Nutzung“ gibt es nur GF 2B 1.7 zum Sanierungskonzept, im Muster hängt die Empfehlung vom Vorhaben ab, nicht der Beurteilungswert), L11 (kein AGB-Treffer, im Muster keine AGB), L12, L13 (BL 1B 3.4b nennt auf dem Laborauftrag nur Projekt- und Probennummer). DF3, DF15 und DF16 stimmen mit [[Widersprüche & Datenlücken]] überein.
+
+### Typ-Prüfung
+Entfällt. Die Notiz beschreibt nur den Ist-Ablauf und stuft nichts als Agent oder Workflow ein. Die einzige Soll-Stelle („markierte Überschreitung“) behandelt I6.
+
+### Konsistenz
+- **#10 eingehalten.** Die Mengenbasis (Z20) setzt Standardbericht = Kurzbericht mit 320 aus Rahmenverträgen. Die Zahlen aus dem 24-WE-Projekt (Kataster) sind in der Tabelle als solche markiert, nur Stolperstein 10 nicht (I15).
+- **#11 eingehalten.** Die Quote aus BL 1B 3.3b steht als „von 10 unklaren Proben“ da, mit Verweis auf #11, und wird nicht auf Berichte umgerechnet.
+- **DF6 / UR7: Widerspruch.** L2 fragt nach dem „Wer“, das am 02.12. geschlossen wurde (I2).
+- **Dokumentenfluss:** Die Schritte stimmen inhaltlich überein. Zwei Mängel stehen in beiden Notizen gleich: Versand „per E-Mail“ (I5) und „markierte Überschreitungen“ (I6, Dokumentenfluss Schritt 5). Die Korrektur muss in beiden Notizen erfolgen.
+- **Schwachstellen:** Die Verweise auf S01, S02, S04–S09 und S50–S52 passen inhaltlich. Stolperstein 5 (Einheiten) hat keinen S-Verweis, inhaltlich gehört er zu S05.
+- **Mermaid:** Die Syntax ist ohne erkennbare Fehler (Knoten, Kanten mit Beschriftung, Zylinder `[( )]`, Rauten). Gerendert habe ich das Diagramm nicht. Inhaltlich passt es zur Tabelle, mit I10, I11, I13 und I16 als Ausnahmen.
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Ablauf Schritte 7–14 | „Der Prozess ist fast nur aus der Sicht von BL beschrieben, also des Prüfers. Wie ein PL wirklich arbeitet (welcher mobiplan-Ausgang, wann er anfängt, wie er ablegt), hat niemand gefragt.“ | Keine Runde 4. Die Grenze offen nennen und die Schritte 8–11 in der von CFO vorgeschlagenen Zeitaufschreibung (CFO 1C 1.3, 2B 1.2) je Arbeitsschritt erheben lassen |
+| Mehrere Labore, Berichte zeitversetzt (Z29, Z32, A1, A5) | „Das Muster ist erfunden. Wie viele Standardberichte brauchen wirklich zwei Labore?“ | Aus den Anteilen (A Asbest 50 %, B Chemie 30 %, BL 1B 3.4a) lässt sich das nicht ableiten. Die Lücke als Annahme kennzeichnen und im PoC-Testsatz Fälle mit einem und mit zwei Laboren mischen |
+| Klärfall-Häufigkeiten (Z37) | „Das sind ‚grobe Zahlen aus dem Bauch‘ (BL 1B 3.3), ‚gezählt hat das bisher keiner‘ (BL 1B 3.2).“ | In Z37 „Schätzung BL“ dazuschreiben. Messen lässt sich das in der Baseline vor dem Pilot (GF 1B 3.1, CFO 1A 1.4) |
+| Eingang Laborbericht nur über das Postfach des PL (Z32, A3) | „Labor A liefert zusätzlich ins Portal, und das ist die Hälfte der Proben. Der Eingangskanal für den Workflow ist damit nicht eindeutig.“ | A3 einschränken (I17). Im Soll beide Kanäle als Variante führen |
+
+### Nachprüfung 05.12.2026 (nach Einarbeitung durch den Projektmanager)
+Geprüft wurden nur die geänderten Stellen, gegen die Volltexte Iteration 1/3 und das Muster-PDF (Kap. 3.1 mit pdftotext gelesen).
+- **I1–I10, I12–I17 behoben.** Die Codes und Zitate der Korrekturen stimmen: BL 1B 1.2 (jetzt wörtlich), BL 1C 1.3 (getrennt, „Vollmacht“ belegt), BL 1B 1.1d (Messinstitute), BL 2B 1.5 (mobiplan-Export), BL 1B 3.3c (Ich-Form), CFO 1C 1.3 (Zeitaufschreibung je Arbeitsschritt), BL 1B 3.3 und 3.2 („grobe Zahlen“ bzw. „grob geschätzt“).
+- **BL 1B 1.7b richtig.** Der Volltext Iteration 1 BL, Abschnitt „1B R3 1.7b“, enthält „Matteo, kurze Frage …“. Die Frage dort betrifft Fachwissen allgemein, nicht nur Klärfälle. Als Beleg für „BL als Ansprechpartner“ reicht das.
+- **I11 im Kern behoben.** „Selten“ ist gestrichen. Die Legende fasst weiter zwei Bedeutungen unter „gestrichelt“ zusammen, nennt aber zu jeder Bedeutung die Fälle. Das ist vertretbar.
+- **Neu, leicht (Z28):** „im Muster PL und ein Probenehmer ‚sachkundig nach TRGS 519‘“. Im Muster Kap. 3.1 gilt die Sachkunde nur für den Probenehmer („Probenehmer, sachkundig nach TRGS 519 Anlage 3“). Die Projektleiterin steht dort ohne diesen Zusatz. Vorschlag: „PL und ein Probenehmer (dieser sachkundig nach TRGS 519 Anlage 3)“.
+- **Neu, Konsistenz (leicht):** I5 und I6 sind in der Ist-Prozess-Notiz behoben, in [[Dokumentenfluss]] aber nicht. Dort stehen noch Schritt 5 „markierte Überschreitungen (… 2B 1.4)“ und Schritt 8 „E-Mail mit PDF (BL 1B 1.1c)“.
+- **A6 und „Grenzen der Quellenlage“: ohne Befund.** A6 ist richtig als Annahme gekennzeichnet. Kosmetisch: A6 steht in der Liste vor A5.
+
+**Urteil: Keine schweren Mängel.** Es bleiben zwei leichte Mängel.
+
+---
+
+## Prüfung 05.12.2026 – Prüfung neue Dozentenquellen (05.12.2026)
+
+**Geprüfte Dateien (alle neu oder am 05.12. ergänzt, nicht committet):**
+1. [[Impuls 3 – Einbettung KI-Agent]] gegen `99 Quellen/Case & Vorlesung/IuK@WI WS2627_Impuls3.pdf`
+2. [[Checkliste für KI-Agenten]] gegen `IuKWI_WS2627 Agent Checkliste.pdf`
+3. [[KI-Governance & EU AI Act]] gegen `IuKWI_WS2627 KI Governance.pdf`
+4. [[Muster – Kurzbericht Schadstofferkundung]] gegen `Musterdokumente/Mustergutachten_Schadstofferkundung_25-0815.pdf`
+5. [[Muster – Auftrag an Entsorger]] gegen `Musterdokumente/Muster_Auftrag_Entsorger_F03.pdf`
+6. [[Prüfraster Dauerbetrieb]]: Status ✅/◐/❌ gegen den Vault
+7. Ergänzungen 05.12. in [[Prozess – Schadstoffbericht]], [[Prozess – Abfallmanagement & Entsorgung]], [[Dokumentenfluss]] (Callout „Ergänzung 05.12.2026“) und [[Widersprüche & Datenlücken]] (Konzistenzprüfung Muster, DF20)
+
+**Urteil: Die Folien und Muster sind treu wiedergegeben. Es gibt keinen schweren Mangel.**
+- Die AI-Act-Fristen stimmen mit der Folie überein, alle sieben Daten.
+- Die Bildfolien 8 und 22 sind korrekt als Lücke markiert. Die Vermutung zu den fünf Mustern ist korrekt als `[Annahme]` markiert.
+- Muster-Daten werden nirgends als Unternehmensfakt verwendet, ohne dass ein Interview sie stützt.
+- **Schwächen:**
+  - Drei eigene Einordnungen sind nicht als solche gekennzeichnet: CoT = Workflow, „eher Workflow“ (zweimal), „vier Datenquellen bestätigt“.
+  - Die Notizen widersprechen sich bei der Zahl der PoC-Quellen.
+  - Es gibt eine falsche Neuheitsbehauptung („Rechnungsprüfung neu“).
+  - Das Prüfraster ist bei K2, Review, KI-Kompetenz und E9 zu streng und bei E8 zu großzügig. K8 trägt einen falschen Code.
+
+**Mängel: schwer 0 · mittel 10 · leicht 17.**
+
+Stichprobe: 34 von rund 120 prüfbaren Aussagen (gut 28 %). Vorrang hatten Interview-Codes, die Prüfraster-Status und die Fristen. Folien und Muster habe ich vollständig gegengelesen, die Codes per Stichprobe im Volltext geprüft.
+Stufen: **belegt 26 · abgeleitet (nicht gekennzeichnet) 3 · unbelegt 2 · falsch 3.**
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Impuls 3, Z60 | Kein eigener IT-Mitarbeiter | GF 1B 3.2a | belegt | Wörtlich ähnlich: „Einen eigenen IT-Mann wird es nicht geben“ | – |
+| 2 | Impuls 3, Z60 | 17–18 Mitarbeitende | Profil (One-Pager 21.10.) | belegt | Stimmt | – |
+| 3 | Impuls 3, Z25 | Fester Ablauf mit LLM-Schritt (Laborbericht lesen) = „Chain-of-Thought in einem Workflow“, erst ReAct ist agentisch | Folie 3/4 | abgeleitet, nicht gekennzeichnet | **mittel.** Folie 4 führt CoT unter „Der Agent-Loop in der Praxis“, Folie 3 als Strategie *des Agenten*. Die Gleichsetzung CoT = Workflow ist eigene Lesart. Das Lesen eines PDFs ist Extraktion, kein CoT | Als `[eigene Einordnung]` kennzeichnen oder an die Folie anpassen |
+| 4 | Impuls 3, Z53 | PoC mit **einer** Quelle (Laborbericht-PDF) | – | falsch (intern) | **mittel.** Widerspricht dem Muster KB, Z68 („vier Quellen des Workflows“), dem Bauplan (Laborbericht, mobiplan-Export, Laborauftrag, Objektdaten) und den Benchmarks (mobiplan- und Laborauftragslisten) | Quellenzahl in allen Notizen vereinheitlichen |
+| 5 | Checkliste | 8 Kernfunktionen + 9 Einbindungspunkte | Folie | belegt | Vollständig und inhaltlich richtig. Die K/E-Codes sind als eigene markiert | Leicht: Hinweis, dass die Reihenfolge von der Folie abweicht |
+| 6 | Governance | Drei Ebenen, fünf Lebenszyklusphasen, Normen | Folie | belegt | Deckungsgleich | – |
+| 7 | Governance | Sieben AI-Act-Fristen | Folie | belegt | Alle sieben Daten stimmen mit der Folie überein. Gesetzestext nicht geprüft, Auftrag war nur Folie gegen Notiz | – |
+| 8 | Governance, Z54 | „Art. 4 trifft jedes Unternehmen“ | – | abgeleitet | **leicht.** Geht über die Folie hinaus und ist eine Rechtsaussage | Kennzeichnen. Rechtsprüfung durch den Recherche-Agenten |
+| 9 | Governance, Z55 | „2B 1.4b“ | GF 2B 1.4b | belegt | **leicht.** Das Personenkürzel fehlt im Code | `GF 2B 1.4b` schreiben |
+| 10 | Governance | GF will Daten in der EU, Kontrolle behalten | GF 1B 3.3a/3.3b | belegt | Stimmt | – |
+| 11 | Muster KB | Verhältnis 70/30 | BL 1A 1.2 | belegt | Stimmt | – |
+| 12 | Muster KB | Probe 14, 0,21 / 0,12 | BL 1A 1.4 | belegt | Stimmt | – |
+| 13 | Muster KB | Fallnummer 25-0412-P07 | BL 1B 3.4b | belegt | Stimmt | – |
+| 14 | Muster KB | Ein-Jahres-Regel | BL 1B 1.6a | belegt | Stimmt | – |
+| 15 | Muster KB | „gut einen Arbeitstag“ | BL 1B 1.2 | belegt | Stimmt | – |
+| 16 | Muster KB | PAK 100 mg/kg Berlin/Brandenburg | GF 1C 1.4 | belegt | Stimmt | – |
+| 17 | Muster KB, Z35 | Deckblatt bis Kap. 4 und Kap. 7 überwiegend aus Daten füllbar | – | abgeleitet, nicht gekennzeichnet | **leicht.** Plausibel, aber eigene Einschätzung | Als eigene Einschätzung kennzeichnen |
+| 18 | Muster KB, Z66 | Prof-Feedback: Layout nach Original-Gutachten | – | unbelegt | **mittel.** Im Vault gibt es keine Quellnotiz zum Prof-Feedback, nur das PM-Gedächtnis und die unversionierte Notiz [[Ist-Prozess Laborwerte bis Gutachten]] | Feedback mit Datum im [[Entscheidungslog]] oder in einer Quellnotiz festhalten |
+| 19 | Muster KB, Z51 | Blanco als Prüfer im Prüfvermerk | BL 2B 1.4 | belegt | Laut Muster sind die Namen fiktiv. Die Rolle stützt BL 2B 1.4, daher zulässig | – |
+| 20 | Muster EA | 10–20 % Abweichung, Mengenbilanz je Nachweis, Rechnung prüfen | BL 1B 1.4b | belegt | Stimmt | – |
+| 21 | Muster EA | Schleife 1 = Nachanalyse für zusätzliche Parameter | BL 2B 1.1 | belegt | Stimmt | – |
+| 22 | Muster EA | „am Ende alles zusammenpassen“ | BL 2B 1.2 | belegt | Stimmt | – |
+| 23 | Muster EA | 20–30 Fraktionen | BL 1B 1.6a, GF 2B 1.6 | belegt | Stimmt | – |
+| 24 | Muster EA, Z56 + Callout Abfall-Prozess | „Feste Regeln, kein Ermessen: eher Workflow als Agent“ | – | abgeleitet, nicht gekennzeichnet | **mittel.** Eigene Typ-Einordnung ohne Kennzeichnung, siehe Typ-Prüfung | `[eigene Einordnung]` ergänzen, Gegenposition notieren |
+| 25 | Muster EA, Z68 + Dokumentenfluss-Callout | „Neu gegenüber dem Vault: Schritt 9 Rechnungsprüfung“ bzw. „Zwei Schritte fehlen … Rechnungsprüfung“ | BL 1B 1.4b | falsch | **mittel.** Die Rechnungsprüfung steht schon in BL 1B 1.4b („die Rechnung des Entsorgers prüfen“) und in [[Dokumentenfluss]] Abfall, Zeile 9 („geprüfte Entsorgerrechnung“). Neu ist nur die Auftragsbestätigung | Neuheit auf die Auftragsbestätigung beschränken |
+| 26 | Prüfraster K8 | „Echte Fälle erst im Pilot (BL 2B 1.5)“ | BL 2B 1.5 | falsch (Code) | **mittel.** Blanco bietet dort anonymisierte echte Fälle für den PoC an, der Code stützt also eher das Gegenteil. Den PoC mit erfundenen Daten tragen GF 1B 3.4b / 3.5 | Code und Begründung korrigieren |
+| 27 | Prüfraster, KI-Kompetenz ❌ | „Schulung der PL nicht geplant“ | CFO 2B 1.4 | falsch | **mittel.** In [[Leitplanken]] §4 steht „Schulung/Weiterentwicklung ≤ 5 T€“ (CFO 2B 1.4). [[Annahmen & Basiswerte]] §7.4 / UP5 rechnet mit Schulung | Status ◐ |
+| 28 | Prüfraster, Review ❌ | Regelmäßiger Testlauf nicht geplant | CFO 1B 3.4c | belegt (Gegenbeleg) | **mittel.** CFO 1B 3.4c plant eine regelmäßige QS: Stichproben gegen die Quellen, Fehlerliste, Freigabe von Regeländerungen, rund 80 h/Jahr (Leitplanken §5). Es fehlt nur „mit dem Testset“ | Status ◐, Lücke präzise benennen |
+| 29 | Prüfraster E9 ◐ | Erfolgsmessung im Betrieb offen | CFO 2B 1.2, CFO 1B 3.4c | belegt (Gegenbeleg) | **mittel.** Übersehen: die Stichproben mit Fehlerliste (CFO 1B 3.4c) und die geplante Baseline mit vier Wochen Zeiterfassung (CFO 2B 1.2) | Belege aufnehmen. Der Status ◐ kann bleiben |
+| 30 | Prüfraster K2 ◐ | „OOS-Liste fehlt“ | GF 2B 1.3 | belegt (Gegenbeleg) | **mittel.** Die Spalte „Nie autonom“ in [[Leitplanken]] §1 (GF 2B 1.3) ist faktisch die OOS-Liste. Dazu kommen die Scope-Grenzen in den Benchmarks §0 und §5c | Auf die Leitplanken verweisen. Fehlt nur die Form, nicht der Inhalt |
+| 31 | Prüfraster K3 | Streit um die Claude API | – | unbelegt | **leicht.** Steht nur im PM-Gedächtnis, nicht im Vault | Quelle nennen oder streichen |
+| 32 | Prüfraster E7 | Parallelbetrieb (2B 1.5) | GF 2B 1.4a | falsch (Code, leicht) | **leicht.** Der Parallelbetrieb stammt aus GF 2B 1.4a. „Vollbetrieb ausgeschlossen“ ist ein nicht gekennzeichneter Schluss | Code korrigieren, Schluss kennzeichnen |
+| 33 | Prüfraster, Testset ✅ | Testset vom GF gefordert | GF 1B 3.1a | belegt | Stimmt | – |
+| 34 | Prüfraster, Datenschutz ◐ | Keine echten Personendaten im PoC | GF 1B 3.5 | belegt | Stimmt | – |
+
+Hinweis zur Zählung: Ich habe #32 bei „falsch“ nicht mitgezählt, weil die Sache stimmt und nur der Code verrutscht ist. Die drei „falsch“ sind #25, #26 und #27. Die zwei „unbelegt“ sind #18 und #31.
+
+### Mängelliste nach Schwere
+
+**Schwer (0):** keiner.
+
+**Mittel (10):**
+1. [[Impuls 3 – Einbettung KI-Agent]], Z25: Die Lesart CoT = Workflow ist nicht gekennzeichnet und widerspricht der Rahmung auf Folie 3/4 (#3).
+2. [[Impuls 3 – Einbettung KI-Agent]], Z53: „eine Quelle“ widerspricht Muster KB, Z68, dem Bauplan und den Benchmarks (#4).
+3. [[Muster – Kurzbericht Schadstofferkundung]], Z66: Das Prof-Feedback hat keine Quelle im Vault (#18).
+4. [[Muster – Auftrag an Entsorger]], Z68 und der Callout in [[Dokumentenfluss]]: „Rechnungsprüfung neu/fehlt“ ist falsch (#25).
+5. [[Muster – Auftrag an Entsorger]], Z56 und der Callout in [[Prozess – Abfallmanagement & Entsorgung]]: „eher Workflow“ ist nicht als eigene Einordnung gekennzeichnet (#24).
+6. [[Prüfraster Dauerbetrieb]], K2: „OOS-Liste fehlt“ ist zu streng (#30).
+7. [[Prüfraster Dauerbetrieb]], K8: falscher Code BL 2B 1.5 (#26).
+8. [[Prüfraster Dauerbetrieb]], E9: übersieht CFO 1B 3.4c und CFO 2B 1.2 (#29).
+9. [[Prüfraster Dauerbetrieb]], Review: ❌ ist zu streng, richtig ist ◐ (#28).
+10. [[Prüfraster Dauerbetrieb]], KI-Kompetenz: ❌ ist falsch, die Schulung ist eingeplant (#27).
+
+**Leicht (17):**
+- [[Impuls 3 – Einbettung KI-Agent]]:
+  - Z12: „Vier Blöcke“, die Folien haben fünf Abschnittstrenner (Folien 2, 6, 9, 14, 20).
+  - Z43: „Bestehende API bleibt unverändert“, auf der Folie bleibt das CRM-System unverändert.
+  - Z38: Der Wechsel des PoC auf n8n ist nicht im [[Entscheidungslog]] festgehalten. Inhaltlich deckt er sich mit Benchmarks §2a (Stack A). Ole's Bauplan in 07 nutzt noch Python + Langflow.
+- [[Checkliste für KI-Agenten]]: Die Reihenfolge weicht von der Folie ab, ohne Hinweis.
+- [[KI-Governance & EU AI Act]]: Z54 Art.-4-Aussage nicht gekennzeichnet (#8), Z55 Kürzel fehlt (#9).
+- [[Muster – Kurzbericht Schadstofferkundung]], Z35: eigene Einschätzung nicht gekennzeichnet (#17).
+- [[Muster – Auftrag an Entsorger]], Z54: Die Vergleichstabelle lässt die Zeilen „Auftragsbestätigung → Frist im Auftrag“, Kap. 6 und Kap. 9 aus.
+- [[Widersprüche & Datenlücken]], Konzistenzprüfung Muster: Unter der eigenen Regel „nur Regeln, keine Werte“ dienen Muster-Werte und -Namen trotzdem als Stütze („rund 20 Fraktionen“, „Blanco prüft“).
+- [[Prozess – Schadstoffbericht]]: Der „rote Faden“ ist auf drei Stellen verkürzt (Probenliste, Laborbericht, Bewertung). Das Muster führt die Probennummer an sechs Stellen.
+- [[Prüfraster Dauerbetrieb]]:
+  - K3: Quelle nur im PM-Gedächtnis (#31).
+  - K5: „liegt ggf. im n8n-Flow“ ist Spekulation. Der Status ❌ stimmt, im Vault gibt es keinen System-Prompt, die Benchmarks protokollieren nur die Prompt-Version.
+  - K6: „nicht behandelt“ übersieht [[Konzept B2]] §5 C, Gedächtnis (M365).
+  - E3: [[Leitplanken]] §1 (schreibender Zugriff nur mit Freigabe, CFO 2B 1.3a) und §2 (DATEV tabu) sind bereits Prinzipien, also ◐ zu streng begründet.
+  - E4: Die zitierte Quelle BL 1A 1.5 ist eine Anforderung, kein Nachweis. Besser wären die Benchmarks, Fundstelle / Anhang A.
+  - E7: Code verrutscht (#32).
+  - E8: Status ✅, obwohl die Notiz selbst sagt, dass die Begründung fehlt. Richtig wäre ◐.
+
+**Ohne Befund geprüft:** K1, K4, K7, E1, E2, E5, E6 (Benchmarks A4 Z565 „höchstens sechs Schleifen“, S3 Z643, Konzept B2 §5 D Z137), Datenschutz, Testset, Traces (Benchmarks: Protokoll je Lauf, Z227). DF20 „teilweise beantwortet“ ist richtig und als Muster gekennzeichnet.
+
+### Typ-Prüfung
+Leitfrage: „Steht der Lösungsweg vorher fest?“
+- **Laborwerte-PoC als Workflow** (Impuls 3, Z25 und Z38): Die Typ-Entscheidung selbst ist mit der Leitfrage vereinbar. Der Weg PDF lesen → Werte prüfen → Ampel → Word-Entwurf steht fest. Die Begründung über „CoT = Workflow“ stützt sich aber nicht auf die Folie. Tragfähig ist nur das Argument „fester Ablauf“.
+- **Entsorger-Abgleiche als „eher Workflow“** (Muster EA, Z56): Für die reinen Regelabgleiche (Menge, AVV, Fristen) stimmt die Einstufung. Nicht gedeckt ist sie für Wiegeschein-Plausibilität, Abweichung über 20 %, die Wahl zwischen Mengenerhöhung und neuem Nachweis sowie die Annahmekriterien (BL 1B 1.4b, BL 2B 1.3). Dort ist die Handlungswahl offen. Die Notiz trennt das nicht.
+- **„Option 1 lokal“** (Impuls 3, Z38): ist als eigene Einordnung gekennzeichnet. Siehe Gegenposition 1.
+- Einen Workflow, der als Agent verkauft wird, habe ich nicht gefunden. Das Risiko ist hier umgekehrt: Entscheidungsanteile werden pauschal als Workflow eingestuft.
+
+### Konsistenz
+- **Zahl der PoC-Quellen:** Impuls 3, Z53 nennt eine Quelle. Muster KB, Z68, der Bauplan und die Benchmarks nennen vier. Das ist ein offener Widerspruch innerhalb des Teams.
+- **PoC-Stack:** Benchmarks §2a (n8n Cloud + Mistral, EU-Endpunkt) und Impuls 3, Z38 (n8n) stimmen überein. Ole's Bauplan in 07 (Python + Langflow) weicht ab. Der Wechsel nach dem Prof-Feedback steht weder im [[Entscheidungslog]] noch ist das Feedback selbst belegt. Nach der Regel „die neueste Information gilt“ fehlt damit die dokumentierte neueste Information.
+- **Rechnungsprüfung:** In [[Dokumentenfluss]] Abfall, Zeile 9 steht sie schon. Der Callout vom 05.12. widerspricht der eigenen Notiz.
+- **Problem-IDs:** In den geprüften Ergänzungen habe ich keine abweichenden IDs gefunden.
+- **Muster-Daten:** Kein Muster-Wert wird als Unternehmensfakt geführt, ohne dass ein Interview ihn stützt. Ausnahme ist die Doppelnutzung in [[Widersprüche & Datenlücken]] (leicht, siehe oben).
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| PoC = Prozesssteuerung „Option 1 lokal“ (Impuls 3, Z38) | Der Workflow zieht Daten aus bauAV, mobiplan, Labor-PDFs und SharePoint und läuft in n8n als Metaschicht über mehreren Systemen. Das ist eher Option 2 oder 3 | Ein- und Ausgaben sowie Systemübergaben des PoC auflisten und die Option daran begründen |
+| Entsorger-Abgleiche = Workflow (Muster EA, Z56) | Wiegeschein-Plausibilität, Abweichung über 20 %, Mengenerhöhung oder neuer Nachweis und Annahmekriterien verlangen eine Handlungswahl (BL 1B 1.4b, BL 2B 1.3) | Regelprüfung und Handlungswahl getrennt einstufen. Gegebenenfalls Blanco fragen, wie oft Ermessensfälle vorkommen |
+| Verankerung als Linienlösung (Impuls 3, Z60) | Die Organisationsformen auf Folie 22 sind unbekannt (Bild). Blanco hat 3–4 h im Monat für IT plus rund 80 h QS im Jahr, die Linie hat also einen Kapazitätsengpass | Folie 22 übertragen (Dozent fragen oder Bild abschreiben). Stundenbedarf gegen Blancos Kapazität stellen |
+| „Minimales Risiko“ nach AI Act (Governance, Schadinsky-Abschnitt) | Die Beispiele auf der Folie sind keine Rechtsprüfung. Art. 4 (KI-Kompetenz), Art. 50 (Transparenz) und die Pflichten beim Einsatz von GPAI gelten trotzdem | Recherche gegen Anhang III und Art. 4/50 mit amtlicher Quelle. Ergebnis in [[EU AI Act – Einordnung PoC]] |
+| Mustergutachten als Testfall und Layoutvorlage (Muster KB) | Der Dozent hat es erfunden. Es belegt weder, dass echte Schadinsky-Berichte so aussehen, noch dass der PoC auf echten Berichten funktioniert | Als Übungsfall kennzeichnen. Repräsentativität über die anonymisierten echten Fälle prüfen, die Blanco angeboten hat (BL 2B 1.5) |
+
+**Nachbessern:**
+- **PM:** Autor aller neuen Notizen und des Prüfrasters. Mängel mittel 1–3 und 5–10 sowie alle leichten außer Dokumentenfluss; Eintrag zu n8n-Wechsel und Prof-Feedback im [[Entscheidungslog]].
+- **Analyst:** Callout in [[Dokumentenfluss]] (Mangel mittel 4).
+
+> **Nachtrag PM 05.12.2026:** Mittel 1, 2, 4–10 und alle leichten eingearbeitet (Callout im Dokumentenfluss vom PM selbst korrigiert, da vom PM geschrieben). Mittel 3: Prof-Feedback als mündliche Auskunft (Ole) gekennzeichnet und mit n8n-Wechsel als [[Entscheidungslog]] #24 festgehalten. Risikoklasse jetzt belegt in [[EU AI Act – Einordnung PoC]]. Nicht nachgeprüft.
+
 ## Prüfung Benchmarks PoC v5.2, 02.12.2026 ([[Benchmarks PoC]], Version 5.2)
 
 **Prüfgegenstand:** Version 5.2 von [[Benchmarks PoC]] (922 Zeilen, nicht committet), Unterschied zu v5.1 per `git diff`. Bezug: Auftragsschritt 3, die Benchmarks sollen „Agent oder Workflow“ ehrlich entscheidbar machen. Grundlage ist mein Abschnitt zu v5.1 unten (V1–V7) und die Entscheidung des Nutzers, die semantische Suche ganz zu streichen. Geprüft gegen den Volltext Iteration 3 (GF, CFO), [[Entscheidungslog]] #21 und #22, [[Recherche Lizenz- und Nutzungskosten K1]] (Z66, Z93, Z171, Z196, P22) und [[KI-Agent vs. Chatbot vs. Workflow]]. Die P9-Zahlen habe ich mit einem eigenen Skript nachgerechnet (exakte Binomial- und hypergeometrische Verteilung, Scratchpad, nicht im Vault). Zur Ablage des Testsatzes habe ich `git ls-files` angesehen, nur als Hinweis auf die Ablage, nicht als Faktenquelle. Eine Online-Prüfung der n8n-Doku war nicht möglich; was ich über n8n sage und nicht im Vault steht, ist als `[Annahme Prüfer]` markiert. Zeilenangaben (Z) beziehen sich auf den Stand vom 02.12.2026. **Schwere:** schwer / mittel / leicht.

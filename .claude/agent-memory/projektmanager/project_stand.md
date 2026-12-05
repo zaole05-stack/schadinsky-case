@@ -5,6 +5,10 @@ metadata:
   type: project
 ---
 
+Stand 2026-12-05 (später): Neue Dozentenquellen eingearbeitet: Impuls 3, Agent-Checkliste, KI-Governance (Notizen in 02/Methodik), Muster-Kurzbericht und Muster-Auftrag Entsorger (02/Prozesse, Codes `Muster KB 25-0815`, `Muster EA F03`, Daten erfunden). `05/4 Dauerbetrieb/Prüfraster Dauerbetrieb.md` (Entwurf) zeigt Lücken für Schritt 4: OOS, System-Prompt, Regressionstest, Stufen Schatten→Vorschlag, KI-Inventar, AI-Act-Klasse, KI-Kompetenz. Folien 8 und 22 (Bilder) nicht ausgelesen. Prüfer 0/10/17, eingearbeitet. AI Act: kein Hochrisiko, nur Art. 4 Pflicht (VO 2026/1744). Log #24 (n8n-Team-PoC + Prof-Feedback), #25 (neue Quellen, Prüfraster = Gliederung Schritt 4). Nächstes: Textbausteine Dauerbetrieb.
+
+Stand 2026-12-05: **Team hat umgestellt: alle arbeiten an EINEM Projekt, dem Laborwerte-Workflow** (Laborwerte sammeln → Grenzwertvergleich → Gutachten), gebaut in **n8n** (nicht mehr Python/Langflow-Einzelweg von Ole). Prof-Feedback: mehrere Labore/Formate, zeitversetzte Befunde, Luft vs. Substanz, mobile Labore, Grenzwerte kontextabhängig (Ort/Objekt/Nutzung, ggf. nur Berlin), Auftragsdaten aus bauAV, Layout nach Original-Gutachten (Word/PDF). Bereiche: Grenzwerte, Gutachtenlayout, Laborquelle, Auftragsdaten, Benutzerschnittstelle. Nur 11 Tage bis Abgabe.
+
 Stand 2026-12-03: Ole will im Unterricht einen **Zwischenstand des PoC** zeigen (darf roh sein). Vorschlag PM: Durchstich F00 (PDF → Lesen → Ampel → Word-Entwurf + Prüfblatt). Ole will als Lesemodell **Claude API** nehmen (100 $ Guthaben) – widerspricht Bauplan-Regel „Lesemodell nicht Claude“ (Benchmarks Regel 6, M5); Einwand einmal genannt, Leser austauschbar bauen.
 
 Stand 2026-12-02 (nachts): Nachbesserungen Analyst/Quantifizierer/Recherche fertig. Prüfer: Benchmarks v4 **noch keine Bauvorgabe** (S1 Aufrufgrenze A13 bevorzugt Agent, S2 Zeitplan/Testsatz, M1 Empfänger-PL fehlt in V0+). Agent-Anteil trägt Payback nicht (24–56 h/Jahr, PoC-Teil 2,5–5 h). Mistral DPA (ab 27.07.2026): Training außer Opt-out (von mir gegengeprüft). Offen beim Nutzer: Log-Eintrag v4 + Stichtag ~09.12. + Mindest-Testsatz 16, wer baut Z, Matrix-Punkte (K1 3,70).

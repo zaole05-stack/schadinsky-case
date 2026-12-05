@@ -71,6 +71,7 @@ stand: 2026-12-02
 - Kein Widerspruch (aus der früheren Fragenliste hierher verschoben, 02.12.2026): Unterschiedliche Laborzeiten (rund 1 Woche im Schulprojekt, BL 2B 1.1; 1–2 Wochen im 24-WE-Projekt, BL 1B 1.1b) und Berichtsdauern (gut 1 Tag beim Standardbericht, BL 1B 1.2; 3 Tage beim 24-WE-Gutachten, BL 1B 1.1b) sind verschiedene Fälle
 - Beispielprojekt-Phasen ergeben 147 h, Blanco nennt „rund 150 h“ ✓
 - EPS-Fall: Intro (> 300 Wohnungen, 1 von ~30 Fraktionen) und BL 1C 1.2 (rund 30 Fraktionen) passen ✓
+- *Muster des Dozenten (05.12.2026), nur Regeln, keine Werte:* PAK-Schwelle 100 mg/kg (`Muster KB 25-0815`) = GF 1C 1.4 ✓; Waagenabweichung 10–20 % (`Muster EA F03`) = BL 1B 1.4b ✓; Analyse höchstens ein Jahr gültig = BL 1B 1.6a ✓; Kurzbericht rund ein Arbeitstag = BL 1B 1.2 ✓; Rolle „Fachkoordinator prüft den Bericht“ = BL 2B 1.4 ✓. Kein Widerspruch gefunden. (Mengen und Namen aus den Mustern sind erfunden und hier bewusst nicht als Stütze verwendet.)
 
 ## Datenlücken (Baseline-relevant)
 | Lücke | Warum wichtig | Wer könnte liefern | Status 02.12.2026 |
@@ -145,7 +146,7 @@ Offene Zellen aus [[Dokumentenfluss]] (Stand 25.11.2026: 172 von 210 Zellen bele
 | 19 | DF16 | Wer geht zur Begehung (PL plus Hilfskraft?) (Bericht, Schritt 2) *(neu)* | Rolle; die Hilfskraft für die Probenahme nennt GF 1B 1.4b | BL |
 | 20 | DF22 | Wie lange dauert eine Rückfrage („Matteo, kurze Frage …“) im Schnitt? (Weitere, Schritt 6) *(neu)* | A3 beruht auf einer Annahme ([[Problemkosten]], Ann.7) | BL |
 | 21 | DF18 | Ablauf SiGeKo: Input, Output, System, Rolle, Dauer, Häufigkeit (Weitere, Schritt 4) *(neu)* | 4 % Umsatz, GF sieht dort „keine großen Baustellen“ (GF 2B 1.6), deshalb niedrig | GF |
-| 22 | DF20 | Über welchen Kanal vergibt der Bauherr (Abfall, Schritt 5)? *(neu)* | gering, externer Schritt | BL |
+| 22 | DF20 | Über welchen Kanal vergibt der Bauherr (Abfall, Schritt 5)? *(neu)* **Teilweise beantwortet 05.12.:** schriftlicher Auftrag des Bauherrn, Bestätigung per Formular (`Muster EA F03`, Muster, kein Interview) | gering, externer Schritt | BL |
 | 23 | DF21 | In welchem Rhythmus gehen Unterlagen an das Steuerbüro? (Weitere, Schritt 3) *(neu)* | gering, Personaldaten tabu (CFO 2B 1.3b) | CFO |
 | 24 | DF26 | **Wie viel Zeit kostet heute die Pflege** von Grenzwerttabelle (5–8 Zeilen im Jahr, alle paar Jahre ein großer Umbau), Vorlagen und rund 120 Textbausteinen? (Weitere, Schritt 8) *(neu 02.12.)* | Ausgangswert für die 3–4 h im Monat, die Blanco für den Agenten einplanen soll (GF 1B 3.2a), und für Widerspruch #8 | BL |
 

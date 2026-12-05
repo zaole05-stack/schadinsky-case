@@ -13,3 +13,4 @@
 - [Werkzeug-Haltung](project_werkzeug_haltung.md) — Elouan: andere Tools im PoC offen, auch US-Server; Grenze echte Daten nur EU (#14)
 - [Entscheidung akzeptieren](feedback_entscheidung_akzeptieren.md) — nach endgültiger Entscheidung nicht erneut widersprechen, Einwand einmal notieren
 - [Testberichte A–E](project_testberichte_ae.md) — Oles Gemini-Prüfberichte, Herkunft je Fall, Soll fehlt noch
+- [Oles Bereich](feedback_ole_bereich.md) — ab 05.12. Ole-Ordner/Python nur auf Oles Wunsch; Team-Flow in n8n

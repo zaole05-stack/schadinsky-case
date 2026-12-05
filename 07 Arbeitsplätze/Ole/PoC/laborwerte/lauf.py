@@ -12,13 +12,8 @@ import sys
 from pathlib import Path
 
 from . import lesen
-from .ampel import pruefe_doppelte, pruefe_grenzwert, pruefe_parallelen
-from .ausgabe import ergebnis_dict, schreibe_entwurf, schreibe_pruefblatt
-from .einlesen import lade_auftrag, lade_grenzwerte, lade_mobiplan, lade_objektdaten, _zeilen
-from .formal import kopffelder, pruefe_kopf, pruefe_vollstaendigkeit
-from .modell import Hinweis
-from .werte import normalisiere
-from .zuordnung import ordne_zu, probenliste
+from .schritte import (schritt_ampel, schritt_ausgabe, schritt_formal, schritt_gelesen, schritt_laden,
+                       schritt_zuordnen)
 
 POC = Path(__file__).resolve().parents[1]
 OLE = POC.parent
@@ -27,48 +22,13 @@ EINGABEN = OLE / "Konzepte" / "Testsätze" / "Bericht-Klärfälle" / "eingaben"
 
 def verarbeite_fall(fallordner: Path, gemeinsam: Path, gelesen, ausgabe: Path) -> dict:
     """gelesen: (Kopf, Werte) oder (Kopf, Werte, info) vom Leser; None = Lesen fehlgeschlagen."""
-    fall = fallordner.name
-    proben = lade_mobiplan(fallordner / f"mobiplan_{fall}.csv")
-    auftrag = lade_auftrag(fallordner / f"laborauftrag_{fall}.csv")
-    objekt = lade_objektdaten(fallordner / f"objektdaten_{fall}.txt")
-    kopfteil_datei = fallordner / f"kopfteil_{fall}.txt"
-    kopfteil = "\n".join(_zeilen(kopfteil_datei)) if kopfteil_datei.exists() else ""
-    gw = lade_grenzwerte(gemeinsam / "grenzwerte.csv")
-
-    hinweise: list[Hinweis] = []
-    if not gw.stand:
-        hinweise.append(Hinweis("GRENZWERTE_OHNE_STAND", "grenzwerte", "rot",
-                                "Grenzwerttabelle hat keinen Stand. Ist sie aktuell?"))
-    info = {}
-    if gelesen is None:
-        kopf, gelesene = None, []
-        hinweise.append(Hinweis("LESEFEHLER", "laborbericht", "rot", "Laborbericht konnte nicht gelesen werden."))
-    else:
-        kopf, gelesene = gelesen[0], gelesen[1]
-        info = gelesen[2] if len(gelesen) > 2 else {"leser": "referenz"}
-
-    werte = [normalisiere(g) for g in gelesene]
-    hinweise += ordne_zu(werte, proben)
-    pruefe_doppelte(werte)
-    for w in werte:
-        pruefe_grenzwert(w, gw)
-    pruefe_parallelen(werte, proben, gw, kopf.bestimmungsgrenzen if kopf else {})
-    if kopf:
-        hinweise += pruefe_kopf(kopf, objekt, kopfteil)
-    hinweise += pruefe_vollstaendigkeit(werte, auftrag, proben, None)
-
-    reihenfolge = {p.probe: i for i, p in enumerate(proben)}
-    werte.sort(key=lambda w: (reihenfolge.get(w.probe, 999), w.seite))
-
-    felder = kopffelder(objekt)
-    if kopf:
-        felder["Labor"] = kopf.labor or "–"
-    ausgabe.mkdir(parents=True, exist_ok=True)
-    erg = ergebnis_dict(fall, werte, hinweise, info)
-    (ausgabe / f"{fall}.json").write_text(json.dumps(erg, ensure_ascii=False, indent=2), encoding="utf-8")
-    schreibe_entwurf(ausgabe / f"{fall}_entwurf.docx", felder, probenliste(proben), werte, gw)
-    schreibe_pruefblatt(ausgabe / f"{fall}_pruefblatt.docx", fall, werte, hinweise, info)
-    return erg
+    z = schritt_laden(fallordner, gemeinsam)
+    z = schritt_gelesen(z, gelesen)
+    z = schritt_zuordnen(z)
+    z = schritt_ampel(z)
+    z = schritt_formal(z)
+    z = schritt_ausgabe(z, ausgabe)
+    return {"fall": z["fall"], "info": z["info"], "werte": z["werte"], "hinweise": z["hinweise"]}
 
 
 def main(argv=None) -> int:

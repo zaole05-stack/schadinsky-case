@@ -32,6 +32,7 @@ Beispiel: Rückbau Flachbau an einer Schule, Bezirksamt, teerhaltige Dachpappe ~
 - Unbekannte Entsorger: **5–8 Anfragen** je Fraktion. Bei gefährlichen Abfällen (Asbest, HBCD) **~50 % Absagen oder keine Antwort**.
 - Kriterien: €/t inkl. Transport, **Annahme laut Genehmigung**, Logistik/Container, Entfernung, Erfahrung. „Der Billigste ist nicht immer der Beste.“
 - **Entscheidung trifft der Bauherr**, Schadinsky empfiehlt.
+- *Ergänzung aus dem Muster (Dozent, 05.12.2026, `Muster EA F03`):* Der Bauherr **erteilt den Auftrag schriftlich und bezahlt den Entsorger direkt**. Schadinsky bereitet den Auftrag vor und **prüft Wiegescheine, Begleitscheine und Rechnung fachlich**. Abfahren darf der Entsorger erst nach bestätigtem Nachweis. Ablauf in 10 Schritten und die Liste „muss später übereinstimmen“: [[Muster – Auftrag an Entsorger]]
 - GF: „zehn E-Mails raus, Absagen und uneinheitliche PDFs zurück, alles händisch in eine Tabelle“ (GF 2B 1.8).
 
 ## SBB-Nachforderungen (BL 1B 1.6a, 1B 1.8a)
@@ -47,6 +48,9 @@ Gründe:
 → Gründe 1, 2, 5 (teilweise) und 6 sind **regelbasiert vorprüfbar**. 3 und 4 sind fachliches Urteil.
 
 ## Komplexe Prüfschritte (BL 2B 1.2)
+> [!note] Ergänzung 05.12.2026
+> Das Muster `Muster EA F03` liefert eine fertige Liste der Abgleiche quer über Auftrag, Nachweis, Begleitscheine, Wiegescheine und Rechnung (z. B. Abfallschlüssel überall gleich, Summe der Begleitscheine nicht über der bestätigten Menge, Rechnung = Wiegescheine × Einheitspreise). Die Abgleiche sind feste Regeln, also eher Workflow `[eigene Einordnung]`. Die Handlung nach einer Abweichung (Mengenerhöhung oder neuer Nachweis) bleibt offen (BL 1B 1.4b, BL 2B 1.3). Siehe [[Muster – Auftrag an Entsorger]].
+
 Deklarationsanalyse vs. Annahmekriterien · Probenahmeprotokoll nach LAGA PN 98 · Einstufung bei Spiegeleinträgen (Grenzwerte + SenMVKU-Vollzugshinweise) · Anlagengenehmigung · Erklärungen und Vollmachten von Bauherr, Entsorger, Beförderer.
 Recherche-Auslöser: Verbundmaterialien ohne klaren AVV-Schlüssel, **POP-Abfälle (HBCD)**, Anlagen in anderen Bundesländern, Analysen kurz vor Ablauf.
 „Die Formulare sind nicht das Problem, sondern dass am Ende **alles zusammenpassen** muss.“
