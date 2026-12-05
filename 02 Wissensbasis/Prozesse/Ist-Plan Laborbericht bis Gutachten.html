@@ -17,6 +17,7 @@
   .t-mus{background:#e3f4f1;color:var(--mus)}
   .t-team{background:#fff1e0;color:#a35a00}
   .t-prof{background:#f1eaf9;color:var(--prof)}
+  .t-amt{background:#e6f4f4;color:#0b6e6e}
   nav.flow{max-width:1150px;margin:8px auto 0;padding:0 32px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   nav.flow a{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 12px;text-decoration:none;color:var(--ink);font-size:13px}
   nav.flow a:hover{border-color:var(--acc)}
@@ -57,6 +58,7 @@
     <span><span class="tag t-mus">Muster</span> Muster-Kurzbericht KB 25-0815 (Aufbau belastbar, Werte erfunden)</span>
     <span><span class="tag t-prof">Prof</span> Vorgabe des Professors, gilt als gesetzt (Entscheidungslog #26)</span>
     <span><span class="tag t-team">Team</span> Aussage aus dem Team, nicht bestätigt</span>
+    <span><span class="tag t-amt">Amtlich</span> externe amtliche Quelle, siehe Notiz „Grenzwerte Berlin Brandenburg – Entscheidungslogik“</span>
     <span><b style="color:var(--gap)">Rot</b> = fehlt, bitte ergänzen</span>
   </div>
   <p class="scope">Vorlauf (bauAV-Auftrag, Begehung in mobiplan, Laborauftrag) liefert nur Eingangsdaten. Danach (Vier-Augen-Prüfung, Freigabe, Versand) nicht Teil dieses Plans.</p>
@@ -223,8 +225,17 @@
       <li><b>11a Zusammentragen:</b> je Probe und Parameter den passenden Beurteilungswert heraussuchen, abhängig von Ort, Objekt, Nutzung und Medium (Substanz/Luft), aus Tabelle(n) und Regelwerken <span class="tag t-team">Team</span> <span class="tag t-prof">Prof</span> <span class="tag t-int">BL 1B 1.7b</span></li>
       <li><b>11b Abgleichen:</b> Messwert gegen Beurteilungswert, Bewertung und Ampel je Wert <span class="tag t-mus">Muster</span></li>
     </ul></div>
+    <div class="cell full"><div class="lbl">11a: Fragen, die über den Beurteilungswert entscheiden (Rechtslage, nicht Schadinsky-Praxis)</div><ul>
+      <li><b>Zweck:</b> Abfalleinstufung, Arbeitsschutz, Innenraum oder Boden? Jeder Zweck hat eigene Werte, oft für denselben Stoff <span class="tag t-amt">Amtlich</span></li>
+      <li><b>Mineralisch ja/nein:</b> Für alle Abfälle gilt VH 2022 Anl. IV Tab. 1 (PAK16 100 mg/kg OS). Für Boden, Baggergut, Bauschutt, Gleisschotter gilt zusätzlich Tab. 4 <span class="tag t-amt">Amtlich</span></li>
+      <li><b>Abfallart:</b> Tab. 4 PAK16: Boden 30, Baggergut 30, <b>Bauschutt 20</b>, Gleisschotter 30 mg/kg TS. Boden = bis 50 Vol.-% mineralische Fremdbestandteile <span class="tag t-amt">Amtlich</span></li>
+      <li><b>Bezugsbasis:</b> Tab. 1 in Originalsubstanz (OS), Tab. 4 in Trockensubstanz (TS); der Laborwert muss dazu passen <span class="tag t-amt">Amtlich</span></li>
+      <li><b>Nutzung (nur Boden):</b> Prüfwerte der BBodSchV je Nutzung, z. B. Kinderspielfläche, Wohngebiet, Gewerbe <span class="tag t-amt">Amtlich</span></li>
+      <li><b>Bundesland:</b> BE und BB nutzen dieselben Vollzugshinweise <span class="tag t-amt">Amtlich</span> <span class="tag t-int">GF 1C 1.4</span>. Größe des Objekts, Miete oder Eigentum ändern laut Recherche keine Werte, nur Pflichten</li>
+      <li>Ob Schadinskys Tabellen das so abbilden: offen (L10)</li>
+    </ul></div>
     <div class="cell"><div class="lbl">Regeln</div><ul>
-      <li>PAK gefährlich ab 100 mg/kg in Berlin und Brandenburg <span class="tag t-int">GF 1C 1.4</span></li>
+      <li>PAK gefährlich ab 100 mg/kg in Berlin und Brandenburg <span class="tag t-int">GF 1C 1.4</span>; gilt laut VH 2022 so nur nach Tab. 1 (OS). Mineralischer Bauschutt ist schon ab 20 mg/kg TS gefährlich (Tab. 4) <span class="tag t-amt">Amtlich</span></li>
       <li>Asbest: jeder Nachweis = asbesthaltig, abfallrechtlich gefährlich ab 0,1 Ma.-% <span class="tag t-mus">Muster</span></li>
       <li>Alle Parameter einer Probe bewerten: Asbest „Spuren“, aber PAK 2.800 mg/kg → gefährlich wegen PAK <span class="tag t-mus">Muster</span></li>
       <li>Spiegeleinträge sind Urteil, hängen an Vollzugshinweisen der Senatsverwaltung <span class="tag t-int">BL 2B 1.2</span></li>
@@ -234,6 +245,7 @@
     </ul></div>
     <div class="cell full gap"><div class="lbl">Fehlt</div><ul>
       <li>Welche Tabellen gibt es (z. B. je Medium, Abfall, Nutzung), und wie wählt der PL die richtige?</li>
+      <li>Führt die interne Tabelle Tab. 1 (100 mg/kg OS) und Tab. 4 (20/30 mg/kg TS) getrennt? (Frage an BL)</li>
       <li>Wie oft muss der PL außerhalb der Tabelle in Regelwerken nachschlagen, und wie lange dauert das Zusammentragen?</li>
       <li>Enthält sie Abfallschlüssel und Luftwerte?</li>
       <li>Wie markiert der PL Überschreitungen heute im Bericht?</li>
