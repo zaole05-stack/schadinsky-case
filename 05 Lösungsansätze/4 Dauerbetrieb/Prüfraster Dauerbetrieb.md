@@ -9,6 +9,9 @@ quelle: "Abgleich Vorlesung (Checkliste KI-Agenten, KI-Governance, Impuls 3) mit
 
 # Prüfraster Dauerbetrieb
 
+> [!note] Stand 05.12.2026, später
+> Die Lücken mit Text sind jetzt als Entwurf geschlossen in [[Kapitel Dauerbetrieb – Textbausteine]]: OOS-Liste (§2), Stufen (§3), Rollen und Ebenen (§4), Rechte je Werkzeug (§5), Rahmen System-Prompt (§6), Regressionstest (§8), Monitoring (§9), KI-Inventar (§12). Die Status unten bleiben, bis der Prüfer das Kapitel geprüft hat. Danach K2, K5, E3, E7, KI-Inventar neu bewerten.
+
 **Zweck:** Die Checkliste und den Governance-Lebenszyklus aus der Vorlesung gegen unseren Stand halten. Zeigt, was für **Auftragsschritt 3 (PoC)** und **Schritt 4 (Eckpunkte Dauerbetrieb)** schon belegt ist und was im Bericht noch fehlt. Kein neuer Inhalt, nur Zuordnung.
 
 Status: ✅ im Vault belegt · ◐ teilweise · ❌ fehlt

@@ -1,0 +1,287 @@
+---
+typ: bericht-baustein
+status: entwurf
+stand: 2026-12-05
+geprueft: nein
+tags: [bericht, dauerbetrieb, governance, ai-act, auftragsschritt-4]
+quelle: "Gliederung nach [[Prüfraster Dauerbetrieb]] (Log #25); Fakten aus [[Leitplanken für KI-Agenten]], [[Benchmarks PoC]], [[EU AI Act – Einordnung PoC]], Vorlesung (Checkliste, Governance, Impuls 3)"
+---
+
+# Kapitel Dauerbetrieb – Textbausteine
+
+> [!info] Wie diese Bausteine zu lesen sind
+> - Text ohne Markierung ist belegt. Der Beleg steht in Klammern (Interview-Code oder Notiz).
+> - `[Vorschlag]` ist unsere Empfehlung an Schadinsky. Das gehört in den Bericht, muss aber als Empfehlung erkennbar bleiben.
+> - `[offen]` ist eine Lücke. Im Bericht ehrlich als offen nennen.
+> - **Gegenstand** ist der Laborwerte-Workflow aus dem PoC (Log #24): Laborwerte sammeln, mit der Grenzwerttabelle vergleichen, Berichtsentwurf erstellen. Im Text heißt er „das System“.
+> - Das Kapitel beantwortet **Auftragsschritt 4**: Eckpunkte für den Dauerbetrieb. Es setzt voraus, dass der PoC (Schritt 3) bestanden ist.
+
+---
+
+## 1 Grundsatz: Der Mensch unterschreibt
+
+Das System schreibt Entwürfe. Es gibt nichts frei. „Da steht am Ende ein Mensch mit seinem Namen drunter – und der haftet.“ (GF 1A 1.2)
+
+Daraus folgen drei Regeln für den Betrieb:
+- Alles, was das Haus verlässt und eine fachliche Aussage enthält, geht über einen Menschen (Leitplanken §1, GF 2B 1.3).
+- Das System schreibt nur dorthin, wo es nach einer Freigabe schreiben darf (CFO 2B 1.3a).
+- DATEV bleibt tabu. Das System nutzt höchstens Exporte (CFO 2B 1.3a).
+
+---
+
+## 2 Was das System nicht tut (Out of Scope)
+
+Die Vorlesung verlangt eine klare Liste dessen, was außerhalb des Auftrags liegt (Checkliste K2). Für Schadinsky ergibt sie sich aus den Vorgaben der Geschäftsführung.
+
+| Das System tut das nicht | Beleg |
+|---|---|
+| Fachliche Bewertung der Befunde (Kapitel 5 des Berichts) | GF 2B 1.3; `Muster KB 25-0815`: „Kern der Ingenieurleistung“ |
+| Handlungsempfehlung, Maßnahmen je Bauteil (Kapitel 6) | GF 2B 1.3; `Muster KB 25-0815` |
+| AVV-Schlüssel in Grenzfällen festlegen | GF 2B 1.3 |
+| Repräsentativität der Probenahme beurteilen | GF 2B 1.3 |
+| Unterschreiben, Signaturen im eANV | GF 2B 1.3 |
+| Versand an Kunden oder Behörden | GF 2B 1.3, Leitplanken §1 |
+| Preise, Angebote, Vergabeempfehlungen, Verträge | GF 2B 1.3 |
+| E-Mails und allgemeine Texte schreiben | GF 1B 3.3b: „Das sind zwei verschiedene Dinge.“ |
+| Daten in bauAV oder DATEV ändern | GF 2B 1.4a, CFO 2B 1.3a |
+
+**Was das System darf:** Laborwerte übernehmen und auf Plausibilität prüfen, mit der Grenzwerttabelle vergleichen, eine Ampel setzen, die Kapitel aus Daten vorbefüllen, Fristen überwachen (GF 1A 1.2, BL 2B 1.4, Leitplanken §1). Bei Kapitel 5 und 6 schlägt es höchstens Textbausteine vor. `[Vorschlag]`
+
+---
+
+## 3 Einführung in Stufen
+
+Zwei Stufenpläne, die man nicht verwechseln darf:
+- **Stufenplan des GF = welche Aufgaben dazukommen:** interner Recherche-Assistent → Berichtsentwurf für Standardfälle → Abfallmanagement → Anbindung an bauAV. Nach jeder Stufe: weiter, anpassen oder stoppen (GF 2B 1.5). Der Laborwerte-Workflow gehört zur zweiten Stufe.
+- **Stufen der Vorlesung = wie viel das System selbst darf:** Schatten → Vorschlag → Teilautonomie → Vollbetrieb (Checkliste E7).
+
+Die folgende Tabelle beschreibt die Autonomie-Stufen für den Laborwerte-Workflow. Die Entscheidung nach jeder Stufe übernehmen wir vom GF (GF 2B 1.5).
+
+| Stufe | Was passiert | Wann weiter | Beleg |
+|---|---|---|---|
+| 0 PoC | Erfundene Fälle, kein echter Kunde | PoC bestanden, Go der GF | Log #24, GF 1B 3.4b |
+| 1 Schatten | Das System läuft neben der heutigen Arbeit. Der PL schreibt wie bisher. Die Entwürfe werden nur verglichen. | Datenschutz, Versicherer, Zustimmung der Auftraggeber geklärt; Baseline gemessen | GF 1B 3.5, GF 1B 3.1b, CFO 1B 3.3, CFO 2B 1.2 |
+| 2 Vorschlag | Der PL arbeitet mit dem Entwurf, prüft ihn und gibt ihn frei. Das Vier-Augen-Prinzip mit Blanco oder einem erfahrenen Kollegen bleibt. Gemessen wird die Zeit je Bericht, die Prüfung eingerechnet. | Go-Kriterien der CFO erfüllt | BL 1A 1.5, CFO 1B 3.4c, CFO 2B 1.5 |
+| 3 Teilautonomie, nur intern | Interne Schritte ohne Rückfrage: Ablage, Fristen-Erinnerung, Plausibilitätsmeldung | Fehlerliste unauffällig `[Vorschlag]` | GF 1A 1.2, BL 2B 1.4 |
+| Vollbetrieb | **Ausgeschlossen.** Jeder Bericht braucht die Unterschrift eines Ingenieurs. | – | GF 1A 1.2, GF 1B 3.1b |
+
+**Ziel des Dauerbetriebs ist Stufe 2**, für interne Schritte Stufe 3. Vollbetrieb ist kein Ziel, das wir später erreichen. Er ist durch die Haftung ausgeschlossen. `[Vorschlag]`
+
+**Voraussetzungen vor Stufe 1** (alle belegt):
+- Der externe Datenschutzberater prüft AVV, Unterauftragnehmer, technische und organisatorische Maßnahmen und das Löschkonzept. 600–900 €, Antwort nach 2–3 Wochen. Drei Wochen vor dem Pilot einplanen (GF 1B 3.5).
+- AVV, Verarbeitung und Speicherung in der EU, kein Training mit den Eingaben. „Fehlt eins davon, ist das Thema durch.“ (GF 1B 3.4a)
+- Schriftliche Antwort des Versicherers. „Ohne diese Antwort starten wir nicht.“ (GF 1B 3.1b)
+- Zustimmung der Auftraggeber (CFO 1B 3.3).
+- Abbruchkriterien schriftlich, unterschrieben von Blanco, CFO und GF (GF 1B 3.1a).
+- Baseline: vier Wochen Zeiterfassung (CFO 2B 1.2), 20–30 Vorgänge (CFO 1A 1.4).
+- Blanco räumt die Textbausteine vor dem Pilot einmal komplett auf. Freigegeben wird nur die Fassung in SharePoint (BL 1B 3.1).
+
+`[offen]` Wie lange der Pilot läuft, ist strittig: GF sagt höchstens drei Monate, CFO sprach von einem Pilotbetrieb über sechs Monate (GF 2B 1.4a; CFO Iteration 1, [[Leitplanken für KI-Agenten]] §6). Zuletzt sprach die CFO von „einem dreimonatigen Pilot“ (CFO 1B 3.5b), ohne die sechs Monate ausdrücklich aufzugeben. → [[Widersprüche & Datenlücken]]
+
+---
+
+## 4 Rollen und Verantwortung
+
+### Wer was macht (belegt)
+- **Fachlich: Blanco.** Er pflegt Grenzwerttabelle, Vorlagen und Textbausteine, also auch die Regeln des Systems. Er gibt jede Änderung frei, bevor sie gilt. Er sammelt die Rückmeldungen der PL. Dafür 3–4 h im Monat, fest eingeplant (GF 1B 3.2a).
+- **Kaufmännisch: CFO.** Vertrag, Kosten, Benutzer und Rechte (GF 1B 3.2a).
+- **Technik, Updates, Störungen: Anbieter.** Schadinsky hat keinen eigenen IT-Mitarbeiter (GF 1B 3.2a).
+- **Vertretung:** Fällt Blanco aus, geben ein benannter erfahrener PL und der GF dringende Änderungen gemeinsam frei. Alles andere wartet. Das System arbeitet mit dem letzten freigegebenen Stand weiter und schreibt diesen Stand in jeden Entwurf (GF 1B 3.2b).
+- **Entscheidung über die Einführung:** GF, mit CFO, Blanco, Datenschutzberater und den PL (GF 2B 1.4b).
+
+### Einordnung in die drei Ebenen der Governance `[Vorschlag]`
+Die Vorlesung unterscheidet eine strategische, eine taktische und eine operative Ebene (KI-Governance, Folie 2). Bei 17–18 Mitarbeitenden braucht es dafür keine eigenen Gremien. Die Ebenen fallen auf Personen, die es schon gibt:
+
+| Ebene | Vorlesung | Bei Schadinsky |
+|---|---|---|
+| Strategisch | KI-Board | GF entscheidet Go/No-Go, Prioritäten. Ohne Zustimmung der CFO (Budget, Verträge, Datenschutz) unterschreibt er nicht (GF 2B 1.4b) |
+| Taktisch | KI-Center of Excellence | CFO mit externem Datenschutzberater: KI-Regel, Verträge, Inventar. Blanco: fachliche Regeln des Systems (GF 1B 3.2a) |
+| Operativ | Fachbereich | PL und Blanco: Betrieb, Prüfung, Rückmeldungen |
+
+Das entspricht der **Linienorganisation** unter den vier Organisationsformen der Vorlesung (Impuls 3, Folie 22). Ein Center of Excellence oder eine Task Force wäre für ein Werkzeug in einem Büro dieser Größe zu schwer. `[offen]` Die Merkmale der vier Formen stehen nur im Bild der Folie 22 und sind noch nicht gegen unseren Vorschlag geprüft.
+
+**Risiko: Blancos Zeit.** Blanco trägt die Pflege (3–4 h/Monat, GF 1B 3.2a) und die Qualitätssicherung (gut 80 h/Jahr, CFO 1B 3.4c). Beide enthalten die Freigabe von Regeländerungen, überschneiden sich also teilweise. Im ungünstigsten Fall sind es 116–128 h im Jahr. Dazu kommt die Pflege des Testsatzes (Abschnitt 8). Das geht nur auf, wenn Blancos heutige Prüfzeit je Bericht durch das System sinkt `[abgeleitet]`. `[Vorschlag]` Die Stichproben mit den erfahrenen Kollegen teilen, die heute schon im Vier-Augen-Prinzip prüfen (BL 1A 1.5).
+
+**Vertretung ist eine Übergangslösung.** Der Vertreter wird vor dem Pilot benannt (GF 1B 3.2b). Dass der GF selbst mit freigibt, war sein Vorschlag. Das Haus soll aber nicht an ihm hängen (GF 1B 1.5a).
+
+---
+
+## 5 Rechte je Werkzeug
+
+Die Vorlesung verlangt, lesende und schreibende Werkzeuge zu trennen und jedem Werkzeug nur die nötigen Rechte zu geben (Checkliste E3, Governance Folie 4: Least Privilege).
+
+| Quelle oder Ziel | Recht des Systems | Beleg |
+|---|---|---|
+| bauAV (Auftragsdaten) | nur lesen, über Export | GF 2B 1.4a, CFO 2B 1.3a |
+| mobiplan (Proben, Notizen) | nur lesen | CFO 2B 1.3a |
+| Laborberichte | nur lesen | `[Vorschlag]` |
+| Grenzwerttabelle | nur lesen, **nur der freigegebene Stand** in SharePoint | GF 1B 3.2b, BL 1B 3.5b |
+| Textbausteine | nur lesen, nur die Fassung in SharePoint | BL 1B 3.1 |
+| Berichtsentwurf (Word-Vorlage) | schreiben, nur in einen Entwurfsordner | BL 1A 1.5; Ordner `[Vorschlag]` |
+| DATEV | kein Zugriff | CFO 2B 1.3a |
+| eANV | kein Zugriff | GF 2B 1.3 |
+| E-Mail-Versand | kein Zugriff | GF 2B 1.3, GF 1B 3.3b |
+
+Das System liest also nur und schreibt an genau eine Stelle. Es bleibt bei Exporten und Dateien. Eine neue Insel entsteht nicht (GF 1A 1.3). Ein Fehler kann damit höchstens einen Entwurf verderben, nie ein Stammsystem. `[Vorschlag]`
+
+---
+
+## 6 System-Prompt
+
+Die Vorlesung verlangt einen sauber formulierten System-Prompt mit **Rolle, Vorgehen, Format und Eskalation** (Checkliste K5). Der Prompt des PoC wird beim Einfrieren am 08.12. mit Version festgehalten ([[Benchmarks PoC]] §2) und kommt in den Anhang. Für den Dauerbetrieb gilt dieser Rahmen: `[Vorschlag]`
+
+| Teil | Inhalt |
+|---|---|
+| Rolle | Du bereitest Laborwerte für einen Schadstoffbericht vor. Du bewertest nicht und empfiehlst nicht. |
+| Vorgehen | Werte aus dem Laborbericht lesen → der Probe aus mobiplan zuordnen → mit der freigegebenen Grenzwerttabelle vergleichen → Ampel setzen → Kapitel 3, 4 und 7 vorbefüllen. |
+| Format | Jeder Wert mit Fundstelle (Dokument und Seite, bei Tabellen Zeile). Stand der Grenzwerttabelle im Kopf des Entwurfs. Eigene Word-Vorlage. |
+| Eskalation | Unklare Zuordnung, fehlender Wert, Wert ohne Grenzwert, Widerspruch zwischen Quellen: gelb markieren und dem PL melden. Nie raten, nie einen Grenzwert ergänzen. |
+
+Typische Fälle für Gelb aus dem Alltag (alle belegt):
+- Laborbericht ohne Projektnummer, Probennummer gekürzt (z. B. „P7“). Labor C macht das manchmal (BL 1B 3.4b).
+- Asbest positiv in einer Probe, „nicht nachgewiesen“ in der Parallelprobe. Das wird immer geklärt (BL 1B 3.5a).
+
+Belege für die Inhalte: Fundstelle je Wert (BL 1A 1.5, [[Benchmarks PoC]] Anhang A), Stand der Tabelle in jedem Entwurf (GF 1B 3.2b), eigene Word-Vorlage (BL 1A 1.5), kein erfundener Grenzwert als Abbruchkriterium (GF 1B 3.1a), Ampel (BL 1A 1.5).
+
+**Grün kommt nie vom Modell selbst.** Grün setzt nur eine feste Prüfung, zum Beispiel: Die Zeichenfolge steht wirklich im Laborbericht ([[Benchmarks PoC]] §4).
+
+---
+
+## 7 Grenzen für Lauf und Kosten
+
+Die Vorlesung verlangt harte Grenzen für Durchläufe, Zeit und Budget (Checkliste K7).
+- **Durchläufe:** höchstens sechs Schleifen je Fall ([[Benchmarks PoC]], A4). Wird die Grenze erreicht, geht der Fall gelb an den PL. `[Vorschlag]`
+- **Kosten:** Lizenzen und API zusammen höchstens 1.000 € im Monat, als festes Kostendach (CFO 1C 1.1). `[Vorschlag]` Das Dach im Vertrag oder als harte Grenze beim Anbieter festlegen, nicht nur als Warnung.
+- **Vertrag:** Für den Pilot verlangt die CFO monatlich kündbar, keine Vorauszahlung (CFO Iteration 1, [[Leitplanken für KI-Agenten]] §4). `[Vorschlag]` Dasselbe für den Dauerbetrieb.
+
+---
+
+## 8 Qualität sichern
+
+### Laufende Prüfung (belegt)
+Die CFO plant 5 % einer PL-Stelle für die Qualitätssicherung des Systems, gut 80 h im Jahr, rund 5.000 €. Das ist **nicht** die Prüfung jedes Entwurfs. Es sind Stichproben, bei denen Blanco Entwürfe vollständig gegen die Quellen prüft, die Auswertung von Rückmeldungen und einer Fehlerliste und die Freigabe von Regeländerungen (CFO 1B 3.4c). Die Prüfung jedes Entwurfs durch den PL zählt in die Bearbeitungszeit (CFO 1B 3.4c).
+
+### Regressionstest `[Vorschlag]`
+Die Vorlesung verlangt Regressionstests bei Änderungen (Checkliste K8) und eine regelmäßige Re-Evaluation mit dem Testsatz (Governance, Phase 5). Der Testsatz aus dem PoC wird dafür weiter genutzt.
+
+Der Testsatz läuft erneut, **bevor** eine der folgenden Änderungen gilt:
+- neuer Stand der Grenzwerttabelle,
+- geänderter System-Prompt,
+- neues Modell oder neue Modellversion,
+- neues Laborformat.
+
+Die Änderung gilt erst, wenn kein Messwert schlechter ist als im abgenommenen Lauf. Blanco gibt sie danach frei (GF 1B 3.2a).
+
+**Wichtig:** Ändert sich die Grenzwerttabelle, ändert sich auch das richtige Ergebnis mancher Testfälle. Blanco muss dann zuerst das Soll im Testsatz anpassen, sonst misst der Test das Falsche `[abgeleitet]`. Inhaltlich ändern sich fünf bis acht Zeilen im Jahr, dazu alle paar Jahre ein großer Umbau (BL 1B 3.5b). Das ist überschaubar, gehört aber in Blancos Zeitbudget. Warum das nötig ist: Eine veraltete Grenzwerttabelle ist ein Abbruchkriterium (GF 1B 3.1a). Grenzwerte hängen außerdem von Ort, Objekt und Nutzung ab (Prof 05.12., Log #24). Jede neue Variante der Tabelle ist also eine Änderung, die getestet werden muss.
+
+`[offen]` Der PoC-Testsatz besteht aus erfundenen Fällen (GF 1B 3.4b). Blanco hat anonymisierte echte Fälle angeboten (BL 2B 1.5). `[Vorschlag]` Ab Stufe 1 den Testsatz um solche Fälle ergänzen.
+
+### Wann abgebrochen wird
+Die Abbruchkriterien des Piloten gelten im Dauerbetrieb weiter (GF 1B 3.1a), unter anderem:
+- ein falscher Wert oder eine falsche Probenzuordnung rutscht unmarkiert bis in die Freigabeprüfung durch, und das mehr als einmal,
+- das System erfindet einen Grenzwert oder eine Quelle oder nutzt eine veraltete Tabelle,
+- das Prüfen eines Entwurfs dauert nach sechs Wochen Eingewöhnung immer noch länger als das Selberschreiben,
+- die Korrekturschleifen bei Blanco werden mehr statt weniger,
+- ein Datenschutzvorfall,
+- die 10.000 € extern reichen nicht,
+- die PL nutzen das Werkzeug nach der Eingewöhnung nicht.
+
+---
+
+## 9 Monitoring
+
+Die Vorlesung verlangt die Überwachung von KPIs, Kosten und Fehlerquote (Checkliste E9) und eine Protokollierung jedes Laufs (Governance, Phase 4).
+
+| Kennzahl | Ziel oder Grenze | Wer, wie oft | Beleg |
+|---|---|---|---|
+| Bearbeitungszeit je Bericht, Prüfung eingerechnet | mindestens 30 % weniger; GF: „Kostet der heute einen Arbeitstag und danach einen halben, bin ich dabei.“ | CFO, monatlich `[Vorschlag]` | CFO 2B 1.5, CFO 1B 3.4c, GF 2B 1.2 |
+| Freigesetzte PL-Stunden, hochgerechnet | mindestens 400 h im Jahr | CFO | CFO 2B 1.5 |
+| Durchlaufzeit Laborergebnis bis Bericht beim Kunden | kürzer | Blanco `[Vorschlag]` | GF 2B 1.2 |
+| Fehler laut Stichprobe | nicht höher als vorher | Blanco, laufend | CFO 2B 1.5, CFO 1B 3.4c |
+| Korrekturschleifen bei Blanco | sinkend | Blanco | GF 1B 3.1a |
+| Nutzung durch die PL | alle PL im Pilotprozess `[Vorschlag]`; Abbruch, wenn sie das Werkzeug nicht anfassen | Blanco | GF 1B 3.1a |
+| Kosten Lizenzen und API | ≤ 1.000 €/Monat | CFO, monatlich | CFO 1C 1.1 |
+| Fakturierbare Auslastung der PL | von rund 73 % auf 80 % | CFO, monatlich, Vergleich zum Vorjahr | CFO 1B 3.5b |
+| Absagen und Abwehrangebote | sinkend | CFO, monatlich (Liste wird neu eingeführt) | CFO 1B 3.5b |
+| Angenommene B2B-Aufträge, Vorlauf bis Projektstart | steigend, kürzer | CFO, monatlich | CFO 1B 3.5b |
+
+Die ersten sieben Zeilen zeigen, ob das System funktioniert. Die letzten drei zeigen, ob die gewonnene Zeit in Aufträgen landet. Das zeigt sich laut CFO erst nach 6–12 Monaten Dauerbetrieb (CFO 1B 3.5b).
+
+**Protokoll je Lauf:** Datum, Fall, Modell mit Version, Prompt-Version, Stand der Grenzwerttabelle, Kosten, Dauer, Schleifen, geöffnete Quellen, Fehler ([[Benchmarks PoC]] Anhang A; Stand der Tabelle `[Vorschlag]`). So lässt sich jeder Entwurf nachvollziehen. `[offen]` Wie lange Protokolle aufbewahrt werden, legt das Löschkonzept fest, das der Datenschutzberater prüft (GF 1B 3.5).
+
+`[offen]` **Fehlerquote heute:** Nacharbeit wird heute nicht erfasst. Ohne Baseline lässt sich „keine höhere Fehlerquote“ nur gegen die Stichproben ab Stufe 1 prüfen, nicht gegen die Zeit vor dem System. Die vier Wochen Zeiterfassung (CFO 2B 1.2) sollten Korrekturen deshalb mit erfassen. `[Vorschlag]`
+
+---
+
+## 10 Kosten im Dauerbetrieb
+
+Die CFO rechnet mit 20–30 T€ im Jahr für den Dauerbetrieb (CFO 2B 1.4):
+
+| Posten | Grenze | Beleg |
+|---|---|---|
+| Lizenzen und API | ≤ 12 T€ (≤ 1.000 €/Monat) | CFO 1C 1.1 |
+| Externe Betreuung | ≤ 3 T€ | CFO 2B 1.4 |
+| Interne Kontrolle (Qualitätssicherung) | ~5 T€, gut 80 h | CFO 2B 1.4, CFO 1B 3.4c |
+| Schulung und Weiterentwicklung | ≤ 5 T€ | CFO 2B 1.4 |
+| Pflege durch Blanco | 2.340–3.120 € (3–4 h/Monat × 65 €/h) | GF 1B 3.2a, CFO 1B 3.4d; eigener Posten nach CFO 1B 3.4b |
+
+Zusammen höchstens rund 28 T€ im Jahr `[errechnet]`, also im Rahmen von 20–30 T€. Die CFO zählt die Pflege als eigenen Posten neben der internen Kontrolle auf (CFO 1B 3.4b, [[Annahmen & Basiswerte]]). Ob sich beide bei der Freigabe von Regeländerungen überschneiden, ist nicht geklärt; wir rechnen vorsichtig getrennt.
+
+Nicht in der Tabelle, aber in den Business Case gehören:
+- **Einführung, einmalig:** rund 22.000 €, die der Netto-Nutzen in 12 Monaten zurückbringen soll, spätestens in 18 (CFO 1B 3.4b).
+- **Azure-Abo oder größeres M365-Paket:** gibt es heute nicht. Setzt die Lösung es voraus, gehört es in die Kosten (CFO 1B 3.2e).
+- `[offen]` Das allgemeine KI-Werkzeug (Abschnitt 12) hat noch keinen Kostenposten.
+
+Gerechnet wird netto: Nutzen minus diese laufenden Kosten. Die Amortisation zählt ab Start des Dauerbetriebs, nicht ab Pilotstart (CFO 1B 3.4a, CFO 1B 3.4b). Die Rechnung selbst steht im Business Case.
+
+---
+
+## 11 Recht: EU AI Act
+
+**Risikoklasse:** Das System ist kein Hochrisiko-System. Es fällt weder unter Anhang I noch unter Anhang III des AI Act ([[EU AI Act – Einordnung PoC]], Stufe A). Es hat also minimales Risiko.
+
+**Was trotzdem Pflicht ist:** Art. 4, KI-Kompetenz. Er gilt seit 02.02.2025. Seit 27.07.2026 verlangt er, dass das Unternehmen Maßnahmen ergreift, aber kein bestimmtes Niveau (VO (EU) 2026/1744, [[EU AI Act – Einordnung PoC]]). Das trifft auch die heutige inoffizielle Nutzung von ChatGPT (GF 1B 3.3a). `[Vorschlag]` Eine kurze Schulung für alle, die das System oder das allgemeine KI-Werkzeug nutzen: was rein darf, was nicht, warum jeder Entwurf geprüft wird. Teilnehmerliste als Nachweis. Bezahlt aus dem Posten Schulung (≤ 5 T€, CFO 2B 1.4).
+
+**Rolle von Schadinsky:** Baut Schadinsky das System selbst zusammen, ist das Unternehmen wohl nicht nur Betreiber, sondern auch Anbieter ([[EU AI Act – Einordnung PoC]]).
+
+`[offen]` **Art. 50 Abs. 2 (Kennzeichnung):** Offen ist, ob eine Kennzeichnung nötig wird, falls das Modell eigene Bewertungstexte schreibt. Bei unserem Zuschnitt (keine Bewertung durch das System, Abschnitt 2) ist das unwahrscheinlich, aber nicht abschließend geprüft.
+
+**Was keine Pflicht ist:** KI-Inventar, Testsatz, Protokolle und das Freigabe-Gate empfehlen wir als gute Praxis aus der Vorlesung. Der AI Act verlangt sie für ein System mit minimalem Risiko nicht (Log #25).
+
+---
+
+## 12 KI-Regel und KI-Inventar
+
+Die Geschäftsführung plant eine Seite KI-Regel: was rein darf, was nicht, wer verantwortlich ist. Entwurf von der CFO, Blick vom Datenschutzberater. Sie kommt unabhängig vom System (GF 1B 3.3b). Daneben soll ein offizielles Werkzeug für allgemeine Texte die inoffizielle Nutzung ablösen (GF 1B 3.3b).
+
+Die Vorlesung verlangt ein KI-Inventar, ein Verzeichnis aller KI-Systeme (Governance, Folie 2 und Phase 1). `[Vorschlag]` Bei Schadinsky reicht dafür eine Tabelle unten auf der KI-Regel:
+
+| System | Zweck | Verantwortlich | Daten | Anbieter, Serverort | Risikoklasse | Letzte Prüfung |
+|---|---|---|---|---|---|---|
+| Laborwerte-Workflow | Berichtsentwurf aus Laborwerten | Blanco | Projekt- und Laborwerte | `[offen]`, EU | minimal | Datum des letzten Regressionstests |
+| Allgemeines KI-Werkzeug | E-Mails, Formulierungen, Zusammenfassungen | `[offen]` | keine Namen, Adressen, Objektbefunde | `[offen]`, mit Firmenanmeldung, ohne Training | `[offen]` | – |
+
+Die Spalte „Daten“ der zweiten Zeile übernimmt die heutige mündliche Regel des GF (GF 1B 3.3a). Welches Werkzeug es wird, soll unsere Empfehlung sagen (GF 1B 3.3b). Wer dafür verantwortlich ist, hat niemand gesagt.
+
+---
+
+## 13 Weiterentwicklung und Review
+
+- **Ein Projekt zur Zeit.** Schadinsky führt nur ein internes Projekt gleichzeitig (GF 1B 1.6a). Ein zweiter Einsatzbereich kommt erst nach dem Go für den ersten. `[Vorschlag]` `[offen]` Die KI-Regel kommt laut GF unabhängig vom Agenten (GF 1B 3.3b). Ob die Einführung des allgemeinen Werkzeugs als zweites Projekt zählt, ist nicht geklärt.
+- **Anbindung bei Wachstum.** Im Dauerbetrieb reichen zunächst Exporte und Dateien. Die Anbindung an bauAV ist die letzte Stufe im Plan des GF (GF 2B 1.5). Werden bauAV, mobiplan, die Grenzwerttabelle und mehrere Labore dann live angebunden, spricht die Rechnung der Vorlesung für einen zentralen Knoten statt Einzelschnittstellen (m + n statt m × n, z. B. über MCP; Impuls 3, Folien 14–19). `[Vorschlag]` Ob bauAV eine Schnittstelle bietet, ist offen ([[bauAV – Schnittstellen für KI]]).
+- **Jährlicher Review** `[Vorschlag]`: GF, CFO und Blanco sehen sich einmal im Jahr die Kennzahlen aus Abschnitt 9 an und entscheiden: weiter, ausbauen oder stilllegen (Governance, Phase 5).
+- **Ausstieg:** `[Vorschlag]` Monatlich kündbar wie im Pilot (Abschnitt 7). Vor Vertragsschluss klären, wie Vorlagen, Regeln und Protokolle exportiert werden können.
+
+---
+
+## Was noch fehlt, bevor das Kapitel fertig ist
+1. Folie 22 (vier Organisationsformen) auslesen und Abschnitt 4 dagegen prüfen.
+2. System-Prompt des PoC nach dem Einfrieren am 08.12. als Anhang einfügen (Abschnitt 6).
+3. Modell und Anbieter für den Betrieb eintragen, sobald das Team sie bestätigt (K3, Log #24).
+4. Prüfung durch den Prüfer in einem eigenen Auftrag.
+5. Go/No-Go-Vorlage für den GF auf einer Seite (GF 1A 1.3). Sie fasst Abschnitte 3, 9 und 10 zusammen, gehört aber zum Business Case.
+
+> [!note] Persona-Sichten 05.12.2026
+> Blanco, CFO und GF (simuliert) haben den Entwurf gelesen. Eingearbeitet wurde nur, was im Volltext belegt ist: Vier-Augen-Prinzip (BL 1A 1.5), zwei fehlende Abbruchkriterien (GF 1B 3.1a), SharePoint-Fassung (BL 1B 3.1), Gelb-Fälle (BL 1B 3.4b, 3.5a), Stufenplan GF ≠ Autonomie-Stufen (GF 2B 1.5), Pflege als eigener Posten (CFO 1B 3.4b), Vertragsbedingungen nur für den Pilot belegt, GF-Messgrößen (GF 2B 1.2), Einführungskosten und Azure (CFO 1B 3.4b, 3.2e). Simulierte Aussagen sind nicht übernommen.
+
+Siehe auch: [[Prüfraster Dauerbetrieb]], [[Leitplanken für KI-Agenten]], [[KI-Governance & EU AI Act]], [[Checkliste für KI-Agenten]], [[Impuls 3 – Einbettung KI-Agent]]
