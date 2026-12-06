@@ -131,28 +131,27 @@ Gestrichelt = Nebenweg (Papier bei leerem Akku, Sonderlabore, mobiles Labor) ode
 - Die Prüfung vom 05.12.2026 steht im [[Prüfprotokoll]].
 
 ## Lücken
-Keine weitere Fragerunde (Nutzer, 02.12.2026). Diese Lücken bleiben offen; im Soll-Workflow werden sie als Annahme gesetzt oder als Variante abgefangen.
+Keine weitere Fragerunde (Nutzer 02.12. und 05.12.2026, [[Entscheidungslog]] #27). Niemand wird mehr gefragt. Jede Lücke bekommt einen Umgang: **Annahme** (wir setzen fest, im Bericht genannt), **Variante** (Workflow fängt alle Fälle ab), **PoC-Messgröße** (im Test erhoben), **Risiko** (im Bericht offen benannt). Klären kann nur noch der Prof im Unterricht. Umgang ist Vorschlag PM, nicht abgestimmt.
 
-| Nr. | Lücke | Warum wichtig für den Soll-Workflow | Wer es wüsste |
+| Nr. | Lücke | Warum wichtig für den Soll-Workflow | Umgang ohne Fragerunde |
 |---|---|---|---|
-| L1 | Abrufnummer kommt aus der bauAV (Muster KB 25-0815, Lesehilfe). Offen: Feldname, exportierbar? | Kopf des Gutachtens; Kopplung bauAV–Bericht | CFO |
-| L2 | Nach welcher Regel werden Parameterumfang und Express gewählt? (Rolle PL geschlossen, DF6; Rest UR7) | Laborauftrag als Eingang; Fehlerquelle B3b | BL |
-| L3 | Wer organisiert den Probenversand? | Rolle, sonst ohne Wirkung | BL |
-| L4 | Was analysiert das eigene Labor, gibt es dafür einen eigenen Bericht? | Weiteres Eingangsformat möglich | GF, BL |
-| L5 | Mobile Labore gesetzt (Prof 05.12.). Offen: Was messen sie, in welchem Format kommen die Werte, in welchen Bericht gehen sie? | Weiterer Eingang neben den Laborberichten | BL |
-| L6 | Gibt es Teilbefunde, Nachlieferungen oder korrigierte Prüfberichte, und wie sind sie gekennzeichnet? | Versionierung der Werte; Doppelung verhindern | BL |
-| L7 | Gibt es ein Sammelpostfach oder eine Vertretungsregel für Laborberichte? | Eingangskanal für den Workflow | CFO |
-| L8 | Woran erkennt der PL, dass alle Laborberichte da sind? Dateinamen und Unterordner im Projektordner? | Startsignal für den Vergleich | BL |
-| L9 | Welche Quelle nutzt der PL wofür (bauAV-Ansicht, mobiplan-Excel, mobiplan-PDF)? Laut Nutzer trägt er aus allen zusammen (05.12.2026). Widerspruch, was von mobiplan in der bauAV ankommt (BL 1C 1.1 gegen BL/CFO Iteration 1). Ein Export je Bericht existiert (BL 2B 1.5) | Zuordnungsquelle | BL |
-| L10 | Abhängigkeit von Ort, Objekt, Nutzung gesetzt (Prof 05.12.). Offen: Wie bildet die Grenzwerttabelle das ab (Spalten, Blätter)? Neu: Führt sie Tab. 1 (100 mg/kg OS) und Tab. 4 (20/30 mg/kg TS) der VH 2022 getrennt? | Regelwerk des Vergleichs | BL |
-| L11 | AGB gehören dazu (Prof 05.12.). Offen: Wortlaut und Stelle im Gutachten | Layout des Ausgangs | BL, CFO |
-| L12 | Word und PDF gesetzt (Prof 05.12.). Offen: Bekommt der Kunde beides, und über welchen Kanal (Mail angenommen)? | Ausgangsformat | BL |
-| L13 | Welche Kundendaten stehen auf dem Laborauftrag (Adresse, Objektname)? Datenschutz bei Kundendaten gesetzt (Prof 05.12.) | Datenschutz | BL, CFO |
-| L14 | Drei Eingangsformate gesetzt (Prof 05.12.). Offen: Welches Labor liefert welches Format, wie gelangen Werte in die bauAV (Import, Hersteller-Schnittstelle)? | Eingang des Workflows | BL, CFO |
-| DF3 | Anteil von Zuordnung, Übertragen und Vergleich an den 7,5–8 h | Nutzen des Workflows | BL ([[Widersprüche & Datenlücken]]) |
-| DF15 | Wer versendet den Bericht? | Rolle am Ende | BL ([[Widersprüche & Datenlücken]]) |
-| DF16 | Wer geht zur Begehung? | Rolle | BL ([[Widersprüche & Datenlücken]]) |
-
+| L1 | Abrufnummer kommt aus der bauAV (Muster KB 25-0815, Lesehilfe). Offen: Feldname, exportierbar? | Kopf des Gutachtens; Kopplung bauAV–Bericht | Annahme: Abrufnummer ist ein Feld im bauAV-Export; sonst Eingabe durch PL |
+| L2 | Nach welcher Regel werden Parameterumfang und Express gewählt? (Rolle PL geschlossen, DF6; Rest UR7) | Laborauftrag als Eingang; Fehlerquelle B3b | Risiko (B3b); außerhalb des Workflows, Parameterumfang kommt als Eingabe |
+| L3 | Wer organisiert den Probenversand? | Rolle, sonst ohne Wirkung | Risiko, ohne Wirkung auf den Workflow; nicht weiter verfolgen |
+| L4 | Was analysiert das eigene Labor, gibt es dafür einen eigenen Bericht? | Weiteres Eingangsformat möglich | Variante: eigenes Labor als weiteres Labor-Format behandeln |
+| L5 | Mobile Labore gesetzt (Prof 05.12.). Offen: Was messen sie, in welchem Format kommen die Werte, in welchen Bericht gehen sie? | Weiterer Eingang neben den Laborberichten | Variante: mobile Werte wie ein weiteres Format; Inhalt offen als Risiko |
+| L6 | Gibt es Teilbefunde, Nachlieferungen oder korrigierte Prüfberichte, und wie sind sie gekennzeichnet? | Versionierung der Werte; Doppelung verhindern | Variante: Nachlieferung und Korrektur erkennen (gleiche Probennummer, neueres Datum), PL entscheidet; Annahme A4 |
+| L7 | Gibt es ein Sammelpostfach oder eine Vertretungsregel für Laborberichte? | Eingangskanal für den Workflow | Annahme: Eingang über das Postfach des PL (BL 1B 3.4b); Vertretung als Risiko |
+| L8 | Woran erkennt der PL, dass alle Laborberichte da sind? Dateinamen und Unterordner im Projektordner? | Startsignal für den Vergleich | Variante: Workflow vergleicht beauftragte mit eingegangenen Proben (A7) und zeigt, was fehlt |
+| L9 | Welche Quelle nutzt der PL wofür (bauAV-Ansicht, mobiplan-Excel, mobiplan-PDF)? Laut Nutzer trägt er aus allen zusammen (05.12.2026). Widerspruch, was von mobiplan in der bauAV ankommt (BL 1C 1.1 gegen BL/CFO Iteration 1). Ein Export je Bericht existiert (BL 2B 1.5) | Zuordnungsquelle | Annahme: mobiplan-Export je Bericht (BL 2B 1.5) als Zuordnungsquelle; Widerspruch als Risiko |
+| L10 | Abhängigkeit von Ort, Objekt, Nutzung gesetzt (Prof 05.12.). Offen: Wie bildet die Grenzwerttabelle das ab (Spalten, Blätter)? Neu: Führt sie Tab. 1 (100 mg/kg OS) und Tab. 4 (20/30 mg/kg TS) der VH 2022 getrennt? | Regelwerk des Vergleichs | Annahme: eigene Testtabelle nach VH 2022 mit Tab. 1 (OS) und Tab. 4 (TS) getrennt, mit Stand; Abweichung zu Schadinskys Tabelle als Risiko |
+| L11 | AGB gehören dazu (Prof 05.12.). Offen: Wortlaut und Stelle im Gutachten | Layout des Ausgangs | Annahme: AGB als fester Textbaustein am Ende; Wortlaut Platzhalter |
+| L12 | Word und PDF gesetzt (Prof 05.12.). Offen: Bekommt der Kunde beides, und über welchen Kanal (Mail angenommen)? | Ausgangsformat | Annahme: Ausgabe Word und PDF, Versand bleibt beim Menschen |
+| L13 | Welche Kundendaten stehen auf dem Laborauftrag (Adresse, Objektname)? Datenschutz bei Kundendaten gesetzt (Prof 05.12.) | Datenschutz | Annahme: Kundendaten wie im Muster; Testdaten erfunden (Datenschutz) |
+| L14 | Drei Eingangsformate gesetzt (Prof 05.12.). Offen: Welches Labor liefert welches Format, wie gelangen Werte in die bauAV (Import, Hersteller-Schnittstelle)? | Eingang des Workflows | Variante: alle drei Formate abfangen; bauAV-Import als Risiko |
+| DF3 | Anteil von Zuordnung, Übertragen und Vergleich an den 7,5–8 h | Nutzen des Workflows | PoC-Messgröße: Zeit je Teilschritt im Test |
+| DF15 | Wer versendet den Bericht? | Rolle am Ende | Risiko, außerhalb des Workflows (Versand bleibt beim Menschen) |
+| DF16 | Wer geht zur Begehung? | Rolle | Risiko, ohne Wirkung auf den Workflow |
 Eingetragen in [[Widersprüche & Datenlücken]] (05.12.2026) als Risiken: L1 = UR20, L2 = UR7, L3–L14 = UR21–UR32.
 
 Siehe auch: [[Dokumentenfluss]], [[Prozess – Schadstoffbericht]], [[Muster – Kurzbericht Schadstofferkundung]], [[Schwachstellen]], [[IT-Systeme & Daten]]
