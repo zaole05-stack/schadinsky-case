@@ -1,6 +1,6 @@
 // Knoten "Agent-Wächter": prüft jede Antwort des Agenten mit festen Regeln. Fällt eine Prüfung durch, gilt der Wert als fehlend.
 const ERLAUBT = ['berlin.de', 'brandenburg.de', 'gesetze-im-internet.de', 'eur-lex.europa.eu', 'baua.de', 'umweltbundesamt.de', 'laga-online.de', 'dguv.de'];
-const auftraege = $('Lücken an den Agenten').all().map(i => i.json);
+const auftraege = $('Je Lücke einzeln').all().map(i => i.json);   // im Loop: die aktuelle Lücke
 
 function n(s) {
   return String(s ?? '').toLowerCase()
@@ -20,8 +20,10 @@ function gesehen(schritte) {
   for (const s of schritte ?? []) {
     let obs = s.observation;
     try { obs = typeof obs === 'string' ? JSON.parse(obs) : obs; } catch (e) { /* bleibt Text */ }
-    if (obs && Array.isArray(obs.results)) for (const r of obs.results) treffer.push({ url: r.url, text: `${r.title ?? ''} ${r.content ?? ''} ${r.raw_content ?? ''}` });
-    else treffer.push({ url: null, text: typeof obs === 'string' ? obs : JSON.stringify(obs ?? '') });
+    for (const o of Array.isArray(obs) ? obs : [obs]) {      // n8n liefert die Tool-Antwort als Liste
+      if (o && Array.isArray(o.results)) for (const r of o.results) treffer.push({ url: r.url, text: `${r.title ?? ''} ${r.content ?? ''} ${r.raw_content ?? ''}` });
+      else treffer.push({ url: null, text: typeof o === 'string' ? o : JSON.stringify(o ?? '') });
+    }
   }
   return treffer;
 }

@@ -1,5 +1,5 @@
 // Knoten "Testfälle": erfundene Messungen im Format von Flos Workflow, mit Soll-Ergebnis.
-// MIT_AGENT = true braucht Zugangsdaten für Mistral und Tavily.
+// MIT_AGENT = true braucht Zugangsdaten für Gemini und Tavily (kostenloser Plan: höchstens 20 Gemini-Anfragen am Tag).
 const MIT_AGENT = false;
 
 const BERLIN = 'Lindenhofweg 12, Berlin';

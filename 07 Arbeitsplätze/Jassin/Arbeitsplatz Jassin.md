@@ -23,7 +23,7 @@ Grenzwerte für Berlin und Brandenburg für alle möglichen Fälle aus verschied
 ## Konzepte
 | Konzept | Stand | Nächster Schritt |
 |---|---|---|
-| [[Bauplan Grenzwert-Pfad]] | Regelteil in n8n gebaut, 25/25 Tests bestanden (08.12.) | Zugangsdaten für Mistral und Tavily anlegen, Agent-Tests laufen lassen. Mit Ole klären, ob echte Werte oder Testwerte gelten. |
+| [[Bauplan Grenzwert-Pfad]] | In n8n gebaut, mit Agent (Gemini Flash Lite + Tavily, kostenlos) 28/28 Tests bestanden (08.12.) | Mit Ole klären, ob echte Werte oder Testwerte gelten. Einbau in Flos Workflow testen (GitHub-Zugang in n8n). |
 
 ## Grundlage
 - [[Grenzwerte Berlin Brandenburg – Entscheidungslogik]]: Recherche mit Quellen Q1–Q21

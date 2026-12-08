@@ -36,8 +36,10 @@ Stattdessen gibt es: `Objektdaten F00 laden` → `Objektdaten einlesen` → `Obj
 | 2 | Grenzwerte ermitteln und vergleichen | Code, **ohne KI** | Fall bestimmen (Land, Zweck, Material, Abfallart), Regeln anwenden, Bewertung setzen, Lücken sammeln |
 | 3 | Lücken für den Agenten? | IF | nur bei unbekanntem Parameter weiter zum Agenten |
 | 4 | Lücken an den Agenten | Code | je Lücke ein Auftrag. Nur Parameter, Materialbezeichnung, Land, Zweck. **Keine Projekt- oder Kundendaten.** |
+| 4a | Je Lücke einzeln | Loop (Split in Batches) | schickt die Lücken nacheinander an den Agenten |
 | 5 | Recherche-Agent | AI Agent (Tools Agent) | sucht im Web, nur auf amtlichen Seiten |
 | 6 | Agent-Wächter | Code, ohne KI | prüft jede Agent-Antwort mit 8 festen Regeln |
+| 6a | Pause (Gemini-Limit) | Wait, 60 s | hält das Minutenlimit des kostenlosen Gemini-Plans ein, dann zurück zu 4a |
 | 7 | Vorschläge einsetzen | Code | hängt Vorschlag oder Fehlmeldung an die Messungen |
 | 8 | Ausgabe für Flos Workflow | Code | eine Messung je Item, gleiche Felder wie bisher |
 | 9 | Testauswertung | Code | nur beim Testlauf: Soll gegen Ist. Sonst reicht er unverändert durch. |
@@ -66,10 +68,10 @@ Die vier Bausteine aus Impuls 2:
 
 | Baustein | Umsetzung |
 |---|---|
-| Modell | Mistral Cloud `mistral-large-latest` (EU-Anbieter, wie im Team-Stack), Temperatur 0, höchstens 1.500 Tokens |
+| Modell | Google Gemini `gemini-3.5-flash-lite` über den kostenlosen Plan von Google AI Studio, Temperatur 0, höchstens 1.500 Tokens. **Abweichung:** kein EU-Anbieter. Gemini nach ausdrücklicher Freigabe durch Jassin am 08.12.2026, weil der PoC kostenlos sein muss (Mistral verlangt ein Abo, Groq-Anmeldung scheiterte). Der Agent bekommt nur Parameter, Material, Land und Zweck, keine Projekt- oder Kundendaten. |
 | Werkzeuge | `tavily_suche`: Tavily-Suche (advanced, 5 Ergebnisse, je 3 passende Textausschnitte), **nur** berlin.de, brandenburg.de, gesetze-im-internet.de, eur-lex.europa.eu, baua.de, umweltbundesamt.de, laga-online.de, dguv.de |
 | Memory | keins. Bestätigte Werte kommen als neue Regel in die Regeltabelle („Angaben ergänzt“ im Gesamtworkflow). |
-| Leitplanken | höchstens 8 Schritte und 4 Suchen. Festes JSON-Format. Ohne wörtliches Zitat gilt `nicht_gefunden`. Webseiten-Text sind Daten, keine Anweisungen. Der Agent bewertet nichts. Danach kommt der Wächter. |
+| Leitplanken | höchstens 6 Schritte und 3 Suchen. Festes JSON-Format. Ohne wörtliches Zitat gilt `nicht_gefunden`. Webseiten-Text sind Daten, keine Anweisungen. Der Agent bewertet nichts. Danach kommt der Wächter. |
 
 **Warum hier ein Agent und kein fester Workflow:** Bei einem unbekannten Parameter ist offen, wo der Wert steht (Landes-Vollzugshinweis, POP-VO, DepV …). Der Weg hängt vom Suchergebnis ab. Für alle bekannten Parameter ist der Weg fest, deshalb läuft dort die Regeltabelle ohne KI.
 
@@ -112,7 +114,21 @@ Fällt eine Prüfung durch, folgt `GRENZWERT_FEHLT`. Besteht alles, wird daraus 
 
 **Ergebnis 08.12.2026 in n8n (Ausführung 2): 25 von 25 bestanden.** Der erste Lauf fand einen Fehler: „Parkettkleber“ wurde wegen des Stichworts „Kleber“ als unklar erkannt. Behoben durch die Regel „längstes Stichwort gewinnt“.
 
-**Agent-Tests** (`MIT_AGENT = true`): PCP und kurzkettige Chlorparaffine (echte Stoffe, Soll: Vorschlag oder Lücke, nie `regel`) sowie ein erfundener Stoff „Xylomethan-Q“ (Soll: Lücke). **Noch nicht gelaufen**, weil im n8n-Konto noch keine Zugangsdaten für Mistral und Tavily angelegt sind.
+**Agent-Tests** (`MIT_AGENT = true`): PCP und kurzkettige Chlorparaffine (echte Stoffe, Soll: Vorschlag oder Lücke, nie `regel`) sowie ein erfundener Stoff „Xylomethan-Q“ (Soll: Lücke).
+
+**Ergebnis 08.12.2026 in n8n (Ausführung 9, Gemini 3.5 Flash Lite + Tavily): 28 von 28 bestanden.** 5 Suchen, 8 Modell-Anfragen, rund 5 Minuten (mit Pausen).
+
+| Lücke | Agent | Wächter | Ausgabe |
+|---|---|---|---|
+| PCP, Messwert 12 | 2.500 mg/kg OS (HP 14), Zitat „Pentachlorphenol (PCP) 2.500 HP 14 (aquat.) X“, VH 2022 auf berlin.de | bestanden | `vorschlag`, vorläufig „Kein Befund“, `Prüfung erforderlich` |
+| SCCP, Messwert „2.000“ | 2.500 mg/kg OS (HP 14), Zitat „Alkane C10-C13, Chlor (kurzkettige chlorierte Paraffine) (SCCP) 2.500 HP 14 (aquat.) X“, VH 2022 | bestanden | `vorschlag`, vorläufig „Kein Befund“, `Prüfung erforderlich` |
+| Xylomethan-Q (erfunden) | `nicht_gefunden` nach 2 Suchen | – | `fehlt` |
+
+Was auf dem Weg dahin auffiel:
+- Tavily liefert die Werkzeug-Antwort in n8n als Liste. Der Wächter las sie zuerst falsch und hätte jeden Vorschlag verworfen. Behoben.
+- Gemini 3.5 Flash gab bei gefundenen Tabellenzeilen trotzdem `nicht_gefunden` zurück. Die Anweisung sagt jetzt ausdrücklich, dass eine Tabellenzeile mit Stoffname und Zahl ein Beleg ist.
+- Der kostenlose Plan erlaubt 20 Anfragen am Tag je Modell. Gemini 3.5 Flash war nach den Probeläufen erschöpft, deshalb läuft der Agent auf Flash Lite.
+- Der Agent nennt nur einen Wert. Andere passende Grenzen (z. B. POP-Grenzwert nach Anh. IV) kann er übersehen. Das fängt die Prüfung durch die PL ab, weil ein Vorschlag nie automatisch gilt.
 
 **Messgrößen:**
 - Regeltreffer stimmen zu 100 %.
@@ -132,19 +148,19 @@ Nebenbefund: Flos alter Knoten „Messungen nach Testregeln bewerten“ las „4
 ## Kosten
 
 - **Tavily:** kostenloser Plan mit 1.000 Credits im Monat, ohne Kreditkarte ([Tavily Docs](https://docs.tavily.com/documentation/api-credits.md)). Eine Suche (advanced) kostet 2 Credits, also reicht es für etwa 500 Suchen im Monat.
-- **Mistral:** wenige Cent je Lücke.
+- **Gemini:** kostenloser Plan von Google AI Studio, ohne Abrechnung. Grenzen: 5 Anfragen pro Minute und 20 Anfragen pro Tag je Modell. Eine Lücke braucht 3 bis 5 Anfragen. Das reicht also für etwa 4 bis 6 Lücken am Tag. Für den PoC genügt das, für den Dauerbetrieb nicht.
 - Der Agent läuft nur bei unbekannten Parametern. In den Testsätzen F00–F21 gibt es keine.
 
 ## Was der Nutzer selbst tun muss
 
-1. **Mistral:** Konto und API-Schlüssel anlegen (console.mistral.ai). In n8n am Knoten „Mistral Cloud Chat Model“ als neue Zugangsdaten eintragen.
-2. **Tavily:** Konto und API-Schlüssel anlegen (tavily.com). In n8n am Knoten `tavily_suche` die Zugangsdaten „Header Auth“ anlegen: Name `Authorization`, Wert `Bearer <Schlüssel>`.
-3. In „Testfälle“ `MIT_AGENT = true` setzen und den Testlauf starten.
+1. **Gemini:** API-Schlüssel in Google AI Studio anlegen (kostenlos, keine Abrechnung einrichten). In n8n am Knoten „Google Gemini Chat Model“ als Zugangsdaten eintragen. **Erledigt am 08.12.**
+2. **Tavily:** Konto und API-Schlüssel anlegen (tavily.com). In n8n am Knoten `tavily_suche` die Zugangsdaten „Header Auth“ anlegen: Name `Authorization`, Wert `Bearer <Schlüssel>`. **Erledigt am 08.12.**
+3. In „Testfälle“ `MIT_AGENT = true` setzen und den Testlauf starten. **Erledigt am 08.12.** (in n8n steht `true`, im Repo `false`, damit ein normaler Testlauf kein Kontingent verbraucht)
 4. Für den Gesamtlauf mit F00: in „Schadinsky – F00 – mit Grenzwert-Pfad (Jassin)“ an allen GitHub-Knoten den eigenen GitHub-Zugang wählen.
 
 ## Offene Punkte
 
-1. **Agent und Wächter in n8n noch nicht mit echten Schlüsseln getestet.** Offen ist vor allem, ob `$fromAI` im JSON-Body des HTTP-Tools so funktioniert und welche Form `intermediateSteps` hat.
+1. **Agent mit nur drei Lücken getestet.** Für eine belastbare Aussage zur Trefferquote braucht es mehr echte Lücken. Das Tageslimit (20 Anfragen) erlaubt etwa 4 bis 6 Lücken am Tag. Für den Dauerbetrieb wäre ein bezahlter Plan oder ein EU-Anbieter nötig.
 2. **Einbau in Flos Workflow nicht ausgeführt** (GitHub-Zugang fehlt). Der Merge „combineAll“ und der Aufruf per Execute Workflow sind ungetestet.
 3. Materialstichworte und Wassergehalt 20 % sind Annahmen. Die interne Grenzwerttabelle von Schadinsky ist unbekannt (Lücke L10).
 4. Asbest-Gehaltsklassen nach LAGA M 23 (offener Punkt 4 der Recherche), Brandenburger Änderung vom 06.10.2023 und Summenregel Schwermetalle sind nicht abgebildet.
