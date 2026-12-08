@@ -1,0 +1,582 @@
+{
+  "name": "Schadinsky - F00 - erster Durchlauf",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        -256
+      ],
+      "id": "74ea84b9-c4f5-4360-801e-4d27199cb7b6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"probe\": \"P-034\",\n  \"parameter\": \"PCB (Summe 6)\",\n  \"wert\": 86,\n  \"einheitLabor\": \"mg/l\",\n  \"einheitErwartet\": \"mg/kg\",\n  \"testgrenzwert\": 50,\n  \"quelle\": \"laborbericht_F00.txt\",\n  \"seite\": 2\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        336
+      ],
+      "id": "8a46eb48-09ec-44cc-8d2b-ebc7abe93fe1",
+      "name": "Testdaten P-034"
+    },
+    {
+      "parameters": {
+        "jsCode": "const messung = $input.first().json;\nconst einheitPasst = messung.einheitLabor === messung.einheitErwartet;\n\nreturn [{\n  json: {\n    ...messung,\n    einheitenpruefung: einheitPasst ? \"bestanden\" : \"Einheit klären\",\n    befundmarke: einheitPasst ? messung.wert > messung.testgrenzwert : null\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        336
+      ],
+      "id": "c60ab09f-897e-4c97-b074-cfe54bffd9ff",
+      "name": "PCB-Wert prüfen"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "zaole05-stack",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "schadinsky-case",
+          "mode": "list",
+          "cachedResultName": "schadinsky-case",
+          "cachedResultUrl": "https://github.com/zaole05-stack/schadinsky-case"
+        },
+        "filePath": "07 Arbeitsplätze/Ole/Konzepte/Testsätze/Bericht-Klärfälle/eingaben/F00/laborbericht_F00.txt",
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        -336
+      ],
+      "id": "c9bfebcb-b6d3-4bc7-b8b7-241f22995ea8",
+      "name": "Laborbericht F00 laden",
+      "webhookId": "8936654b-6eff-44e2-8015-343992498f02",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "90sfBXGILKxQ1aQe",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const bericht = $input.first().json.berichtstext;\nconst messungen = [];\nlet seite = null;\n\nfor (const zeile of bericht.split(/\\r?\\n/)) {\n  const text = zeile.trim();\n\n  // Bei „===== Seite 2 =====“ die aktuelle Seitenzahl merken.\n  const seitenkopf = text.match(/^=+\\s*Seite\\s+(\\d+)\\s*=+$/i);\n  if (seitenkopf) {\n    seite = Number(seitenkopf[1]);\n    continue;\n  }\n\n  // Messzeilen beginnen im F00-Bericht mit einer Probennummer, z. B. „P-034 |“.\n  if (!/^P-\\d+\\s*\\|/.test(text)) continue;\n\n  const felder = text.split('|').map(feld => feld.trim());\n  if (seite === null || felder.length !== 5) {\n    throw new Error(`Messzeile prüfen: ${text}`);\n  }\n\n  const [probe, labornummer, parameter, ergebnis_roh, einheit] = felder;\n  messungen.push({\n    json: { probe, labornummer, parameter, ergebnis_roh, einheit, seite }\n  });\n}\n\nreturn messungen;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        624,
+        -336
+      ],
+      "id": "c577af36-1ba8-45e6-a99f-5b5876074291",
+      "name": "Laborbericht in Messzeilen aufteilen"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "zaole05-stack",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "schadinsky-case",
+          "mode": "list",
+          "cachedResultName": "schadinsky-case",
+          "cachedResultUrl": "https://github.com/zaole05-stack/schadinsky-case"
+        },
+        "filePath": "07 Arbeitsplätze/Ole/Konzepte/Testsätze/Bericht-Klärfälle/eingaben/F00/mobiplan_F00.csv",
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        -144
+      ],
+      "id": "78cbf864-63ad-4a46-b541-6cfb26246082",
+      "name": "mobiplan F00 laden",
+      "webhookId": "9578323d-cbaf-434c-81f4-453f7a749238",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "90sfBXGILKxQ1aQe",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "zaole05-stack",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "schadinsky-case",
+          "mode": "list",
+          "cachedResultName": "schadinsky-case",
+          "cachedResultUrl": "https://github.com/zaole05-stack/schadinsky-case"
+        },
+        "filePath": "07 Arbeitsplätze/Ole/Konzepte/Testsätze/Bericht-Klärfälle/eingaben/F00/laborauftrag_F00.csv",
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        -512
+      ],
+      "id": "a79b42fe-cd8d-41e4-8eca-f9a8454b1dfa",
+      "name": "Laborauftrag F00 laden",
+      "webhookId": "bc4b2d67-5bf0-40fd-9fee-500bb74431d7",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "90sfBXGILKxQ1aQe",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "destinationKey": "berichtstext",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        -336
+      ],
+      "id": "81574f4b-05bb-400f-99b3-a46e704047b3",
+      "name": "Laborbericht txt einlesen"
+    },
+    {
+      "parameters": {
+        "options": {
+          "delimiter": ";",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        -144
+      ],
+      "id": "cc4076be-0211-43b0-9e71-8c36d73fe1a5",
+      "name": "mobiplan CSV einlesen"
+    },
+    {
+      "parameters": {
+        "options": {
+          "delimiter": ";",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        -512
+      ],
+      "id": "c43718ee-34b1-4432-8719-8c7c87be4f73",
+      "name": "Laborauftrag CSV einlesen"
+    },
+    {
+      "parameters": {
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "Probe",
+              "field2": "probe"
+            },
+            {
+              "field1": "Parameter",
+              "field2": "parameter"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.compareDatasets",
+      "typeVersion": 2.3,
+      "position": [
+        848,
+        -496
+      ],
+      "id": "f019b94c-354a-4679-9491-f6ba61623992",
+      "name": "Laborauftrag mit Messungen abgleichen"
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "get",
+        "owner": {
+          "__rl": true,
+          "value": "zaole05-stack",
+          "mode": "name"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "schadinsky-case",
+          "mode": "list",
+          "cachedResultName": "schadinsky-case",
+          "cachedResultUrl": "https://github.com/zaole05-stack/schadinsky-case"
+        },
+        "filePath": "07 Arbeitsplätze/Ole/Konzepte/Testsätze/Bericht-Klärfälle/eingaben/grenzwerte.csv",
+        "additionalParameters": {}
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        48
+      ],
+      "id": "27f2273b-e971-47a1-b2d4-14857711aed0",
+      "name": "Grenzwerte laden",
+      "webhookId": "7ce462ad-a35f-45dc-a8d5-e3ac53e505db",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "90sfBXGILKxQ1aQe",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "delimiter": ";",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        48
+      ],
+      "id": "f4210a8b-466a-4628-953e-b6cc124beeed",
+      "name": "Grenzwerte CSV einlesen"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "parameter",
+              "field2": "Parameter"
+            }
+          ]
+        },
+        "joinMode": "enrichInput1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1072,
+        -96
+      ],
+      "id": "e4e0536a-99da-4f77-9bd7-1a69974e4fd3",
+      "name": "Messungen mit Grenzwerten verbinden"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "probe",
+              "field2": "Probe"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        848,
+        -240
+      ],
+      "id": "89e59883-b58e-48bc-a85c-471876006554",
+      "name": "Messungen mit mobiplan-Probendaten ergänzen"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const messung = $json;\nconst ergebnis = String(messung.ergebnis_roh ?? '').trim();\nconst grenzwert = String(messung.Grenzwert ?? '').trim();\nlet bewertung = 'Prüfung erforderlich';\n\nif (messung.parameter === 'Asbest') {\n  if (grenzwert.toLowerCase() === 'nachgewiesen = befund') {\n    const text = ergebnis.toLowerCase();\n\n    if (text === 'nachgewiesen') bewertung = 'Befund';\n    if (text === 'nicht nachgewiesen') bewertung = 'Kein Befund';\n  }\n} else {\n  const zahl = /^\\d+(?:[.,]\\d+)?$/;\n  const einheitPasst = messung.einheit === messung.Einheit && !!messung.einheit;\n\n  if (einheitPasst && zahl.test(ergebnis) && zahl.test(grenzwert)) {\n    const wert = Number(ergebnis.replace(',', '.'));\n    const schwelle = Number(grenzwert.replace(',', '.'));\n    bewertung = wert > schwelle ? 'Befund' : 'Kein Befund';\n  }\n}\n\nreturn { json: { ...messung, bewertung } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1296,
+        -96
+      ],
+      "id": "bc9c2d2c-f615-45e2-8ee8-61110b9f86a6",
+      "name": "Messungen nach Testregeln bewerten"
+    },
+    {
+      "parameters": {
+        "jsCode": "const proben = new Map();\n\nfor (const { json: messung } of $input.all()) {\n  if (!proben.has(messung.probe)) {\n    proben.set(messung.probe, {\n      probe: messung.probe,\n      raum: messung.Raum,\n      bauteil: messung.Bauteil,\n      material: messung.Material,\n      foto: messung.Foto,\n      notiz: messung.Notiz ?? null,\n      parallelprobe_zu: messung['Parallelprobe zu'] ?? null,\n      messungen: [],\n    });\n  }\n\n  proben.get(messung.probe).messungen.push({\n    parameter: messung.parameter,\n    ergebnis: messung.ergebnis_roh,\n    einheit: messung.einheit,\n    testgrenzwert: messung.Grenzwert,\n    bewertung: messung.bewertung,\n    labornummer: messung.labornummer,\n    seite: messung.seite,\n  });\n}\n\nreturn [...proben.values()].map(probe => ({ json: probe }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        -96
+      ],
+      "id": "8c970747-a09b-4e88-a3b1-e949fb24e29b",
+      "name": "Messungen je Probe zusammenfassen"
+    },
+    {
+      "parameters": {
+        "jsCode": "const proben = $input.all().map(({ json }) => json);\nconst messungen = proben.flatMap(probe => probe.messungen);\nconst befunde = messungen.filter(messung => messung.bewertung === 'Befund');\n\nconst offeneMessungen = proben.flatMap(probe =>\n  probe.messungen\n    .filter(messung => messung.bewertung === 'Prüfung erforderlich')\n    .map(messung => ({\n      probe: probe.probe,\n      parameter: messung.parameter,\n      ergebnis: messung.ergebnis,\n      seite: messung.seite,\n    }))\n);\n\nreturn [{\n  json: {\n    fall: 'F00',\n    status: 'Entwurf zur fachlichen Prüfung',\n    quellen: {\n      laborbericht: 'laborbericht_F00.txt',\n      probendaten: 'mobiplan_F00.csv',\n      testregeln: 'grenzwerte.csv',\n    },\n    anzahl_proben: proben.length,\n    anzahl_messungen: messungen.length,\n    anzahl_befunde: befunde.length,\n    offene_messungen: offeneMessungen,\n    proben,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1744,
+        -96
+      ],
+      "id": "9b53d532-97c4-4d0b-9efb-de57c15147f6",
+      "name": "Berichtsentwurf F00 erstellen"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Laborbericht F00 laden",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "mobiplan F00 laden",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Laborauftrag F00 laden",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Grenzwerte laden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Testdaten P-034": {
+      "main": [
+        [
+          {
+            "node": "PCB-Wert prüfen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Laborbericht F00 laden": {
+      "main": [
+        [
+          {
+            "node": "Laborbericht txt einlesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mobiplan F00 laden": {
+      "main": [
+        [
+          {
+            "node": "mobiplan CSV einlesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Laborbericht in Messzeilen aufteilen": {
+      "main": [
+        [
+          {
+            "node": "Messungen mit mobiplan-Probendaten ergänzen",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Laborauftrag mit Messungen abgleichen",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Laborauftrag F00 laden": {
+      "main": [
+        [
+          {
+            "node": "Laborauftrag CSV einlesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Laborbericht txt einlesen": {
+      "main": [
+        [
+          {
+            "node": "Laborbericht in Messzeilen aufteilen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mobiplan CSV einlesen": {
+      "main": [
+        [
+          {
+            "node": "Messungen mit mobiplan-Probendaten ergänzen",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Laborauftrag CSV einlesen": {
+      "main": [
+        [
+          {
+            "node": "Laborauftrag mit Messungen abgleichen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grenzwerte laden": {
+      "main": [
+        [
+          {
+            "node": "Grenzwerte CSV einlesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grenzwerte CSV einlesen": {
+      "main": [
+        [
+          {
+            "node": "Messungen mit Grenzwerten verbinden",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Messungen mit mobiplan-Probendaten ergänzen": {
+      "main": [
+        [
+          {
+            "node": "Messungen mit Grenzwerten verbinden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Messungen mit Grenzwerten verbinden": {
+      "main": [
+        [
+          {
+            "node": "Messungen nach Testregeln bewerten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Messungen nach Testregeln bewerten": {
+      "main": [
+        [
+          {
+            "node": "Messungen je Probe zusammenfassen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Messungen je Probe zusammenfassen": {
+      "main": [
+        [
+          {
+            "node": "Berichtsentwurf F00 erstellen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Berichtsentwurf F00 erstellen": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "258b732b-181f-4f63-9ab0-8efaef25eb2d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e5fe0c3dbd2bbda34b93fcd3977d3c345b8fd6249b65a6b51a635ac8986bd2f5"
+  },
+  "nodeGroups": [],
+  "id": "rRD9QFchZBAG8GzC",
+  "tags": []
+}
