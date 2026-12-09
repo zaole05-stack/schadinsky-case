@@ -1,10 +1,12 @@
-// Anhänge aufteilen: je Anhang ein Item. Problem-Mails des Flows selbst werden übersprungen (keine Schleife).
-const BETREFF_PROBLEM = '[Labor-Eingang] Problem';
+// Anhänge aufteilen: je Anhang ein Item.
+// Mails, die der Flow selbst verschickt, und Rückläufer davon werden übersprungen (keine Schleife).
+// Rückläufer („Unzustellbar“) hängen die Originalmail an; die ist kein Laborbericht.
+const SYSTEM = [/\[Labor-Eingang\] Problem/i, /\[Ablauf gestoppt\]/i, /^(undeliverable|unzustellbar|nicht zustellbar|delivery status notification)/i];
 const out = [];
 for (const item of $input.all()) {
   const mail = item.json;
   const betreff = mail.subject ?? '';
-  if (betreff.startsWith(BETREFF_PROBLEM)) continue;
+  if (SYSTEM.some(r => r.test(betreff))) continue;
   const absender = mail.from?.emailAddress?.address ?? mail.from ?? '';
   const eingang = mail.receivedDateTime ?? new Date().toISOString();
   for (const [key, bin] of Object.entries(item.binary ?? {})) {
