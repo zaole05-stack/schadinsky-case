@@ -14,4 +14,5 @@
 - [Entscheidung akzeptieren](feedback_entscheidung_akzeptieren.md) — nach endgültiger Entscheidung nicht erneut widersprechen, Einwand einmal notieren
 - [Testberichte A–E](project_testberichte_ae.md) — Oles Gemini-Prüfberichte, Herkunft je Fall, Soll fehlt noch
 - [Oles Bereich](feedback_ole_bereich.md) — ab 05.12. Ole-Ordner/Python nur auf Oles Wunsch; Team-Flow in n8n
-- [Team](project_team.md) — Carlo, Elouan, Ole, Flo; Paketvorschlag P1–P4 n8n-PoC (05.12.)
+- [Team](project_team.md) — 5 Personen ab 08.12.: Ole Labor→JSON, Flo bauAV/mobiplan, Jassin Grenzwerte, Carlo Vergleich?/Gutachten, Elouan UI
+- [Erst planen](feedback_erst_planen.md) — bei geteiltem Stand reden/planen, nicht ungefragt Code bauen (08.12.)

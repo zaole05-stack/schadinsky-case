@@ -1,0 +1,485 @@
+{
+  "name": "Labor-Eingang (Ole)",
+  "nodes": [
+    {
+      "id": "1a2558bf-221d-4559-bc40-2d7eaa407615",
+      "name": "Outlook: neue Mail",
+      "type": "n8n-nodes-base.microsoftOutlookTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "event": "messageReceived",
+        "output": "raw",
+        "filters": {},
+        "options": {
+          "downloadAttachments": true
+        }
+      }
+    },
+    {
+      "id": "1ca7744b-a509-4772-929c-003b4e1bf8fc",
+      "name": "Anhänge aufteilen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Anhänge aufteilen: je Anhang ein Item. Problem-Mails des Flows selbst werden übersprungen (keine Schleife).\nconst BETREFF_PROBLEM = '[Labor-Eingang] Problem';\nconst out = [];\nfor (const item of $input.all()) {\n  const mail = item.json;\n  const betreff = mail.subject ?? '';\n  if (betreff.startsWith(BETREFF_PROBLEM)) continue;\n  const absender = mail.from?.emailAddress?.address ?? mail.from ?? '';\n  const eingang = mail.receivedDateTime ?? new Date().toISOString();\n  for (const [key, bin] of Object.entries(item.binary ?? {})) {\n    const dateiname = bin.fileName ?? key;\n    const endung = (dateiname.split('.').pop() ?? '').toLowerCase();\n    const dateityp = endung === 'pdf' ? 'pdf'\n      : ['csv', 'txt'].includes(endung) ? 'text'\n      : ['xlsx', 'xls'].includes(endung) ? 'excel'\n      : 'unbekannt';\n    out.push({\n      json: { dateiname, dateityp, absender, betreff, eingang },\n      binary: { datei: bin },\n    });\n  }\n}\nreturn out;\n"
+      }
+    },
+    {
+      "id": "6f4a2d8c-4d9e-46e8-a201-1e2ae38bcc7d",
+      "name": "Nach Dateityp",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 4,
+        "output": "={{ ['pdf','text','excel'].includes($json.dateityp) ? ['pdf','text','excel'].indexOf($json.dateityp) : 3 }}"
+      }
+    },
+    {
+      "id": "89f9b578-2c98-4933-8269-87f32e818499",
+      "name": "PDF lesen",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        680,
+        100
+      ],
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "datei",
+        "options": {}
+      }
+    },
+    {
+      "id": "5a665de6-aad9-4b37-bb88-374e0db20c69",
+      "name": "CSV/Text lesen",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        680,
+        280
+      ],
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "datei",
+        "options": {}
+      }
+    },
+    {
+      "id": "ad61a1ca-1be5-4873-b8e9-8c49f7a16f73",
+      "name": "Excel lesen",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        680,
+        460
+      ],
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "datei",
+        "options": {}
+      }
+    },
+    {
+      "id": "634e0deb-0e13-4322-bf78-12030a29f023",
+      "name": "Text vereinheitlichen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        280
+      ],
+      "parameters": {
+        "jsCode": "// Text vereinheitlichen: aus jedem Eingangsweg wird { ...Maildaten, text, scan } – ein Item je Datei.\n// Die Maildaten holen wir über die Item-Verknüpfung vom Knoten „Anhänge aufteilen“ zurück.\nconst dateien = new Map();\n$input.all().forEach((item, i) => {\n  const quelle = $('Anhänge aufteilen').itemMatching(i);\n  const meta = quelle.json;\n  if (!dateien.has(meta.dateiname)) {\n    dateien.set(meta.dateiname, { json: { ...meta, zeilen: [] }, binary: quelle.binary });\n  }\n  const d = dateien.get(meta.dateiname).json;\n  if (typeof item.json.text === 'string') {\n    d.zeilen.push(item.json.text);                       // PDF oder Text/CSV\n  } else {\n    d.zeilen.push(Object.entries(item.json).map(([k, v]) => `${k}: ${v}`).join(' | ')); // Excel: eine Zeile je Tabellenzeile, mit Spaltenname\n  }\n});\nreturn [...dateien.values()].map(({ json, binary }) => {\n  const text = json.zeilen.join('\\n');\n  delete json.zeilen;\n  // Eingescanntes PDF: kaum Text. Bis der Bild-Weg steht, geht es als Problem an die Sammeladresse.\n  const scan = json.dateityp === 'pdf' && text.replace(/\\s/g, '').length < 30;\n  return { json: { ...json, text, scan }, binary };\n});\n"
+      }
+    },
+    {
+      "id": "9d7b1547-aaea-4f9c-9fd7-158b977796ae",
+      "name": "Scan ohne Text?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        280
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "628f3cd9-bb24-49f1-946b-5fba4dd0f454",
+              "leftValue": "={{ $json.scan }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5efe7b72-2349-446a-a3c6-b7a5b18a0ec3",
+      "name": "KI liest Bericht",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1,
+      "position": [
+        1340,
+        200
+      ],
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"labor\": {\n      \"type\": \"string\",\n      \"description\": \"Name des Labors\"\n    },\n    \"pruefbericht_nr\": {\n      \"type\": \"string\",\n      \"description\": \"Nummer des Prüfberichts\"\n    },\n    \"labor_auftragsnummer\": {\n      \"type\": \"string\",\n      \"description\": \"Auftragsnummer, unter der das Labor den Auftrag führt\"\n    },\n    \"projekt_referenz\": {\n      \"type\": \"string\",\n      \"description\": \"Projekt- oder Auftragsnummer des Kunden Schadinsky, falls genannt, sonst leer\"\n    },\n    \"messungen\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"probe\": {\n            \"type\": \"string\",\n            \"description\": \"Probenbezeichnung des Kunden, z. B. P-031\"\n          },\n          \"parameter\": {\n            \"type\": \"string\"\n          },\n          \"wert_roh\": {\n            \"type\": \"string\",\n            \"description\": \"Ergebnis exakt wie im Dokument, z. B. '< 0,5', '4.800', 'nachgewiesen'\"\n          },\n          \"einheit\": {\n            \"type\": \"string\"\n          },\n          \"labornummer\": {\n            \"type\": \"string\"\n          },\n          \"seite\": {\n            \"type\": \"integer\"\n          }\n        },\n        \"required\": [\n          \"probe\",\n          \"parameter\",\n          \"wert_roh\",\n          \"einheit\"\n        ]\n      }\n    }\n  },\n  \"required\": [\n    \"labor_auftragsnummer\",\n    \"messungen\"\n  ]\n}",
+        "options": {
+          "systemPromptTemplate": "Du liest Laborberichte zu Schadstoffproben. Übernimm jede Messung als eigenen Eintrag. Schreibe Werte, Probenbezeichnungen und Parameter genau so ab, wie sie im Dokument stehen. Rechne nichts um, runde nicht, ergänze nichts. Fehlt eine Angabe, lass das Feld leer. Erfinde keine Werte."
+        }
+      }
+    },
+    {
+      "id": "e458d57f-fd9d-4f70-abb6-2d2f710b2442",
+      "name": "Prüfen und zuordnen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// Prüfen und zuordnen: Werte aus der KI normalisieren, 100-%-Check, Zuordnung über Flos Liste.\n// ZUORDNUNG ist ein Platzhalter für Flos bauAV-Liste (Labor-Auftragsnummer -> Projektnummer).\nconst ZUORDNUNG = {\n  '2026-0417': '2026-0417',\n};\n\nconst zahl = s => Number(s.replace(/\\./g, '').replace(',', '.')); // 4.800 -> 4800, 12,4 -> 12.4\nfunction wertArt(roh) {\n  const t = roh.toLowerCase();\n  if (t === 'nachgewiesen') return ['positiv', null];\n  if (t === 'nicht nachgewiesen') return ['negativ', null];\n  if (/^n\\.\\s*n\\.?$/.test(t)) return ['nn', null];\n  if (/^<\\s*\\d{1,3}(\\.\\d{3})*(,\\d+)?$/.test(roh) || /^<\\s*\\d+(,\\d+)?$/.test(roh)) return ['kleiner_bg', zahl(roh.replace('<', '').trim())];\n  if (/^\\d{1,3}(\\.\\d{3})*(,\\d+)?$/.test(roh) || /^\\d+(,\\d+)?$/.test(roh)) return ['zahl', zahl(roh)];\n  return ['unklar', null];\n}\nconst flach = s => String(s ?? '').replace(/\\s+/g, ' ').trim();\n\nreturn $input.all().map((item, i) => {\n  const quelle = $('Text vereinheitlichen').itemMatching(i);\n  const meta = quelle.json;\n  const ki = item.json.output ?? {};\n  const textZeilen = meta.text.split(/\\r?\\n/).map(flach);\n  const probleme = [];\n\n  const messungen = (ki.messungen ?? []).map(m => {\n    const wert_roh = flach(m.wert_roh);\n    const [wert_art, wert_zahl] = wertArt(wert_roh);\n    // Wert und Probe müssen wörtlich im Dokument stehen, in derselben Zeile.\n    // Ausnahme Block-Layout: Probe steht in einer Kopfzeile darüber, der Wert in der Zeile mit dem Parameter.\n    const imText = textZeilen.some(z => z.includes(flach(m.probe)) && z.includes(wert_roh))\n      || textZeilen.some(z => z.includes(flach(m.parameter)) && z.includes(wert_roh)) && meta.text.includes(flach(m.probe));\n    if (!imText) probleme.push(`Wert ${wert_roh} zu ${m.probe}/${m.parameter} steht so nicht im Dokument`);\n    if (wert_art === 'unklar') probleme.push(`Wert ${wert_roh} zu ${m.probe}/${m.parameter} nicht lesbar`);\n    return {\n      probe: flach(m.probe), parameter: flach(m.parameter), wert_roh, wert_art, wert_zahl,\n      einheit: flach(m.einheit) || '–', labornummer: m.labornummer ?? null, seite: m.seite ?? null,\n    };\n  });\n  if (messungen.length === 0) probleme.push('Keine Messwerte erkannt');\n\n  const labor_auftragsnummer = flach(ki.labor_auftragsnummer);\n  // Rückfall: Projektnummer steht als Kundenreferenz im Bericht (BL 1B 3.4b) und ist bekannt.\n  const referenz = flach(ki.projekt_referenz);\n  const projektnummer = ZUORDNUNG[labor_auftragsnummer]\n    ?? (Object.values(ZUORDNUNG).includes(referenz) ? referenz : null);\n  if (!projektnummer) probleme.push(`Labor-Auftragsnummer „${labor_auftragsnummer || 'fehlt'}“ nicht in der Zuordnungsliste, keine bekannte Projektreferenz`);\n\n  return {\n    json: {\n      status: probleme.length ? 'problem' : 'gelesen',\n      probleme,\n      projektnummer,\n      labor_auftragsnummer,\n      pruefbericht_nr: flach(ki.pruefbericht_nr) || null,\n      labor: flach(ki.labor) || null,\n      datei: meta.dateiname,\n      absender: meta.absender,\n      eingang: meta.eingang,\n      messungen,\n    },\n    binary: quelle.binary,\n  };\n});\n"
+      }
+    },
+    {
+      "id": "b792aa5e-b399-410d-9a4a-b0c7ce63c31f",
+      "name": "100 % gelesen?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1820,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "726c6929-f5cc-478d-9b84-d1284de6b783",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "gelesen",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "eddc8ae2-1978-4210-9681-1793c0c5846b",
+      "name": "Ausgabe für Flo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Ausgabe für Flo: nur JSON, ohne Datei-Anhang. Ein Item = ein gelesener Bericht.\nreturn $input.all().map(item => ({ json: { ...item.json, probleme: undefined } }));\n"
+      }
+    },
+    {
+      "id": "cb87036e-0489-49c0-829e-b9bc56722d79",
+      "name": "An Flo übergeben",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2260,
+        100
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "FLO_WORKFLOW_ID_EINTRAGEN"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "349dcd1b-c4ed-4bc1-8ce1-b7bf48f8a9d2",
+      "name": "Problemfall aufbereiten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        480
+      ],
+      "parameters": {
+        "jsCode": "// Problemfall aufbereiten: aus allen drei Problemwegen eine einheitliche Problem-Mail.\nreturn $input.all().map(item => {\n  const j = item.json;\n  const probleme = j.probleme?.length ? j.probleme\n    : j.scan ? ['Eingescanntes PDF ohne Textebene – Bild-Lesen ist noch nicht eingebaut']\n    : [`Dateityp nicht unterstützt: ${j.dateiname}`];\n  return {\n    json: {\n      datei: j.datei ?? j.dateiname,\n      projektnummer: j.projektnummer ?? 'nicht zugeordnet',\n      absender: j.absender,\n      eingang: j.eingang,\n      probleme,\n    },\n    binary: item.binary,\n  };\n});\n"
+      }
+    },
+    {
+      "id": "b0ec1b41-49ea-474e-affc-541b60f38f04",
+      "name": "Mail an Sammeladresse",
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        2260,
+        480
+      ],
+      "parameters": {
+        "operation": "send",
+        "toRecipients": "SAMMELADRESSE@example.com",
+        "subject": "={{ '[Labor-Eingang] Problem: ' + $json.datei + ' – Projekt ' + $json.projektnummer }}",
+        "bodyContent": "={{ 'Bericht: ' + $json.datei + '\\nProjektnummer: ' + $json.projektnummer + '\\nEingang: ' + $json.eingang + ' von ' + $json.absender + '\\n\\nProblem:\\n- ' + $json.probleme.join('\\n- ') }}",
+        "additionalFields": {
+          "attachments": {
+            "attachments": [
+              {
+                "binaryPropertyName": "datei"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "23c9dc97-cdeb-4bb2-9497-d5ddba139b68",
+      "name": "Hinweis",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -120
+      ],
+      "parameters": {
+        "width": 900,
+        "height": 180,
+        "content": "## Labor-Eingang (Ole) – Grundgerüst\nPlatzhalter vor dem ersten Lauf ersetzen:\n1. **KI liest Bericht**: Chat-Modell anhängen (Modell noch offen)\n2. **Prüfen und zuordnen**: `ZUORDNUNG` durch Flos bauAV-Liste ersetzen\n3. **An Flo übergeben**: Workflow-ID von Flos Workflow eintragen\n4. **Mail an Sammeladresse**: Adresse eintragen – NICHT shadinskytest@outlook.de (Schleife)\n5. Credentials bei beiden Outlook-Knoten wählen"
+      }
+    }
+  ],
+  "connections": {
+    "Outlook: neue Mail": {
+      "main": [
+        [
+          {
+            "node": "Anhänge aufteilen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anhänge aufteilen": {
+      "main": [
+        [
+          {
+            "node": "Nach Dateityp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nach Dateityp": {
+      "main": [
+        [
+          {
+            "node": "PDF lesen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "CSV/Text lesen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Excel lesen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Problemfall aufbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF lesen": {
+      "main": [
+        [
+          {
+            "node": "Text vereinheitlichen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CSV/Text lesen": {
+      "main": [
+        [
+          {
+            "node": "Text vereinheitlichen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excel lesen": {
+      "main": [
+        [
+          {
+            "node": "Text vereinheitlichen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text vereinheitlichen": {
+      "main": [
+        [
+          {
+            "node": "Scan ohne Text?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan ohne Text?": {
+      "main": [
+        [
+          {
+            "node": "Problemfall aufbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "KI liest Bericht",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "KI liest Bericht": {
+      "main": [
+        [
+          {
+            "node": "Prüfen und zuordnen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prüfen und zuordnen": {
+      "main": [
+        [
+          {
+            "node": "100 % gelesen?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "100 % gelesen?": {
+      "main": [
+        [
+          {
+            "node": "Ausgabe für Flo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Problemfall aufbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ausgabe für Flo": {
+      "main": [
+        [
+          {
+            "node": "An Flo übergeben",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Problemfall aufbereiten": {
+      "main": [
+        [
+          {
+            "node": "Mail an Sammeladresse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

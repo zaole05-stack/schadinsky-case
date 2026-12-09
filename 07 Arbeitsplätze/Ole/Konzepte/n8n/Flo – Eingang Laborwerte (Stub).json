@@ -1,0 +1,38 @@
+{
+  "name": "Flo – Eingang Laborwerte (Stub)",
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "connections": {},
+  "nodes": [
+    {
+      "id": "5b6f1911-7d1f-4d83-a4d8-996a0e210d8f",
+      "name": "Laborbericht von Ole",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "98c362a6-a4c0-4c37-a77f-e6f25fcd2d93",
+      "name": "Hinweis",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -200
+      ],
+      "parameters": {
+        "width": 500,
+        "height": 160,
+        "content": "## Stub für Flo\nEmpfängt je Aufruf **einen** gelesenen Bericht von Oles Labor-Eingang.\nHier dranhängen: ablegen, mit Laborauftrag abgleichen (Prüfung 1), an Jassin weiter.\nDie Workflow-ID (aus der URL) bei Ole im Knoten *An Flo übergeben* eintragen."
+      }
+    }
+  ]
+}

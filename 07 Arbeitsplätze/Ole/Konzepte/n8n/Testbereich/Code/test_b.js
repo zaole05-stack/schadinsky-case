@@ -1,0 +1,30 @@
+const fs = require('fs'), path = require('path');
+const { zerlegeLaborbericht } = require('../parser.js');
+const OLE = 'C:/Users/zaole/Documents/Shadinsky/07 Arbeitsplätze/Ole/Konzepte';
+const BASIS = OLE + '/Testsätze/Bericht-Klärfälle', PROJ = OLE + '/n8n/Testbereich/Projekte';
+const check = new Function('$input', '$', fs.readFileSync(path.join(__dirname, 'check.js'), 'utf8'));
+const zu = new Function('$input', '$', fs.readFileSync(path.join(__dirname, 'zuordnen.js'), 'utf8'));
+const fake = t => ({ labor_auftragsnummer: (t.match(/Auftrag:\s*(\S+)/) || [])[1], pruefbericht_nr: (t.match(/Prüfbericht Nr\.\s*(\S+)/) || [])[1], labor: 'X',
+  messungen: zerlegeLaborbericht(t, 'x').map(m => ({ probe: m.probe, parameter: m.parameter, wert_roh: m.wert_roh, einheit: m.einheit, labornummer: m.labornummer, seite: m.seite })) });
+const pruefe = bs => bs.map(b => check({ all: () => [{ json: { output: b.ki } }] }, () => ({ itemMatching: () => ({ json: { dateiname: b.datei, text: b.text }, binary: { data: 'BIN' } }) }))[0]);
+const bauavItems = fs.readdirSync(PROJ).map(n => ({ json: { projekt: JSON.parse(fs.readFileSync(path.join(PROJ, n), 'utf8')) } }));
+const lauf = (g, output = [{ json: { error: 'leer' } }], bauav = bauavItems) => zu({ all: () => output }, n => ({ 'BauAV-JSON lesen': { all: () => bauav }, 'Werte prüfen': { all: () => g } })[n]);
+let f = 0; const ok = (b, m) => { console.log((b ? 'ok   ' : 'FEHL ') + m); if (!b) f++; };
+const bs = fs.readdirSync(BASIS + '/eingaben').map(x => { const p = `${BASIS}/eingaben/${x}/laborbericht_${x}.txt`; if (!fs.existsSync(p)) return null; const t = fs.readFileSync(p, 'utf8'); return { x, datei: `laborbericht_${x}.txt`, text: t, ki: fake(t) }; }).filter(Boolean);
+const o = lauf(pruefe(bs)); const s = o.filter(i => i.json.art === 'projekt');
+ok(s.length === 7 && s.every(i => i.json.neu && i.json.datei_name === i.json.projektnummer + '.json'), '7 neue Output-Dateien');
+ok(s.every(i => i.json.inhalt.objekt && i.json.inhalt.laborberichte.length === 1 && i.json.inhalt.laborberichte[0].messungen.length > 0), 'Kopf aus BauAV + 1 Bericht');
+// bestehende Output-Datei mit 1 altem Bericht -> anhängen, Kopf aus BauAV aktualisiert
+const alt = { projektnummer: '2026-0417', objekt: 'ALT', laborberichte: [{ pruefbericht_nr: 'ALT-1', datei: 'alt.pdf' }] };
+const o2 = lauf(pruefe([bs[0]]), [{ json: { projekt: alt } }]).filter(i => i.json.art === 'projekt');
+ok(!o2[0].json.neu && o2[0].json.inhalt.laborberichte.length === 2 && o2[0].json.inhalt.objekt !== 'ALT', 'bestehende Datei ergänzt, Kopf frisch');
+ok(alt.laborberichte.length === 1, 'Eingabe nicht verändert');
+const o3 = lauf(pruefe([bs[0], bs[0]])).filter(i => i.json.art === 'projekt');
+ok(o3.length === 1 && o3[0].json.inhalt.laborberichte.length === 1, 'doppelter Bericht ersetzt');
+const unb = { ...bs[0], ki: { ...bs[0].ki, labor_auftragsnummer: 'LAB-9' } };
+const o4 = lauf(pruefe([unb]));
+ok(o4.length === 1 && o4[0].json.art === 'problem' && /BauAV/.test(o4[0].json.probleme[0]) && o4[0].binary.data === 'BIN', 'unbekannt -> Problem');
+ok(lauf(pruefe([bs[0]]), undefined, [{ json: { error: 'x' } }])[0].json.art === 'problem', 'BauAV leer -> Problem');
+const hal = { ...bs[0], ki: JSON.parse(JSON.stringify(bs[0].ki)) }; hal.ki.messungen[0].wert_roh = '99,9';
+ok(lauf(pruefe([hal]))[0].json.art === 'problem', 'erfundener Wert -> Problem');
+console.log('FEHLER:', f);

@@ -1,0 +1,31 @@
+const fs=require('fs'),path=require('path');
+const v=new Function('$input','$',fs.readFileSync(path.join(__dirname,'vergleich.js'),'utf8'));
+const check=new Function('$input','$',fs.readFileSync(path.join(__dirname,'check.js'),'utf8'));
+let f=0;const ok=(b,m)=>{console.log((b?'ok   ':'FEHL ')+m);if(!b)f++;};
+const M=(probe,parameter,wert_roh)=>({probe,parameter,wert_roh,einheit:'mg/kg'});
+const A={labor_auftragsnummer:'LAB-1',messungen:[M('P-031','PCB','< 0,5'),M('P-032','PCB','1,2')]};
+const run=(claude,mistral,dateien=['a.pdf','a.pdf'])=>{
+  const items=[...claude.map(o=>({json:{output:o,quelle:'claude'}})),...mistral.map(o=>({json:{output:o}}))];
+  return v({all:()=>items},()=>({itemMatching:i=>({json:{dateiname:dateien[i]}})}));
+};
+let r=run([A],[{labor_auftragsnummer:'LAB-1',messungen:[M('P-031','PCB','<0,5'),M('P-032','pcb','1,2')]}]);
+ok(r.length===1&&r[0].json.abweichungen.length===0,'gleich (Leerzeichen, Groß/klein egal)');
+r=run([A],[{labor_auftragsnummer:'LAB-1',messungen:[M('P-031','PCB','< 0,5'),M('P-032','PCB','1,2'.replace('1','3'))]}]);
+ok(r[0].json.abweichungen.length===1&&r[0].json.abweichungen[0].includes('Mistral 3,2'),'vertauschter Wert erkannt');
+r=run([A],[{labor_auftragsnummer:'LAB-1',messungen:[M('P-031','PCB','< 0,5')]}]);
+ok(r[0].json.abweichungen[0].includes('nur Claude'),'fehlt bei Mistral');
+r=run([A],[{labor_auftragsnummer:'LAB-1',messungen:[...A.messungen,M('P-033','PCB','2')]}]);
+ok(r[0].json.abweichungen[0].includes('nur Mistral'),'zusätzlich bei Mistral');
+r=run([A],[{labor_auftragsnummer:'LAB-9',messungen:A.messungen}]);
+ok(r[0].json.abweichungen[0].startsWith('Labor-Auftragsnummer'),'Auftragsnummer abweichend');
+r=run([A],[],['a.pdf']);
+ok(r[0].json.abweichungen[0].includes('kein Ergebnis'),'Mistral fehlt');
+r=run([A,A],[A,{labor_auftragsnummer:'LAB-1',messungen:[]}],['a.pdf','b.pdf','a.pdf','b.pdf']);
+ok(r.length===2&&r[0].json.abweichungen.length===0&&r[1].json.abweichungen.length===2&&r[1].pairedItem===1,'zwei Dateien richtig gepaart');
+// Durchreichen an Werte prüfen
+const meta={json:{dateiname:'a.pdf',text:'P-031 PCB < 0,5 mg/kg\nP-032 PCB 1,2 mg/kg',scan:false},binary:{}};
+const c=check({all:()=>[{json:{output:A,abweichungen:['P-032/PCB: Claude 1,2, Mistral 3,2']}}]},()=>({itemMatching:()=>meta}))[0];
+ok(c.json.status==='problem'&&c.json.probleme[0].includes('Mistral'),'Abweichung -> Problemfall');
+const c2=check({all:()=>[{json:{output:A,abweichungen:[]}}]},()=>({itemMatching:()=>meta}))[0];
+ok(c2.json.status==='gelesen','keine Abweichung -> gelesen');
+console.log('FEHLER:',f);
