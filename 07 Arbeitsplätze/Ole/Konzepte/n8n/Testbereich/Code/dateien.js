@@ -8,6 +8,6 @@ $input.all().forEach((item, i) => {
   if (!o) return;
   const name = j.name.toLowerCase();
   if (o.art === 'bauAV' && name === 'bauav_laborauftraege.csv') out.push({ json: { projekt: o.projekt, typ: 'auftraege', id: j.id } });
-  if (o.art === 'laborberichte' && name === (o.projekt + '_laborwerte.csv').toLowerCase()) out.push({ json: { projekt: o.projekt, typ: 'werte', id: j.id } });
+  if (o.art === 'laborberichte' && name === (o.projekt + '_laborwerte.csv').toLowerCase()) out.push({ json: { projekt: o.projekt, typ: 'werte', id: j.id, groesse: j.size ?? null } });
 });
 return out.length ? out : [{ json: { leer: true } }];

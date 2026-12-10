@@ -13,14 +13,15 @@ const rows = rest.map(l => Object.fromEntries(kopf.split(',').map((k, i) => [k, 
 const m = (probe, parameter, wert_roh) => ({ probe, parameter, wert_roh, einheit: 'mg/kg', wert_art: 'zahl', wert_zahl: 1, labornummer: 'L1', seite: 2 });
 const bericht = (o) => ({ json: { status: 'gelesen', probleme: [], ki: 'claude', labor_auftragsnummer: '2026-0417', pruefbericht_nr: 'LB-0417', labor: 'Muster', datei: 'F00.pdf', absender: 'a@b.de', eingang: 'x', projekt_ordner: null, messungen: [m('P-030', 'Asbest', 'nicht nachgewiesen'), m('P-034', 'PAK (EPA 16)', '3,1')], ...o } });
 
-function lauf(berichte, bisher = []) {
+function lauf(berichte, bisher = [], dateien = [], herkunft = () => null) {
   const quellen = {
+    'Dateien wählen': dateien.map(json => ({ json })),
     'CSV lesen': [...rows, ...bisher].map(json => ({ json })),
-    'Unterordner merken': [{ json: { art: 'laborberichte', projekt: 'F00-SIM', id: 'ORD-F00' } }, { json: { art: 'laborberichte', projekt: 'F01-SIM', id: 'ORD-F01' } }, { json: { art: 'bauAV', projekt: 'F00-SIM', id: 'X' } }],
+    'Unterordner merken': [{ json: { art: 'laborberichte', projekt: 'F00-SIM', id: 'ORD-F00' } }, { json: { art: 'laborberichte', projekt: 'F01-SIM', id: 'ORD-F01' } }, { json: { art: 'laborberichte', projekt: 'F07-SIM', id: 'ORD-F07' } }, { json: { art: 'bauAV', projekt: 'F00-SIM', id: 'X' } }],
     'Werte prüfen': berichte,
     'Eingang': [{ json: { dateiname: 'manuell.pdf', projekt_ordner: 'F01-SIM' } }, { json: { dateiname: 'F00.pdf' } }],
   };
-  const $ = n => ({ all: () => quellen[n] });
+  const $ = n => ({ all: () => quellen[n], itemMatching: k => (n === 'Dateien wählen' ? { json: herkunft(k) } : null) });
   return new Function('$', code)($);
 }
 let fehler = 0;
@@ -29,15 +30,17 @@ const ok = (c, t) => { if (!c) { fehler++; console.log('FEHLER:', t); } };
 // 1 Mail-Bericht wird über Proben F00-SIM zugeordnet
 let out = lauf([bericht()]);
 ok(out.length === 1 && out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'Zuordnung F00 über Proben');
+ok(out[0].json.ausstehend === 2, 'Soll-Ist: P-030 PAK und P-031 Asbest ausstehend');
 ok(out[0].json.ordner_id === 'ORD-F00' && out[0].json.datei_name === 'F00-SIM_laborwerte.csv', 'Ablageordner und Dateiname');
 const csvZeilen = out[0].json.csv.trim().split('\n');
-ok(csvZeilen.length === 3, 'Kopf + 2 Zeilen');
+ok(csvZeilen.length === 5 && csvZeilen.filter(z => z.includes(',ausstehend,')).length === 2, 'Kopf + 2 Werte + 2 ausstehend');
 ok(csvZeilen[2].includes('"3,1"') && csvZeilen[2].includes('SIM-LA-B') && csvZeilen[2].includes('pak_16'), 'Komma im Wert gequotet, Laborauftrag und Code aus bauAV: ' + csvZeilen[2]);
 ok(csvZeilen[1].includes('SIM-LA-A') && csvZeilen[1].includes(',ja,'), 'Asbest P-030 -> SIM-LA-A');
 
 // 2 Parameter nicht beauftragt -> im_laborauftrag nein, trotzdem eingetragen
 out = lauf([bericht({ messungen: [m('P-031', 'PCB (Summe 6)', '86')] })]);
 ok(out[0].json.csv.includes(',nein,'), 'nicht beauftragter Parameter markiert');
+ok(out[1]?.json.art === 'problem' && out[1].json.eingetragen && /Nicht beauftragt: P-031/.test(out[1].json.probleme[0]), 'S7 nicht beauftragt -> Hinweis-Mail');
 
 // 3 Keine Probe passt -> Problem
 out = lauf([bericht({ messungen: [m('P-999', 'Asbest', 'nachgewiesen')] })]);
@@ -55,7 +58,7 @@ const alt = [
 ];
 out = lauf([bericht()], alt);
 const c = out[0].json.csv;
-ok(!c.includes(',alt,') && c.includes('bleibt') && !c.includes('fremd') && out[0].json.zeilen === 3, 'Fortschreiben: ' + c);
+ok(!c.includes(',alt,') && c.includes('bleibt') && !c.includes('fremd') && out[0].json.zeilen === 4, 'Fortschreiben: ' + c);
 
 // 6 Problemfall aus Werte prüfen läuft durch
 // 4b Manuell, Projekt nur über Eingang bekannt
@@ -69,5 +72,35 @@ ok(out[0].json.art === 'problem', 'Problem bleibt Problem');
 rows.push({ projekt_id: 'F01-SIM', probe_id: 'SIM-P-030', parameter_code: 'asbest', laborauftrag_id: 'SIM-LA-C' });
 out = lauf([bericht({ messungen: [m('P-030', 'Asbest', 'nachgewiesen')] })]);
 ok(out[0].json.art === 'problem' && /mehreren Projekten/.test(out[0].json.probleme[0]), 'Gleichstand -> Problem');
+
+// 8 Probennamen-Varianten: 25-0412-P07, P7, P-007 sind gleich; P-3 ist nicht P-30
+rows.push({ projekt_id: 'F07-SIM', probe_id: 'SIM-P-007', parameter_code: 'pcb_6', laborauftrag_id: 'LA-7', einheit_soll: 'mg/kg' });
+out = lauf([bericht({ messungen: [m('25-0412-P07', 'PCB (Summe 6)', '1,2')] })]);
+ok(out[0].json.projektnummer === 'F07-SIM' && out[0].json.csv.includes('LA-7'), '25-0412-P07 == SIM-P-007');
+// 9 PCB 7 passt nicht auf Auftrag pcb_6
+out = lauf([bericht({ messungen: [m('P7', 'PCB (Summe 7)', '1,2')] })]);
+ok(out[0].json.csv.includes(',nein,') && /Nicht beauftragt/.test(out[1].json.probleme[0]), 'PCB Summe 7 ≠ pcb_6');
+// 10 Einheit gegen Soll
+out = lauf([bericht({ messungen: [{ ...m('P7', 'PCB (Summe 6)', '1,2'), einheit: 'µg/kg' }] })]);
+ok(/Einheit µg\/kg/.test(out[1]?.json.probleme[0]), 'Einheit weicht vom Auftrag ab');
+// 11 Korrekturbericht ersetzt alten Bericht
+const altK = [{ projekt_id: 'F07-SIM', pruefbericht_nr: 'K-1', wert_roh: '9,9', probe: 'P-007', parameter: 'PCB (Summe 6)', status: 'eingetragen' }];
+out = lauf([bericht({ pruefbericht_nr: 'K-1a', ersetzt_bericht: 'K-1', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
+ok(!out[0].json.csv.includes('9,9') && out.length === 1, 'Korrekturbericht ersetzt K-1');
+// 12 Neuer Bericht mit gleicher Probe/Parameter ohne Verweis -> Hinweis auf Dublette
+out = lauf([bericht({ pruefbericht_nr: 'K-2', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
+ok(out[0].json.csv.includes('9,9') && /steht schon aus Bericht K-1/.test(out[1].json.probleme[0]), 'S8 Dublette gemeldet');
+// 13 D1: bestehende Ergebnis-Datei nicht lesbar -> nicht überschreiben
+const fehlerItem = { error: { message: 'download failed' } };
+out = lauf([bericht()], [fehlerItem], [{ projekt: 'F00-SIM', typ: 'werte', id: 'W1', groesse: 5000 }],
+  k => (k === rows.length ? { projekt: 'F00-SIM', typ: 'werte' } : { projekt: 'F00-SIM', typ: 'auftraege' }));
+ok(out.length === 1 && out[0].json.art === 'problem' && /nicht lesbar/.test(out[0].json.probleme[0]), 'D1 Lesefehler sperrt Projekt');
+// 14 D1: große Datei ohne Zeilen -> sperren
+out = lauf([bericht()], [], [{ projekt: 'F00-SIM', typ: 'werte', id: 'W1', groesse: 5000 }]);
+ok(out[0].json.art === 'problem' && /keine Zeilen/.test(out[0].json.probleme[0]), 'D1 leere große Datei sperrt');
+// 15 D3: mit Semikolon gespeichert -> sperren
+out = lauf([bericht()], [{ 'projekt_id;pruefbericht_nr;wert_roh': 'F00-SIM;LB-1;3' }], [],
+  k => (k === rows.length ? { projekt: 'F00-SIM', typ: 'werte' } : null));
+ok(out[0].json.art === 'problem' && /Semikolon/.test(out[0].json.probleme[0]), 'D3 Semikolon erkannt');
 
 console.log('FEHLER:', fehler);

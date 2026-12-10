@@ -4,10 +4,11 @@ const dateien = new Map();
 $input.all().forEach((item, i) => {
   const quelle = $('Eingang').itemMatching(i);
   const meta = quelle.json;
-  if (!dateien.has(meta.dateiname)) {
-    dateien.set(meta.dateiname, { json: { ...meta, zeilen: [] }, binary: quelle.binary });
+  const id = meta.datei_id ?? meta.dateiname;               // Mail-ID + Anhang, sonst Dateiname (D4)
+  if (!dateien.has(id)) {
+    dateien.set(id, { json: { ...meta, zeilen: [] }, binary: quelle.binary });
   }
-  const d = dateien.get(meta.dateiname).json;
+  const d = dateien.get(id).json;
   if (typeof item.json.text === 'string') {
     d.zeilen.push(item.json.text);                       // PDF oder Text/CSV
   } else {

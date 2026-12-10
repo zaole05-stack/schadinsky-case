@@ -2,6 +2,7 @@
 typ: analyse
 tags: [poc, n8n, labor-eingang, pruefung]
 stand: 2026-12-10
+aktualisiert: 2026-12-10 (Umsetzung)
 ---
 
 # Analyse Labor-Eingang (Ole) v2, Stand 10.12.2026
@@ -19,6 +20,34 @@ stand: 2026-12-10
   2. **Prüfung lässt gefährliche Fehler durch:** Sie meldet harmlose Abweichungen, lässt aber fachlich gefährliche Fehler still passieren.
   3. **Datenformat zu schmal:** Medium, Bezug und Bestimmungsgrenze (BG) fehlen. Ohne sie kann Jassin nicht richtig vergleichen.
 - **Typ:** Workflow mit KI-Extraktion, kein Agent. Der Lösungsweg steht vorher fest. Im Bericht muss das genau so stehen (Log #19 erlaubt das Ergebnis „Workflow“).
+
+## Umsetzung (Stand 10.12., live in n8n)
+Der Code liegt lokal in `Testbereich/Code/` und ist in den Live-Workflow übernommen. Tests laufen mit `node test_*.js` und ergeben alle `FEHLER: 0`. Ausnahme ist `test_b.js`, das schon vorher kaputt war, weil `parser.js` fehlt.
+
+| Punkt | Stand | Wo | Test |
+|---|---|---|---|
+| S1 „nicht nachgewiesen“ | ✅ behoben | Werte prüfen | test_werte, test_werte_pdf |
+| S2 vertauschte Probe | ✅ behoben: Wert im Block der Probe, direkt hinter seinem Parameter. Grenze: Im Matrix-Layout (Variante D) fällt eine Vertauschung innerhalb einer Probenzeile nicht auf. | Werte prüfen | test_werte_pdf |
+| S3 Teilstring | ✅ behoben (Ganzwort-Vergleich) | Werte prüfen | test_werte |
+| S4 Zahlformat | ✅ behoben: Ist das Format mehrdeutig, wird der Wert zum Problem. | Werte prüfen | test_werte |
+| S5 Einheit | ✅ geprüft gegen das Dokument und gegen `einheit_soll` aus bauAV | Werte prüfen, Zuordnen | test_werte, test_zuordnen |
+| S6 Soll-Ist | ✅ Zeilen mit `status = ausstehend`, bei jedem Lauf neu berechnet | Zuordnen | test_zuordnen |
+| S7 nicht beauftragt | ✅ Hinweis-Mail, der Wert wird trotzdem eingetragen | Zuordnen, Problemfall | test_zuordnen |
+| S8 Korrektur, Dublette | ✅ `ersetzt_bericht` ersetzt alte Zeilen, sonst Hinweis bei einer Dublette | Zuordnen | test_zuordnen |
+| D1, D3 Überschreiben | ✅ Das Projekt wird gesperrt, wenn die alte CSV fehlerhaft, mit `;` gespeichert oder groß und leer ist. Dann kommt eine Problem-Mail statt Speichern. | Zuordnen, Dateien wählen | test_zuordnen |
+| D2 parallele Läufe | ❌ offen | – | – |
+| D4 gleichnamige Anhänge | ✅ `datei_id` (Mail-ID + Anhang bzw. OneDrive-ID) | Anhänge, Ordner-Datei, Text vereinheitlichen | test_eingang |
+| Fehlalarme (Chrysotil, Gehaltsklasse, `>`, `n. b.`, `< BG`, KMF-Index, Leerzeichen, Zeilenumbruch im PDF) | ✅ behoben | Werte prüfen | test_werte, test_werte_pdf (Varianten A–E, F00) |
+| Beifang | ✅ Bilder, AGB, Rechnung, Logo werden vor der KI aussortiert. Eine Absender-Liste fehlt noch. | Anhänge aufteilen | test_eingang |
+| Format: Medium, Bezug, BG, Faserart, Gehaltsklasse, Prüfbericht-Datum | ✅ im KI-Schema, im Prompt und als neue CSV-Spalten am Ende. **Vorschlag**, Feldvertrag offen. | KI liest Bericht, Claude liest PDF, Zuordnen | test_zuordnen |
+| PCB 6/7, P7/P07/25-0412-P07, Kandidatenliste | ✅ behoben | Zuordnen | test_zuordnen |
+| Zuordnung über `labor_auftragsnummer` | ❌ nicht möglich: bauAV hat keine Spalte dafür (Flo) | – | – |
+| B1, B2 inaktiv, Ordner-IDs | ❌ Ole: IDs eintragen, aktivieren | Trigger, Projekte-Ordner lesen | – |
+| B3 Fehlerzweig | ❌ offen: `errorWorkflow` auf einen eigenen Workflow setzen oder Fehlerzweig auslagern | Einstellungen | – |
+| B4 Problem-Mail hängt an OneDrive | ❌ bewusst so gelassen: Problemfälle laufen weiter über Zuordnen → „Projekt gefunden?“ | Verbindungen | – |
+| B5 „ungelesen“ | ❌ offen: Nach der Verarbeitung als gelesen markieren oder verschieben. Das braucht einen Outlook-Knoten mit Oles Zugang. | Outlook | – |
+| B6 maxTokens | ✅ 16000 | Claude liest PDF | – |
+| Mistral EU | ❌ OCR-Knoten ohne Credential, EU-Endpunkt ungeprüft (#14) | Mistral OCR | – |
 
 ## 1. Stille Fehler: ein falscher Wert kommt ohne Meldung durch
 Diese Fehler sind am gefährlichsten. Es muss null davon geben (GF 1B 3.1a als Abbruchgrund).

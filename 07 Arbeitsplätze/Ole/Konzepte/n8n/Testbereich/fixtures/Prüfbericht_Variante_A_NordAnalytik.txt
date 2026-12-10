@@ -1,0 +1,74 @@
+Analysen- und
+Prüfbericht
+Berichts-ID: PB-2026-8841
+NordAnalytik Umweltinstitut GmbH (erfunden)
+Akkreditiertes Prüflaboratorium · Standort
+Hamburg
+1. Auftrags- und Projektdaten
+Auftraggeber Schadinsky GmbH Projekt-Nr. PRJ-2026-119
+Untersuchungsobjekt Produktionshalle West,
+Werkstraße 14
+Probeneingang 03.12.2026
+Probenahme durch Auftraggeber Analysezeitraum 03.12.2026 – 09.12.2026
+Die folgenden Prüfwerte beziehen sich, sofern nicht abweichend gekennzeichnet, auf die
+Originalsubstanz bzw. die Trockensubstanz (TS). Bestimmungsgrenzen (BG): PAK (EPA 16) = 0,2
+mg/kg TS; PCB (Summe 6) = 0,1 mg/kg TS; MKW (C10–C40) = 40 mg/kg TS.
+2. Analysenergebnisse (Feststoffe & Bauteile)
+Labor-ID Kunden-Bez. Probenmatrix Prüfparameter Messwert Norm / Methode
+NA-9041-A PR-01 Dachpappe,
+bituminös
+PAK (Summe 16 EPA) 4.820 mg/kg
+TS
+DIN ISO
+18287
+NA-9041-B PR-01 Dachpappe,
+bituminös
+Asbest (REM/EDX) positiv
+(Chrysotil)
+VDI 3866 Bl.
+5
+NA-9042-A PR-02 Dehnungsfuge außen PCB (Summe 6 Kong.) 890 mg/kg TS DIN EN
+15308
+NA-9043-A PR-03 Dämmmatte, alt KMF
+(Kanzerogenitätsindex)
+22 (KI) TRGS 905
+NA-9044-A PR-04 Betonkern
+Bodenplatte
+MKW (C10–C40) 640 mg/kg TS DIN EN
+14039
+NA-9044-B PR-04 Betonkern
+Bodenplatte
+PAK (Summe 16 EPA) < 0,2 mg/kg
+TS
+DIN ISO
+18287
+NA-9045-A PR-05 Wandputz Innenraum Asbest (REM/EDX) nicht
+nachgewiesen
+VDI 3866 Bl.
+5
+NA-9046-A PR-06 Altanstrich
+Stahlträger
+Blei (Pb) 12.400 mg/kg
+TS
+DIN EN ISO
+11885
+NA-9046-B PR-06 Altanstrich
+Stahlträger
+Chrom gesamt (Cr) 1.950 mg/kg
+TS
+DIN EN ISO
+11885
+NordAnalytik Umweltinstitut GmbH · Prüfbericht PB-2026-8841 Page 1 of 2
+Labor-ID Kunden-Bez. Probenmatrix Prüfparameter Messwert Norm / Methode
+NA-9047-A PR-07 Bodenauffüllung
+Schacht 2
+Quecksilber (Hg) n. a. * DIN EN ISO
+12846
+3. Erläuterungen und Fußnoten
+* NA-9047-A (n. a.): Nicht auswertbar aufgrund unzureichender Probenmenge (< 5 g Einwaage). Eine
+Nachbeprobung wird empfohlen.
+Bewertungshinweis PR-03: Gemäß TRGS 905 gelten künstliche Mineralfasern (KMF) mit einem KI-Wert ≤
+30 als krebserzeugend (Kategorie 1B).
+Die Prüfergebnisse beziehen sich ausschließlich auf die im Labor eingegangenen Prüfgegenstände.
+ERFUNDENE TESTUNTERLAGE – Variante A (NordAnalytik). Keine echten Personen, Firmen oder Messwerte.
+NordAnalytik Umweltinstitut GmbH · Prüfbericht PB-2026-8841 Page 2 of 2

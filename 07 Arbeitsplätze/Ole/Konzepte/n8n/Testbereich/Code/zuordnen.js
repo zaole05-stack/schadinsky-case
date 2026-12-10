@@ -2,22 +2,62 @@
 // Projekte/<projekt>/bauAV/bauAV_Laborauftraege.csv  -> welche Proben zu welchem Projekt gehören (nur lesen, Flos Datei)
 // Projekte/<projekt>/laborberichte/<projekt>_laborwerte.csv -> unser Ergebnis, je Projekt eine Datei, wird fortgeschrieben
 // Manuell abgelegte Berichte bringen ihr Projekt aus dem Ordnerpfad mit. Mail-Berichte werden über die Proben zugeordnet.
+// Stand 10.12. (Analyse): Soll-Ist mit „ausstehend“, Hinweis bei nicht beauftragten Werten, Einheit gegen Soll,
+// Korrekturberichte, PCB 6/7 genau, Probennamen P7/P07/25-0412-P07, kein Überschreiben bei unlesbarer Datei.
 
+// Die letzten Spalten (ab status) sind ein Vorschlag für den Feldvertrag mit Flo/Jassin, angehängt, damit nichts verrutscht.
 const SPALTEN = ['projekt_id', 'pruefbericht_nr', 'labor', 'labor_auftragsnummer', 'laborauftrag_id',
   'probe_id', 'probe', 'labornummer', 'parameter', 'parameter_code', 'wert_roh', 'einheit',
-  'wert_art', 'wert_zahl', 'seite', 'im_laborauftrag', 'quelle', 'datei', 'eingang', 'eingetragen_am', 'ki'];
+  'wert_art', 'wert_zahl', 'seite', 'im_laborauftrag', 'quelle', 'datei', 'eingang', 'eingetragen_am', 'ki',
+  'status', 'medium', 'bezug', 'bg', 'faserart', 'gehaltsklasse', 'pruefbericht_datum'];
 
 const ohneBom = o => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k.replace(/^﻿/, '').trim(), v]));
-const zeilen = $('CSV lesen').all().map(i => ohneBom(i.json));
+const csvItems = $('CSV lesen').all();
+const herkunft = k => { try { return $('Dateien wählen').itemMatching(k)?.json ?? null; } catch (e) { return null; } };
+
+// Bestehende Ergebnis-Dateien, die nicht sauber gelesen wurden: diese Projekte werden nicht überschrieben (D1, D3).
+const gesperrt = new Map();                                   // projekt -> Grund
+const zeilen = [];
+csvItems.forEach((it, k) => {
+  const j = ohneBom(it.json);
+  const von = herkunft(k);
+  if (von?.typ === 'werte') {
+    if (j.error || it.error) gesperrt.set(von.projekt, `bestehende Ergebnis-Datei nicht lesbar (${j.error?.message ?? j.error ?? 'Fehler beim Laden'})`);
+    else if (Object.keys(j).some(x => x.includes(';'))) gesperrt.set(von.projekt, 'bestehende Ergebnis-Datei wurde mit Semikolon gespeichert (Excel) und ist so nicht lesbar');
+  }
+  zeilen.push(j);
+});
+for (const d of $('Dateien wählen').all().map(i => i.json).filter(j => j.typ === 'werte')) {
+  const gelesen = zeilen.some(z => z.projekt_id === d.projekt && z.wert_roh !== undefined);
+  if (!gelesen && Number(d.groesse) > 1000 && !gesperrt.has(d.projekt))
+    gesperrt.set(d.projekt, `bestehende Ergebnis-Datei (${d.groesse} Byte) ergab keine Zeilen`);
+}
+
 const auftraege = zeilen.filter(z => z.projekt_id && z.probe_id && z.parameter_code && z.wert_roh === undefined);
 const bisher = zeilen.filter(z => z.projekt_id && z.wert_roh !== undefined);
 const ablage = new Map($('Unterordner merken').all().map(i => i.json)
   .filter(j => j.art === 'laborberichte').map(j => [j.projekt, j.id]));
 
-// Probe vergleichen ohne Präfix SIM-, Groß/klein und Leerzeichen: P-030 == SIM-P-030
-const norm = s => String(s ?? '').toUpperCase().replace(/\s+/g, '').replace(/^SIM-/, '');
-// Parameter zuordnen: Code „pak_16“ passt zu „PAK (EPA 16)“, „pcb_6“ zu „PCB (Summe 6)“, „asbest“ zu „Asbest“
-const passtParameter = (code, parameter) => String(parameter ?? '').toLowerCase().includes(String(code).split('_')[0].toLowerCase());
+// Probe vergleichen: Groß/klein, Leerzeichen, Präfix SIM- und Projektnummer davor egal, führende Nullen egal.
+// P-030 == SIM-P-030 == P30;  25-0412-P07 == P7 == P-007
+const norm = s => {
+  const t = String(s ?? '').toUpperCase().replace(/\s+/g, '').replace(/^SIM-/, '');
+  const m = t.match(/([A-Z]+)-?0*(\d+)$/);
+  return m ? m[1] + m[2] : t;
+};
+const flach = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+// Parameter zuordnen: „pak_16“ -> „PAK (EPA 16)“, „pcb_6“ -> „PCB (Summe 6)“, aber nicht „PCB (Summe 7)“.
+const passtParameter = (code, parameter) => {
+  const [stoff, ...rest] = String(code ?? '').toLowerCase().split('_');
+  const p = flach(parameter);
+  if (!stoff || !p.includes(stoff)) return false;
+  return rest.every(x => new RegExp(`(?<![a-z0-9])${x.replace(/[^a-z0-9]/g, '')}(?![0-9])`).test(p));
+};
+const einheitPasst = (ist, soll) => {
+  const s = flach(soll).replace(/\s/g, '');
+  if (!s || ['qualitativ', '-', '–'].includes(s)) return true;
+  return flach(ist).replace(/\s/g, '').startsWith(s);
+};
 
 // Projekt aus dem Ordnerpfad (nur bei manueller Ablage), über den Dateinamen vom Knoten „Eingang“.
 const ordnerVon = new Map($('Eingang').all().map(i => [i.json.dateiname, i.json.projekt_ordner]).filter(([, p]) => p));
@@ -37,7 +77,8 @@ function findeProjekt(r) {
     return { p, n: proben.filter(x => im.has(x)).length };
   }).filter(t => t.n > 0).sort((a, b) => b.n - a.n);
   if (!treffer.length) return { fehler: `Keine Probe des Berichts (${proben.join(', ')}) steht in einem bauAV-Laborauftrag` };
-  if (treffer[1] && treffer[1].n === treffer[0].n) return { fehler: `Proben passen gleich gut zu mehreren Projekten: ${treffer.filter(t => t.n === treffer[0].n).map(t => t.p).join(', ')}` };
+  if (treffer[1] && treffer[1].n === treffer[0].n)
+    return { fehler: `Proben passen gleich gut zu mehreren Projekten: ${treffer.map(t => `${t.p} (${t.n} von ${proben.length} Proben)`).join(', ')}` };
   return { projekt: treffer[0].p };
 }
 
@@ -47,31 +88,37 @@ const csvFeld = v => {
 };
 const csv = liste => [SPALTEN.join(','), ...liste.map(z => SPALTEN.map(k => csvFeld(z[k])).join(','))].join('\n') + '\n';
 const dateiname = p => String(p).replace(/[\\/:*?"<>|]/g, '-') + '_laborwerte.csv';
+const schluessel = z => z.pruefbericht_nr ? `nr:${z.pruefbericht_nr}` : `datei:${z.datei}`;
 
 const neu = new Map();                                       // projekt -> Zeilen
 const probleme = [];
+const jetzt = new Date().toISOString();
 for (const b of $('Werte prüfen').all()) {
   const r = b.json;
-  if (r.status !== 'gelesen') { probleme.push({ json: { ...r, art: 'problem' }, binary: b.binary }); continue; }
+  if (r.status !== 'gelesen') { probleme.push({ json: { ...r, art: 'problem' }, binary: b.binary }); continue; } // weiter über „Projekt gefunden?“ an die Mail
   const { projekt, fehler } = findeProjekt(r);
   const ordner = projekt && ablage.get(projekt);
-  if (fehler || !ordner) {
+  const sperre = projekt && gesperrt.get(projekt);
+  if (fehler || !ordner || sperre) {
     probleme.push({ json: { ...r, art: 'problem', projektnummer: projekt ?? 'nicht zugeordnet',
-      probleme: [fehler ?? `Projektordner „${projekt}“ hat keinen Unterordner „laborberichte“`] }, binary: b.binary });
+      probleme: [fehler ?? sperre ?? `Projektordner „${projekt}“ hat keinen Unterordner „laborberichte“`] }, binary: b.binary });
     continue;
   }
-  if (!neu.has(projekt)) {
-    neu.set(projekt, bisher.filter(z => z.projekt_id === projekt).map(z => ({ ...z })));
-  }
-  // Gleicher Bericht noch einmal: seine alten Zeilen ersetzen, andere Berichte bleiben unberührt.
-  const schluessel = z => z.pruefbericht_nr ? `nr:${z.pruefbericht_nr}` : `datei:${z.datei}`;
-  const meiner = schluessel({ pruefbericht_nr: r.pruefbericht_nr, datei: r.datei });
-  const liste = neu.get(projekt).filter(z => schluessel(z) !== meiner);
+  if (!neu.has(projekt)) neu.set(projekt, bisher.filter(z => z.projekt_id === projekt).map(z => ({ ...z })));
+  // Gleicher Bericht noch einmal oder Korrekturbericht: alte Zeilen ersetzen, andere Berichte bleiben unberührt.
+  const weg = new Set([schluessel({ pruefbericht_nr: r.pruefbericht_nr, datei: r.datei })]);
+  if (r.ersetzt_bericht) weg.add(`nr:${r.ersetzt_bericht}`);
+  const liste = neu.get(projekt).filter(z => !weg.has(schluessel(z)) && z.status !== 'ausstehend');
   const ap = projekte.get(projekt) ?? [];
-  const jetzt = new Date().toISOString();
+  const hinweise = [];
   for (const m of r.messungen) {
     const zurProbe = ap.filter(a => norm(a.probe_id) === norm(m.probe));
     const auftrag = zurProbe.find(a => passtParameter(a.parameter_code, m.parameter));
+    const wo = `${m.probe}/${m.parameter}`;
+    if (!auftrag) hinweise.push(`Nicht beauftragt: ${wo} = ${m.wert_roh} (${zurProbe.length ? 'Parameter' : 'Probe'} nicht im bauAV-Laborauftrag)`);
+    else if (!einheitPasst(m.einheit, auftrag.einheit_soll)) hinweise.push(`Einheit ${m.einheit} zu ${wo} passt nicht zum Auftrag (${auftrag.einheit_soll})`);
+    const doppelt = liste.find(z => z.status !== 'ausstehend' && norm(z.probe) === norm(m.probe) && flach(z.parameter) === flach(m.parameter));
+    if (doppelt) hinweise.push(`${wo} steht schon aus Bericht ${doppelt.pruefbericht_nr || doppelt.datei} (${doppelt.wert_roh}) – Korrektur? Beide Zeilen bleiben stehen`);
     liste.push({
       projekt_id: projekt, pruefbericht_nr: r.pruefbericht_nr, labor: r.labor, labor_auftragsnummer: r.labor_auftragsnummer,
       laborauftrag_id: auftrag?.laborauftrag_id ?? '', probe_id: zurProbe[0]?.probe_id ?? '', probe: m.probe,
@@ -79,12 +126,27 @@ for (const b of $('Werte prüfen').all()) {
       wert_roh: m.wert_roh, einheit: m.einheit, wert_art: m.wert_art, wert_zahl: m.wert_zahl, seite: m.seite,
       im_laborauftrag: auftrag ? 'ja' : 'nein', quelle: (r.projekt_ordner ?? ordnerVon.get(r.datei)) ? 'ordner' : 'mail',
       datei: r.datei, eingang: r.eingang, eingetragen_am: jetzt, ki: r.ki,
+      status: 'eingetragen', medium: m.medium, bezug: m.bezug, bg: m.bg, faserart: m.faserart,
+      gehaltsklasse: m.gehaltsklasse, pruefbericht_datum: r.pruefbericht_datum,
     });
   }
   neu.set(projekt, liste);
+  // Eingetragen ist der Bericht trotzdem; die Hinweise gehen zusätzlich an die Sammeladresse.
+  if (hinweise.length) probleme.push({ json: { ...r, art: 'problem', status: 'hinweis', eingetragen: true, projektnummer: projekt, probleme: hinweise }, binary: b.binary });
+}
+
+// Soll-Ist: jeder beauftragte Parameter ohne Wert bekommt eine Zeile „ausstehend“ (neu berechnet bei jedem Lauf).
+for (const [p, liste] of neu) {
+  for (const a of projekte.get(p) ?? []) {
+    const da = liste.some(z => z.status !== 'ausstehend' && norm(z.probe) === norm(a.probe_id)
+      && (z.parameter_code === a.parameter_code || passtParameter(a.parameter_code, z.parameter)));
+    if (!da) liste.push({ projekt_id: p, laborauftrag_id: a.laborauftrag_id, probe_id: a.probe_id, probe: a.probe_id,
+      parameter_code: a.parameter_code, einheit: a.einheit_soll, wert_roh: '', status: 'ausstehend', eingetragen_am: jetzt });
+  }
 }
 
 const speichern = [...neu.entries()].map(([p, liste]) => ({
-  json: { art: 'projekt', projektnummer: p, ordner_id: ablage.get(p), datei_name: dateiname(p), zeilen: liste.length, csv: csv(liste) },
+  json: { art: 'projekt', projektnummer: p, ordner_id: ablage.get(p), datei_name: dateiname(p), zeilen: liste.length,
+    ausstehend: liste.filter(z => z.status === 'ausstehend').length, csv: csv(liste) },
 }));
 return [...speichern, ...probleme];

@@ -15,6 +15,7 @@ return $input.all().map((item, i) => {
       betreff: '(manuell abgelegt in ' + f.projekt_ordner + ')',
       eingang: f.lastModifiedDateTime ?? f.createdDateTime ?? new Date().toISOString(),
       projekt_ordner: f.projekt_ordner,
+      datei_id: f.id ?? dateiname,
     },
     binary: item.binary,
   };

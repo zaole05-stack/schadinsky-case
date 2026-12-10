@@ -1,0 +1,59 @@
+BAUGRUND- & GEBÄUDESCHADSTOFF-ANALYTIK SÜD GMBH (ERFUNDEN)
+Prüfbericht Nr. BGA-2026-309
+Auftraggeber: Schadinsky GmbH Auftrag / Projekt: 2026-309 / Altbau-
+Sanierung
+Untersuchungsort: Ehemalige Druckerei,
+Bahnhofstraße 22
+Probeneingang: 15.12.2026
+Probenahme: Sachverständigenbüro Dr. Klein
+(erfunden)
+Prüfzeitraum: 15.12.2026 –
+22.12.2026
+Ergebnisse bezogen auf die Trockensubstanz (TS). Bestimmungsgrenzen (BG): PAK (EPA 16) 0,5 mg/kg TS;
+PCB (Summe 6) 0,1 mg/kg TS; Schwermetalle 1,0 mg/kg TS.
+Teil A: Faseranalytik (Asbest & Künstliche Mineralfasern)
+Probe Labor-Nr. Bauteil / Materialbeschreibung Untersuchung Befund / Ergebnis
+GP-01 L-4011 Rohrleitungsdämmung Keller Asbest
+(REM/EDX)
+nachgewiesen (Chrysotil,
+ca. 15–20 Masse-%)
+GP-02 L-4012 Deckenplatten Flur 1. OG KMF (KI-Wert) KI = 18 (krebserzeugend
+gem. TRGS 905)
+GP-03 L-4013 Fensterkitt Hofseite Asbest
+(REM/EDX)
+nicht nachgewiesen
+GP-04 L-4014 Welleternit-Platte Schuppen Asbest
+(REM/EDX)
+nachgewiesen (Chrysotil
+und Krokydolith)
+Teil B: Organische Schadstoffe & Schwermetalle (Feststoff)
+Probe Labor-Nr. Materialbeschreibung Parameter Messwert Einheit
+GP-05 L-4015 Parkettkleber schwarz,
+Büro 2
+PAK (EPA 16) 5.410 mg/kg TS
+GP-05 L-4015 Parkettkleber schwarz,
+Büro 2
+Benzo(a)pyren 412 mg/kg TS
+GP-06 L-4016 Fugenmasse
+Betonfertigteile
+PCB (Summe 6) 2.180 mg/kg TS
+GP-07 L-4017 Maschinenraum, verölter
+Estrich
+MKW (C10–C40) 9.340 mg/kg TS
+GP-08 L-4018 Metallschutzanstrich
+Treppengeländer
+Blei (Pb) 18.600 mg/kg TS
+Baugrund- & Gebäudeschadstoff-Analytik Süd GmbH · Prüfbericht BGA-2026-309 Page 1 of 2
+Probe Labor-Nr. Materialbeschreibung Parameter Messwert Einheit
+GP-08 L-4018 Metallschutzanstrich
+Treppengeländer
+Zink (Zn) 4.120 mg/kg TS
+GP-09 L-4019 Dachbalken,
+oberflächennah
+PCP < 0,5 mg/kg TS
+Allgemeine Hinweise
+Die angegebenen Prüfwerte beziehen sich ausschließlich auf die untersuchten Prüfgegenstände. Bei
+Mehrfachbestimmungen an derselben Teilprobe wird dieselbe Labor-Nr. geführt.
+ERFUNDENE TESTUNTERLAGE – Variante E (Baugrund- & Gebäudeschadstoff-Analytik Süd, getrennte
+Ergebnistabellen). Keine echten Personen, Firmen oder Messwerte.
+Baugrund- & Gebäudeschadstoff-Analytik Süd GmbH · Prüfbericht BGA-2026-309 Page 2 of 2

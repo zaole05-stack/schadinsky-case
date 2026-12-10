@@ -1,0 +1,75 @@
+Prüfprotokoll Nr. LAB-7730-2026
+Chemisches & Technisches Prüflabor Mitte AG (erfunden) · Akkreditierung D-PL-99999-01
+Allgemeine Auftragsinformationen
+Auftraggeber: Schadinsky GmbH
+Untersuchtes Objekt: Umspannwerk und Trafohaus Ost, Industriepark Gleis 3
+Auftragsnummer /
+Referenz: 2026-7730 / Sanierung Los 4
+Datum Probeneingang: 14.12.2026
+Bearbeitungszeitraum: 14.12.2026 bis 21.12.2026
+Bezugsgröße &
+Bestimmungsgrenzen:
+Trockensubstanz (TS); PAK (EPA 16): 0,5 mg/kg TS; PCB
+(Summe 6): 0,2 mg/kg TS; MKW: 50 mg/kg TS
+Übersicht der Einzelproben und Messwerte
+Probe
+(Kunde) Labor-Nr. Materialansprache Parameter Ergebnis Einheit
+S-01 M-8001 Transformatorenöl PCB (Summe 6) 4.120mg/kg
+S-02 M-8002 Kabelummantelung
+schwarz
+PAK (EPA 16) 615mg/kg TS
+S-02 M-8003 Kabelummantelung
+schwarz
+Blei (Pb) 2.890mg/kg TS
+S-03 M-8004 Brandschutzplatte
+Trennwand
+Asbest nachgewiesen
+(Chrysotil)
+–
+S-04 M-8005 Schotterbett Gleis 3 MKW (C10–C40) 2.310mg/kg TS
+S-04 M-8006 Schotterbett Gleis 3 PAK (EPA 16) 18,4mg/kg TS
+S-04 M-8007 Schotterbett Gleis 3 Arsen (As) 44mg/kg TS
+S-05 M-8008 Dämmwolle
+Schaltzentrale
+KMF (KI-Wert) 43–
+S-06 M-8009 Fassadenputz
+Südseite
+Asbest nicht
+nachgewiesen
+–
+S-07 M-8010 Bodenprobe
+Ölabscheider
+MKW (C10–C40) 14.900mg/kg TS
+S-07 M-8011 Bodenprobe
+Ölabscheider
+BTEX (Summe) 38,5mg/kg TS
+Chemisches & Technisches Prüflabor Mitte AG · Prüfprotokoll LAB-7730-2026 Page 1 of 2
+Probe
+(Kunde)
+Labor-
+Nr. Materialansprache Parameter Ergebnis Einheit
+S-08 M-8012 Altholz Dachstuhl PCP 11,2mg/kg TS
+S-09 M-8013 Mauerwerksziegel Sulfat
+(wasserlöslich)
+n. b. mg/kg TS
+S-10 M-8014 Teerkork-Isolierung PAK (EPA 16) 8.750mg/kg TS
+S-11 M-8015 Gussasphaltestrich PAK (EPA 16) 340mg/kg TS
+S-11 M-8016 Gussasphaltestrich Asbest nicht
+nachgewiesen
+–
+S-12 M-8017 Fliesenkleber
+Sanitärbereich
+Asbest nachgewiesen
+(Chrysotil)
+–
+S-13 M-8018 Staubprobe
+Lüftungskanal
+PCB (Summe 6) < 0,2mg/kg TS
+Abschließende Hinweise & Fußnoten
+M-8013 (n. b.): Sulfat konnte wegen starker Eigenfärbung des Eluats photometrisch
+nicht bestimmt werden (ionchromatographische Nachanalyse beauftragt).
+Probe S-05 (KMF): Der ermittelte KI-Wert beträgt 43 (≥ 40); damit erfüllt das Produkt
+die Freizeichnungskriterien nach Anhang IV Nr. 22 GefStoffV.
+ERFUNDENE TESTUNTERLAGE – Variante C (Prüflabor Mitte AG). Keine echten Personen, Firmen oder
+Messwerte.
+Chemisches & Technisches Prüflabor Mitte AG · Prüfprotokoll LAB-7730-2026 Page 2 of 2

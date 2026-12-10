@@ -1,0 +1,17 @@
+Analysenbericht Nr. Q-2026/4412 (Probenübersicht)
+Laboratorium: Rhein-Ruhr Umweltanalytik GmbH (erfunden) · Akkreditiertes Prüflabor
+Auftrags-Nr.: RR-26-4412
+Probeneingang: 07.12.2026 · Prüfzeitraum: 07.–12.12.2026
+Auftraggeber: Schadinsky GmbH  |  Objekt: Industriekomplex Hafenbecken 4, Lagerfeld Nord  |  Bezug: Trockensubstanz (TS); BG: PAK 0,5 mg/kg, MKW 50
+mg/kg, PCB 0,1 mg/kg
+Probe Labor-Nr. Material / Schicht TS [%] PAK (EPA 16) [mg/kg TS] MKW (C10–C40) [mg/kg TS] PCB (Summe 6) [mg/kg TS] Asbest (REM)
+B-01 RR-7101 Asphaltdeckschicht 98,4 1.950 840 < 0,1 nicht nachgewiesen
+B-02 RR-7102 Tragschicht, gebunden 96,1 42,8 190 < 0,1 nicht nachgewiesen
+B-03 RR-7103 Auffüllung (0,2–1,0 m) 87,5 6,4 1.450 0,85 –
+B-04 RR-7104 Fugenvergussmasse 99,2 6.120 n. b. 14,2 positiv (Chrysotil)
+B-05 RR-7105 Dachabdichtung Halle B 95,0 3.280 – 0,32 positiv (Amosit)
+B-06 RR-7106 Betonsohle Rampe 94,8 < 0,5 3.910 < 0,1 nicht nachgewiesen
+Erläuterungen: – = Parameter nicht beauftragt; n. b. = nicht bestimmbar (B-04: MKW-Bestimmung infolge starker Bitumenmatrix gestört). Die Prüfergebnisse beziehen sich
+ausschließlich auf die untersuchten Proben.
+ERFUNDENE TESTUNTERLAGE – Variante D (Rhein-Ruhr Umweltanalytik, Querformat-Matrix). Keine echten Personen, Firmen oder Messwerte.
+Rhein-Ruhr Umweltanalytik GmbH · Analysenbericht Q-2026/4412 Page 1 of 1

@@ -1,0 +1,61 @@
+GEOLAB SÜDWEST GMBH · UMWELT- UND BAUGRUNDANALYTIK (ERFUNDEN)
+Untersuchungsbefund Nr. UL-26/0914
+Auftraggeber: Schadinsky GmbH, Abteilung Rückbau & Sanierung
+Bauvorhaben / Objekt: Ehemaliges Verwaltungsgebäude Süd, Lindenallee 44–46
+Auftragszeichen: A-2026-0914  |  Eingangsdatum: 11.12.2026  |  Prüfzeitraum: 11.12.–
+18.12.2026
+Bezugsbasis & BG: Alle Feststoffgehalte bezogen auf Trockenmasse (TM). Bestimmungsgrenzen:
+PAK 0,5 mg/kg TM; MKW 50 mg/kg TM; PCB 0,05 mg/kg TM.
+ANALYTISCHE EINZELBEFUNDE
+Proben-ID Labor-Nr. Entnahmestelle / Material Parameter Wert Einheit Status
+MP-10 26-5501 Kellerflur, Vinyl-Asbest-
+Platte
+Asbest positiv – Aktinolit
+26-5502 Kellerflur, Bitumenkleber PAK (EPA 16) 1.420 mg/kg
+TM
+geprüft
+26-5503 Kellerflur, Bitumenkleber Benzo(a)pyren 118 mg/kg
+TM
+geprüft
+MP-11 26-5504 Fassade Nord,
+Fugendichtung
+PCB (Summe 6) 3.410 mg/kg
+TM
+geprüft
+MP-12 26-5505 Heizungskeller,
+Rohrisolierung
+Asbest positiv – Amosit
+26-5506 Heizungskeller,
+Rohrisolierung
+KMF (KI-Index) 19 – geprüft
+MP-13 26-5507 Garagenboden,
+Ölverunreinigung
+MKW (C10–C40) 7.650 mg/kg
+TM
+geprüft
+26-5508 Garagenboden,
+Ölverunreinigung
+PAK (EPA 16) 12,4 mg/kg
+TM
+geprüft
+MP-14 26-5509 Treppenhaus 1. OG,
+Kalkputz
+Asbest n. n. – geprüft
+MP-15 26-5510 Dachboden,
+Holzschutzanstrich
+Pentachlorphenol
+(PCP)
+< 0,5 mg/kg
+TM
+geprüft
+26-5511 Dachboden,
+Holzschutzanstrich
+Lindan (γ-HCH) 2,8 mg/kg
+TM
+geprüft
+ANMERKUNGEN DES PRÜFLABORS
+Abkürzungen: n. n. = nicht nachgewiesen; TM = Trockenmasse; BG = Bestimmungsgrenze.
+Hinweis zu MP-12 (26-5506): Bei einem Kanzerogenitätsindex (KI) unter 30 ist das Fasermaterial gemäß
+Gefahrstoffverordnung als krebserzeugend einzustufen.
+ERFUNDENE TESTUNTERLAGE – Variante B (GeoLab Südwest). Keine echten Personen, Firmen oder Messwerte.
+GeoLab Südwest GmbH · Befund UL-26/0914 Page 1 of 1

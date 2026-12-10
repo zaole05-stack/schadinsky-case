@@ -1,0 +1,100 @@
+// Tests für werte.js mit der echten Textebene der Test-PDFs (fixtures/*.txt, mit pypdf ausgelesen).
+// Richtige KI-Ergebnisse dürfen keinen Fehlalarm geben, falsche müssen auffallen.
+const fs = require('fs'), path = require('path');
+const f = new Function('$input', '$', fs.readFileSync(path.join(__dirname, 'werte.js'), 'utf8'));
+let fehler = 0;
+const ok = (b, m) => { console.log((b ? 'ok   ' : 'FEHL ') + m); if (!b) fehler++; };
+const text = n => fs.readFileSync(path.join(__dirname, '..', 'fixtures', n + '.txt'), 'utf8');
+function lauf(datei, messungen) {
+  const meta = { json: { dateiname: datei, text: text(datei) }, binary: {} };
+  const $ = n => n === 'KI wählen' ? { first: () => ({ json: { ki: 'claude' } }) } : { itemMatching: () => meta };
+  return f({ all: () => [{ json: { output: { labor_auftragsnummer: 'x', messungen } } }] }, $)[0].json;
+}
+const M = (probe, parameter, wert_roh, einheit) => ({ probe, parameter, wert_roh, einheit });
+const pruefe = (name, datei, ms, soll) => {
+  const r = lauf(datei, ms);
+  ok(r.status === soll, `${name}: ${r.status}${r.probleme.length ? ' – ' + r.probleme.join(' | ') : ''}`);
+  return r;
+};
+
+// F00
+const F00 = [
+  M('P-030', 'Asbest', 'nicht nachgewiesen', '-'), M('P-031', 'Asbest', 'nachgewiesen', '-'),
+  M('P-032', 'Asbest', 'nicht nachgewiesen', '-'), M('P-033', 'PAK (EPA 16)', '12,4', 'mg/kg'),
+  M('P-033', 'PCB (Summe 6)', '< 0,5', 'mg/kg'), M('P-034', 'PCB (Summe 6)', '86', 'mg/kg'),
+  M('P-034', 'PAK (EPA 16)', '3,1', 'mg/kg'), M('P-035', 'Asbest', 'nicht nachgewiesen', '-'),
+  M('P-035', 'PAK (EPA 16)', 'n. n.', 'mg/kg'),
+];
+pruefe('F00 richtig', 'Testlaborbericht_F00', F00, 'gelesen');
+pruefe('F00 PAK/PCB bei P-033 vertauscht', 'Testlaborbericht_F00',
+  F00.map(m => m.probe === 'P-033' ? { ...m, wert_roh: m.wert_roh === '12,4' ? '< 0,5' : '12,4' } : m), 'problem');
+pruefe('F00 P-030 nachgewiesen statt nicht', 'Testlaborbericht_F00',
+  F00.map(m => m.probe === 'P-030' ? { ...m, wert_roh: 'nachgewiesen' } : m), 'problem');
+
+// A
+const A = [
+  M('PR-01', 'PAK (Summe 16 EPA)', '4.820', 'mg/kg TS'), M('PR-01', 'Asbest (REM/EDX)', 'positiv (Chrysotil)', ''),
+  M('PR-02', 'PCB (Summe 6 Kong.)', '890', 'mg/kg TS'), M('PR-03', 'KMF (Kanzerogenitätsindex)', '22', 'KI'),
+  M('PR-04', 'MKW (C10–C40)', '640', 'mg/kg TS'), M('PR-04', 'PAK (Summe 16 EPA)', '< 0,2', 'mg/kg TS'),
+  M('PR-05', 'Asbest (REM/EDX)', 'nicht nachgewiesen', ''), M('PR-06', 'Blei (Pb)', '12.400', 'mg/kg TS'),
+  M('PR-06', 'Chrom gesamt (Cr)', '1.950', 'mg/kg TS'),
+];
+const rA = pruefe('A richtig', 'Prüfbericht_Variante_A_NordAnalytik', A, 'gelesen');
+ok(rA.messungen[7].wert_zahl === 12400 && rA.messungen[1].faserart === 'chrysotil', 'A 12.400 = 12400, Chrysotil erkannt');
+pruefe('A Blei/Chrom vertauscht', 'Prüfbericht_Variante_A_NordAnalytik',
+  A.map(m => m.probe === 'PR-06' ? { ...m, wert_roh: m.wert_roh === '12.400' ? '1.950' : '12.400' } : m), 'problem');
+
+// B
+const B = [
+  M('MP-10', 'Asbest', 'positiv – Aktinolit', ''), M('MP-10', 'PAK (EPA 16)', '1.420', 'mg/kg TM'),
+  M('MP-10', 'Benzo(a)pyren', '118', 'mg/kg TM'), M('MP-11', 'PCB (Summe 6)', '3.410', 'mg/kg TM'),
+  M('MP-12', 'Asbest', 'positiv – Amosit', ''), M('MP-12', 'KMF (KI-Index)', '19', '–'),
+  M('MP-13', 'MKW (C10–C40)', '7.650', 'mg/kg TM'), M('MP-13', 'PAK (EPA 16)', '12,4', 'mg/kg TM'),
+  M('MP-14', 'Asbest', 'n. n.', ''), M('MP-15', 'Pentachlorphenol (PCP)', '< 0,5', 'mg/kg TM'),
+  M('MP-15', 'Lindan (γ-HCH)', '2,8', 'mg/kg TM'),
+];
+pruefe('B richtig (Folgezeilen ohne Probe)', 'Prüfbericht_Variante_B_GeoLab', B, 'gelesen');
+pruefe('B Wert der Folgezeile falscher Probe zugeordnet', 'Prüfbericht_Variante_B_GeoLab',
+  [...B.filter(m => !(m.probe === 'MP-13' && m.wert_roh === '12,4')), M('MP-14', 'PAK (EPA 16)', '12,4', 'mg/kg TM')], 'problem');
+
+// C (Zahl und Einheit ohne Leerzeichen: „4.120mg/kg“)
+const C = [
+  M('S-01', 'PCB (Summe 6)', '4.120', 'mg/kg'), M('S-02', 'PAK (EPA 16)', '615', 'mg/kg TS'),
+  M('S-02', 'Blei (Pb)', '2.890', 'mg/kg TS'), M('S-03', 'Asbest', 'nachgewiesen (Chrysotil)', ''),
+  M('S-04', 'MKW (C10–C40)', '2.310', 'mg/kg TS'), M('S-04', 'PAK (EPA 16)', '18,4', 'mg/kg TS'),
+  M('S-04', 'Arsen (As)', '44', 'mg/kg TS'), M('S-06', 'Asbest', 'nicht nachgewiesen', ''),
+  M('S-07', 'MKW (C10–C40)', '14.900', 'mg/kg TS'), M('S-07', 'BTEX (Summe)', '38,5', 'mg/kg TS'),
+  M('S-08', 'PCP', '11,2', 'mg/kg TS'), M('S-09', 'Sulfat (wasserlöslich)', 'n. b.', 'mg/kg TS'),
+  M('S-10', 'PAK (EPA 16)', '8.750', 'mg/kg TS'), M('S-11', 'PAK (EPA 16)', '340', 'mg/kg TS'),
+  M('S-11', 'Asbest', 'nicht nachgewiesen', ''), M('S-12', 'Asbest', 'nachgewiesen (Chrysotil)', ''),
+  M('S-13', 'PCB (Summe 6)', '< 0,2', 'mg/kg TS'),
+];
+pruefe('C richtig (mehrseitig, ohne Leerzeichen)', 'Prüfbericht_Variante_C_Mehrseitig', C, 'gelesen');
+pruefe('C Wert von S-01 bei S-02', 'Prüfbericht_Variante_C_Mehrseitig', [...C, M('S-02', 'PCB (Summe 6)', '4.120', 'mg/kg')], 'problem');
+
+// D (Matrix: Parameter nur im Tabellenkopf)
+const D = [
+  M('B-01', 'PAK (EPA 16)', '1.950', 'mg/kg TS'), M('B-01', 'MKW (C10–C40)', '840', 'mg/kg TS'),
+  M('B-01', 'PCB (Summe 6)', '< 0,1', 'mg/kg TS'), M('B-01', 'Asbest (REM)', 'nicht nachgewiesen', ''),
+  M('B-03', 'MKW (C10–C40)', '1.450', 'mg/kg TS'), M('B-04', 'MKW (C10–C40)', 'n. b.', 'mg/kg TS'),
+  M('B-04', 'Asbest (REM)', 'positiv (Chrysotil)', ''), M('B-06', 'PAK (EPA 16)', '< 0,5', 'mg/kg TS'),
+];
+pruefe('D richtig (Matrix)', 'Prüfbericht_Variante_D_Querformat', D, 'gelesen');
+pruefe('D Wert von B-03 bei B-02', 'Prüfbericht_Variante_D_Querformat', [...D, M('B-02', 'MKW (C10–C40)', '1.450', 'mg/kg TS')], 'problem');
+
+// E (zwei Tabellen, Freitext-Befunde)
+const E = [
+  M('GP-01', 'Asbest (REM/EDX)', 'nachgewiesen (Chrysotil, ca. 15–20 Masse-%)', ''),
+  M('GP-02', 'KMF (KI-Wert)', 'KI = 18', ''), M('GP-03', 'Asbest (REM/EDX)', 'nicht nachgewiesen', ''),
+  M('GP-04', 'Asbest (REM/EDX)', 'nachgewiesen (Chrysotil und Krokydolith)', ''),
+  M('GP-05', 'PAK (EPA 16)', '5.410', 'mg/kg TS'), M('GP-05', 'Benzo(a)pyren', '412', 'mg/kg TS'),
+  M('GP-06', 'PCB (Summe 6)', '2.180', 'mg/kg TS'), M('GP-07', 'MKW (C10–C40)', '9.340', 'mg/kg TS'),
+  M('GP-08', 'Blei (Pb)', '18.600', 'mg/kg TS'), M('GP-08', 'Zink (Zn)', '4.120', 'mg/kg TS'),
+  M('GP-09', 'PCP', '< 0,5', 'mg/kg TS'),
+];
+const rE = pruefe('E richtig', 'Prüfbericht_Variante_E_Sektioniert', E, 'gelesen');
+ok(rE.messungen[0].gehaltsklasse === 'ca. 15–20 Masse-%' && rE.messungen[1].wert_zahl === 18, 'E Gehaltsklasse und KI-Wert');
+pruefe('E PAK-Wert bei Benzo(a)pyren', 'Prüfbericht_Variante_E_Sektioniert',
+  E.map(m => m.parameter === 'Benzo(a)pyren' ? { ...m, wert_roh: '5.410' } : m), 'problem');
+
+console.log(`FEHLER: ${fehler}`);
