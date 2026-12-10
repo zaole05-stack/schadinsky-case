@@ -17,7 +17,8 @@ function lauf(berichte, bisher = [], dateien = [], herkunft = () => null) {
   const quellen = {
     'Dateien wählen': dateien.map(json => ({ json })),
     'CSV lesen': [...rows, ...bisher].map(json => ({ json })),
-    'Unterordner merken': [{ json: { art: 'laborberichte', projekt: 'F00-SIM', id: 'ORD-F00' } }, { json: { art: 'laborberichte', projekt: 'F01-SIM', id: 'ORD-F01' } }, { json: { art: 'laborberichte', projekt: 'F07-SIM', id: 'ORD-F07' } }, { json: { art: 'bauAV', projekt: 'F00-SIM', id: 'X' } }],
+    'Unterordner merken': [{ json: { art: 'laborberichte', projekt: 'F00-SIM', id: 'ORD-F00' } }, { json: { art: 'laborberichte', projekt: 'F01-SIM', id: 'ORD-F01' } }, { json: { art: 'laborberichte', projekt: 'F07-SIM', id: 'ORD-F07' } }, { json: { art: 'bauAV', projekt: 'F00-SIM', id: 'X' } },
+      { json: { art: 'laborberichte', projekt: '25-0412', id: 'ORD-0412' } }, { json: { art: 'laborberichte', projekt: '25-0413', id: 'ORD-0413' } }],
     'Werte prüfen': berichte,
     'Eingang': [{ json: { dateiname: 'manuell.pdf', projekt_ordner: 'F01-SIM' } }, { json: { dateiname: 'F00.pdf' } }],
   };
@@ -102,5 +103,28 @@ ok(out[0].json.art === 'problem' && /keine Zeilen/.test(out[0].json.probleme[0])
 out = lauf([bericht()], [{ 'projekt_id;pruefbericht_nr;wert_roh': 'F00-SIM;LB-1;3' }], [],
   k => (k === rows.length ? { projekt: 'F00-SIM', typ: 'werte' } : null));
 ok(out[0].json.art === 'problem' && /Semikolon/.test(out[0].json.probleme[0]), 'D3 Semikolon erkannt');
+
+// Nachtrag 10.12. (zweite Analyse): Projektzuordnung strenger
+// 16 Nicht alle Proben im Projekt -> Problem statt Eintrag (vorher: Mehrheit gewinnt)
+out = lauf([bericht({ messungen: [m('P-031', 'Asbest', 'nachgewiesen'), m('P-999', 'Asbest', 'nachgewiesen')] })]);
+ok(out.length === 1 && out[0].json.art === 'problem' && /alle Proben/.test(out[0].json.probleme[0]) && /F00-SIM \(1 von 2/.test(out[0].json.probleme[0]), 'Teil-Treffer -> Problem mit Kandidaten: ' + out[0].json.probleme?.[0]);
+// 17 projekt_referenz aus dem Bericht entscheidet bei Gleichstand
+out = lauf([bericht({ projekt_referenz: 'F01-SIM', messungen: [m('P-030', 'Asbest', 'nachgewiesen')] })]);
+ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F01-SIM', 'projekt_referenz entscheidet');
+// 18 Parameter entscheiden bei gleichen Probennummern
+rows.push({ projekt_id: 'F01-SIM', probe_id: 'SIM-P-034', parameter_code: 'asbest', laborauftrag_id: 'SIM-LA-C' });
+out = lauf([bericht({ messungen: [m('P-034', 'PAK (EPA 16)', '3,1')] })]);
+ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'gleiche Probe in zwei Projekten: Parameter entscheidet');
+// 19 Projektnummer in der Probe entscheidet: 25-0413-P07 ist nicht 25-0412-P07
+rows.push({ projekt_id: '25-0412', probe_id: '25-0412-P07', parameter_code: 'pcb_6', laborauftrag_id: 'LA-12', einheit_soll: 'mg/kg' });
+rows.push({ projekt_id: '25-0413', probe_id: '25-0413-P07', parameter_code: 'pcb_6', laborauftrag_id: 'LA-13', einheit_soll: 'mg/kg' });
+out = lauf([bericht({ messungen: [m('25-0413-P07', 'PCB (Summe 6)', '1,2')] })]);
+ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === '25-0413' && out[0].json.csv.includes('LA-13') && !out[0].json.csv.includes('LA-12'), 'Projektnummer in der Probe entscheidet');
+// 20 Kurzform P7 passt jetzt zu drei Projekten -> Problem mit Kandidaten
+out = lauf([bericht({ messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })]);
+ok(out[0].json.art === 'problem' && /mehreren Projekten/.test(out[0].json.probleme[0]) && /25-0412/.test(out[0].json.probleme[0]), 'P7 mehrdeutig -> Problem');
+// 21 Material als eigene Spalte
+out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', 'nachgewiesen'), material: 'Putz' }] })]);
+ok(out[0].json.csv.split('\n')[0].endsWith(',material') && out[0].json.csv.split('\n')[1].endsWith(',Putz'), 'Spalte material am Ende');
 
 console.log('FEHLER:', fehler);

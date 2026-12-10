@@ -4,14 +4,16 @@
 // Manuell abgelegte Berichte bringen ihr Projekt aus dem Ordnerpfad mit. Mail-Berichte werden über die Proben zugeordnet.
 // Stand 10.12. (Analyse): Soll-Ist mit „ausstehend“, Hinweis bei nicht beauftragten Werten, Einheit gegen Soll,
 // Korrekturberichte, PCB 6/7 genau, Probennamen P7/P07/25-0412-P07, kein Überschreiben bei unlesbarer Datei.
+// Nachtrag 10.12.: Projekt nur, wenn alle Proben passen. Projektnummer vor der Probe und projekt_referenz zählen zuerst,
+// bei gleichen Probennummern entscheiden die Parameter, sonst Problem mit Kandidatenliste. Neue Spalte material.
 
 // Die letzten Spalten (ab status) sind ein Vorschlag für den Feldvertrag mit Flo/Jassin, angehängt, damit nichts verrutscht.
 const SPALTEN = ['projekt_id', 'pruefbericht_nr', 'labor', 'labor_auftragsnummer', 'laborauftrag_id',
   'probe_id', 'probe', 'labornummer', 'parameter', 'parameter_code', 'wert_roh', 'einheit',
   'wert_art', 'wert_zahl', 'seite', 'im_laborauftrag', 'quelle', 'datei', 'eingang', 'eingetragen_am', 'ki',
-  'status', 'medium', 'bezug', 'bg', 'faserart', 'gehaltsklasse', 'pruefbericht_datum'];
+  'status', 'medium', 'bezug', 'bg', 'faserart', 'gehaltsklasse', 'pruefbericht_datum', 'material'];
 
-const ohneBom = o => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k.replace(/^﻿/, '').trim(), v]));
+const ohneBom = o => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k.replace(/^\uFEFF/, '').trim(), v]));
 const csvItems = $('CSV lesen').all();
 const herkunft = k => { try { return $('Dateien wählen').itemMatching(k)?.json ?? null; } catch (e) { return null; } };
 
@@ -45,6 +47,16 @@ const norm = s => {
   const m = t.match(/([A-Z]+)-?0*(\d+)$/);
   return m ? m[1] + m[2] : t;
 };
+// Projektnummer vor der Probe: „25-0412-P07“ -> „25-0412“, „P7“ und „SIM-P-007“ -> ''
+const vorsatz = s => {
+  const t = String(s ?? '').toUpperCase().replace(/\s+/g, '').replace(/^SIM-/, '');
+  const m = t.match(/([A-Z]+)-?0*(\d+)$/);
+  return m ? t.slice(0, m.index).replace(/-$/, '') : '';
+};
+// Gleiche Probe: Kurzform gleich; tragen beide eine Projektnummer, muss auch die gleich sein.
+const gleicheProbe = (a, b) => norm(a) === norm(b) && (!vorsatz(a) || !vorsatz(b) || vorsatz(a) === vorsatz(b));
+const genauGleich = (a, b) => norm(a) === norm(b) && !!vorsatz(a) && vorsatz(a) === vorsatz(b);
+const kennung = s => String(s ?? '').toUpperCase().replace(/\s+/g, '');
 const flach = s => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
 // Parameter zuordnen: „pak_16“ -> „PAK (EPA 16)“, „pcb_6“ -> „PCB (Summe 6)“, aber nicht „PCB (Summe 7)“.
 const passtParameter = (code, parameter) => {
@@ -71,15 +83,35 @@ for (const a of auftraege) {
 function findeProjekt(r) {
   const ausOrdner = r.projekt_ordner ?? ordnerVon.get(r.datei);
   if (ausOrdner) return { projekt: ausOrdner };
-  const proben = [...new Set(r.messungen.map(m => norm(m.probe)))];
-  const treffer = [...projekte.entries()].map(([p, liste]) => {
-    const im = new Set(liste.map(a => norm(a.probe_id)));
-    return { p, n: proben.filter(x => im.has(x)).length };
-  }).filter(t => t.n > 0).sort((a, b) => b.n - a.n);
-  if (!treffer.length) return { fehler: `Keine Probe des Berichts (${proben.join(', ')}) steht in einem bauAV-Laborauftrag` };
-  if (treffer[1] && treffer[1].n === treffer[0].n)
-    return { fehler: `Proben passen gleich gut zu mehreren Projekten: ${treffer.map(t => `${t.p} (${t.n} von ${proben.length} Proben)`).join(', ')}` };
-  return { projekt: treffer[0].p };
+  const proben = [...new Set(r.messungen.map(m => String(m.probe ?? '')))];
+  const kurz = [...new Set(proben.map(norm))];
+  const stand = [...projekte.entries()].map(([p, liste]) => ({
+    p,
+    n: proben.filter(x => liste.some(a => gleicheProbe(a.probe_id, x))).length,    // Proben, die im Projekt stehen
+    genau: proben.filter(x => liste.some(a => genauGleich(a.probe_id, x))).length, // davon mit gleicher Projektnummer
+    k: r.messungen.filter(m => liste.some(a => gleicheProbe(a.probe_id, m.probe) && passtParameter(a.parameter_code, m.parameter))).length,
+  }));
+  const zeige = t => t.map(s => `${s.p} (${s.n} von ${proben.length} Proben, ${s.k} von ${r.messungen.length} Werten beauftragt)`).join(', ');
+  // 1. Starke Hinweise: Projektnummer im Bericht, Projektnummer vor der Probe.
+  const ref = kennung(r.projekt_referenz);
+  const vor = [...new Set(proben.map(vorsatz).filter(Boolean))];
+  const stark = stand.filter(s => (ref && kennung(s.p) === ref) || (vor.length === 1 && kennung(s.p) === vor[0])
+    || (proben.length > 0 && s.genau === proben.length));
+  if (stark.length > 1) return { fehler: `Angaben im Bericht zeigen auf mehrere Projekte: ${zeige(stark)}` };
+  if (stark.length === 1) {
+    if (stark[0].n === proben.length) return { projekt: stark[0].p };
+    return { fehler: `Bericht nennt Projekt ${stark[0].p}, dort stehen aber nicht alle Proben: ${zeige(stark)}` };
+  }
+  // 2. Sonst nur, wenn alle Proben des Berichts im Projekt stehen. Keine Mehrheitsentscheidung.
+  const treffer = stand.filter(s => s.n > 0).sort((x, y) => y.n - x.n || y.k - x.k);
+  if (!treffer.length) return { fehler: `Keine Probe des Berichts (${kurz.join(', ')}) steht in einem bauAV-Laborauftrag` };
+  const voll = treffer.filter(s => s.n === proben.length);
+  if (!voll.length) return { fehler: `Kein Projekt enthält alle Proben des Berichts. Am nächsten: ${zeige(treffer.slice(0, 5))}` };
+  if (voll.length === 1) return { projekt: voll[0].p };
+  // 3. Gleiche Probennummern in mehreren Projekten: eindeutig nur, wenn genau eines alle Werte beauftragt hat.
+  const ganz = voll.filter(s => s.k === r.messungen.length);
+  if (ganz.length === 1) return { projekt: ganz[0].p };
+  return { fehler: `Proben passen gleich gut zu mehreren Projekten: ${zeige(voll.slice(0, 5))}` };
 }
 
 const csvFeld = v => {
@@ -112,12 +144,12 @@ for (const b of $('Werte prüfen').all()) {
   const ap = projekte.get(projekt) ?? [];
   const hinweise = [];
   for (const m of r.messungen) {
-    const zurProbe = ap.filter(a => norm(a.probe_id) === norm(m.probe));
+    const zurProbe = ap.filter(a => gleicheProbe(a.probe_id, m.probe));
     const auftrag = zurProbe.find(a => passtParameter(a.parameter_code, m.parameter));
     const wo = `${m.probe}/${m.parameter}`;
     if (!auftrag) hinweise.push(`Nicht beauftragt: ${wo} = ${m.wert_roh} (${zurProbe.length ? 'Parameter' : 'Probe'} nicht im bauAV-Laborauftrag)`);
     else if (!einheitPasst(m.einheit, auftrag.einheit_soll)) hinweise.push(`Einheit ${m.einheit} zu ${wo} passt nicht zum Auftrag (${auftrag.einheit_soll})`);
-    const doppelt = liste.find(z => z.status !== 'ausstehend' && norm(z.probe) === norm(m.probe) && flach(z.parameter) === flach(m.parameter));
+    const doppelt = liste.find(z => z.status !== 'ausstehend' && gleicheProbe(z.probe, m.probe) && flach(z.parameter) === flach(m.parameter));
     if (doppelt) hinweise.push(`${wo} steht schon aus Bericht ${doppelt.pruefbericht_nr || doppelt.datei} (${doppelt.wert_roh}) – Korrektur? Beide Zeilen bleiben stehen`);
     liste.push({
       projekt_id: projekt, pruefbericht_nr: r.pruefbericht_nr, labor: r.labor, labor_auftragsnummer: r.labor_auftragsnummer,
@@ -127,7 +159,7 @@ for (const b of $('Werte prüfen').all()) {
       im_laborauftrag: auftrag ? 'ja' : 'nein', quelle: (r.projekt_ordner ?? ordnerVon.get(r.datei)) ? 'ordner' : 'mail',
       datei: r.datei, eingang: r.eingang, eingetragen_am: jetzt, ki: r.ki,
       status: 'eingetragen', medium: m.medium, bezug: m.bezug, bg: m.bg, faserart: m.faserart,
-      gehaltsklasse: m.gehaltsklasse, pruefbericht_datum: r.pruefbericht_datum,
+      gehaltsklasse: m.gehaltsklasse, pruefbericht_datum: r.pruefbericht_datum, material: m.material,
     });
   }
   neu.set(projekt, liste);
@@ -138,7 +170,7 @@ for (const b of $('Werte prüfen').all()) {
 // Soll-Ist: jeder beauftragte Parameter ohne Wert bekommt eine Zeile „ausstehend“ (neu berechnet bei jedem Lauf).
 for (const [p, liste] of neu) {
   for (const a of projekte.get(p) ?? []) {
-    const da = liste.some(z => z.status !== 'ausstehend' && norm(z.probe) === norm(a.probe_id)
+    const da = liste.some(z => z.status !== 'ausstehend' && gleicheProbe(z.probe, a.probe_id)
       && (z.parameter_code === a.parameter_code || passtParameter(a.parameter_code, z.parameter)));
     if (!da) liste.push({ projekt_id: p, laborauftrag_id: a.laborauftrag_id, probe_id: a.probe_id, probe: a.probe_id,
       parameter_code: a.parameter_code, einheit: a.einheit_soll, wert_roh: '', status: 'ausstehend', eingetragen_am: jetzt });

@@ -37,9 +37,12 @@ const A = [
   M('PR-02', 'PCB (Summe 6 Kong.)', '890', 'mg/kg TS'), M('PR-03', 'KMF (Kanzerogenitätsindex)', '22', 'KI'),
   M('PR-04', 'MKW (C10–C40)', '640', 'mg/kg TS'), M('PR-04', 'PAK (Summe 16 EPA)', '< 0,2', 'mg/kg TS'),
   M('PR-05', 'Asbest (REM/EDX)', 'nicht nachgewiesen', ''), M('PR-06', 'Blei (Pb)', '12.400', 'mg/kg TS'),
-  M('PR-06', 'Chrom gesamt (Cr)', '1.950', 'mg/kg TS'),
+  M('PR-06', 'Chrom gesamt (Cr)', '1.950', 'mg/kg TS'), M('PR-07', 'Quecksilber (Hg)', 'n. a.', ''),
 ];
-const rA = pruefe('A richtig', 'Prüfbericht_Variante_A_NordAnalytik', A, 'gelesen');
+// PR-07 „n. a.“ (laut Fußnote nicht auswertbar) ist mehrdeutig und soll zum Menschen: genau diese eine Meldung.
+const rA = pruefe('A richtig, nur PR-07 „n. a.“ geht zum Menschen', 'Prüfbericht_Variante_A_NordAnalytik', A, 'problem');
+ok(rA.probleme.length === 1 && /PR-07/.test(rA.probleme[0]), 'A: einzige Meldung ist PR-07 n. a.');
+ok(lauf('Prüfbericht_Variante_A_NordAnalytik', A.filter(m => m.probe !== 'PR-07')).probleme.some(x => /PR-07 steht im Dokument/.test(x)), 'A: ausgelassene PR-07 fällt auf');
 ok(rA.messungen[7].wert_zahl === 12400 && rA.messungen[1].faserart === 'chrysotil', 'A 12.400 = 12400, Chrysotil erkannt');
 pruefe('A Blei/Chrom vertauscht', 'Prüfbericht_Variante_A_NordAnalytik',
   A.map(m => m.probe === 'PR-06' ? { ...m, wert_roh: m.wert_roh === '12.400' ? '1.950' : '12.400' } : m), 'problem');
@@ -62,7 +65,7 @@ const C = [
   M('S-01', 'PCB (Summe 6)', '4.120', 'mg/kg'), M('S-02', 'PAK (EPA 16)', '615', 'mg/kg TS'),
   M('S-02', 'Blei (Pb)', '2.890', 'mg/kg TS'), M('S-03', 'Asbest', 'nachgewiesen (Chrysotil)', ''),
   M('S-04', 'MKW (C10–C40)', '2.310', 'mg/kg TS'), M('S-04', 'PAK (EPA 16)', '18,4', 'mg/kg TS'),
-  M('S-04', 'Arsen (As)', '44', 'mg/kg TS'), M('S-06', 'Asbest', 'nicht nachgewiesen', ''),
+  M('S-04', 'Arsen (As)', '44', 'mg/kg TS'), M('S-05', 'KMF (KI-Wert)', '43', 'KI'), M('S-06', 'Asbest', 'nicht nachgewiesen', ''),
   M('S-07', 'MKW (C10–C40)', '14.900', 'mg/kg TS'), M('S-07', 'BTEX (Summe)', '38,5', 'mg/kg TS'),
   M('S-08', 'PCP', '11,2', 'mg/kg TS'), M('S-09', 'Sulfat (wasserlöslich)', 'n. b.', 'mg/kg TS'),
   M('S-10', 'PAK (EPA 16)', '8.750', 'mg/kg TS'), M('S-11', 'PAK (EPA 16)', '340', 'mg/kg TS'),
@@ -76,6 +79,7 @@ pruefe('C Wert von S-01 bei S-02', 'Prüfbericht_Variante_C_Mehrseitig', [...C, 
 const D = [
   M('B-01', 'PAK (EPA 16)', '1.950', 'mg/kg TS'), M('B-01', 'MKW (C10–C40)', '840', 'mg/kg TS'),
   M('B-01', 'PCB (Summe 6)', '< 0,1', 'mg/kg TS'), M('B-01', 'Asbest (REM)', 'nicht nachgewiesen', ''),
+  M('B-02', 'PAK (EPA 16)', '42,8', 'mg/kg TS'), M('B-05', 'PAK (EPA 16)', '3.280', 'mg/kg TS'),
   M('B-03', 'MKW (C10–C40)', '1.450', 'mg/kg TS'), M('B-04', 'MKW (C10–C40)', 'n. b.', 'mg/kg TS'),
   M('B-04', 'Asbest (REM)', 'positiv (Chrysotil)', ''), M('B-06', 'PAK (EPA 16)', '< 0,5', 'mg/kg TS'),
 ];

@@ -166,3 +166,33 @@ Später: Fehler-Workflow auslagern (B3), Beifang-Filter, Mistral-EU-Lauf mit 5�
 - „Ihr prüft, ob der Wert *irgendwo* steht, nicht ob er zur Probe gehört.“ → S2 schließen und einen Testfall mit vertauschten Proben zeigen.
 - „Wenn jeder Asbestbericht ein Problemfall ist, spart ihr nichts.“ → Gehaltsklassen einbauen und die Problemquote messen.
 - „Wo ist der Agent?“ → Diesen Teil offen als Workflow benennen. Der Agent-Anteil muss anderswo begründet werden, etwa bei Jassins Recherche oder in der Klärung.
+
+## 10. Nachtrag 10.12. nachmittags: zweite Analyse am Live-Stand
+Grundlage: Live-Workflow `X1GclAl0H6JjZSwG` und Lauf 28 (10.12., Testbericht F01).
+
+| # | Befund | Beleg | Stand |
+|---|---|---|---|
+| N1 | Falsches Projekt ohne Alarm: Die Projektnummer vor der Probe wurde verworfen (`25-0412-P07` → `P7`), danach gewann die Mehrheit der Proben. `projekt_referenz` blieb ungenutzt. | Code `findeProjekt` | umgesetzt |
+| N2 | „0.125“ wurde in einem Dokument mit deutschen Kommas zu 125 (Faktor 1.000). | Nachrechnung mit dem Live-Code | umgesetzt |
+| N3 | Bestimmungsgrenze mit Einheit („0,5 mg/kg“) ging verloren, `bg` blieb leer. | Lauf 28, PAK und PCB | umgesetzt |
+| N4 | Im Feld `medium` stand das Material („Floor-Flex-Platte“). | Lauf 28 | umgesetzt |
+| N5 | „KI bewertet Problem“ bricht ab: „Mistral (Bewertung)“ hat keine Zugangsdaten. Die Mail kommt mit Dringlichkeit „unklar“. | Lauf 28 | **offen (Ole)** |
+| N6 | Ließ die KI eine Probe aus, fiel das nicht auf. | Code, Testsätze A, C, D | umgesetzt |
+
+**Was geändert wurde (lokal in `Testbereich/Code/` und im Live-Workflow, Version „Zuordnung strenger, Vollständigkeit“):**
+- **Werte prüfen:** Führende Null vor dem Punkt ist nie ein Tausender. BG wird ohne Einheit gelesen. Neues Feld `material`, `medium` nur noch Feststoff, Eluat, Luft, Staub, Wasser. Probennummern im Dokument, die in der KI-Antwort fehlen, erzeugen einen Problemfall.
+- **Zuordnen und eintragen:** Zuerst zählen Projektnummer vor der Probe und `projekt_referenz`. Sonst müssen alle Proben des Berichts in einem Projekt stehen. Bei gleichen Probennummern in mehreren Projekten entscheidet, wo alle Werte beauftragt sind. Alles andere geht mit Kandidatenliste an die Sammeladresse. Neue Spalte `material` am Ende der CSV.
+- **Claude liest PDF, KI liest Bericht:** Feld `material`, feste Auswahl für `medium`, Satz „Lass keine Probe und keinen Parameter aus“.
+- **Tests:** 16 neue Fälle, alle `test_*.js` ohne Fehler (außer `test_b.js`, dem fehlt schon vorher `parser.js`). Die Testsätze A, C und D hatten Proben ausgelassen (PR-07, S-05, B-02, B-05) und sind ergänzt.
+
+**Folgen, die man kennen muss:**
+- Ein Bericht mit einer Probe, die in keinem bauAV-Auftrag steht, wird nicht mehr eingetragen, sondern geht komplett zum Menschen. Das ist strenger als vorher (vorher: Eintrag mit „nein“).
+- „n. a.“ (Variante A, PR-07) gilt als nicht eindeutig und geht zum Menschen.
+- Die Ergebnis-CSV hat eine Spalte mehr. Flo und Jassin müssen das wissen (Feldvertrag).
+- Erwähnt ein Bericht fremde Probennummern im Fließtext (z. B. Verweis auf einen alten Bericht), gibt es einen Problemfall. Fehlalarm-Quote noch nicht gemessen.
+
+**Weiter offen:**
+- N5 Zugangsdaten für „Mistral (Bewertung)“ eintragen oder den Knoten abhängen.
+- Die Änderungen sind nur mit Tests geprüft, nicht mit einem echten Lauf in n8n.
+- „Ergebnis-CSV speichern“ ist noch nie gelaufen. Es fehlt ein Testbericht, dessen Proben in einer bauAV-Datei stehen. Danach zweiter Lauf, um das Ersetzen der Datei zu prüfen.
+- D2 (parallele Läufe), B3 (Fehler-Workflow), B5 („ungelesen“) wie oben.

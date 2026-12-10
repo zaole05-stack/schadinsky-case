@@ -41,11 +41,11 @@ r = lauf('P-30 PCB 2,5 mg/kg', [M('P-3', 'PCB', '2,5')]);
 ok(r.status === 'problem', 'S3 P-3 passt nicht in P-30');
 
 // S4: Zahlformat
-r = lauf('P-031 MKW 3.100 mg/kg\nP-032 PCB 1,2 mg/kg', [M('P-031', 'MKW', '3.100')]);
+r = lauf('P-031 MKW 3.100 mg/kg\nBG PCB 1,2 mg/kg', [M('P-031', 'MKW', '3.100')]);
 ok(r.status === 'gelesen' && r.messungen[0].wert_zahl === 3100, 'S4 3.100 bei deutschem Dokument = 3100');
 r = lauf('P-031 MKW 3.100 mg/kg', [M('P-031', 'MKW', '3.100')]);
 ok(r.status === 'problem' && r.messungen[0].wert_art === 'unklar', 'S4 3.100 ohne Hinweis auf Zahlformat -> unklar');
-r = lauf('P-031 PCB 3.1 mg/kg\nP-032 PCB 0.25 mg/kg', [M('P-031', 'PCB', '3.1')]);
+r = lauf('P-031 PCB 3.1 mg/kg\nBG PCB 0.25 mg/kg', [M('P-031', 'PCB', '3.1')]);
 ok(r.status === 'gelesen' && r.messungen[0].wert_zahl === 3.1, 'S4 englisches Dokument 3.1 = 3,1');
 
 // S5: Einheit
@@ -75,5 +75,27 @@ r = lauf('P-031 PCB < 0,5 mg/kg TS BG 0,5', [{ ...M('P-031', 'PCB', '< 0,5', 'mg
 ok(r.status === 'gelesen' && r.messungen[0].medium === 'Feststoff' && r.messungen[0].bezug === 'TS' && r.messungen[0].bg === 0.5, 'Medium, Bezug, BG übernommen');
 r = lauf('Keine Werte', []);
 ok(r.status === 'problem' && r.probleme[0] === 'Keine Messwerte erkannt', 'leer -> Problem');
+
+// Nachtrag 10.12. (zweite Analyse)
+// N2: führende Null vor dem Punkt ist nie ein Tausenderpunkt
+r = lauf('BG 0,5 mg/kg\nP-031 PCB 0.125 mg/kg', [M('P-031', 'PCB', '0.125')]);
+ok(r.status === 'problem' && r.messungen[0].wert_zahl !== 125 && r.messungen[0].wert_art === 'unklar', 'N2 0.125 im deutschen Dokument wird nicht 125, sondern unklar');
+r = lauf('P-031 PCB 0.125 mg/kg\nP-032 PCB 0.250 mg/kg', [M('P-031', 'PCB', '0.125'), M('P-032', 'PCB', '0.250')]);
+ok(r.status === 'gelesen' && r.messungen[0].wert_zahl === 0.125, 'N2 0.125 im englischen Dokument = 0,125');
+r = lauf('P-031 PCB 0.125 mg/kg\nP-032 MKW 3.100 mg/kg\nBG 0,5', [M('P-031', 'PCB', '0.125'), M('P-032', 'MKW', '3.100')]);
+ok(r.status === 'problem' && r.messungen[1].wert_art === 'unklar', 'N2 gemischtes Zahlformat: 3.100 ist dann auch unklar');
+// N3: Bestimmungsgrenze mit Einheit
+r = lauf('BG PCB 0,5 mg/kg\nP-031 PCB 1,2 mg/kg', [{ ...M('P-031', 'PCB', '1,2'), bestimmungsgrenze: '0,5 mg/kg' }]);
+ok(r.status === 'gelesen' && r.messungen[0].bg === 0.5, 'N3 BG „0,5 mg/kg“ -> 0,5');
+// N4: Material ist kein Medium
+r = lauf('P-031 Floor-Flex-Platte PCB 1,2 mg/kg', [{ ...M('P-031', 'PCB', '1,2'), medium: 'Floor-Flex-Platte' }]);
+ok(r.messungen[0].material === 'Floor-Flex-Platte' && r.messungen[0].medium === null, 'N4 Material im Feld medium wandert nach material');
+r = lauf('P-031 Putz Eluat PCB 1,2 mg/kg', [{ ...M('P-031', 'PCB', '1,2'), medium: 'Eluat', material: 'Putz' }]);
+ok(r.messungen[0].material === 'Putz' && r.messungen[0].medium === 'Eluat', 'N4 Medium Eluat bleibt, Material Putz bleibt');
+// N6: Probe steht im Dokument, fehlt aber in der KI-Antwort
+r = lauf('P-031 PCB 1,2 mg/kg\nP-032 PCB 0,8 mg/kg\nP-033 PCB 4,0 mg/kg', [M('P-031', 'PCB', '1,2'), M('P-032', 'PCB', '0,8')]);
+ok(r.status === 'problem' && r.probleme.some(p => /P-033/.test(p) && /fehlt/.test(p)), 'N6 ausgelassene Probe P-033 fällt auf');
+r = lauf('P-031 PCB 1,2 mg/kg\nHinweis zu P-031: siehe Anlage', [M('P-031', 'PCB', '1,2')]);
+ok(r.status === 'gelesen', 'N6 kein Fehlalarm, wenn alle Proben gelesen sind');
 
 console.log(`FEHLER: ${fehler}`);

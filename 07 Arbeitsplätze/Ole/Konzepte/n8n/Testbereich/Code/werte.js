@@ -6,9 +6,13 @@
 //  - Der Wert muss im Block der Probe stehen (bis zur nächsten Probe), direkt hinter seinem Parameter.
 //  - Zahlformat nur eindeutig: „3.100“ gilt nur als 3100, wenn das Dokument deutsche Dezimalkommas nutzt.
 //  - Einheit muss im Dokument vorkommen.
+// Nachtrag 10.12.: „0.125“ ist nie ein Tausender. Bestimmungsgrenze mit Einheit wird gelesen. Material steht getrennt
+//  vom Medium. Proben, die im Dokument stehen, aber in der KI-Antwort fehlen, werden gemeldet.
 
 const FASERN = ['chrysotil', 'amosit', 'krokydolith', 'tremolit', 'aktinolith', 'aktinolit', 'anthophyllit'];
 const flach = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+// Medium ist die Art der Probe (Feststoff, Eluat, Luft …). Alles andere im Feld „medium“ ist das Material.
+const MEDIUM = /feststoff|eluat|luft|staub|wasser|originalsubstanz/i;
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Muster für einen Wert als ganzes Wort: Leerzeichen flexibel, nichts davor oder danach angeklebt.
@@ -27,7 +31,8 @@ const stellen = (text, wert) => { const m = muster(wert, 'giu'); return m ? [...
 // Zahlformat des Dokuments: deutsch (12,4) oder englisch (12.4)?
 function zahlStil(text) {
   const de = /\d,\d/.test(text);
-  const en = /(?<![\d.,])\d+\.(\d{1,2}|\d{4,})(?![\d.,])/.test(text);
+  // Englisch: 1–2 oder ab 4 Nachkommastellen, oder führende Null vor dem Punkt („0.125“ kann kein Tausender sein).
+  const en = /(?<![\d.,])(\d+\.(\d{1,2}|\d{4,})|0\.\d+)(?![\d.,])/.test(text);
   return { de, en };
 }
 function zahl(s, stil) {
@@ -37,7 +42,7 @@ function zahl(s, stil) {
     if (stil.en && !stil.de && /^\d{1,3},\d{3}$/.test(t)) return { mehrdeutig: true }; // 1,150 = 1150 (englisch)?
     return { z: Number(t.replace(/\./g, '').replace(',', '.')) };
   }
-  if (/^\d{1,3}(\.\d{3})+$/.test(t)) {
+  if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) {
     if (stil.de && !stil.en) return { z: Number(t.replace(/\./g, '')) };
     return { mehrdeutig: true }; // 3.100 = 3100 oder 3,1?
   }
@@ -135,18 +140,32 @@ return $input.all().map((item, i) => {
     const bgRoh = flach(m.bestimmungsgrenze);
     let bg = wert_art === 'kleiner_bg' ? wert_zahl : null;
     if (bgRoh) {
-      const z = zahl(bgRoh.replace(/^[<≤]\s*/, ''), stil);
-      if (!steht(voll, bgRoh)) probleme.push(`Bestimmungsgrenze ${bgRoh} zu ${wo} steht nicht im Dokument`);
+      const bgZahl = (bgRoh.replace(/^[<≤]\s*/, '').match(/^\d[\d.,]*\d|^\d/) ?? [''])[0]; // „0,5 mg/kg“ -> „0,5“
+      const z = zahl(bgZahl, stil);
+      if (!steht(voll, bgZahl || bgRoh)) probleme.push(`Bestimmungsgrenze ${bgRoh} zu ${wo} steht nicht im Dokument`);
       else if (z && !z.mehrdeutig) bg = z.z;
     }
+    const mediumRoh = flach(m.medium), istMedium = MEDIUM.test(mediumRoh);
     return {
       probe, parameter, wert_roh, wert_art, wert_zahl,
       einheit: einheitRoh || '–', labornummer: m.labornummer ?? null, seite: m.seite ?? null,
-      medium: flach(m.medium) || null, bezug: flach(m.bezug) || null, bg,
+      medium: istMedium ? mediumRoh : null, material: flach(m.material) || (istMedium ? null : mediumRoh || null), bezug: flach(m.bezug) || null, bg,
       faserart: zusatz.faserart ?? null, gehaltsklasse: zusatz.gehaltsklasse ?? null,
     };
   });
   if (messungen.length === 0) probleme.push('Keine Messwerte erkannt');
+  // Vollständigkeit: Probennummern mit demselben Aufbau wie die gelesenen (P-031 -> P-<Zahl>), die im Dokument
+  // stehen, aber in der KI-Antwort fehlen. Nur bei Nummern mit Buchstaben, reine Zahlen wären zu ungenau.
+  const formen = [...new Set(alleProben.filter(p => /\p{L}/u.test(p) && /\d/.test(p))
+    .map(p => p.split(/(\d+)/).map((teil, k) => (k % 2 ? '\\d+' : esc(teil).replace(/\s+/g, '\\s*'))).join('')))];
+  const gelesen = new Set(alleProben.map(p => p.replace(/\s+/g, '').toUpperCase()));
+  const fehlend = new Map();
+  for (const form of formen)
+    for (const t of voll.matchAll(new RegExp(`(?<![\\p{L}\\p{N}.,\\-])${form}(?![\\p{L}\\p{N}]|[.,\\-]\\p{N})`, 'giu'))) {
+      const k = t[0].replace(/\s+/g, '').toUpperCase();
+      if (!gelesen.has(k)) fehlend.set(k, t[0]);
+    }
+  for (const p of fehlend.values()) probleme.push(`Probe ${p} steht im Dokument, fehlt aber in den gelesenen Werten`);
 
   return {
     json: {

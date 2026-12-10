@@ -1,0 +1,83 @@
+{
+ "type": "object",
+ "properties": {
+  "labor": {
+   "type": "string",
+   "description": "Name des Labors"
+  },
+  "pruefbericht_nr": {
+   "type": "string",
+   "description": "Nummer des Prüfberichts"
+  },
+  "labor_auftragsnummer": {
+   "type": "string",
+   "description": "Auftragsnummer, unter der das Labor den Auftrag führt"
+  },
+  "projekt_referenz": {
+   "type": "string",
+   "description": "Projekt- oder Auftragsnummer des Kunden Schadinsky, falls genannt, sonst leer"
+  },
+  "messungen": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "probe": {
+      "type": "string",
+      "description": "Probenbezeichnung des Kunden, z. B. P-031"
+     },
+     "parameter": {
+      "type": "string"
+     },
+     "wert_roh": {
+      "type": "string",
+      "description": "Ergebnis exakt wie im Dokument, z. B. '< 0,5', '4.800', 'nachgewiesen'"
+     },
+     "einheit": {
+      "type": "string"
+     },
+     "labornummer": {
+      "type": "string"
+     },
+     "seite": {
+      "type": "integer"
+     },
+     "material": {
+      "type": "string",
+      "description": "Material oder Probenmatrix wie im Dokument, z. B. Putz, Fugenmasse, Bodenauffüllung, falls genannt"
+     },
+     "medium": {
+      "type": "string",
+      "description": "Nur Feststoff, Eluat, Luft, Staub oder Wasser, falls im Dokument genannt, sonst leer. Kein Material."
+     },
+     "bezug": {
+      "type": "string",
+      "description": "Bezugsbasis, z. B. TS, TM, OS, falls genannt"
+     },
+     "bestimmungsgrenze": {
+      "type": "string",
+      "description": "Bestimmungsgrenze für diesen Parameter genau wie im Dokument, falls genannt"
+     }
+    },
+    "required": [
+     "probe",
+     "parameter",
+     "wert_roh",
+     "einheit"
+    ]
+   }
+  },
+  "pruefbericht_datum": {
+   "type": "string",
+   "description": "Datum des Prüfberichts wie im Dokument"
+  },
+  "ersetzt_bericht": {
+   "type": "string",
+   "description": "Nummer des Prüfberichts, den dieser Bericht ersetzt oder korrigiert, falls genannt, sonst leer"
+  }
+ },
+ "required": [
+  "labor_auftragsnummer",
+  "messungen"
+ ]
+}
