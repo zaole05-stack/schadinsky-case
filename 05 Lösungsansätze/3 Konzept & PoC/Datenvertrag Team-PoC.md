@@ -32,7 +32,7 @@ Schlüssel für das Zusammenführen: `projekt_id` + `probe_id` + `parameter_code
 | `auftraggeber` | Text | nein | (in F00 nicht angegeben) | Kopf |
 | `objekt_name` | Text | ja | `Grundschule am Lindenhof, Haus B` | Kopf |
 | `objekt_adresse` | Text | ja | `Lindenhofweg 12, Berlin` | Jassin leitet daraus das Bundesland ab |
-| `bundesland` | `BE`/`BB` | nein | `BE` | Jassin. Wenn gesetzt, gilt es vor der Adresse |
+| `bundesland` | `BE` | nein | `BE` | Jassin. Im PoC nur Berlin (Log #29) |
 
 ## B Probe (Flo, aus mobiplan; Felder nach dem Probenahmeprotokoll)
 | Feld | Typ | Pflicht | Werte / Beispiel | Wofür |
@@ -95,6 +95,45 @@ Schlüssel für das Zusammenführen: `projekt_id` + `probe_id` + `parameter_code
 |---|---|
 | `status` **neu** | `vollstaendig` · `ausstehend` (beauftragt, noch kein Wert) · `klaerung` (geht an Elouans Liste) |
 | `klaerung_grund` **neu** | Text, z. B. `nicht beauftragt`, `Wert fehlt`, `kein Grenzwert` |
+
+## G Projektstatus für „Zwischenstand per Klick“ (neu, Prof 10.12.)
+Der PL soll den Stand eines Projekts mit einem Klick sehen (Prof 10.12.). Ein Datensatz je Projekt; der Rest wird aus F abgeleitet.
+
+| Feld | Typ | Wer füllt | Beispiel |
+|---|---|---|---|
+| `begehung_datum` | Datum ISO | Flo (mobiplan) | `2026-11-20` |
+| `laborauftrag_versandt_datum` | Datum ISO | Flo (bauAV) | `2026-11-21` |
+| `proben_beauftragt` | Zahl | abgeleitet: Anzahl Messungen in C | `5` |
+| `proben_ausstehend` | Zahl | abgeleitet: `status = ausstehend` | `2` |
+| `proben_klaerung` | Zahl | abgeleitet: `status = klaerung` | `1` |
+| `letzter_laborbericht_datum` | Datum ISO | abgeleitet aus D | `2026-12-02` |
+| `teilgutachten_entwurf` | `nein`/`ja` | Carlo | `nein` |
+
+**Anzeige** `[Vorschlag]`: Begehung ✓ → Proben im Labor ✓ → Laborberichte 3 von 5 → 1 Klärung offen → Entwurf ausstehend. Das ist ein fester Lesezugriff auf diese Felder, also **Workflow, kein Agent**.
+
+## H PoC-Umfang: Teilgutachten Asbest, nur Berlin (Log #29)
+- **Bewertet wird nur** `parameter_code = asbest` bei `probenart = material` und `medium_labor = feststoff`. Andere Parameter liest Ole trotzdem mit (kein Mehraufwand); sie bekommen keine Bewertung und erscheinen nicht im Teilgutachten.
+- **`bundesland` nur `BE`.** Brandenburg fällt für PoC und Pilot weg (Prof 10.12.).
+- **Asbest-Befund wird kein Zahlenvergleich.** Neue Felder in D:
+
+| Feld | Typ | Beispiel | Wofür |
+|---|---|---|---|
+| `asbest_befund` **neu** | `nachgewiesen` · `nicht_nachgewiesen` · `unklar` | `nachgewiesen` | Kern des Teilgutachtens |
+| `faserart` **neu** | Text, wörtlich | `Chrysotil`, `Aktinolit` | Ergebnisprotokoll |
+| `gehaltsklasse` **neu** | Text, wörtlich | `Spuren`, `ca. 1–5 Ma.-%` | Schwelle 0,1 M.-% |
+| `verfahren_labor` **neu** | Text | `REM/EDX` | Nachweis |
+
+**Bewertungsregel:**
+| Befund | Bewertung | Beleg |
+|---|---|---|
+| `nachgewiesen`, Gehalt ≥ 0,1 M.-% oder ohne Gehaltsangabe | `Befund` (gefährlicher Abfall) | VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 ([[Grenzwerte Berlin Brandenburg – Entscheidungslogik]]) |
+| `nicht_nachgewiesen` | `Kein Befund` | dto. |
+| „Spuren“ oder „< 0,1 %“ | `Prüfung erforderlich` | Wertung steht in LAGA M 23, Volltext nicht gelesen (Entscheidungslogik, offene Punkte Nr. 4) |
+| Parallelproben: einmal positiv, einmal nicht nachgewiesen | `status = klaerung`, Grund `Parallelprobe widersprüchlich` | BL 1B 3.5a: „immer widersprüchlich, wird geklärt“ |
+| Text nicht eindeutig lesbar | `unklar` → `status = klaerung` | Abbruchkriterium „null stille Fehler“ (GF 1B 3.1a) |
+
+> [!warning] Schreibweisen in den Testberichten
+> Die Testberichte schreiben den Befund verschieden: „nicht↵nachgewiesen“ (Zeilenumbruch), „n. n. – geprüft“, „positiv – Aktinolit“, „nachgewiesen (Chrysotil)“. **Ole** prüft heute „nachgewiesen“ als Teilstring, also wird „nicht nachgewiesen“ zum Befund. **Jassin** erkennt nur exakte Wörter (`kern.js` Z. 33–34); Zusätze wie „– Aktinolit“ fallen durch. Beides muss vor dem Durchstich behoben werden: zuerst auf „nicht“/„n. n.“ prüfen, dann auf „nachgewiesen“/„positiv“, Zusatz in `faserart`.
 
 ## Zweck → Maßstab bei Jassin
 | `zweck` | Jassin-Zweck heute | Folge |
