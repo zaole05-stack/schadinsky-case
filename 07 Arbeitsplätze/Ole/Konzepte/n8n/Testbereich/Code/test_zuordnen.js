@@ -11,7 +11,7 @@ const [kopf, ...rest] = bauav.split('\n');
 const rows = rest.map(l => Object.fromEntries(kopf.split(',').map((k, i) => [k, l.split(',')[i]])));
 
 const m = (probe, parameter, wert_roh) => ({ probe, parameter, wert_roh, einheit: 'mg/kg', wert_art: 'zahl', wert_zahl: 1, labornummer: 'L1', seite: 2 });
-const bericht = (o) => ({ json: { status: 'gelesen', probleme: [], ki: 'claude', labor_auftragsnummer: '2026-0417', pruefbericht_nr: 'LB-0417', labor: 'Muster', datei: 'F00.pdf', absender: 'a@b.de', eingang: 'x', projekt_ordner: null, messungen: [m('P-030', 'Asbest', 'nicht nachgewiesen'), m('P-034', 'PAK (EPA 16)', '3,1')], ...o } });
+const bericht = (o) => ({ json: { status: 'gelesen', probleme: [], ki: 'claude', labor_auftragsnummer: '2026-0417', pruefbericht_nr: 'LB-0417', labor: 'Muster', datei: 'F00.pdf', absender: 'a@b.de', eingang: 'x', projekt_ordner: null, projekt_referenz: 'F00-SIM', messungen: [m('P-030', 'Asbest', 'nicht nachgewiesen'), m('P-034', 'PAK (EPA 16)', '3,1')], ...o } });
 
 function lauf(berichte, bisher = [], dateien = [], herkunft = () => null) {
   const quellen = {
@@ -28,9 +28,9 @@ function lauf(berichte, bisher = [], dateien = [], herkunft = () => null) {
 let fehler = 0;
 const ok = (c, t) => { if (!c) { fehler++; console.log('FEHLER:', t); } };
 
-// 1 Mail-Bericht wird über Proben F00-SIM zugeordnet
+// 1 Mail-Bericht wird über die Projektnummer im Bericht F00-SIM zugeordnet, Proben als Gegenprobe
 let out = lauf([bericht()]);
-ok(out.length === 1 && out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'Zuordnung F00 über Proben');
+ok(out.length === 1 && out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'Zuordnung F00 über Projektnummer');
 ok(out[0].json.ausstehend === 2, 'Soll-Ist: P-030 PAK und P-031 Asbest ausstehend');
 ok(out[0].json.ordner_id === 'ORD-F00' && out[0].json.datei_name === 'F00-SIM_laborwerte.csv', 'Ablageordner und Dateiname');
 const csvZeilen = out[0].json.csv.trim().split('\n');
@@ -43,9 +43,9 @@ out = lauf([bericht({ messungen: [m('P-031', 'PCB (Summe 6)', '86')] })]);
 ok(out[0].json.csv.includes(',nein,'), 'nicht beauftragter Parameter markiert');
 ok(out[1]?.json.art === 'problem' && out[1].json.eingetragen && /Nicht beauftragt: P-031/.test(out[1].json.probleme[0]), 'S7 nicht beauftragt -> Hinweis-Mail');
 
-// 3 Keine Probe passt -> Problem
+// 3 Probe steht nicht im genannten Projekt -> Problem
 out = lauf([bericht({ messungen: [m('P-999', 'Asbest', 'nachgewiesen')] })]);
-ok(out.length === 1 && out[0].json.art === 'problem' && /Keine Probe/.test(out[0].json.probleme[0]), 'unbekannte Probe -> Problem');
+ok(out.length === 1 && out[0].json.art === 'problem' && /nicht alle Proben/.test(out[0].json.probleme[0]), 'unbekannte Probe -> Problem');
 
 // 4 Manuell abgelegt: Projekt aus Ordner, auch ohne passende Probe
 out = lauf([bericht({ projekt_ordner: 'F01-SIM' })]);
@@ -69,27 +69,28 @@ ok(out[0].json.projektnummer === 'F01-SIM' && out[0].json.csv.includes(',ordner,
 out = lauf([bericht({ status: 'problem', probleme: ['x'] })]);
 ok(out[0].json.art === 'problem', 'Problem bleibt Problem');
 
-// 7 Gleichstand zwischen zwei Projekten -> Problem
+// 7 Keine Projektnummer im Bericht -> Problem mit Kandidaten, auch wenn Proben passen
 rows.push({ projekt_id: 'F01-SIM', probe_id: 'SIM-P-030', parameter_code: 'asbest', laborauftrag_id: 'SIM-LA-C' });
-out = lauf([bericht({ messungen: [m('P-030', 'Asbest', 'nachgewiesen')] })]);
-ok(out[0].json.art === 'problem' && /mehreren Projekten/.test(out[0].json.probleme[0]), 'Gleichstand -> Problem');
+out = lauf([bericht({ projekt_referenz: '', messungen: [m('P-030', 'Asbest', 'nachgewiesen')] })]);
+ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.test(out[0].json.probleme[0]) && /F00-SIM/.test(out[0].json.probleme[0]) && /F01-SIM/.test(out[0].json.probleme[0]) && /2026-0417/.test(out[0].json.probleme[0]), 'ohne Projektnummer -> Problem mit Kandidaten: ' + out[0].json.probleme?.[0]);
 
 // 8 Probennamen-Varianten: 25-0412-P07, P7, P-007 sind gleich; P-3 ist nicht P-30
 rows.push({ projekt_id: 'F07-SIM', probe_id: 'SIM-P-007', parameter_code: 'pcb_6', laborauftrag_id: 'LA-7', einheit_soll: 'mg/kg' });
-out = lauf([bericht({ messungen: [m('25-0412-P07', 'PCB (Summe 6)', '1,2')] })]);
-ok(out[0].json.projektnummer === 'F07-SIM' && out[0].json.csv.includes('LA-7'), '25-0412-P07 == SIM-P-007');
+const b7 = o => bericht({ projekt_referenz: 'F07-SIM', ...o });
+out = lauf([b7({ messungen: [m('P07', 'PCB (Summe 6)', '1,2')] })]);
+ok(out[0].json.projektnummer === 'F07-SIM' && out[0].json.csv.includes('LA-7'), 'P07 == SIM-P-007');
 // 9 PCB 7 passt nicht auf Auftrag pcb_6
-out = lauf([bericht({ messungen: [m('P7', 'PCB (Summe 7)', '1,2')] })]);
+out = lauf([b7({ messungen: [m('P7', 'PCB (Summe 7)', '1,2')] })]);
 ok(out[0].json.csv.includes(',nein,') && /Nicht beauftragt/.test(out[1].json.probleme[0]), 'PCB Summe 7 ≠ pcb_6');
 // 10 Einheit gegen Soll
-out = lauf([bericht({ messungen: [{ ...m('P7', 'PCB (Summe 6)', '1,2'), einheit: 'µg/kg' }] })]);
+out = lauf([b7({ messungen: [{ ...m('P7', 'PCB (Summe 6)', '1,2'), einheit: 'µg/kg' }] })]);
 ok(/Einheit µg\/kg/.test(out[1]?.json.probleme[0]), 'Einheit weicht vom Auftrag ab');
 // 11 Korrekturbericht ersetzt alten Bericht
 const altK = [{ projekt_id: 'F07-SIM', pruefbericht_nr: 'K-1', wert_roh: '9,9', probe: 'P-007', parameter: 'PCB (Summe 6)', status: 'eingetragen' }];
-out = lauf([bericht({ pruefbericht_nr: 'K-1a', ersetzt_bericht: 'K-1', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
+out = lauf([b7({ pruefbericht_nr: 'K-1a', ersetzt_bericht: 'K-1', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
 ok(!out[0].json.csv.includes('9,9') && out.length === 1, 'Korrekturbericht ersetzt K-1');
 // 12 Neuer Bericht mit gleicher Probe/Parameter ohne Verweis -> Hinweis auf Dublette
-out = lauf([bericht({ pruefbericht_nr: 'K-2', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
+out = lauf([b7({ pruefbericht_nr: 'K-2', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
 ok(out[0].json.csv.includes('9,9') && /steht schon aus Bericht K-1/.test(out[1].json.probleme[0]), 'S8 Dublette gemeldet');
 // 13 D1: bestehende Ergebnis-Datei nicht lesbar -> nicht überschreiben
 const fehlerItem = { error: { message: 'download failed' } };
@@ -108,23 +109,47 @@ ok(out[0].json.art === 'problem' && /Semikolon/.test(out[0].json.probleme[0]), '
 // 16 Nicht alle Proben im Projekt -> Problem statt Eintrag (vorher: Mehrheit gewinnt)
 out = lauf([bericht({ messungen: [m('P-031', 'Asbest', 'nachgewiesen'), m('P-999', 'Asbest', 'nachgewiesen')] })]);
 ok(out.length === 1 && out[0].json.art === 'problem' && /alle Proben/.test(out[0].json.probleme[0]) && /F00-SIM \(1 von 2/.test(out[0].json.probleme[0]), 'Teil-Treffer -> Problem mit Kandidaten: ' + out[0].json.probleme?.[0]);
-// 17 projekt_referenz aus dem Bericht entscheidet bei Gleichstand
+// 17 projekt_referenz aus dem Bericht entscheidet, auch wenn die Probe in zwei Projekten steht
 out = lauf([bericht({ projekt_referenz: 'F01-SIM', messungen: [m('P-030', 'Asbest', 'nachgewiesen')] })]);
 ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F01-SIM', 'projekt_referenz entscheidet');
-// 18 Parameter entscheiden bei gleichen Probennummern
+// 18 Ohne Projektnummer entscheiden auch die Parameter nicht mehr -> Problem
 rows.push({ projekt_id: 'F01-SIM', probe_id: 'SIM-P-034', parameter_code: 'asbest', laborauftrag_id: 'SIM-LA-C' });
-out = lauf([bericht({ messungen: [m('P-034', 'PAK (EPA 16)', '3,1')] })]);
-ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'gleiche Probe in zwei Projekten: Parameter entscheidet');
-// 19 Projektnummer in der Probe entscheidet: 25-0413-P07 ist nicht 25-0412-P07
+out = lauf([bericht({ projekt_referenz: '', messungen: [m('P-034', 'PAK (EPA 16)', '3,1')] })]);
+ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.test(out[0].json.probleme[0]), 'gleiche Probe in zwei Projekten, keine Projektnummer -> Problem');
+// 19 Projektnummer vor der Probe zählt wie die Projektnummer im Bericht: 25-0413-P07 ist nicht 25-0412-P07
 rows.push({ projekt_id: '25-0412', probe_id: '25-0412-P07', parameter_code: 'pcb_6', laborauftrag_id: 'LA-12', einheit_soll: 'mg/kg' });
 rows.push({ projekt_id: '25-0413', probe_id: '25-0413-P07', parameter_code: 'pcb_6', laborauftrag_id: 'LA-13', einheit_soll: 'mg/kg' });
-out = lauf([bericht({ messungen: [m('25-0413-P07', 'PCB (Summe 6)', '1,2')] })]);
+out = lauf([bericht({ projekt_referenz: '', messungen: [m('25-0413-P07', 'PCB (Summe 6)', '1,2')] })]);
 ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === '25-0413' && out[0].json.csv.includes('LA-13') && !out[0].json.csv.includes('LA-12'), 'Projektnummer in der Probe entscheidet');
-// 20 Kurzform P7 passt jetzt zu drei Projekten -> Problem mit Kandidaten
-out = lauf([bericht({ messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })]);
-ok(out[0].json.art === 'problem' && /mehreren Projekten/.test(out[0].json.probleme[0]) && /25-0412/.test(out[0].json.probleme[0]), 'P7 mehrdeutig -> Problem');
+// 20 Labor C: Kurzform P7 ohne Projektnummer -> Problem mit Kandidaten
+out = lauf([bericht({ projekt_referenz: '', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })]);
+ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.test(out[0].json.probleme[0]) && /25-0412/.test(out[0].json.probleme[0]), 'P7 mehrdeutig -> Problem');
 // 21 Material als eigene Spalte
 out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', 'nachgewiesen'), material: 'Putz' }] })]);
 ok(out[0].json.csv.split('\n')[0].endsWith(',material') && out[0].json.csv.split('\n')[1].endsWith(',Putz'), 'Spalte material am Ende');
+
+// Nachtrag 10.12. (BL 1B 3.4b, Labor C): Projektnummer zuerst, dann offene Aufträge
+// 22 Projektnummer im Bericht, die es in bauAV nicht gibt -> Problem, nicht still über Proben zuordnen
+out = lauf([bericht({ projekt_referenz: '25-9999' })]);
+ok(out[0].json.art === 'problem' && /25-9999/.test(out[0].json.probleme[0]) && /nicht in bauAV/.test(out[0].json.probleme[0]), 'unbekannte Projektnummer -> Problem: ' + out[0].json.probleme?.[0]);
+// 23 Projektnummer im Bericht passt nicht zu den Proben -> Problem
+out = lauf([bericht({ projekt_referenz: '25-0412', messungen: [m('P-101', 'Asbest', 'nachgewiesen')] })]);
+ok(out[0].json.art === 'problem' && /25-0412/.test(out[0].json.probleme[0]) && /nicht alle Proben/.test(out[0].json.probleme[0]), 'Projektnummer passt nicht zu Proben -> Problem');
+// 24 Labor C (BL 1B 3.4b): „P7“ ohne Projektnummer, nur 25-0413 wartet noch auf den Wert -> trotzdem Problem, kein Raten
+const erledigt = [
+  { projekt_id: '25-0412', pruefbericht_nr: 'C-1', wert_roh: '0,5', probe: '25-0412-P07', parameter: 'PCB (Summe 6)', parameter_code: 'pcb_6', status: 'eingetragen' },
+  { projekt_id: 'F07-SIM', pruefbericht_nr: 'C-2', wert_roh: '0,4', probe: 'SIM-P-007', parameter: 'PCB (Summe 6)', parameter_code: 'pcb_6', status: 'eingetragen' },
+];
+out = lauf([bericht({ projekt_referenz: '', pruefbericht_nr: 'C-3', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], erledigt);
+ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.test(out[0].json.probleme[0]) && /25-0413/.test(out[0].json.probleme[0]), 'P7 ohne Projektnummer -> Mensch, auch wenn nur ein Projekt offen ist: ' + (out[0].json.projektnummer ?? out[0].json.probleme?.[0]));
+// 25 Labor C kürzt die Probe, nennt aber die Projektnummer -> zugeordnet
+out = lauf([bericht({ projekt_referenz: '25-0413', pruefbericht_nr: 'C-3', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], erledigt);
+ok(out.length === 1 && out[0].json.art === 'projekt' && out[0].json.projektnummer === '25-0413' && out[0].json.csv.includes('LA-13'), 'P7 mit Projektnummer 25-0413 -> zugeordnet');
+// 26 Projektnummer im Bericht und vor der Probe zeigen auf verschiedene Projekte -> Problem
+out = lauf([bericht({ projekt_referenz: '25-0412', messungen: [m('25-0413-P07', 'PCB (Summe 6)', '1,2')] })]);
+ok(out.length === 1 && out[0].json.art === 'problem' && /mehrere Projekte/.test(out[0].json.probleme[0]), 'Projektnummer und Probe widersprechen sich -> Problem');
+// 27 Schreibweise der Projektnummer: Leerzeichen und Kleinschreibung egal
+out = lauf([bericht({ projekt_referenz: ' f00-sim ' })]);
+ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'Projektnummer tolerant verglichen');
 
 console.log('FEHLER:', fehler);

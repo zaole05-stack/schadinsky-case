@@ -4,6 +4,9 @@
 // Manuell abgelegte Berichte bringen ihr Projekt aus dem Ordnerpfad mit. Mail-Berichte werden über die Proben zugeordnet.
 // Stand 10.12. (Analyse): Soll-Ist mit „ausstehend“, Hinweis bei nicht beauftragten Werten, Einheit gegen Soll,
 // Korrekturberichte, PCB 6/7 genau, Probennamen P7/P07/25-0412-P07, kein Überschreiben bei unlesbarer Datei.
+// Nachtrag 10.12. abends (BL 1B 3.4b): Das Projekt kommt aus der Projektnummer im Bericht (Kundenreferenz) oder vor der Probe.
+// Die Proben sind nur die Gegenprobe. Ohne Projektnummer geht der Bericht an einen Menschen, es wird nicht geraten.
+// Die Auftragsnummer des Labors wird gespeichert, aber nicht zum Zuordnen genutzt (sie steht nicht in bauAV).
 // Nachtrag 10.12.: Projekt nur, wenn alle Proben passen. Projektnummer vor der Probe und projekt_referenz zählen zuerst,
 // bei gleichen Probennummern entscheiden die Parameter, sonst Problem mit Kandidatenliste. Neue Spalte material.
 
@@ -92,8 +95,11 @@ function findeProjekt(r) {
     k: r.messungen.filter(m => liste.some(a => gleicheProbe(a.probe_id, m.probe) && passtParameter(a.parameter_code, m.parameter))).length,
   }));
   const zeige = t => t.map(s => `${s.p} (${s.n} von ${proben.length} Proben, ${s.k} von ${r.messungen.length} Werten beauftragt)`).join(', ');
-  // 1. Starke Hinweise: Projektnummer im Bericht, Projektnummer vor der Probe.
+  // 1. Projektnummer im Bericht (Kundenreferenz) oder vor der Probe (25-0412-P07).
   const ref = kennung(r.projekt_referenz);
+  // Projektnummer steht im Bericht, gibt es aber in bauAV nicht (Tippfehler, falsches Projekt): nicht still über Proben zuordnen.
+  if (ref && !stand.some(s => kennung(s.p) === ref))
+    return { fehler: `Bericht nennt Projekt ${r.projekt_referenz}, das steht nicht in bauAV` };
   const vor = [...new Set(proben.map(vorsatz).filter(Boolean))];
   const stark = stand.filter(s => (ref && kennung(s.p) === ref) || (vor.length === 1 && kennung(s.p) === vor[0])
     || (proben.length > 0 && s.genau === proben.length));
@@ -102,16 +108,11 @@ function findeProjekt(r) {
     if (stark[0].n === proben.length) return { projekt: stark[0].p };
     return { fehler: `Bericht nennt Projekt ${stark[0].p}, dort stehen aber nicht alle Proben: ${zeige(stark)}` };
   }
-  // 2. Sonst nur, wenn alle Proben des Berichts im Projekt stehen. Keine Mehrheitsentscheidung.
+  // 2. Keine Projektnummer (laut BL 1B 3.4b bei Labor C): nicht über die Proben raten, ein Mensch ordnet zu.
   const treffer = stand.filter(s => s.n > 0).sort((x, y) => y.n - x.n || y.k - x.k);
-  if (!treffer.length) return { fehler: `Keine Probe des Berichts (${kurz.join(', ')}) steht in einem bauAV-Laborauftrag` };
-  const voll = treffer.filter(s => s.n === proben.length);
-  if (!voll.length) return { fehler: `Kein Projekt enthält alle Proben des Berichts. Am nächsten: ${zeige(treffer.slice(0, 5))}` };
-  if (voll.length === 1) return { projekt: voll[0].p };
-  // 3. Gleiche Probennummern in mehreren Projekten: eindeutig nur, wenn genau eines alle Werte beauftragt hat.
-  const ganz = voll.filter(s => s.k === r.messungen.length);
-  if (ganz.length === 1) return { projekt: ganz[0].p };
-  return { fehler: `Proben passen gleich gut zu mehreren Projekten: ${zeige(voll.slice(0, 5))}` };
+  const hilfe = treffer.length ? `Die Proben kommen vor in: ${zeige(treffer.slice(0, 5))}`
+    : `Keine Probe des Berichts (${kurz.join(', ')}) steht in einem bauAV-Laborauftrag`;
+  return { fehler: `Bericht nennt keine Projektnummer (Auftragsnummer des Labors: ${r.labor_auftragsnummer || 'fehlt'}). ${hilfe}` };
 }
 
 const csvFeld = v => {

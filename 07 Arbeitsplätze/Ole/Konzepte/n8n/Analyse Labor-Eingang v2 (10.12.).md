@@ -196,3 +196,30 @@ Grundlage: Live-Workflow `X1GclAl0H6JjZSwG` und Lauf 28 (10.12., Testbericht F01
 - Die Änderungen sind nur mit Tests geprüft, nicht mit einem echten Lauf in n8n.
 - „Ergebnis-CSV speichern“ ist noch nie gelaufen. Es fehlt ein Testbericht, dessen Proben in einer bauAV-Datei stehen. Danach zweiter Lauf, um das Ersetzen der Datei zu prüfen.
 - D2 (parallele Läufe), B3 (Fehler-Workflow), B5 („ungelesen“) wie oben.
+
+## 11. Nachtrag 10.12. abends: Zuordnung nur mit Projektnummer
+**Anlass:** Frage von Ole, woher der Flow den Projektordner kennt, wenn Labor-Auftragsnummer und Projektnummer verschieden sind.
+
+**Beleg (`BL 1B 3.4b`):** Der Laborbericht trägt die eigene Auftragsnummer des Labors, unsere Projektnummer als Kundenreferenz, unsere Probennummer und die Labornummer je Probe. Labor C lässt die Projektnummer manchmal weg und kürzt die Probe zu „P7“.
+
+**Regel jetzt (Entscheidung Ole, lokal und im Live-Workflow, Version „Zuordnung nur mit Projektnummer“):**
+1. Die Projektnummer im Bericht (`projekt_referenz`) oder vor der Probe (`25-0412-P07`) bestimmt das Projekt.
+2. Alle Proben des Berichts müssen in diesem Projekt stehen. Sonst Problem-Mail.
+3. Ohne Projektnummer wird nicht zugeordnet. Die Problem-Mail nennt die Auftragsnummer des Labors und die Projekte, in denen die Proben vorkommen.
+4. Manuell im Projektordner abgelegte Berichte nehmen das Projekt aus dem Ordner. Das ist der Weg, wie ein Mensch den Problemfall löst.
+
+**Verworfen:**
+- Zuordnung über Proben und Parameter ohne Projektnummer (Stand Abschnitt 10).
+- „Einziges Projekt, das noch auf die Werte wartet, gewinnt“ (Zwischenstand vom Nachmittag, nie live).
+- Vergleich der Auftragsnummer des Labors mit `laborauftrag_id` aus bauAV: Das sind verschiedene Nummern.
+
+**Folgen:**
+- Jeder Bericht von Labor C ohne Projektnummer ist Handarbeit. Die Quote ist nicht gemessen und gehört in den Business Case.
+- Der Testbericht F01 nennt keine Projektnummer. Er wird jetzt ein Problemfall. Für den Lauf bis zur CSV braucht es einen Testbericht mit Projektnummer.
+- Die Auftragsnummer des Labors wird gespeichert, aber nicht genutzt. Idee für den Dauerbetrieb: beim ersten zugeordneten Bericht merken, zu welchem Projekt sie gehört.
+
+**Weitere offene Punkte aus dem Gespräch:**
+- Das Original-PDF aus der Mail wird nicht im Projektordner abgelegt.
+- Kein Knoten markiert die Mail als gelesen.
+- Der Ordner-Auslöser steht auf „Datei geändert“, nicht „Datei erstellt“. Ob ein neuer Upload sicher auslöst, ist ungetestet. Es ist OneDrive, nicht SharePoint.
+- Jeder Lauf öffnet alle Projektordner. Bei vielen Projekten braucht es eine zentrale Liste oder einen Eingangsordner.
