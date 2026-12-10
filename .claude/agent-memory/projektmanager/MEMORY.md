@@ -15,4 +15,5 @@
 - [Testberichte A–E](project_testberichte_ae.md) — Oles Gemini-Prüfberichte, Herkunft je Fall, Soll fehlt noch
 - [Oles Bereich](feedback_ole_bereich.md) — ab 05.12. Ole-Ordner/Python nur auf Oles Wunsch; Team-Flow in n8n
 - [Team](project_team.md) — 5 Personen ab 08.12.: Ole Labor→JSON, Flo bauAV/mobiplan, Jassin Grenzwerte, Carlo Vergleich?/Gutachten, Elouan UI
+- [Vorbild NovaBiotec](project_vorbild_novabiotec.md) — reales Vorbild; Ole 10.12.: Website-Infos gelten als richtig, nutzbar
 - [Erst planen](feedback_erst_planen.md) — bei geteiltem Stand reden/planen, nicht ungefragt Code bauen (08.12.)
