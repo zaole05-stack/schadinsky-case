@@ -1,8 +1,8 @@
 ---
 typ: analyse
 status: entwurf
-stand: 2026-12-02
-tags: [analyse, annahmen, basiswerte, business-case, sensitivität, poc, fragerunde-3, payback]
+stand: 2026-12-11
+tags: [analyse, annahmen, basiswerte, business-case, sensitivität, poc, fragerunde-3, payback, asbest, kosten, poc-umfang]
 quelle: "Volltexte R1–R3 (Gruppen 1A, 1B, 1C, 2B), Iteration 1"
 quelldateien:
   - "[[99 Quellen/Interviews Iteration 1/Iteration1_R1_Schadinsky.docx]]"
@@ -23,6 +23,9 @@ quelldateien:
 > - Die K2-Rechnung (Abschnitt 2.2) ist **nicht** neu gerechnet. Mit 43–50 € statt 68–76 € je freigesetzter Stunde fällt sie noch schlechter aus.
 > - **Bereinigt nach CFO-Prüfung (02.12.2026):** gültig sind §7.1–7.6 (eine Payback-Tabelle in §7.3, Mindestquoten in §7.4). Die erste Fassung von §7 steht als überholt in §7.7.
 > - Kennung in Abschnitt 7: **G** genannt (mit Code) · **E** errechnet (Rechenweg daneben) · **A** Annahme (mit Begründung).
+
+> [!warning] Stand 11.12.2026: PoC-Umfang „Asbest ja/nein“ ([[Entscheidungslog]] #29)
+> §7 rechnet mit dem **ganzen Kurzbericht** und bleibt als **Vollumfang-Szenario V** gültig. Das **Asbest-Szenario A**, die vollständige Kostenseite (Aufbau, Pilot, laufend), der Widerspruch „400 h decken knapp 30 T€“ und der Zwischenstand stehen in **§8 Asbest-Umfang (Stand 11.12.)**. Kurz: Ein Dauerbetrieb nur mit Asbest reißt bei 30 % Ersparnis die 400-h-Hürde und den Payback, **wenn die wirksame Abdeckung k ≤ 0,5 ist**. Das kritische k für 400 h liegt bei 0,52–0,56; k beruht auf einer schwach begründeten Annahme (§8.2). **Einführungskosten I korrigiert auf 22.000–22.500 €** (§8.4). Die Wirkung auf §7 steht dort als Vermerk; §7 selbst ist nicht umgeschrieben.
 
 Grundlage: [[Kandidaten Einsatzbereiche]], [[Leitplanken für KI-Agenten]], [[Widersprüche & Datenlücken]], [[Volltext Iteration 1 – Ernie Schadinsky]], [[Volltext Iteration 1 – Gisela von Alexingen]], [[Volltext Iteration 1 – Matteo Blanco]], [[Fragen 1B – Entwurf]] (zeigt die Lücken, die Runde 2 schließen sollte). Die Volltexte enthalten nur die Gruppen 1A, 1B, 1C und 2B.
 
@@ -270,6 +273,13 @@ Offene Lücken für Runde 4 führt ab 02.12.2026 nur noch [[Widersprüche & Date
 ## 7. Payback nach CFO 1B 3.4 (Stand 02.12.2026, bereinigt nach CFO-Prüfung)
 
 Gilt für K1 (Standardbericht). Abschnitte 0–4 sind für K1 insoweit überholt. Rechnung im Scratchpad nachgerechnet, nicht im Vault.
+
+> [!note] Vermerk 11.12.2026: I ist korrigiert
+> Die Einführungskosten sind jetzt **22.000–22.500 €** statt 22.022–22.200 €:
+> - interne Pilotzeit 100 h × 65 € + 100 h × 60 € = 12.500 € (CFO 1B 3.4d)
+> - dazu ≤ 10.000 € extern; das Einlesen der Altgutachten steckt darin und wird nicht mehr aufgeschlagen
+>
+> Neue Werte und ihre Wirkung stehen in §8.4. Zum Beispiel: Basis ungünstig 29,9 statt 29,5 Monate, Stack A ohne Schulung 14,9 statt 14,7 Monate. Die Urteile in §7.3 und §7.6 bleiben gleich. Die Tabelle unten ist nicht umgeschrieben.
 
 > [!important] Bereinigung 02.12.2026 (nach CFO-Prüfung, vom PM gegen den Volltext bestätigt)
 > 1. **Pflege ist ein eigener Posten.** CFO 1B 3.4b zählt die laufenden Kosten einzeln auf: „Lizenzen, externe Betreuung, interne Kontrolle, Pflege“. Die Lesart „Pflege steckt in der Kontrolle“ ist **überholt (02.12., CFO 1B 3.4b)**.
@@ -583,5 +593,219 @@ Die 60–70 % decken das Nachfragerisiko **nicht automatisch**. Bei 30 % reicht 
 | alte Rechnung (überholt, 02.12.2026, CFO 1B 3.4) | ~~4,7–8,7 Monate~~ | – | – |
 
 Die Spanne hängt vor allem an den Lizenzkosten (A), der Lesart Kontrolle/Pflege (Widerspruch #8), q und der Nachfrage (7.6). Offene Zahlen für Runde 4 stehen in [[Widersprüche & Datenlücken]].
+
+## 8. Asbest-Umfang (Stand 11.12.)
+
+> [!important] Warum dieser Abschnitt
+> Seit 10.12. ist der PoC-Umfang das Teilgutachten „Asbest ja/nein“: nur Asbest im Material (Feststoff), nur Berlin. Andere Parameter werden mitgelesen, aber nicht bewertet ([[Entscheidungslog]] #29, [[Feedback Prof 10.12.md|Feedback Prof 10.12.]]). §7 rechnet mit dem ganzen Kurzbericht (N = 320, h = 7,5–8 h, Abdeckung a = 1). **§7 bleibt gültig als Vollumfang-Szenario V.** Hier steht das **Asbest-Szenario A** daneben, dazu die ganze Kostenseite („Kosten nicht vergessen“, Prof 10.12.). Die Rechnung lief im Scratchpad und ist zweimal nachgerechnet.
+>
+> **Nachbesserung 11.12. nach [[Prüfprotokoll]] 11.12.:**
+> - Die Aussage zu Szenario A steht jetzt mit ihrer Bedingung da.
+> - Die Begründung für w ist als schwach gekennzeichnet; die Spanne reicht jetzt bis 0,7.
+> - Der Pilot ist mit 3 und mit 6 Monaten gerechnet.
+> - Die Einführungskosten I sind korrigiert (§8.4).
+>
+> Probe: Mit dem alten I ergibt die Zeile k = 1 genau §7.3 (9,6 / 29,5 / 14,7 Monate). Mit dem korrigierten I sind es 9,6 / 12,2 / 29,9 / 14,9 Monate.
+
+### 8.1 Welcher Umfang gegen die CFO-Kriterien gemessen wird
+
+| Umfang | Zweck | Maßstab CFO-Kriterien? | Quelle |
+|---|---|---|---|
+| **PoC:** Asbest ja/nein, Feststoff, nur Berlin | Machbarkeit zeigen (Durchstich) | **nein.** Die Kriterien gelten „für den Dauerbetrieb“; ein PoC hat keinen Payback | Log #29; CFO 2B 1.5 |
+| **Pilot:** nur Berlin, 3–6 Monate | Ersparnisquote r an echten Vorgängen messen (vorher/nachher, inkl. Prüfzeit) | hier wird die **30-%-Hürde gemessen** | Prof 10.12. §4; CFO 1A 1.4, CFO 1B 3.4c; Laufzeit Widerspruch #2 / UA1 |
+| **Dauerbetrieb:** Umfang **nicht entschieden** | Payback, 400 h, laufende Kosten | **ja, nur dieser.** Gezählt wird ab Start des Dauerbetriebs | CFO 2B 1.5, CFO 1B 3.4a |
+
+Bis das Team den Dauerbetrieb-Umfang festlegt, stehen zwei Szenarien im Business Case:
+- **A = Dauerbetrieb nur mit dem Asbest-Teil** (diese Seite, §8.3).
+- **V = Dauerbetrieb mit dem ganzen Kurzbericht** (§7.3; das Schadstoffkataster mit allen Parametern ist laut Log #29 Ausblick).
+
+**Berlin:** Bleibt auch der Dauerbetrieb auf Berlin beschränkt, sinkt F in beiden Szenarien um den Brandenburg-Anteil der 320 Berichte. Dieser Anteil ist nicht bekannt (Lücke). Gerechnet wird mit 1 (A).
+
+### 8.2 Asbest-Anteil: Annahme mit Begründung
+
+Im Vault steht **keine** Zahl dafür, wie viele Standardberichte eine Asbestbewertung enthalten oder wie viel Schreibzeit auf sie fällt. Belegt ist nur:
+- Labor A (Asbest **und** KMF) hat rund 50 % von rund 3.500 Proben im Jahr (G, BL 1B 3.4a). Das ist ein Anteil an **Proben**, nicht an Berichten, und Asbest ist darin nicht von KMF getrennt.
+- bauAV kennt kein Feld „Berichtstyp“ (G, CFO 1B 3.1). Eine Auswertung nach Asbestberichten ist deshalb nicht möglich.
+- In Berlin sind Gebäude mit Baubeginn vor dem 31.10.1993 zusätzlich auf Asbest zu erkunden (MB 4 S. 2). Die Standardberichte betreffen Wohnungen, Treppenhäuser, Keller, Dächer und Einzelräume in Schulen und Kitas (G, CFO 1B 3.1). Deren Baujahre sind nicht bekannt.
+
+| Größe | Spanne | Kennung | Begründung |
+|---|---|---|---|
+| **u** = Anteil der 320 Standardberichte mit Asbestfrage | **0,5–1,0** | **A** | Die untere Grenze ist der Probenanteil von Labor A (50 %). Die obere Grenze gilt, wenn jedes Objekt vor 1993 gebaut ist und damit unter die Erkundungspflicht fällt (MB 4 S. 2) |
+| **w** = Anteil der Schreibzeit je Bericht, den der Workflow im Asbest-Umfang abnimmt | **0,25–0,7** | **A, schwach begründet** | Siehe Kasten unten |
+| **k** = u × w = wirksame Abdeckung des ganzen Berichts | **0,125–0,7** | E aus A | Entspricht der Abdeckung a aus §7.3a (k = 1 ist Szenario V) |
+| Asbest-Teilzeit je Bericht h_A = w × h | **1,9–5,6 h** | E aus A | 0,25 × 7,5 h bzw. 0,7 × 8 h; h: G, BL 1B 3.2c |
+
+> [!warning] Die Begründung für w ist schwach
+> **Was dagegen spricht, w ≤ 0,5 als feste Grenze zu nehmen:**
+> 1. Die frühere Obergrenze 0,5 ist ein Anteil an **Proben** und enthält KMF. Er ist nur umgedeutet zu einem Anteil an der **Schreibzeit**. Die Schreibzeit muss sich aber nicht wie die Proben verteilen.
+> 2. Die Untergrenze 0,25 („die Hälfte davon“) hat keinen Beleg.
+> 3. Derselbe 50-%-Anker steckt in u (untere Grenze) und in w (frühere obere Grenze). Er geht also doppelt in k = u × w ein.
+>
+> **Gegenargument (spricht für ein höheres w):** Der Workflow liest alle Parameter mit (Log #29). Er nimmt damit auch Abtippzeit außerhalb der Asbestbewertung ab, etwa Probenliste und Laborwerte. k ist mit w ≤ 0,5 eher unterschätzt. Deshalb reicht die Sensitivität bis **w = 0,7**. Das ist eine Rechengrenze ohne Beleg; sie entspricht dem Anteil der Regelarbeit von 70 % (BL 1A 1.2).
+>
+> **Messgröße im Pilot:** Die CFO verlangt vier Wochen Zeitaufschreibung als Baseline (CFO 2B 1.2). Dort lässt sich w direkt messen, als Zeit je Berichtsteil: Asbest-Teil, mitgelesene Parameter und Rest. u ergibt sich aus der Zahl der Berichte mit Asbestproben im selben Zeitraum. Eine Fragerunde gibt es nicht mehr.
+
+### 8.3 Sensitivität: Anteil × Ersparnis → Stunden und Payback
+
+Rechenweg: F = 320 × k × h × Z_A. Z_A ist die Ersparnis auf dem abgenommenen Teil, inklusive Prüfzeit: 30 % ist die Hürde der CFO, 70 % die Obergrenze aus der Regelarbeit (BL 1A 1.2) bei Prüfzeit p = 0 und voller Übernahme. Verkaufte h = min(F × q; 840). Payback wie §7.1, mit dem korrigierten I aus §8.4. Fälle wie §7.3:
+- **günstig:** h = 8, q = 0,7, L = 11.310, I = 22.000
+- **ungünstig:** h = 7,5, q = 0,6, L = 22.062,50, I = 22.500
+- **Stack A o. S.:** ungünstig, nur Stack A, ohne Schulung, L = 12.922,50, I = 22.500
+
+Alle Werte E aus A (k, Z_A). Paybacks in Monaten.
+
+| k | Z_A | F h/Jahr (günstig · ungünstig) | ≥ 400 h? | Payback günstig | Payback ungünstig | Payback Stack A o. S. |
+|---|---|---|---|---|---|---|
+| 0,125 | 30 % | 96 · 90 | nein | kein | kein | kein |
+| 0,125 | 50 % | 160 · 150 | nein | kein | kein | kein |
+| 0,125 | 70 % | 224 · 210 | nein | kein (netto −20 €) | kein | kein |
+| 0,25 | 30 % | 192 · 180 | nein | kein | kein | kein |
+| 0,25 | 50 % | 320 · 300 | nein | 54,8 | kein | praktisch kein (netto 38 €) |
+| 0,25 | 70 % | 448 · 420 | ja | 23,4 | kein | 51,7 |
+| 0,35 | 30 % | 269 · 252 | nein | 118,0 | kein | kein |
+| 0,35 | 50 % | 448 · 420 | ja | 23,4 | kein | 51,7 |
+| 0,35 | 70 % | 627 · 588 | ja | 13,0 | 80,9 | 21,6 |
+| **0,5** | **30 %** | **384 · 360** | **nein** | **32,8** | **kein** | **102,7** |
+| 0,5 | 50 % | 640 · 600 | ja | 12,6 | 70,0 | 20,8 |
+| 0,5 | 70 % | 896 · 840 | ja | 7,8 | 19,0 | 11,6 |
+| **0,6** | **30 %** | **461 · 432** | **ja** | **22,2** | **kein** | **47,0** |
+| 0,6 | 50 % | 768 · 720 | ja | 9,6 | 29,9 | 14,9 |
+| 0,6 | 70 % | 1.075 · 1.008 | ja | 6,2 | 12,6 | 8,8 |
+| **0,7** | **30 %** | **538 · 504** | **ja** | **16,7** | **kein** | **30,5** |
+| 0,7 | 50 % | 896 · 840 | ja | 7,8 | 19,0 | 11,6 |
+| 0,7 | 70 % | 1.254 · 1.176 | ja | 5,4 | 9,4 | 7,1 |
+| *Vergleich V: k = 1* | *30 %* | *768 · 720* | *ja* | *9,6* | *29,9* | *14,9 (§7.3 mit altem I: 9,6 / 29,5 / 14,7)* |
+
+Kostensicht (60 €/h, alle freigesetzten h, nur zum Vergleich, CFO 1A 1.4) bei Z_A = 30 %:
+- k = 0,5: günstig 22,5 Monate, ungünstig kein Payback
+- k = 0,25: günstig rund 1.260 Monate (praktisch kein Payback), ungünstig kein Payback
+
+**Kritische Werte: ab welchem k hält Szenario A die Kriterien (E)**
+
+| Ziel | Z_A = 30 % | Z_A = 50 % | Z_A = 70 % |
+|---|---|---|---|
+| ≥ 400 freigesetzte h: k ≥ 400 / (320 × h × Z_A) | **0,52–0,56** | 0,31–0,33 | 0,22–0,24 |
+| Payback 18 Monate: k ≥ … (günstig / Stack A o. S. / ungünstig) | **0,67** / 0,90 / 1,19 | 0,40 / 0,54 / 0,72 | 0,29 / 0,39 / 0,51 |
+| Payback 12 Monate: k ≥ … | **0,86** / 1,14 / 1,43 | 0,52 / 0,68 / 0,86 | 0,37 / 0,49 / 0,61 |
+
+Ein Wert über 1 heißt: Auch der ganze Kurzbericht reicht in diesem Fall nicht, wie §7.3 ungünstig (29,9 Monate). Die nötigen freigesetzten Stunden sind 661 / 820 / 1.032 h für 12 Monate und 515 / 646 / 858 h für 18 Monate (E: (L + I × 12/T) ÷ 72 € ÷ q).
+
+**Lesart bei der 30-%-Hürde:**
+- **400 h** hält A ab k ≥ 0,52–0,56. Bei u = 1 heißt das w ≥ 0,52–0,56. Bei u = 0,5 ist das nie erreichbar, weil k dann höchstens 0,35 ist.
+- **18 Monate** hält A nur im günstigen Fall, ab k ≥ 0,67. Mit Stack A o. S. und im ungünstigen Fall nie (k > 0,7).
+- **12 Monate** hält A in keinem Fall mit k ≤ 0,7. Selbst günstig braucht es k ≥ 0,86.
+- Bei höherer Ersparnis Z_A sinken die Schwellen deutlich, siehe Tabelle. Z_A wird erst im Pilot gemessen.
+
+**Bezugsgröße der 30-%-Hürde:** Die CFO verlangt 30 % „im Pilotprozess“ (CFO 2B 1.5).
+- Ist der Pilotprozess das Teilgutachten Asbest, gilt die Hürde für Z_A.
+- Wird sie auf den ganzen Bericht bezogen, bringt der abgenommene Teil allein höchstens w × 0,7 = **17,5–49 %** (p = 0). 30 % sind dann nur ab w ≥ 0,43 erreichbar (E, gleiche Schwelle wie a_min in §7.3a).
+- Argument für den Bezug auf den ganzen Bericht: 400 h und Payback rechnen in absoluten Stunden; eine Quote nur auf dem Asbest-Teil sagt darüber wenig. So argumentiert die CFO-Persona in einer **[simulierten]** Prüfung. Das ist **keine Quelle**.
+
+Welche Lesart gilt, ist nicht belegt. Das bleibt eine Lücke und muss vor dem Pilot schriftlich festgelegt werden, weil die CFO Erfolgskriterien „vorher schriftlich fixiert“ verlangt (CFO 2B 1.5).
+
+### 8.4 Kostenseite: Aufbau, Pilot, laufend
+
+| Phase | Posten | Betrag | Kennung | Quelle / Rechenweg |
+|---|---|---|---|---|
+| Aufbau PoC (bis TP 2) | Arbeit des Studierendenteams | **0 €** für Schadinsky | **A** | Studienleistung, wird nicht berechnet. Die CFO zählt nur interne Zeit von Schadinsky und externe Kosten (CFO 1A 1.1, 1A 1.4). Würde ein Dienstleister den PoC bauen, fiele das unter die ≤ 10.000 € extern |
+| Aufbau PoC | Zeit von Blanco und PL (Testfälle, fachliche Freigabe der Regel) | **nicht beziffert** (nicht 0) | Lücke | Keine Stunden genannt |
+| Aufbau PoC | n8n Cloud | **0–60 €/Monat** | Preis C, Plan **A** | Testversion kostenlos (1.000 Ausführungen, keine Kreditkarte). Starter 20 €/Monat, Pro 50 €/Monat bei Jahreszahlung (n8n.io/pricing, abgerufen 11.12.2026, nicht vom Prüfer geprüft). Pro monatlich 60 € ([[Recherche Lizenz- und Nutzungskosten K1]] §4). Welchen Plan das Team nutzt, ist nicht dokumentiert |
+| Aufbau PoC | Modelle: Claude über das n8n-Guthaben; Gemini Flash Lite und Tavily im kostenlosen Kontingent | **0 €** zusätzlich, solange Guthaben und Kontingent reichen | **A** | Im PoC zulässig ([[Analyse Team-PoC (10.12.)]], Log #14). Guthaben und Kontingente stehen nur in Teamentwürfen (07), ungeprüft. Token je Bericht sind nicht gemessen, damit fehlen die Kosten je Bericht |
+| Aufbau PoC | Probelauf Zielprodukt Mistral EU, 5–10 Fälle | **≤ 3 €** Modellkosten | E aus A | Höchstens rund 0,28 € je Bericht: 303.000 Input- und 30.000 Output-Token (Recherche §2, hoher Fall) × Listenpreis (Recherche §3). Der Lauf hat noch nicht stattgefunden |
+| **Summe Aufbau PoC** | | **0–123 €** (2 Monate × 0–60 € + ≤ 3 €), dazu die nicht bezifferte Zeit von Blanco und PL | E aus A | vernachlässigbar gegenüber I |
+| Pilot (nur Berlin; 3 oder 6 Monate, Widerspruch #2 / UA1) | interne Zeit, 200 h, je Hälfte Blanco und PL | **12.500 €** (CFO: „gut 12.000“) | E aus G | 100 h × 65 € + 100 h × 60 € (CFO 1B 3.4d; PL-Satz CFO 1A 1.4). Die 200 h nennt die CFO ohne Bezug zur Laufzeit |
+| Pilot | extern, Obergrenze | ≤ 10.000 € | G | CFO 1A 1.1, GF 1B 1.6a. Obergrenze, kein Startwert. Die folgenden „davon“-Zeilen stecken darin und zählen **nicht** zusätzlich |
+| Pilot, davon | Lizenzen Stack A | 6 Monate: 510–720 € · 3 Monate: 255–360 € | E | 85–120 €/Monat (§7.2) × Laufzeit |
+| Pilot, davon | Prüfung durch den Datenschutzberater | 600–900 € | G | GF 1B 3.5; [[Leitplanken für KI-Agenten]] §4 |
+| Pilot, davon | Altgutachten einlesen | 22–200 € | E aus A | §7.1 |
+| Pilot, davon | Einrichtung und Beratung extern | Rest **8.180–8.868 €** (6 Monate) · **8.540–9.123 €** (3 Monate) | E; Höhe **A** | 10.000 − bekannte Posten (6 Monate: 1.132–1.820 €; 3 Monate: 877–1.460 €). Kein Angebot vorhanden |
+| **Einführung I** | | **22.000–22.500 €** | G / E | 22.000 € „rund“ (G, CFO 1B 3.4b); 12.500 + 10.000 = 22.500 € (E). Das Einlesen steckt im 10-T€-Budget und wird nicht mehr aufgeschlagen. Gibt der Pilot extern weniger aus, sinkt I |
+| I, Lücke | Ausbau vom Asbest-Teil zum ganzen Kurzbericht (weitere Parameter, Regeln, Tests) | **nicht beziffert** | Lücke | Gilt für Szenario V: Wenn PoC und Pilot nur den Asbest-Teil bauen, fehlt in I der Schritt zum ganzen Bericht. I ist für V damit **zu niedrig** angesetzt. Kein Interview nennt Kosten dafür |
+| laufend pro Jahr | Lizenzen/API | 1.020–5.580 € (Stack A 1.020–1.440) | E, Token A | §7.2 |
+| laufend | Betreuung extern | 3.000 € | G (Obergrenze) | CFO 2B 1.4 |
+| laufend | interne Kontrolle | 4.950–5.362,50 € | E / G | CFO 1B 3.4c |
+| laufend | Pflege (Blanco) | 2.340–3.120 € | E aus G | GF 1B 3.2a, CFO 1B 3.4d |
+| laufend | Schulung | 0–5.000 € | G (Obergrenze) | CFO 2B 1.4 |
+| laufend | größeres M365-Paket oder Azure | 0 € | **A** | Heute gibt es keins (CFO 1B 3.2e). Setzt die Lösung eins voraus, gehört es in die Rechnung (ebd.). Stack A braucht keins |
+| **L gesamt** | | **11.310–22.062,50 €** (Stack A o. S. 12.922,50) | E | §7.2. Obergrenze der CFO 20–30 T€ (CFO 2B 1.4). [[Kapitel Dauerbetrieb – Textbausteine]] §10 nennt „höchstens rund 28 T€“, das ist die Summe der Obergrenzen mit vollem Lizenzdach |
+
+**Wirkung des korrigierten I auf §7 (nur Vermerk, §7 bleibt unverändert):**
+- Basis 30 %: günstig 9,6 (gleich), mittel 12,2 statt 12,1, ungünstig **29,9** statt 29,5 Monate.
+- Ungünstig mit Stack A: ohne Schulung 14,9 statt 14,7, mit Schulung 20,5 statt 20,2 Monate.
+- Teuerster Stack ohne Schulung: 19,2 statt 19,0 Monate.
+- Planwert ungünstig: 7,0 / 7,4 / 9,1 statt 6,9 / 7,3 / 8,9 Monate. Planwert günstig unverändert 5,4.
+- Variante 290 h: mittel 33,9 statt 33,7, Stack A ohne Schulung 33,9 statt 33,5 Monate.
+
+- Zeilen mit a = 0,5: Die ungünstigen Werte steigen um den Faktor 22.500 / 22.200 (rund +1,4 %), zum Beispiel 18,7 → 19,0 und 36,4 → 36,9 Monate. Die günstigen bleiben praktisch gleich.
+
+Die Urteile (12 / 18 Monate gehalten?) ändern sich dadurch nicht. Alle Werte E.
+
+**L im Asbest-Szenario: gleich hoch (A).**
+- Kontrolle (5 % eines PL, CFO 1B 3.4c), Pflege (3–4 h/Monat, GF 1B 3.2a) und Betreuung hängen nicht an der Zahl der Berichte.
+- Bei den Lizenzen sind n8n und Supabase fest (83 €/Monat, Recherche §4). Nur der Modellanteil (0,6–10 €/Monat) sinkt.
+- Folge: Der Nutzen schrumpft mit k, die Kosten nicht.
+
+**Prüfung der Kostengrenzen (E):**
+- **Lizenzen ≤ 1.000 €/Monat** (CFO 1C 1.1): eingehalten, Stack A 85–120 €, alle Stacks 85–465 €.
+- **Pilot extern ≤ 10.000 €** (CFO 1A 1.1): eingehalten. Die bekannten Posten machen 877–1.820 € aus, der Rest ist nicht angeboten (A).
+- **Laufende Kosten ab Monat 1 gedeckt** (CFO 2B 1.4): Dafür braucht es L ÷ (72 € × q) freigesetzte Stunden.
+  - Mit den Kosten aus §7.2: 224 h (günstig) bis 511 h (ungünstig), Stack A o. S. 299 h.
+  - Bei 28 T€: 556–648 h.
+  - Asbest-Szenario bei 30 %: gedeckt im günstigen Fall ab k ≥ 0,29, mit Stack A o. S. ab k ≥ 0,42. Im ungünstigen Fall erst ab k ≥ 0,71, also nicht in der Spanne.
+
+### 8.5 Die 400 h decken nicht „knapp 30.000 Euro“ (Widerspruch)
+
+Die CFO sagt, 400 h decken „knapp 30.000 Euro laufende Kosten“ (CFO 2B 1.5). Das sind 400 × 90 € × 0,8 = 28.800 €, also unter der Annahme, dass **jede** freigesetzte Stunde verkauft wird (E). Neuer ist CFO 1B 3.4b: Verkauft werden 60–70 %. Damit bringen 400 h nur **17.280–20.160 € DB** (E). Nach der Vorgabe des Dozenten gilt die neuere Aussage.
+
+| Laufende Kosten L | Sind sie bei genau 400 freigesetzten h gedeckt? (q 0,6–0,7) | Payback bei genau 400 h (korrigiertes I) |
+|---|---|---|
+| 11.310 € (günstig) | ja, Rest 5.970–8.850 € | 29,8–44,2 Monate |
+| 13.010 € (mittel) | ja, Rest 4.270–7.150 € | 37,3–62,5 Monate |
+| 12.922,50 € (Stack A o. S.) | ja, Rest 4.358–7.238 € | 37,3–62,0 Monate |
+| 22.062,50 € (ungünstig) | **nein**, −4.782 bis −1.902 € | kein |
+| rund 28.000 € (Obergrenzen, Kapitel Dauerbetrieb §10) | **nein**, −10.720 bis −7.840 € | kein |
+
+**Folge (E):**
+- 400 h sind eine Untergrenze, keine Zusage.
+- „Kosten ab Monat 1 gedeckt“ hält bei 400 h nur, wenn L ≤ 17,3–20,2 T€ ist.
+- Den Payback von 18 Monaten hält bei 400 h **kein** Fall.
+- Bindend ist der Payback: 515–858 freigesetzte h für 18 Monate, 661–1.032 h für 12 Monate.
+- Der Satz „Zusammen höchstens rund 28 T€“ im Kapitel Dauerbetrieb §10 ist rechnerisch richtig. Er passt aber nur zu rund 556–648 freigesetzten h, nicht zu 400 h.
+
+### 8.6 Zwischenstand per Klick (nur qualitativ)
+
+Laut Prof fragt der Kunde ständig nach, und der PL muss heute von Hand nachsehen ([[Feedback Prof 10.12.md|Feedback Prof 10.12.]] §2). Der GF nennt Erklären, Telefonate und E-Mails nur allgemein (GF 1C 1.2), ohne Zahl. Problem-ID C2, Schwachstelle S53. Der Nutzen ist **nicht beziffert** (UA23 in [[Widersprüche & Datenlücken]]) und steht **nicht** im Basisfall.
+
+**Szenario [Annahme], getrennt vom Basisfall:**
+- h/Jahr = 9 PL × 41,25 Wochen × x Nachfragen je Woche × y min gesparte Suchzeit ÷ 60.
+- Die Eingangswerte:
+  - rund neun PL: GF 1B 1.8a
+  - 41,25 Wochen: 1.650 h (CFO 1B 3.4c) ÷ 40 h je Woche (GF 1B 1.8a), E
+- Je 1 min pro PL und Woche ergibt das **6,2 h/Jahr** (E).
+- Beispiel x = 2, y = 5 min (beide **A**): 62 h/Jahr, DB 2.673–3.118 € bei q = 60–70 % (E aus A).
+- Allein 400 h bräuchten rund 65 min je PL und Woche (E).
+
+Dieser Nutzen fällt in einem anderen Arbeitsschritt an als die Schreibzeit des Berichts. Mit den Szenarien A und V gibt es deshalb keine Doppelzählung.
+
+### 8.7 Ergebnis gegen die CFO-Kriterien (Kurzfassung für den GF-Bericht)
+
+| Kriterium | Asbest-Szenario A (k = 0,125–0,7, A) | Vollumfang V (§7.3, korrigiertes I) |
+|---|---|---|
+| ≥ 30 % weniger Zeit (CFO 2B 1.5) | Auf dem Asbest-Teil zeigt das erst die Pilotmessung. Auf den ganzen Bericht bezogen höchstens 17,5–49 %; 30 % ab w ≥ 0,43 | Basisfall genau 30 %; erreichbar ab a ≥ 0,43–0,71 (§7.3a) |
+| ≥ 400 freigesetzte h/Jahr | bei 30 %: 90–538 h. Hält **nur ab k ≥ 0,52–0,56**, also nicht bei k ≤ 0,5 | 720–768 h → ja |
+| Payback ≤ 18 / 12 Monate | bei 30 %: 18 Monate nur im günstigen Fall ab k ≥ 0,67 (k = 0,7: 16,7 Monate); 12 Monate in der Spanne nie | 9,6 / 12,2 / 29,9 Monate; Stack A o. S. 14,9. I ohne Ausbau zum ganzen Bericht |
+| laufende Kosten ab Monat 1 | bei 30 %: günstig ab k ≥ 0,29, Stack A ab 0,42, ungünstig nicht in der Spanne | ja, in allen drei Fällen |
+| Lizenzen ≤ 1.000 €/Monat | ja (85–120 €) | ja (85–465 €) |
+| Pilot extern ≤ 10.000 € | ja (bekannte Posten 0,9–1,8 T€) | ja |
+
+[Deutung]
+- Der Asbest-Umfang zeigt die **Machbarkeit**. Ob er auch die Wirtschaftlichkeit trägt, hängt an k.
+  - Bei k ≤ 0,5 und genau 30 % reißt er die 400 h und den Payback.
+  - Die kritische Grenze für 400 h liegt bei k = 0,52–0,56, also knapp über der früheren Annahmegrenze.
+- Mit dem Gegenargument „alles wird mitgelesen“ (w bis 0,7) hält A bei 30 % die 400 h und im günstigen Fall 18 Monate. 12 Monate hält A bei 30 % nie.
+- Bei k = 0,5 reicht im günstigen Fall eine Ersparnis Z_A ≈ 52 % für 12 Monate und ≈ 40 % für 18 Monate.
+- Den Ausschlag geben **k** (u und w, beide A, w schwach begründet) und **Z_A**. Beide werden erst in Baseline und Pilot gemessen.
+- Der Nachfragedeckel von 840 h wirkt in Szenario A fast nie (nur bei k = 0,7 und 70 % im günstigen Fall). Es fehlt Menge, nicht Nachfrage.
+- Wirtschaftlich gemessen wird der Dauerbetrieb-Umfang. Dessen Festlegung ist offen (§8.1), ebenso der Bezug der 30 % (§8.3).
 
 Siehe auch: [[Kandidaten Einsatzbereiche]], [[Leitplanken für KI-Agenten]], [[Widersprüche & Datenlücken]], [[Business Benefit & AI Benefit Matrix]]

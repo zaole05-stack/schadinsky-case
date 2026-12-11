@@ -7,6 +7,102 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 11.12.2026 – PoC-Umfang Asbest-Berlin: [[Widersprüche & Datenlücken]], [[Schwachstellen]], [[Annahmen & Basiswerte]] §8, [[Entscheidungsvorlage Asbest-Regel]]
+
+**Prüfgegenstand:** Änderungen vom 11.12. nach [[Entscheidungslog]] #28/#29 und [[Feedback Prof 10.12.md|Feedback Prof 10.12.]]: Widersprüche & Datenlücken (Kopf Z. 21–25, Zählung Z. 176, Abschnitt 0 Z. 182–200, UA24, UP2, UR33–UR42), Schwachstellen (Nachtrag Z. 21–29, S53 Z. 111), Annahmen & Basiswerte (Hinweis Z. 26–28, §8 Z. 590–756; Vermerk [[Problemkosten]] Z. 372), Entscheidungsvorlage Asbest-Regel (neu, 68 Z.). **Geprüft gegen:** Volltexte Iteration 1 und 3 (BL, CFO, GF), Muster KB 25-0815 (pdftotext), [[Feedback Prof 10.12.md|Feedback Prof 10.12.]], [[Grenzwerte Berlin Brandenburg – Entscheidungslogik]], [[Muster – Kurzbericht Schadstofferkundung]], [[Datenvertrag Team-PoC]] Z. 129–131, `werte.js` (Ole), `kern.js` und `grenzwerte_regeln_BE_BB.json` (Jassin). Alle Zahlen in §8.3–8.7 und §8.4 nachgerechnet (rund 60 Werte).
+
+**Urteil:** Keine falsche Interviewzahl, alle Rechnungen in §8 stimmen. Die Mängel liegen in der Deutung: Der Schluss „Szenario A reißt 400 h und Payback“ steht ohne seine Bedingung da und hängt an der am schwächsten begründeten Annahme (w ≤ 0,5). Die Entscheidungsvorlage begründet eine Abweichung vom Muster mit dem Muster.
+
+Stichprobe: 38 Aussagen von rund 120 belegpflichtigen Aussagen in den neuen Zeilen (Schwerpunkt neue Zeilen).
+**Ergebnis:** 33 belegt · 3 abgeleitet (2 ohne Kennzeichnung) · 1 unbelegt · 1 falsch.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | W&D Z. 229 (UA24) | Labor A, Asbest und KMF, rund 50 % von rund 3.500 Proben | BL 1B 3.4a | belegt | – | – |
+| 2 | W&D Z. 229 | bauAV ohne Feld „Berichtstyp“, 320 über Auftragsart/Leistungspositionen | CFO 1B 3.1 | belegt | – | – |
+| 3 | W&D Z. 229 | Muster: 6 Proben, 2 Labore | Muster-Notiz Z. 18 | belegt | Zeilenangabe stimmt | – |
+| 4 | W&D Z. 236 (UP2) | Labor C rund 15 %, Ausweich/Express, lässt Projektnummer „manchmal“ weg, „spannendster Fall“ | BL 1B 3.4a, 3.4b | belegt | – | – |
+| 5 | W&D Z. 279 (UR33) | TRGS 519 „über 0,1 %“ (Z. 43) gegen LAGA M 23 „≥ 0,1 M.-%“ (Z. 44); LAGA-Volltext nicht gelesen (Z. 159) | Entscheidungslogik | belegt | Alle drei Zeilenangaben stimmen | – |
+| 6 | W&D Z. 279 | Zwei belegte Regeln: ungünstigere Gehaltsklasse gilt; positiv gegen „nicht nachgewiesen“ = Klärfall | BL 1B 3.5a | belegt | – | – |
+| 7 | W&D Z. 280 (UR34) | „Befund passt nicht zum Baujahr“ als Klärpunkt; Baujahr ist Input der Vorbereitung | BL 1B 3.3a, 1B 1.1a | belegt | – | – |
+| 8 | W&D Z. 281 (UR35) | Laborauftrag aus der bauAV als PDF per Mail; Kurier oder selbst gebracht; Laufzeiten 5–10 WT / 1–3 T / 2–3 Wo. | BL 1B 1.1c, 1.1d | belegt | – | – |
+| 9 | W&D Z. 281 | „Probenversand und Probeneingang werden nirgends erfasst“ | – | abgeleitet | Schluss aus dem Schweigen der Interviews; niemand sagt es. Nicht gekennzeichnet | `[abgeleitet: in keinem Interview genannt]` |
+| 10 | W&D Z. 282 (UR36) | Laborbericht trägt Labor-Auftragsnr., Projektnr. als Kundenreferenz, Proben- und Labornr. | BL 1B 3.4b | belegt | – | – |
+| 11 | W&D Z. 284 (UR38) | Projektordner auf dem Dateiserver, nur Vorlagen/Bausteine/Grenzwerttabelle in SharePoint | CFO 1B 3.2a | belegt | Widerspruch zum Bau zu Recht benannt | – |
+| 12 | W&D Z. 285 (UR39) | rund 1.000 Eingangsrechnungen, vor allem von Laboren | CFO 1A 1.2 (2B 1.2) | belegt | „vor allem von Laboren“ steht nur in 1A 1.2 | – |
+| 13 | W&D Z. 286 (UR40) | Mit echten Daten nur AV-Vertrag und EU-Server | GF 2B 1.4a, GF 1B 3.4a | belegt | Titel „Anbieter außerhalb der EU“ trifft das Kriterium nicht: Der GF nennt das Herkunftsland „zweitrangig“, maßgeblich sind AVV, Verarbeitung in der EU und kein Training | Titel auf „Verarbeitung außerhalb der EU“ ändern, drittes Kriterium (kein Training) ergänzen |
+| 14 | W&D Z. 287–288 (UR41, UR42) | Objekttypen „ggf.“; 10.000 Zeichen | Prof 10.12. §4, §1 | belegt | – | – |
+| 15 | SW Z. 22 | Laborauftrag entsteht in der bauAV | BL 1B 1.1c, 1B 1.1a Schritt 5 | belegt | Korrektur von S53 ist richtig | – |
+| 16 | SW Z. 22 | bauAV führt Probenzahl je Projekt; lesend ja, schreibend nur mit Freigabe | CFO 2B 1.2, 2B 1.3a | belegt | – | – |
+| 17 | SW Z. 22 | Im Pilot keine Eingriffe in die bauAV | GF 2B 1.4a | belegt | – | – |
+| 18 | SW Z. 24 | „Asbest liefert vor allem Labor A“ | BL 1B 3.4a | abgeleitet | BL nennt nur Labor A = Asbest und KMF. Dass C und D kaum Asbest liefern, sagt niemand. Plausibel, aber nicht gekennzeichnet | `[abgeleitet]` ergänzen |
+| 19 | SW Z. 24 | S50: Kleberproben im Flur, Erklärung im Altgutachten | BL 1B 3.3c | belegt | – | – |
+| 20 | SW Z. 25 | Ob Labor C Asbest analysiert, ist nicht belegt | BL 1B 3.4a | belegt | Korrekt als `[Annahme offen]` geführt | – |
+| 21 | AB Z. 612 | Probenanteil, nicht Berichtsanteil; Asbest nicht von KMF getrennt | BL 1B 3.4a | belegt | – | – |
+| 22 | AB Z. 614 | Standardberichte: Wohnungen, Treppenhäuser, Keller, Dächer, Einzelräume in Schulen/Kitas | CFO 1B 3.1 | belegt | – | – |
+| 23 | AB Z. 621 | h = 7,5–8 h je Standardbericht | BL 1B 3.2c | belegt | – | – |
+| 24 | AB Z. 599 | Kriterien gelten „für den Dauerbetrieb“, PoC ohne Payback | CFO 2B 1.5 | belegt | Gliederung der Antwort trennt Pilot- und Dauerbetriebsbedingungen | – |
+| 25 | AB Z. 600 | Im Pilot wird die 30-%-Hürde gemessen, inkl. Prüfzeit | CFO 2B 1.5, 1A 1.4, 1B 3.4c | abgeleitet | Gedeckt: 30 % „im Pilotprozess, nachgewiesen an echten Vorgängen“ (2B 1.5), Messung inkl. Prüfzeit (1A 1.4, 1B 3.4c). Trennung PoC/Pilot/Dauerbetrieb trägt | – |
+| 26 | AB Z. 601 | Payback ab Start Dauerbetrieb, Pilotnutzen zählt nicht | CFO 1B 3.4a | belegt | – | – |
+| 27 | AB Z. 707 | 400 h decken „knapp 30.000 Euro“; neuer: 60–70 % verkauft | CFO 2B 1.5, 1B 3.4b | belegt | 400 × 90 × 0,8 = 28.800 € stimmt; Regel „neueste Information“ eingehalten | – |
+| 28 | AB Z. 677 | Pilot intern 200 h, gut 12.000 € | CFO 1B 3.4d | belegt | Zahl stimmt; Zeilenkopf „6 Monate“ siehe Konsistenz | – |
+| 29 | AB Z. 680 | Datenschutzberater 600–900 € | GF 1B 3.5 | belegt | – | – |
+| 30 | AB Z. 726 | Kunde fragt ständig nach, PL sieht von Hand nach; GF nennt Erklären nur ohne Zahl | Prof 10.12. §2, GF 1C 1.2 | belegt | – | – |
+| 31 | EV Z. 26 | Muster Kap. 5.2: „Spuren“ ohne sichere Aussage über 0,1 Ma.-%; vorsorglich (ungünstigster Fall) | Muster KB | belegt | Kürzung „asbest- […] haltig“ zulässig. Auch „Nachbeprobung möglich“ (Z. 40) steht in 5.2 | – |
+| 32 | EV Legende | Legende ¹: jeder Nachweis = asbesthaltig, abfallrechtlich gefährlich ab 0,1 Ma.-%; Klassen nach VDI 3866 Bl. 5 | Muster Tab. 2 | belegt | – | – |
+| 33 | EV Z. 28 | Parallelproben-Regeln | BL 1B 3.5a | belegt | – | – |
+| 34 | EV Z. 29 | Baujahr-Rückfrage; Erkundungspflicht vor 31.10.1993 | BL 1B 3.3a; Entscheidungslogik Z. 67 | belegt | – | – |
+| 35 | EV Z. 15–17 | Jassin: `lo > g` (Z. 119–120), „Spuren“ offen, Regeltabelle Z. 52 `[Annahme, wie Muster-KB]`; Datenvertrag Z. 129–131 | Code, Datenvertrag | belegt | Alle Fundstellen stimmen | – |
+| 36 | EV Z. 15 | Ole: „Spuren“ → `positiv` → **Befund** | `werte.js` Z. 71 | unbelegt | Z. 71 liefert nur die Klasse `positiv`. Eine Ableitung „Befund“ für Asbest gibt es in Oles Code nicht (`bewertung.js` bewertet keine Asbestklassen) | „`positiv` (keine Befundlogik)“ |
+| 37 | EV Z. 41 | „nachgewiesen ohne Gehalt = gelb … entspricht dem ungünstigsten Fall im Muster“ | Muster Legende, Farblegende | **falsch** (Begründung) | Muster: rot = „Schadstoff nachgewiesen“, und jeder Nachweis führt zur Einstufung als asbesthaltig. Der ungünstigste Fall im Muster ist rot, nicht gelb. Spalte „Asbest ja“ stimmt, die Ampel nicht. Gleiches gilt für „Zahl < 0,1 % = gelb“ (Z. 43) | Als bewusste Abweichung vom Muster kennzeichnen und begründen, oder rot setzen |
+| 38 | Problemkosten Z. 372 | Vermerk 90–384 h, k = 0,125–0,5 | §8.3 | belegt | konsistent mit §8 | – |
+
+### Rechnungen §8 (nachgerechnet)
+- **Stimmen:** alle Zellen der Tabelle §8.3 (F, verkaufte h, Payback inkl. Nachfragedeckel 840 h), kritische k für 400 h (0,52–0,56 / 0,31–0,33 / 0,22–0,24), 12 und 18 Monate, Kostendeckung ab Monat 1, §8.5 (DB 17.280–20.160 €, Reste, Paybacks 29,9–62,0 Mon.), §8.6 (62 h, 2.673–3.118 €), 17,5–35 % und w ≥ 0,43, Pilot-Rest 8.180–8.868 € bei 6 Monaten.
+- **Z. 676:** „Summe Aufbau PoC 0–120 €“ lässt die Zeile „≤ 3 €“ Mistral (Z. 675) weg. Richtig: 0–123 €. Leicht.
+- **Z. 752:** „12 Monate erst ab Z_A ≈ 70 %“ ist ungenau. Bei k = 0,5 reicht im günstigen Fall Z_A ≈ 52 % (die Zeile nennt selbst 12,6 Monate bei 50 %). Leicht.
+- **Begründung u/w (Z. 618–619):** nicht zirkulär, aber schwach. (a) Die Obergrenze w = 0,5 ist ein Probenanteil, der KMF enthält, umgedeutet in einen Schreibzeitanteil; der Text räumt selbst ein, dass sich die Schreibzeit nicht wie die Proben verteilen muss. (b) Die Untergrenze 0,25 ist „die Hälfte davon“, ohne Beleg. (c) Derselbe 50-%-Anker steckt in u und in w, geht also doppelt in k = u × w ein. (d) Laut #29 werden alle Parameter mitgelesen (Z. 593); gespart wird damit auch Abtippzeit außerhalb des Asbest-Teils, k ist eher unterschätzt. Die Spannen sind als **A** gekennzeichnet und als Pilot-Messfrage benannt (Z. 623); das ist korrekt.
+- **n8n-Preise (Z. 673):** nicht geprüft (Anbieterseite, Abruf 11.12.).
+
+### Typ-Prüfung
+- **S53 (SW Z. 111):** Workflow, feste Ereignisse (Auftrag, Versand, Bericht eingegangen). Mit dem Maßstab vereinbar.
+- **Asbest-Regel (EV):** Tabellenregel, Lösungsweg steht vorher fest: Workflow ohne KI im Bewertungsschritt. Die Vorlage nennt sie nirgends Agent. Korrekt.
+- **§8 und Register:** keine Agent-Behauptung in den neuen Zeilen. **Aber:** Abschnitt 0 sagt selbst, dass UP1 im neuen Umfang kein Testobjekt hat und die Agent-Frage an S50 hängt, „die im neuen Umfang niemand baut“ (W&D Z. 193). Der Agent-Anteil im PoC Asbest-Berlin ist damit nicht mehr benannt (siehe Gegenposition 2).
+
+### Konsistenz
+- **Pilotlaufzeit:** AB Z. 677 „Pilot (6 Monate, nur Berlin)“ widerspricht UA1 (W&D Z. 206: 3 Monate) und AB Z. 600 („3–6 Monate“). Z. 679 rechnet beide Laufzeiten, Z. 682 (Rest 8.180–8.868 €) nur 6 Monate; bei 3 Monaten wären die bekannten Posten 877–1.460 €, der Rest 8.540–9.123 €. Mittel.
+- **Asbest „nachgewiesen ohne Gehalt“:** UR33 (W&D Z. 279) führt „= Befund“ als Annahme nach dem Muster; die EV (Z. 41) schlägt gelb vor und beruft sich ebenfalls auf das Muster. Beide können nicht dem Muster entsprechen. Mittel (zusammen mit #37).
+- **Abschnitt 0 (W&D Z. 187):** UR42 steht unter „PoC relevant“, der eigene Text (Z. 288) sagt „nicht für den PoC“. UP5 steht in Z. 187 und Z. 193, UR23 in Z. 191 und Z. 195, UR24/UR26 in Z. 187 und Z. 195; die Achsen (Relevanz, Status) sind gemischt. Leicht.
+- **Zählung:** 24 UA, 6 UP, 42 UR (W&D Z. 25, Z. 176) abgezählt, stimmt. UR36–UR40 sind durchgehend als **Entwurf Team** mit Pfad in `07` geführt, nicht als Fakt. Gut.
+- **Altbestand:** W&D Z. 180 „UR20–UR32“ gegen Z. 303 „UR20–UR31“. Leicht, nicht vom 11.12.
+- **Wikilinks:** Alle Ziele existieren. `[[Feedback Prof 10.12.]]` ohne `.md`-Alias steht noch in AB Z. 593 und Z. 726 (außerhalb des Prüfumfangs auch in [[Entscheidungslog]] Z. 39). Das Team hat dieselbe Form in SW Z. 29 als defekt korrigiert. Leicht.
+- **Hinweiskasten AB Z. 27:** „reißt bei 30 % … die 400-h-Hürde und der Payback“ ohne die Bedingung k ≤ 0,5. In §8.3 steht sie. Mittel (siehe Gegenposition 1).
+- „Neueste Information gilt“ ist eingehalten: 60–70 % (CFO 1B 3.4b) vor 2B 1.5; Payback ab Dauerbetrieb (1B 3.4a); 200 h (1B 3.4d).
+
+### Mängel nach Schwere
+| Schwere | Datei:Zeile | Mangel | Fundstelle |
+|---|---|---|---|
+| schwer | – | keiner | – |
+| mittel | AB Z. 27 (auch Z. 744) | „reißt 400 h und Payback“ ohne Bedingung k ≤ 0,5; kritisches k 0,52–0,56 liegt knapp über der Annahmegrenze | §8.3 eigene Rechnung |
+| mittel | AB Z. 619 | Begründung w = 0,25–0,5: Obergrenze umgedeuteter Probenanteil inkl. KMF, Untergrenze ohne Beleg, Anker doppelt in u und w, Mitlesen aller Parameter nicht berücksichtigt | BL 1B 3.4a; Log #29 |
+| mittel | AB Z. 677, 682 | Pilot „6 Monate“ gegen UA1 (3 Monate); Rest nur für 6 Monate gerechnet | W&D Z. 206; GF 2B 1.4a |
+| mittel | EV Z. 41, 43 | gelb für „nachgewiesen ohne Gehalt“ und „< 0,1 %“ mit dem Muster begründet, das rot vorsieht; widerspricht UR33 | Muster Legende ¹ und Farblegende; W&D Z. 279 |
+| leicht | AB Z. 676 | Summe Aufbau ohne ≤ 3 € | AB Z. 675 |
+| leicht | AB Z. 752 | „erst ab Z_A ≈ 70 %“; richtig ≈ 52 % bei k = 0,5 | §8.3 |
+| leicht | AB Z. 593, 726 | Link `[[Feedback Prof 10.12.]]` | SW Z. 29 |
+| leicht | SW Z. 24; W&D Z. 281 | zwei Ableitungen ohne `[abgeleitet]` | BL 1B 3.4a; BL 1B 1.1c/d |
+| leicht | W&D Z. 286 | UR40-Titel nennt Herkunft statt Verarbeitungsort | GF 1B 3.4a |
+| leicht | EV Z. 15 | „→ Befund“ bei Ole nicht im Code | `werte.js` Z. 71 |
+| leicht | W&D Z. 187 | UR42 unter „PoC relevant“; Mehrfachnennungen in Abschnitt 0 | W&D Z. 288 |
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Szenario A reißt 400 h und Payback (AB Z. 27, §8.3) | „Ihr Ergebnis hängt allein an w ≤ 0,5. Diese Grenze ist ein Probenanteil, der KMF enthält, kein Zeitanteil. Ab k = 0,52–0,56 hält A die 400 h. Und wenn der Agent alle Parameter mitliest, spart er Abtippzeit auch außerhalb des Asbest-Teils.“ | Aussage als bedingt formulieren („bei k ≤ 0,5“), Spannenrechnung bis w = 0,7 ausweisen, w in der Baseline-Zeitaufschreibung messen (vier Wochen, CFO 2B R2 1.2): Asbest-Teil gegen Rest je Bericht |
+| Agent oder Workflow im Asbest-PoC (Typ) | „Asbest ja/nein ist eine Tabellenregel. Der Lösungsweg steht vorher fest. Wo ist hier der Agent?“ Die Agent-Frage hing an S50 und Labor C (UP2); dass Labor C Asbest liefert, ist unbelegt, UP1 hat kein Testobjekt mehr (W&D Z. 193) | Agent-Anteil im neuen Umfang benennen und messen (z. B. Lesen uneinheitlicher Labor-PDFs, Klärfälle aus BL 1B 3.5a) oder offen als Workflow mit KI-Leseschritt ausweisen; Benchmarks auf den neuen Umfang nachziehen |
+| Asbest-Ampel gelb bei „nachgewiesen ohne Gehalt“ (EV Z. 41) | „Das Muster des Prof ist gesetzt und sagt rot = nachgewiesen. Ihr weicht ab und behauptet, es sei der ungünstigste Fall im Muster.“ | Entweder rot setzen oder die Abweichung offen als Teamentscheidung begründen (fehlender Gehalt verhindert nur die Abfall-Einstufung, nicht die Einstufung asbesthaltig) |
+| 30-%-Hürde wird im Pilot gemessen (AB Z. 600, 661) | „Welcher Prozess ist der Pilotprozess? Bezogen auf den ganzen Bericht bringt Asbest höchstens 17,5–35 %. Ohne festen Dauerbetrieb-Umfang sind eure Erfolgskriterien nicht ‚vorher schriftlich fixiert‘ (CFO 2B R2 1.5).“ | Vor dem Pilot festlegen, ob Z_A oder Z (ganzer Bericht) gemessen wird und welcher Umfang in den Dauerbetrieb geht; im Bericht beide Lesarten mit Ergebnis zeigen |
+
 ## Prüfung 05.12.2026 – [[Grenzwerte Berlin Brandenburg – Entscheidungslogik]] (Recherche-Agent, Stand 05.12.2026)
 
 **Prüfgegenstand:** Drei Kernergebnisse (Z. 13–16), Quellenstufen (Z. 18), Tabellen 1a–1e (Z. 31–92), Kasten „Boden ≠ Abfall“ (Z. 95), Entscheidungsbaum (Z. 99–131), Merkmal-Tabelle (Z. 139–147) und Case-Belege (Z. 191). **Geprüft gegen:** Q1 als Text (pdftotext -layout; dazu eine zweite, tabellentreue Extraktion `vh2022.md` im Scratchpad für die verschobene HBCD-Zeile), Merkblatt 2 und 4 (`99 Quellen/Behörden & Recht/`, nur gelesen), TRGS 519 und 521 (Texte aus der Recherche), Volltext GF und BL Iteration 1, Muster KB. Online-Stichproben: BBodSchV Anl. 2 (Q21), ErsatzbaustoffV Anl. 1 (Q11), LfU Bayern (Q4), VO (EU) 2022/2400 (Q7), Senatsseite Asbest (Q17). **Nicht geprüft:** Q5, Q6, Q10, Q12 (§ 19 ErsatzbaustoffV), Q13, Q14, Q15, Q16 (VV TB Bln, Formblatt Asbest-Richtlinie), Q18, Q19, Q20. PAK-Werte in Tab. 1 und 4 hat der Projektmanager schon bestätigt und ich habe sie nicht wiederholt.

@@ -369,6 +369,9 @@ Maßstab ([[Leitplanken für KI-Agenten]] Abschnitt 5, CFO 2B 1.5): **≥ 30 % w
 
 **Ergebnis:** Einzeln trägt nur die Berichtsarbeit die Schwelle, und das seit Runde 3 **ohne Annahme**. Die Größenordnung ist keine Empfehlung für ein Szenario.
 
+> [!note] Vermerk 11.12.2026: Asbest-Umfang
+> Die Zeile B1 gilt für den **ganzen** Kurzbericht. Für den PoC-Umfang „Asbest ja/nein“ ([[Entscheidungslog]] #29) fällt nur ein Teil davon an: wirksamer Anteil k = 0,125–0,7 (Annahme, schwach begründet). Bei 30 % sind das 90–538 h. Die 400-h-Schwelle wird erst ab k ≥ 0,52–0,56 erreicht. Rechnung, Kostenseite und Rechnung „400 h × 72 € × 60–70 % = 17–20 T€ gegen L“: [[Annahmen & Basiswerte]] §8.
+
 ## 4a Hebel je Cluster
 
 Grundlage: [[Ursachen-Cluster]], Kriterium „30 % des Clusters ≥ 400 PL-h“ (Teamkonstruktion, die CFO meint 30 % im Pilotprozess; [[Prüfprotokoll]] 24.11., #9). Ergebnis **ja** = auch die Untergrenze reicht; **nein** = auch die Obergrenze nicht; **unklar** = die Spanne schließt 1.333 h ein.
