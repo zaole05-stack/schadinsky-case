@@ -1,7 +1,7 @@
 ---
 typ: bericht-baustein
 status: entwurf
-stand: 2026-12-05
+stand: 2026-12-11
 geprueft: nein
 tags: [bericht, dauerbetrieb, governance, ai-act, auftragsschritt-4]
 quelle: "Gliederung nach [[Prüfraster Dauerbetrieb]] (Log #25); Fakten aus [[Leitplanken für KI-Agenten]], [[Benchmarks PoC]], [[EU AI Act – Einordnung PoC]], Vorlesung (Checkliste, Governance, Impuls 3)"
@@ -215,20 +215,28 @@ Die ersten sieben Zeilen zeigen, ob das System funktioniert. Die letzten drei ze
 
 ## 10 Kosten im Dauerbetrieb
 
-Die CFO rechnet mit 20–30 T€ im Jahr für den Dauerbetrieb (CFO 2B 1.4):
+Die CFO rechnet mit 20–30 T€ im Jahr für den Dauerbetrieb (CFO 2B 1.4). Die Tabelle zeigt ihre Obergrenzen je Posten und die Werte im Business Case:
 
-| Posten | Grenze | Beleg |
-|---|---|---|
-| Lizenzen und API | ≤ 12 T€ (≤ 1.000 €/Monat) | CFO 1C 1.1 |
-| Externe Betreuung | ≤ 3 T€ | CFO 2B 1.4 |
-| Interne Kontrolle (Qualitätssicherung) | ~5 T€, gut 80 h | CFO 2B 1.4, CFO 1B 3.4c |
-| Schulung und Weiterentwicklung | ≤ 5 T€ | CFO 2B 1.4 |
-| Pflege durch Blanco | 2.340–3.120 € (3–4 h/Monat × 65 €/h) | GF 1B 3.2a, CFO 1B 3.4d; eigener Posten nach CFO 1B 3.4b |
+| Posten | Grenze | Business Case | Beleg |
+|---|---|---|---|
+| Lizenzen und API | ≤ 12 T€ (≤ 1.000 €/Monat) | 1.020–5.580 € | CFO 1C 1.1; [[Annahmen & Basiswerte]] §7.2 |
+| Externe Betreuung | ≤ 3 T€ | 3.000 € | CFO 2B 1.4 |
+| Interne Kontrolle (Qualitätssicherung) | ~5 T€, gut 80 h | 4.950–5.362,50 € | CFO 2B 1.4, CFO 1B 3.4c |
+| Schulung und Weiterentwicklung | ≤ 5 T€ | 0–5.000 € | CFO 2B 1.4 |
+| Pflege durch Blanco | 2.340–3.120 € (3–4 h/Monat × 65 €/h) | 2.340–3.120 € | GF 1B 3.2a, CFO 1B 3.4d; eigener Posten nach CFO 1B 3.4b |
+| **Summe** | **rund 28 T€** | **11.310–22.062,50 €** | `[errechnet]`, [[Annahmen & Basiswerte]] §8.4 |
 
-Zusammen höchstens rund 28 T€ im Jahr `[errechnet]`, also im Rahmen von 20–30 T€. Die CFO zählt die Pflege als eigenen Posten neben der internen Kontrolle auf (CFO 1B 3.4b, [[Annahmen & Basiswerte]]). Ob sich beide bei der Freigabe von Regeländerungen überschneiden, ist nicht geklärt; wir rechnen vorsichtig getrennt.
+Die Obergrenzen ergeben zusammen rund 28 T€ `[errechnet]`, also im Rahmen von 20–30 T€. Im Business Case sind es 11,3–22,1 T€, vor allem weil Lizenzen und API weit unter dem Dach bleiben. Die CFO zählt die Pflege als eigenen Posten neben der internen Kontrolle auf (CFO 1B 3.4b). Ob sich beide bei der Freigabe von Regeländerungen überschneiden, ist nicht geklärt; wir rechnen vorsichtig getrennt.
+
+**Was die 400 Stunden decken** `[errechnet]`, Rechnung in [[Annahmen & Basiswerte]] §8.5:
+- Die CFO verlangt mindestens 400 freigesetzte PL-Stunden im Jahr. Damit seien „knapp 30.000 Euro“ laufende Kosten gedeckt (CFO 2B 1.5). Das stimmt nur, wenn jede freigesetzte Stunde verkauft wird: 400 h × 72 € Deckungsbeitrag = 28.800 €.
+- Neuer ist: Verkauft werden 60–70 % der freien Stunden (CFO 1B 3.4b). Bei Widersprüchen gilt die neuere Aussage. Dann bringen 400 h nur **17,3–20,2 T€**.
+- Das deckt die laufenden Kosten im Business Case, außer im ungünstigen Fall (22,1 T€). Die Obergrenzen von 28 T€ deckt es nicht. Dafür bräuchte es 556–648 freigesetzte Stunden.
+- Den Payback von 18 Monaten erreicht bei 400 h kein Fall. Dafür braucht es 515–858 Stunden, für 12 Monate 661–1.032 Stunden. **Die 400 h sind eine Untergrenze, nicht das Ziel.**
+- Wie viele Stunden frei werden, hängt am Umfang. Ein Dauerbetrieb nur mit dem Asbest-Teil erreicht bei 30 % Ersparnis die 400 h nur, wenn der Asbest-Teil mehr als 52–56 % der Berichtsarbeit abdeckt ([[Annahmen & Basiswerte]] §8.3). Der ganze Kurzbericht erreicht den Payback im günstigen und mittleren Fall (9,6 bzw. 12,2 Monate), im ungünstigen nicht (29,9 Monate; ebd. §8.7).
 
 Nicht in der Tabelle, aber in den Business Case gehören:
-- **Einführung, einmalig:** rund 22.000 €, die der Netto-Nutzen in 12 Monaten zurückbringen soll, spätestens in 18 (CFO 1B 3.4b).
+- **Einführung, einmalig:** 22.000–22.500 €. Die CFO nennt „rund 22.000 €“; gerechnet sind es 12.500 € interne Pilotzeit plus 10.000 € extern (CFO 1B 3.4b, CFO 1B 3.4d, [[Annahmen & Basiswerte]] §8.4). Der Netto-Nutzen soll sie in 12 Monaten zurückbringen, spätestens in 18 (CFO 1B 3.4b). `[offen]` Der Ausbau vom Asbest-Teil zum ganzen Kurzbericht ist darin nicht beziffert ([[Widersprüche & Datenlücken]] UR44).
 - **Azure-Abo oder größeres M365-Paket:** gibt es heute nicht. Setzt die Lösung es voraus, gehört es in die Kosten (CFO 1B 3.2e).
 - `[offen]` Das allgemeine KI-Werkzeug (Abschnitt 12) hat noch keinen Kostenposten.
 
