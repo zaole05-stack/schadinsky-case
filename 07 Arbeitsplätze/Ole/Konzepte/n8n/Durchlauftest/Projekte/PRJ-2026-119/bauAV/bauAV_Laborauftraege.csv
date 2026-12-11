@@ -1,0 +1,11 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-001,PR-01,LAB-NORD,pak_16,mg/kg,trockenmasse,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-002,PR-01,LAB-NORD,asbest,qualitativ,probe,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-003,PR-02,LAB-NORD,pcb_6,mg/kg,trockenmasse,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-004,PR-03,LAB-NORD,kmf,-,probe,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-005,PR-03,LAB-NORD,asbest,qualitativ,probe,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-006,PR-04,LAB-NORD,mkw,mg/kg,trockenmasse,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-007,PR-04,LAB-NORD,pak_16,mg/kg,trockenmasse,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-008,PR-05,LAB-NORD,asbest,qualitativ,probe,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-009,PR-06,LAB-NORD,blei,mg/kg,trockenmasse,2026-12-01
+simuliert,PRJ-2026-119,DT-A-PRJ-2026-119,DT-LA-PRJ-2026-119,DT-U-010,PR-07,LAB-NORD,quecksilber,mg/kg,trockenmasse,2026-12-01

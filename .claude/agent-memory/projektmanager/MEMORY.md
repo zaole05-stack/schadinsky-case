@@ -18,3 +18,4 @@
 - [Vorbild NovaBiotec](project_vorbild_novabiotec.md) — reales Vorbild; Ole 10.12.: Website-Infos gelten als richtig, nutzbar
 - [Erst planen](feedback_erst_planen.md) — bei geteiltem Stand reden/planen, nicht ungefragt Code bauen (08.12.)
 - [Feedback Prof 10.12.](project_feedback_1012.md) — 10.000 Zeichen GF-Bericht, Teilgutachten, Zwischenstand per Klick, nur Berlin
+- [Labor-Eingang Runde 4](project_labor_eingang_r4.md) — Oles n8n-Workflow umgebaut (11.12.), nur Unit-Tests, kein Lauf; offen R4-07, R4-10, Durchlauftest

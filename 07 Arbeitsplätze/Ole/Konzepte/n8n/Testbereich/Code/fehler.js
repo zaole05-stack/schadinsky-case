@@ -30,6 +30,19 @@ const SCHRITTE = {
   'KI bewertet Problem': 'KI bewertet einen Problemfall',
   'Mail an Sammeladresse': 'Problem-Mail verschicken',
 };
+// Runde 4 (Si5): Schlüssel, Adressen, Pfade und IDs schwärzen und die Meldung kürzen,
+// bevor sie an die KI und in die Mail geht. Die volle Meldung steht weiter im Lauf in n8n (Link unten in der Mail).
+const MAX_ZEICHEN = 300;
+const schwaerzen = t => String(t ?? '')
+  .replace(/\b(Bearer|Basic)\s+[\w.~+\/-]+=*/gi, '$1 [Schlüssel]')
+  .replace(/\b(sk|pk|key|token|api)[-_][\w-]{10,}/gi, '[Schlüssel]')
+  .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[Adresse]')
+  .replace(/https?:\/\/[^\s'"<>)]+/gi, '[Pfad]')
+  .replace(/\b[A-Za-z]:\\[^\s'",)]+/g, '[Pfad]')
+  .replace(/(^|[\s'"(=])(\/[\w.%~-]+){2,}\/?/g, '$1[Pfad]')
+  .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, '[ID]')
+  .replace(/\b(?=[\w-]*\d)(?=[\w-]*[A-Za-z])[\w-]{16,}\b/g, '[ID]');
+const kuerzen = t => (t.length > MAX_ZEICHEN ? t.slice(0, MAX_ZEICHEN - 1).trimEnd() + '…' : t);
 const nichtTechnisch = msg => {
   const t = String(msg ?? '').toLowerCase();
   if (/401|403|unauthori[sz]ed|forbidden|credential|invalid api key|authentication/.test(t)) return 'zugang';
@@ -48,8 +61,8 @@ return $input.all().map(item => {
       workflow: wf.name ?? 'unbekannt',
       knoten,
       arbeitsschritt: SCHRITTE[knoten] ?? `Schritt „${knoten}“`,
-      art: nichtTechnisch(meldung),
-      meldung,
+      art: nichtTechnisch(meldung),          // Art aus der vollen Meldung, erst danach schwärzen
+      meldung: kuerzen(schwaerzen(meldung)),
       zeit: $now.setZone('Europe/Berlin').toFormat('dd.MM.yyyy HH:mm'),
       link: e.url ?? null,
       lauf_id: e.id ?? null,

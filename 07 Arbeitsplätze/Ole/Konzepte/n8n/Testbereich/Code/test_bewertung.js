@@ -14,4 +14,22 @@ r=f_({all:()=>[{json:{error:'timeout'}}]},$)[0];
 ok(r.json.dringlichkeit==='unklar'&&r.json.ki_bewertung.includes('nicht verfügbar'),'KI-Fehler -> Mail geht trotzdem');
 r=f_({all:()=>[{json:{output:{...out,dringlichkeit:'super'}}}]},$)[0];
 ok(r.json.dringlichkeit==='unklar','unbekannte Stufe -> unklar');
+// Runde 4 (K7): bestimmte Problemarten sind immer mindestens „hoch“, auch wenn die KI ausfällt
+const mit=probleme=>()=>({itemMatching:()=>({json:{datei:'a.pdf',probleme},binary:{}})});
+const niedrig={...out,dringlichkeit:'niedrig'};
+for(const [p,name] of [
+ ['Wert 9,9 zu P-031/PCB steht so nicht bei dieser Probe im Dokument','Wert steht nicht im Dokument'],
+ ['Projektnummer 2026-0399 steht so nicht im Dokument','Kopffeld steht nicht im Dokument'],
+ ['Probe P-033 steht im Dokument, fehlt aber in den gelesenen Werten','ausgelassene Probe'],
+ ['Antwort von Claude abgeschnitten (max_tokens), Werte nicht verwendet','abgeschnittene Antwort'],
+ ['Antwort von Claude nicht lesbar (kein JSON)','unlesbare Antwort']]){
+  r=f_({all:()=>[{json:{output:niedrig}}]},mit(['Einheit fehlt zu P-1/PCB',p]))[0];
+  ok(r.json.dringlichkeit==='hoch'&&/mindestens hoch/.test(r.json.ki_bewertung),'K7 '+name+': KI sagt niedrig -> hoch');
+  r=f_({all:()=>[{json:{error:'timeout'}}]},mit([p]))[0];
+  ok(r.json.dringlichkeit==='hoch','K7 '+name+': KI fällt aus -> hoch statt unklar');
+}
+r=f_({all:()=>[{json:{output:niedrig}}]},mit(['Einheit fehlt zu P-1/PCB']))[0];
+ok(r.json.dringlichkeit==='niedrig','K7 andere Probleme: Einstufung der KI bleibt');
+r=f_({all:()=>[{json:{error:'timeout'}}]},mit(['Einheit fehlt zu P-1/PCB']))[0];
+ok(r.json.dringlichkeit==='unklar','K7 andere Probleme, KI fällt aus -> weiter unklar');
 console.log('FEHLER:',f);

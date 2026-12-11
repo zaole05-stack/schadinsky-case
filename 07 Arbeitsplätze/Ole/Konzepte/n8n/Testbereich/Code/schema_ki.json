@@ -15,7 +15,7 @@
   },
   "projekt_referenz": {
    "type": "string",
-   "description": "Projekt- oder Auftragsnummer des Kunden Schadinsky, falls genannt, sonst leer"
+   "description": "Projekt- oder Bauvorhaben-Nummer des Kunden Schadinsky, nur wenn im Bericht als Kundenangabe bezeichnet (Projekt, Ihr Zeichen, Kundenreferenz, Bauvorhaben), sonst leer, nie die Auftragsnummer des Labors"
   },
   "messungen": {
    "type": "array",
@@ -24,14 +24,14 @@
     "properties": {
      "probe": {
       "type": "string",
-      "description": "Probenbezeichnung des Kunden, z. B. P-031"
+      "description": "Probenbezeichnung des Kunden, z. B. P-204"
      },
      "parameter": {
       "type": "string"
      },
      "wert_roh": {
       "type": "string",
-      "description": "Ergebnis exakt wie im Dokument, z. B. '< 0,5', '4.800', 'nachgewiesen'"
+      "description": "Ergebnis exakt wie im Dokument, z. B. '< 0,3', '4.800', 'nachgewiesen'"
      },
      "einheit": {
       "type": "string"
@@ -44,7 +44,7 @@
      },
      "material": {
       "type": "string",
-      "description": "Material oder Probenmatrix wie im Dokument, z. B. Putz, Fugenmasse, Bodenauffüllung, falls genannt"
+      "description": "Material oder Probenmatrix wie im Dokument, z. B. Putz, Bodenbelag, Kleber, falls genannt"
      },
      "medium": {
       "type": "string",

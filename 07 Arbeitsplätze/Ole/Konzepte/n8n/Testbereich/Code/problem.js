@@ -6,6 +6,10 @@ return $input.all().map(item => {
   const probleme = j.probleme?.length ? [...vorab, ...j.probleme]
     : j.scan ? ['Eingescanntes PDF ohne Textebene – Bild-Lesen ist noch nicht eingebaut']
     : [`Dateityp nicht unterstützt: ${j.dateiname}`];
+  // K6: An die Bewertung gehen nur die Messungen der Proben, die in einem Problem genannt sind (ganzer Name, P-1 nicht in P-10).
+  const messungen = j.messungen ?? [];
+  const text = probleme.join('\n');
+  const genannt = p => !!p && new RegExp(`(?<![\\w-])${String(p).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(text);
   return {
     json: {
       datei: j.datei ?? j.dateiname,
@@ -15,7 +19,13 @@ return $input.all().map(item => {
       eingang: j.eingang,
       probleme,
       eingetragen: j.eingetragen === true,
-      messungen: j.messungen ?? [],
+      messungen,
+      messungen_gesamt: messungen.length,
+      messungen_problem: messungen.filter(m => genannt(m.probe)),
+      // K1: Verbrauch des KI-Aufrufs, damit auch Problemfälle in die Kosten eingehen
+      tokens_ein: j.tokens_ein ?? null,
+      tokens_aus: j.tokens_aus ?? null,
+      modell: j.modell ?? null,
     },
     binary: item.binary,
   };

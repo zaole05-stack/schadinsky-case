@@ -13,6 +13,8 @@ const FASERN = ['chrysotil', 'amosit', 'krokydolith', 'tremolit', 'aktinolith', 
 const flach = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 // Medium ist die Art der Probe (Feststoff, Eluat, Luft …). Alles andere im Feld „medium“ ist das Material.
 const MEDIUM = /feststoff|eluat|luft|staub|wasser|originalsubstanz/i;
+const KOPF = [['projekt_referenz', 'Projektnummer'], ['pruefbericht_nr', 'Prüfbericht-Nr.'],
+  ['labor_auftragsnummer', 'Labor-Auftragsnummer'], ['ersetzt_bericht', 'Ersetzter Bericht']];
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Muster für einen Wert als ganzes Wort: Leerzeichen flexibel, nichts davor oder danach angeklebt.
@@ -166,6 +168,13 @@ return $input.all().map((item, i) => {
       if (!gelesen.has(k)) fehlend.set(k, t[0]);
     }
   for (const p of fehlend.values()) probleme.push(`Probe ${p} steht im Dokument, fehlt aber in den gelesenen Werten`);
+  // Runde 4 (R4-02): Kopffelder müssen als ganzes Wort im Dokument stehen, sonst hat die KI sie erfunden oder verlesen.
+  // Zeilenumbruch nach Trennstrich („Altbau-⏎Sanierung“) zählt als ein Wort.
+  const vollOhneTrennung = voll.replace(/-\s+/g, '-');
+  for (const [feld, name] of KOPF) {
+    const w = flach(ki[feld]);
+    if (w && !steht(voll, w) && !steht(vollOhneTrennung, w)) probleme.push(`${name} ${w} steht so nicht im Dokument`);
+  }
 
   return {
     json: {
@@ -184,6 +193,10 @@ return $input.all().map((item, i) => {
       absender: meta.absender,
       eingang: meta.eingang,
       messungen,
+      // K1: Verbrauch des KI-Aufrufs (nur bei „Claude liest PDF“ bekannt)
+      tokens_ein: item.json.tokens_ein ?? null,
+      tokens_aus: item.json.tokens_aus ?? null,
+      modell: item.json.modell ?? null,
     },
     binary: quelle.binary,
   };

@@ -16,7 +16,19 @@ const SPALTEN = ['projekt_id', 'pruefbericht_nr', 'labor', 'labor_auftragsnummer
   'wert_art', 'wert_zahl', 'seite', 'im_laborauftrag', 'quelle', 'datei', 'eingang', 'eingetragen_am', 'ki',
   'status', 'medium', 'bezug', 'bg', 'faserart', 'gehaltsklasse', 'pruefbericht_datum', 'material'];
 
-const ohneBom = o => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k.replace(/^\uFEFF/, '').trim(), v]));
+// Runde 4 (Si4): Ein Feld, das mit =, +, @, Tab oder CR beginnt, würde Excel als Formel lesen. Davor kommt ein Hochkomma.
+// Ein „-“ am Anfang nur, wenn keine Zahl folgt („-0,5“ bleibt eine Zahl, ein einzelnes „-“ bleibt „keine Einheit“).
+const gefaehrlich = s => /^[=+@\t\r]/.test(s) || (/^-/.test(s) && s !== '-' && !/^-\s*\d/.test(s));
+const csvFeld = v => {
+  let s = v === null || v === undefined ? '' : String(v);
+  if (gefaehrlich(s)) s = "'" + s;
+  return /[",\n\r;\t]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+// Beim Wiedereinlesen das Hochkomma wieder abnehmen, damit Schlüssel gleich bleiben und es sich nicht verdoppelt.
+const ohneHochkomma = v => (typeof v === 'string' && v.startsWith("'") && gefaehrlich(v.slice(1)) ? v.slice(1) : v);
+
+// trim() entfernt auch das unsichtbare BOM-Zeichen (U+FEFF), das Excel vor die erste Spalte schreibt.
+const ohneBom = o => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k.trim(), ohneHochkomma(v)]));
 const csvItems = $('CSV lesen').all();
 const herkunft = k => { try { return $('Dateien wählen').itemMatching(k)?.json ?? null; } catch (e) { return null; } };
 
@@ -26,12 +38,18 @@ const zeilen = [];
 csvItems.forEach((it, k) => {
   const j = ohneBom(it.json);
   const von = herkunft(k);
+  if (von?.typ === 'auftraege' && (j.error || it.error))
+    gesperrt.set(von.projekt, `bauAV-Laborauftragsliste nicht lesbar (${j.error?.message ?? j.error ?? 'Fehler beim Laden'})`);
   if (von?.typ === 'werte') {
     if (j.error || it.error) gesperrt.set(von.projekt, `bestehende Ergebnis-Datei nicht lesbar (${j.error?.message ?? j.error ?? 'Fehler beim Laden'})`);
     else if (Object.keys(j).some(x => x.includes(';'))) gesperrt.set(von.projekt, 'bestehende Ergebnis-Datei wurde mit Semikolon gespeichert (Excel) und ist so nicht lesbar');
   }
   zeilen.push(j);
 });
+// Runde 4 (R4-03): Ordner, die sich nicht öffnen oder auflisten ließen -> Projekt sperren (kein Schreiben ohne Prüfung).
+for (const j of [...$('Unterordner merken').all().map(i => i.json).filter(j => j.art === 'fehler'),
+  ...$('Dateien wählen').all().map(i => i.json).filter(j => j.typ === 'fehler')])
+  if (j.projekt && !gesperrt.has(j.projekt)) gesperrt.set(j.projekt, `${j.grund}. Nichts eingetragen, bitte Ordner prüfen und Bericht erneut ablegen`);
 for (const d of $('Dateien wählen').all().map(i => i.json).filter(j => j.typ === 'werte')) {
   const gelesen = zeilen.some(z => z.projekt_id === d.projekt && z.wert_roh !== undefined);
   if (!gelesen && Number(d.groesse) > 1000 && !gesperrt.has(d.projekt))
@@ -74,8 +92,8 @@ const einheitPasst = (ist, soll) => {
   return flach(ist).replace(/\s/g, '').startsWith(s);
 };
 
-// Projekt aus dem Ordnerpfad (nur bei manueller Ablage), über den Dateinamen vom Knoten „Eingang“.
-const ordnerVon = new Map($('Eingang').all().map(i => [i.json.dateiname, i.json.projekt_ordner]).filter(([, p]) => p));
+// Projekt aus dem Ordnerpfad (nur bei manueller Ablage): „Werte prüfen“ reicht projekt_ordner durch.
+// Runde 4: kein Rückgriff mehr über den Dateinamen. Ein Mail-Anhang mit gleichem Namen wäre sonst im falschen Projekt gelandet.
 
 const projekte = new Map();                                  // projekt_id -> Zeilen aus bauAV
 for (const a of auftraege) {
@@ -84,7 +102,7 @@ for (const a of auftraege) {
 }
 
 function findeProjekt(r) {
-  const ausOrdner = r.projekt_ordner ?? ordnerVon.get(r.datei);
+  const ausOrdner = r.projekt_ordner;
   if (ausOrdner) return { projekt: ausOrdner };
   const proben = [...new Set(r.messungen.map(m => String(m.probe ?? '')))];
   const kurz = [...new Set(proben.map(norm))];
@@ -97,6 +115,9 @@ function findeProjekt(r) {
   const zeige = t => t.map(s => `${s.p} (${s.n} von ${proben.length} Proben, ${s.k} von ${r.messungen.length} Werten beauftragt)`).join(', ');
   // 1. Projektnummer im Bericht (Kundenreferenz) oder vor der Probe (25-0412-P07).
   const ref = kennung(r.projekt_referenz);
+  // Projekt, dessen Ordner nicht lesbar war, fehlt in bauAV: dann zählt der Lesefehler, nicht „steht nicht in bauAV“.
+  const gesperrtRef = ref && [...gesperrt.keys()].find(p => kennung(p) === ref);
+  if (gesperrtRef) return { projekt: gesperrtRef };
   // Projektnummer steht im Bericht, gibt es aber in bauAV nicht (Tippfehler, falsches Projekt): nicht still über Proben zuordnen.
   if (ref && !stand.some(s => kennung(s.p) === ref))
     return { fehler: `Bericht nennt Projekt ${r.projekt_referenz}, das steht nicht in bauAV` };
@@ -115,10 +136,6 @@ function findeProjekt(r) {
   return { fehler: `Bericht nennt keine Projektnummer (Auftragsnummer des Labors: ${r.labor_auftragsnummer || 'fehlt'}). ${hilfe}` };
 }
 
-const csvFeld = v => {
-  const s = v === null || v === undefined ? '' : String(v);
-  return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
 const csv = liste => [SPALTEN.join(','), ...liste.map(z => SPALTEN.map(k => csvFeld(z[k])).join(','))].join('\n') + '\n';
 const dateiname = p => String(p).replace(/[\\/:*?"<>|]/g, '-') + '_laborwerte.csv';
 const schluessel = z => z.pruefbericht_nr ? `nr:${z.pruefbericht_nr}` : `datei:${z.datei}`;
@@ -157,7 +174,7 @@ for (const b of $('Werte prüfen').all()) {
       laborauftrag_id: auftrag?.laborauftrag_id ?? '', probe_id: zurProbe[0]?.probe_id ?? '', probe: m.probe,
       labornummer: m.labornummer, parameter: m.parameter, parameter_code: auftrag?.parameter_code ?? '',
       wert_roh: m.wert_roh, einheit: m.einheit, wert_art: m.wert_art, wert_zahl: m.wert_zahl, seite: m.seite,
-      im_laborauftrag: auftrag ? 'ja' : 'nein', quelle: (r.projekt_ordner ?? ordnerVon.get(r.datei)) ? 'ordner' : 'mail',
+      im_laborauftrag: auftrag ? 'ja' : 'nein', quelle: r.projekt_ordner ? 'ordner' : 'mail',
       datei: r.datei, eingang: r.eingang, eingetragen_am: jetzt, ki: r.ki,
       status: 'eingetragen', medium: m.medium, bezug: m.bezug, bg: m.bg, faserart: m.faserart,
       gehaltsklasse: m.gehaltsklasse, pruefbericht_datum: r.pruefbericht_datum, material: m.material,

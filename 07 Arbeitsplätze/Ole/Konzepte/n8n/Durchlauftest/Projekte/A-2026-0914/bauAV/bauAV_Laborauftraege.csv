@@ -1,0 +1,11 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-011,MP-10,LAB-GEO,asbest,qualitativ,probe,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-012,MP-10,LAB-GEO,pak_16,mg/kg,trockenmasse,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-013,MP-10,LAB-GEO,benzo_a_pyren,mg/kg,trockenmasse,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-014,MP-11,LAB-GEO,pcb_6,mg/kg,trockenmasse,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-015,MP-12,LAB-GEO,asbest,qualitativ,probe,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-016,MP-12,LAB-GEO,kmf,-,probe,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-017,MP-13,LAB-GEO,mkw,mg/kg,trockenmasse,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-018,MP-13,LAB-GEO,pak_16,mg/kg,trockenmasse,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-019,MP-14,LAB-GEO,asbest,qualitativ,probe,2026-12-01
+simuliert,A-2026-0914,DT-A-A-2026-0914,DT-LA-A-2026-0914,DT-U-020,MP-15,LAB-GEO,pcp,mg/kg,trockenmasse,2026-12-01

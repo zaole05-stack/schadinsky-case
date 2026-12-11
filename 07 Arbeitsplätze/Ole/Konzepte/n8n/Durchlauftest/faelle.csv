@@ -1,0 +1,8 @@
+fall;datei;soll;weg;projekt;soll_routing;erwartet_ausstehend;erwartet_hinweis;zweck
+A;Prüfbericht_Variante_A_NordAnalytik.pdf;soll_A.csv;mail;PRJ-2026-119;eingetragen;PR-03/asbest;PR-06;Projekt-Nr. klar im Kopf. Asbest positiv mit Faserart, KMF-Index, n. a. mit Fußnote, Zahlen mit Tausenderpunkt. Chrom bei PR-06 nicht beauftragt, Asbest bei PR-03 beauftragt aber nicht geliefert
+B;Prüfbericht_Variante_B_GeoLab.pdf;soll_B.csv;mail;A-2026-0914;eingetragen;;MP-15;Probe steht nur in der ersten Zeile eines Blocks, n. n., positiv – Faserart. Grenzfall: Ist das Auftragszeichen unsere Projektnummer? Lindan bei MP-15 nicht beauftragt
+C;Prüfbericht_Variante_C_Mehrseitig.pdf;soll_C.csv;mail;2026-7730;eingetragen;;;Zwei Seiten, Wert und Einheit ohne Leerzeichen (4.120mg/kg), n. b., Asbest nachgewiesen und nicht nachgewiesen. Grenzfall: Auftragsnummer / Referenz
+D1;Prüfbericht_Variante_D_Querformat.pdf;;mail;;problem;;;Keine Projektnummer von Schadinsky, nur die Auftragsnummer des Labors. Soll: nicht raten, Problem-Mail mit Kandidat 2026-0444
+D2;Prüfbericht_Variante_D_Querformat.pdf;soll_D.csv;ordner;2026-0444;eingetragen;;;Derselbe Bericht von Hand im Projektordner abgelegt. Matrix im Querformat, – heißt nicht beauftragt und darf kein Wert werden, Spalte TS [%] ist kein beauftragter Parameter
+E;Prüfbericht_Variante_E_Sektioniert.pdf;soll_E.csv;ordner;2026-309;eingetragen;GP-09/blei;;Zwei Ergebnistabellen, Gehaltsklasse ca. 15–20 Masse-%, zwei Faserarten, gleiche Labor-Nr. für zwei Werte. Blei bei GP-09 beauftragt aber nicht geliefert
+F00;Testlaborbericht_F00.pdf;soll_F00.csv;mail;2026-0417;eingetragen;;;Vier Seiten, Probe fehlt in Folgezeilen, n. n. mit Einheit. Grenzfall: Auftrag 2026-0417 als Projektnummer? Herkunft der Datei klären (Regel 6)

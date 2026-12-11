@@ -13,12 +13,13 @@ const rows = rest.map(l => Object.fromEntries(kopf.split(',').map((k, i) => [k, 
 const m = (probe, parameter, wert_roh) => ({ probe, parameter, wert_roh, einheit: 'mg/kg', wert_art: 'zahl', wert_zahl: 1, labornummer: 'L1', seite: 2 });
 const bericht = (o) => ({ json: { status: 'gelesen', probleme: [], ki: 'claude', labor_auftragsnummer: '2026-0417', pruefbericht_nr: 'LB-0417', labor: 'Muster', datei: 'F00.pdf', absender: 'a@b.de', eingang: 'x', projekt_ordner: null, projekt_referenz: 'F00-SIM', messungen: [m('P-030', 'Asbest', 'nicht nachgewiesen'), m('P-034', 'PAK (EPA 16)', '3,1')], ...o } });
 
-function lauf(berichte, bisher = [], dateien = [], herkunft = () => null) {
+function lauf(berichte, bisher = [], dateien = [], herkunft = () => null, ordnerExtra = []) {
   const quellen = {
     'Dateien wählen': dateien.map(json => ({ json })),
     'CSV lesen': [...rows, ...bisher].map(json => ({ json })),
     'Unterordner merken': [{ json: { art: 'laborberichte', projekt: 'F00-SIM', id: 'ORD-F00' } }, { json: { art: 'laborberichte', projekt: 'F01-SIM', id: 'ORD-F01' } }, { json: { art: 'laborberichte', projekt: 'F07-SIM', id: 'ORD-F07' } }, { json: { art: 'bauAV', projekt: 'F00-SIM', id: 'X' } },
-      { json: { art: 'laborberichte', projekt: '25-0412', id: 'ORD-0412' } }, { json: { art: 'laborberichte', projekt: '25-0413', id: 'ORD-0413' } }],
+      { json: { art: 'laborberichte', projekt: '25-0412', id: 'ORD-0412' } }, { json: { art: 'laborberichte', projekt: '25-0413', id: 'ORD-0413' } },
+      ...ordnerExtra.map(json => ({ json }))],
     'Werte prüfen': berichte,
     'Eingang': [{ json: { dateiname: 'manuell.pdf', projekt_ordner: 'F01-SIM' } }, { json: { dateiname: 'F00.pdf' } }],
   };
@@ -62,9 +63,17 @@ const c = out[0].json.csv;
 ok(!c.includes(',alt,') && c.includes('bleibt') && !c.includes('fremd') && out[0].json.zeilen === 4, 'Fortschreiben: ' + c);
 
 // 6 Problemfall aus Werte prüfen läuft durch
-// 4b Manuell, Projekt nur über Eingang bekannt
-out = lauf([bericht({ datei: 'manuell.pdf' })]);
-ok(out[0].json.projektnummer === 'F01-SIM' && out[0].json.csv.includes(',ordner,'), 'Projekt über Eingang');
+// 4b Manuell: „Werte prüfen“ reicht projekt_ordner aus dem Eingang durch
+out = lauf([bericht({ datei: 'manuell.pdf', projekt_ordner: 'F01-SIM' })]);
+ok(out[0].json.projektnummer === 'F01-SIM' && out[0].json.csv.includes(',ordner,'), 'Projekt über Ordner der manuellen Ablage');
+// 5b Runde 4 (BOM): Excel schreibt ein unsichtbares Zeichen vor die erste Spalte. Die alte Zeile muss trotzdem bleiben.
+out = lauf([bericht()], [{ '\uFEFFprojekt_id': 'F00-SIM', pruefbericht_nr: 'LB-0100', wert_roh: 'bleibt-bom', probe: 'P-031', parameter: 'Asbest' }]);
+ok(out[0].json.art === 'projekt' && out[0].json.csv.includes('bleibt-bom'), 'BOM vor projekt_id: alte Zeile bleibt erhalten');
+
+// 4c Runde 4 (Aufräumen ordnerVon): Mail-Anhang mit demselben Namen wie eine manuell abgelegte Datei
+// darf nicht über den Dateinamen in deren Projekt rutschen (projekt_ordner ist bei Mails null).
+out = lauf([bericht({ datei: 'manuell.pdf', projekt_ordner: null, projekt_referenz: 'F00-SIM' })]);
+ok(out[0].json.projektnummer === 'F00-SIM' && out[0].json.csv.includes(',mail,') && !out[0].json.csv.includes(',ordner,'), 'gleicher Dateiname aus Mail -> Projekt aus dem Bericht, Quelle mail');
 
 out = lauf([bericht({ status: 'problem', probleme: ['x'] })]);
 ok(out[0].json.art === 'problem', 'Problem bleibt Problem');
@@ -151,5 +160,54 @@ ok(out.length === 1 && out[0].json.art === 'problem' && /mehrere Projekte/.test(
 // 27 Schreibweise der Projektnummer: Leerzeichen und Kleinschreibung egal
 out = lauf([bericht({ projekt_referenz: ' f00-sim ' })]);
 ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'Projektnummer tolerant verglichen');
+
+// Runde 4 (R4-03): Ordner nicht lesbar -> Projekt gesperrt, nichts geschrieben, klarer Grund
+// 28 Projektordner ließ sich nicht öffnen (Sperre aus „Unterordner merken“)
+out = lauf([bericht()], [], [], () => null, [{ projekt: 'F00-SIM', art: 'fehler', grund: 'Projektordner „F00-SIM“ nicht lesbar (404)' }]);
+ok(out.length === 1 && out[0].json.art === 'problem' && /Projektordner „F00-SIM“ nicht lesbar/.test(out[0].json.probleme[0]), 'R4-03 Projektordner nicht lesbar sperrt: ' + out[0].json.probleme?.[0]);
+// 29 Projekt, dessen Ordner nicht lesbar war, steht deshalb nicht in bauAV: Grund ist der Lesefehler, nicht „nicht in bauAV“
+out = lauf([bericht({ projekt_referenz: 'F09-SIM' })], [], [], () => null, [{ projekt: 'F09-SIM', art: 'fehler', grund: 'Projektordner „F09-SIM“ nicht lesbar (404)' }]);
+ok(out.length === 1 && /nicht lesbar/.test(out[0].json.probleme[0]) && !/nicht in bauAV/.test(out[0].json.probleme[0]), 'R4-03 Lesefehler statt „nicht in bauAV“: ' + out[0].json.probleme?.[0]);
+// 30 bauAV nicht auflistbar, Bericht manuell abgelegt -> kein Schreiben mit lauter „nicht beauftragt“
+out = lauf([bericht({ projekt_ordner: 'F01-SIM' })], [], [{ projekt: 'F01-SIM', typ: 'fehler', art: 'bauAV', grund: 'Ordner „bauAV“ von F01-SIM nicht lesbar (403)' }]);
+ok(out.length === 1 && out[0].json.art === 'problem' && /bauAV/.test(out[0].json.probleme[0]) && /nicht lesbar/.test(out[0].json.probleme[0]), 'R4-03 bauAV nicht lesbar sperrt auch manuelle Ablage');
+// 31 laborberichte nicht auflistbar -> bestehende Datei unbekannt, nicht überschreiben
+out = lauf([bericht()], [], [{ projekt: 'F00-SIM', typ: 'fehler', art: 'laborberichte', grund: 'Ordner „laborberichte“ von F00-SIM nicht lesbar (503)' }]);
+ok(out.length === 1 && out[0].json.art === 'problem' && /laborberichte/.test(out[0].json.probleme[0]), 'R4-03 laborberichte nicht lesbar sperrt');
+// 32 bauAV-Liste ließ sich nicht laden -> sperren
+out = lauf([bericht({ projekt_ordner: 'F00-SIM' })], [fehlerItem], [{ projekt: 'F00-SIM', typ: 'auftraege', id: 'A1' }],
+  k => (k === rows.length ? { projekt: 'F00-SIM', typ: 'auftraege' } : null));
+ok(out.length === 1 && out[0].json.art === 'problem' && /Laborauftragsliste/.test(out[0].json.probleme[0]), 'R4-03 bauAV-Liste nicht lesbar sperrt: ' + out[0].json.probleme?.[0]);
+// 33 Sperre betrifft nur das eine Projekt
+out = lauf([bericht({ projekt_ordner: 'F01-SIM' })], [], [{ projekt: 'F00-SIM', typ: 'fehler', art: 'bauAV', grund: 'x' }]);
+ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F01-SIM', 'R4-03 andere Projekte werden weiter geschrieben');
+
+// Runde 4 (Si4): Felder, die Excel als Formel lesen würde, werden mit Hochkomma entschärft
+// CSV wie „CSV lesen“ einlesen (Anführungszeichen, verdoppelte "")
+const leseCsv = t => {
+  const zeilen = []; let feld = '', zeile = [], q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { feld += '"'; i++; } else if (ch === '"') q = false; else feld += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { zeile.push(feld); feld = ''; }
+    else if (ch === '\n') { zeile.push(feld); zeilen.push(zeile); zeile = []; feld = ''; } else feld += ch;
+  }
+  const [k, ...r] = zeilen; return r.map(z => Object.fromEntries(k.map((x, i) => [x, z[i]])));
+};
+const boese = { pruefbericht_nr: '=HYPERLINK("http://x","PB")', datei: '+SUM(1).pdf', labor: '@Labor', labor_auftragsnummer: '-L-1',
+  messungen: [{ ...m('P-031', 'Asbest', '-0,5'), einheit: '\tmg/kg' }] };
+out = lauf([bericht(boese)]);
+const z1 = leseCsv(out[0].json.csv).find(z => z.status === 'eingetragen');
+ok(z1.pruefbericht_nr === `'=HYPERLINK("http://x","PB")` && z1.datei === "'+SUM(1).pdf" && z1.labor === "'@Labor", 'Si4 =, + und @ am Anfang bekommen ein Hochkomma');
+ok(z1.labor_auftragsnummer === "'-L-1" && z1.wert_roh === '-0,5' && z1.einheit === "'\tmg/kg", 'Si4 „-“ vor Text entschärft, „-0,5“ bleibt Zahl, Tab entschärft');
+out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', 'x'), einheit: '-' }] })]);
+ok(leseCsv(out[0].json.csv).find(z => z.status === 'eingetragen').einheit === '-', 'Si4 einzelnes „-“ (keine Einheit) bleibt');
+// Wiedereinlesen: dieselben Schlüssel, der Bericht ersetzt seine alten Zeilen, statt sie zu verdoppeln
+const eins = lauf([bericht(boese)])[0].json;
+const zwei = lauf([bericht(boese)], leseCsv(eins.csv).filter(z => z.status === 'eingetragen'))[0].json;
+ok(zwei.zeilen === eins.zeilen, `Si4 zweiter Lauf ersetzt statt verdoppelt (${eins.zeilen} -> ${zwei.zeilen})`);
+const ohneZeit = t => t.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, 'ZEIT');
+ok(ohneZeit(zwei.csv) === ohneZeit(eins.csv) && leseCsv(zwei.csv).filter(z => z.pruefbericht_nr === `'=HYPERLINK("http://x","PB")`).length === 1,
+  'Si4 Hochkomma wird beim Wiedereinlesen nicht verdoppelt');
 
 console.log('FEHLER:', fehler);

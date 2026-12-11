@@ -5,10 +5,11 @@ const f = new Function('$input', '$', code);
 let fehler = 0;
 const ok = (b, m) => { console.log((b ? 'ok   ' : 'FEHL ') + m); if (!b) fehler++; };
 
-function lauf(text, messungen, extra = {}) {
+// kopf: Kopffelder der KI-Antwort (projekt_referenz, pruefbericht_nr …). Standard leer, damit nur die Werte geprüft werden.
+function lauf(text, messungen, extra = {}, kopf = {}) {
   const meta = { json: { dateiname: 'a.pdf', text, ...extra }, binary: {} };
   const $ = n => n === 'KI wählen' ? { first: () => ({ json: { ki: 'claude' } }) } : { itemMatching: () => meta };
-  return f({ all: () => [{ json: { output: { labor_auftragsnummer: 'L1', messungen } } }] }, $)[0].json;
+  return f({ all: () => [{ json: { output: { ...kopf, messungen } } }] }, $)[0].json;
 }
 const M = (probe, parameter, wert_roh, einheit = 'mg/kg') => ({ probe, parameter, wert_roh, einheit });
 
@@ -97,5 +98,26 @@ r = lauf('P-031 PCB 1,2 mg/kg\nP-032 PCB 0,8 mg/kg\nP-033 PCB 4,0 mg/kg', [M('P-
 ok(r.status === 'problem' && r.probleme.some(p => /P-033/.test(p) && /fehlt/.test(p)), 'N6 ausgelassene Probe P-033 fällt auf');
 r = lauf('P-031 PCB 1,2 mg/kg\nHinweis zu P-031: siehe Anlage', [M('P-031', 'PCB', '1,2')]);
 ok(r.status === 'gelesen', 'N6 kein Fehlalarm, wenn alle Proben gelesen sind');
+
+// R4-02: Kopffelder müssen als ganzes Wort im Dokument stehen
+const KT = 'Prüfbericht Nr. PB-77\nProjekt: 2026-0388\nAuftrag L-55\nersetzt Bericht PB-70\nP-031 PCB 1,2 mg/kg';
+r = lauf(KT, [M('P-031', 'PCB', '1,2')], {}, { pruefbericht_nr: 'PB-77', projekt_referenz: '2026-0388', labor_auftragsnummer: 'L-55', ersetzt_bericht: 'PB-70' });
+ok(r.status === 'gelesen', 'R4-02 alle Kopffelder stehen im Dokument -> kein Alarm');
+r = lauf(KT, [M('P-031', 'PCB', '1,2')], {}, { projekt_referenz: '2026-0399' });
+ok(r.status === 'problem' && r.probleme.includes('Projektnummer 2026-0399 steht so nicht im Dokument'), 'R4-02 erfundene Projektnummer fällt auf');
+r = lauf(KT, [M('P-031', 'PCB', '1,2')], {}, { projekt_referenz: '2026-038' });
+ok(r.status === 'problem' && r.probleme.some(p => /Projektnummer 2026-038 /.test(p)), 'R4-02 Teilstück 2026-038 von 2026-0388 zählt nicht');
+r = lauf(KT, [M('P-031', 'PCB', '1,2')], {}, { pruefbericht_nr: 'PB-78', labor_auftragsnummer: 'L-56', ersetzt_bericht: 'PB-71' });
+ok(r.probleme.filter(p => /steht so nicht im Dokument$/.test(p)).length === 3, 'R4-02 Prüfbericht-Nr., Labor-Auftragsnummer und ersetzter Bericht werden auch geprüft');
+r = lauf(KT, [M('P-031', 'PCB', '1,2')], {}, { projekt_referenz: '', ersetzt_bericht: null });
+ok(r.status === 'gelesen', 'R4-02 leere Kopffelder geben keinen Alarm');
+// K1: Token und Modell gehen durch „Werte prüfen“ durch
+{
+  const meta = { json: { dateiname: 'a.pdf', text: 'P-031 PCB 1,2 mg/kg' }, binary: {} };
+  const $ = n => n === 'KI wählen' ? { first: () => ({ json: { ki: 'claude' } }) } : { itemMatching: () => meta };
+  const j = f({ all: () => [{ json: { output: { messungen: [M('P-031', 'PCB', '1,2')] }, tokens_ein: 900, tokens_aus: 300, modell: 'claude-sonnet-5' } }] }, $)[0].json;
+  ok(j.tokens_ein === 900 && j.tokens_aus === 300 && j.modell === 'claude-sonnet-5', 'K1 Token und Modell in der Ausgabe');
+  ok(lauf('P-031 PCB 1,2 mg/kg', [M('P-031', 'PCB', '1,2')]).tokens_ein === null, 'K1 ohne Token (KI liest Bericht) -> null');
+}
 
 console.log(`FEHLER: ${fehler}`);

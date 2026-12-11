@@ -1,0 +1,10 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-073,P-030,LAB-MUSTER,asbest,qualitativ,probe,2026-12-01
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-074,P-031,LAB-MUSTER,asbest,qualitativ,probe,2026-12-01
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-075,P-032,LAB-MUSTER,asbest,qualitativ,probe,2026-12-01
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-076,P-033,LAB-MUSTER,pak_16,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-077,P-033,LAB-MUSTER,pcb_6,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-078,P-034,LAB-MUSTER,pcb_6,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-079,P-034,LAB-MUSTER,pak_16,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-080,P-035,LAB-MUSTER,asbest,qualitativ,probe,2026-12-01
+simuliert,2026-0417,DT-A-2026-0417,DT-LA-2026-0417,DT-U-081,P-035,LAB-MUSTER,pak_16,mg/kg,trockenmasse,2026-12-01

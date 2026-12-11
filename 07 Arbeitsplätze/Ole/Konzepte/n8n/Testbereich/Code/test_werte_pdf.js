@@ -5,11 +5,21 @@ const f = new Function('$input', '$', fs.readFileSync(path.join(__dirname, 'wert
 let fehler = 0;
 const ok = (b, m) => { console.log((b ? 'ok   ' : 'FEHL ') + m); if (!b) fehler++; };
 const text = n => fs.readFileSync(path.join(__dirname, '..', 'fixtures', n + '.txt'), 'utf8');
-function lauf(datei, messungen) {
+// kopf: Kopffelder, wie die KI sie aus dem Bericht liest (Standard: die echten Werte aus KOPF unten).
+function lauf(datei, messungen, kopf = KOPF[datei] ?? {}) {
   const meta = { json: { dateiname: datei, text: text(datei) }, binary: {} };
   const $ = n => n === 'KI wählen' ? { first: () => ({ json: { ki: 'claude' } }) } : { itemMatching: () => meta };
-  return f({ all: () => [{ json: { output: { labor_auftragsnummer: 'x', messungen } } }] }, $)[0].json;
+  return f({ all: () => [{ json: { output: { ...kopf, messungen } } }] }, $)[0].json;
 }
+// Echte Kopfwerte aus den Textebenen (R4-02): diese dürfen keinen Fehlalarm geben.
+var KOPF = {
+  'Testlaborbericht_F00': { pruefbericht_nr: 'LB-0417', projekt_referenz: '2026-0417' },
+  'Prüfbericht_Variante_A_NordAnalytik': { pruefbericht_nr: 'PB-2026-8841', projekt_referenz: 'PRJ-2026-119' },
+  'Prüfbericht_Variante_B_GeoLab': { pruefbericht_nr: 'UL-26/0914', labor_auftragsnummer: 'A-2026-0914' },
+  'Prüfbericht_Variante_C_Mehrseitig': { pruefbericht_nr: 'LAB-7730-2026', projekt_referenz: '2026-7730' },
+  'Prüfbericht_Variante_D_Querformat': { pruefbericht_nr: 'Q-2026/4412', labor_auftragsnummer: 'RR-26-4412' },
+  'Prüfbericht_Variante_E_Sektioniert': { pruefbericht_nr: 'BGA-2026-309', projekt_referenz: '2026-309' },
+};
 const M = (probe, parameter, wert_roh, einheit) => ({ probe, parameter, wert_roh, einheit });
 const pruefe = (name, datei, ms, soll) => {
   const r = lauf(datei, ms);
@@ -100,5 +110,16 @@ const rE = pruefe('E richtig', 'Prüfbericht_Variante_E_Sektioniert', E, 'gelese
 ok(rE.messungen[0].gehaltsklasse === 'ca. 15–20 Masse-%' && rE.messungen[1].wert_zahl === 18, 'E Gehaltsklasse und KI-Wert');
 pruefe('E PAK-Wert bei Benzo(a)pyren', 'Prüfbericht_Variante_E_Sektioniert',
   E.map(m => m.parameter === 'Benzo(a)pyren' ? { ...m, wert_roh: '5.410' } : m), 'problem');
+
+// R4-02 mit echten Textebenen
+const kopfAlarm = (datei, ms, kopf) => lauf(datei, ms, kopf).probleme.filter(p => /steht so nicht im Dokument$/.test(p));
+ok(kopfAlarm('Prüfbericht_Variante_E_Sektioniert', E, { projekt_referenz: '2026-309 / Altbau-Sanierung' }).length === 0,
+  'R4-02 E: Projekt mit Trennstrich am Zeilenende („Altbau-⏎Sanierung“) gibt keinen Fehlalarm');
+ok(kopfAlarm('Prüfbericht_Variante_A_NordAnalytik', A, { projekt_referenz: '2026-0388' }).includes('Projektnummer 2026-0388 steht so nicht im Dokument'),
+  'R4-02 A: erfundene Projektnummer 2026-0388 fällt auf');
+ok(kopfAlarm('Prüfbericht_Variante_E_Sektioniert', E, { projekt_referenz: '2026-30' }).length === 1,
+  'R4-02 E: 2026-30 ist kein ganzes Wort in 2026-309');
+ok(kopfAlarm('Prüfbericht_Variante_C_Mehrseitig', C, { pruefbericht_nr: 'LAB-7731-2026' }).length === 1,
+  'R4-02 C: falsche Prüfprotokoll-Nr. fällt auf');
 
 console.log(`FEHLER: ${fehler}`);

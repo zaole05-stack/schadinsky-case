@@ -17,4 +17,25 @@ const c4=check({all:()=>[{json:{output:{},ki_fehler:'Antwort von Claude nicht le
 ok(c4.json.status==='problem'&&c4.json.probleme[0].startsWith('Antwort'),'ki_fehler -> Problem');
 const hal={...ki,messungen:[{...ki.messungen[0],wert_roh:'9,9'}]};
 ok(check({all:()=>[{json:{output:hal}}]},$(meta('P-031 PCB < 0,5 mg/kg',false)))[0].json.status==='problem','erfundener Wert -> Problem');
+// Runde 4 (R4-04/05/06, K1): volle Antwort von Claude (simplify: false)
+const voll=(text,extra={})=>parse({all:()=>[{json:{content:[{type:'text',text}],stop_reason:'end_turn',model:'claude-sonnet-5',usage:{input_tokens:1200,output_tokens:800},...extra}}]},null)[0];
+let r=voll(JSON.stringify(ki));
+ok(!r.json.ki_fehler&&r.json.output.messungen.length===1,'R4-04 volle Antwort mit stop_reason end_turn wird gelesen');
+ok(r.json.tokens_ein===1200&&r.json.tokens_aus===800&&r.json.modell==='claude-sonnet-5','K1 Token und Modell werden mitgegeben');
+r=voll(JSON.stringify(ki),{stop_reason:'max_tokens'});
+ok(/^Antwort von Claude abgeschnitten/.test(r.json.ki_fehler||'')&&r.json.tokens_aus===800,'R4-04 stop_reason max_tokens -> ki_fehler „abgeschnitten“, Token bleiben');
+r=voll('{"labor_auftragsnummer":"A","messungen":[{"probe":"P-1","parameter":"PCB","wert_roh":"1,2"');
+ok(/abgeschnitten|nicht lesbar/.test(r.json.ki_fehler||''),'R4-04 halbes JSON -> ki_fehler');
+r=parse({all:()=>[{json:{content:[{type:'thinking',thinking:'{"x":1}'},{type:'text',text:JSON.stringify(ki)}],stop_reason:'end_turn'}}]},null)[0];
+ok(!r.json.ki_fehler&&r.json.output.labor_auftragsnummer==='LAB-1','R4-04 Denk-Block wird übersprungen, nur Text zählt');
+r=voll(JSON.stringify({...ki,messungen:{probe:'P-031'}}));
+ok(/messungen/.test(r.json.ki_fehler||''),'R4-05 messungen ist keine Liste -> ki_fehler');
+r=voll(JSON.stringify({...ki,messungen:[{probe:'P-031',parameter:'PCB',wert_roh:3.1,einheit:'mg/kg'}]}));
+ok(/wert_roh/.test(r.json.ki_fehler||''),'R4-05 wert_roh als Zahl (3.100 würde zu 3,1) -> ki_fehler');
+r=voll(JSON.stringify({...ki,messungen:[{probe:null,parameter:'PCB',wert_roh:'1',einheit:'mg/kg'}]}));
+ok(/probe/.test(r.json.ki_fehler||''),'R4-05 probe fehlt -> ki_fehler');
+r=voll(JSON.stringify({...ki,messungen:[{probe:'P-1',parameter:['PCB'],wert_roh:'1',einheit:'mg/kg'}]}));
+ok(/parameter/.test(r.json.ki_fehler||''),'R4-05 parameter ist kein Text -> ki_fehler');
+r=run([{type:'text',text:JSON.stringify(ki)}]);
+ok(!r.json.ki_fehler&&r.json.tokens_ein===null&&r.json.modell===null,'ohne stop_reason und usage (simplify an): wird gelesen, Token leer');
 console.log('FEHLER:',f);

@@ -1,0 +1,13 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-061,GP-01,LAB-SUED,asbest,qualitativ,probe,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-062,GP-02,LAB-SUED,kmf,-,probe,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-063,GP-03,LAB-SUED,asbest,qualitativ,probe,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-064,GP-04,LAB-SUED,asbest,qualitativ,probe,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-065,GP-05,LAB-SUED,pak_16,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-066,GP-05,LAB-SUED,benzo_a_pyren,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-067,GP-06,LAB-SUED,pcb_6,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-068,GP-07,LAB-SUED,mkw,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-069,GP-08,LAB-SUED,blei,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-070,GP-08,LAB-SUED,zink,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-071,GP-09,LAB-SUED,pcp,mg/kg,trockenmasse,2026-12-01
+simuliert,2026-309,DT-A-2026-309,DT-LA-2026-309,DT-U-072,GP-09,LAB-SUED,blei,mg/kg,trockenmasse,2026-12-01
