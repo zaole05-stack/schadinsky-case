@@ -81,7 +81,7 @@ Anzahl Erwähnungen in den Notizen der Arbeitsplätze. Hinweis, wo man nachfrage
 | Begriff | Carlo | Elouan | Jassin | Ole |
 |---|---|---|---|---|
 | Azure |  |  |  | 9 |
-| Claude | 2 | 4 |  | 77 |
+| Claude | 2 | 3 |  | 77 |
 | Copilot |  |  |  | 10 |
 | Gemini |  |  | 12 | 2 |
 | Langflow |  |  |  | 30 |
@@ -102,7 +102,7 @@ Zählung je Person: Nutzer / KI
 | Begriff | Elouan |
 |---|---|
 | ChatGPT | 0 / 1 |
-| Claude-Modell / API | 0 / 1 |
+| Claude-Modell / API | 0 / 2 |
 | Gemini | 0 / 1 |
 | Langflow | 0 / 2 |
 | Microsoft 365 | 0 / 1 |
