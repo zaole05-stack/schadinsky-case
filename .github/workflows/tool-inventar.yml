@@ -1,0 +1,40 @@
+name: Tool-Inventar
+
+# Bei jedem Push auf main: ganzes Repo (auch alle Arbeitsplätze) nach Tools
+# und KI-Modellen durchsuchen und das Tool-Inventar neu schreiben.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "05 Lösungsansätze/3 Konzept & PoC/Tool-Inventar.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tool-inventar
+  cancel-in-progress: true
+
+jobs:
+  inventar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Repo und Chat-Daten zusammenfassen
+        run: python3 .github/tool-inventar/tool_inventar.py
+      - name: Änderung committen
+        run: |
+          if git diff --quiet; then
+            echo "Tool-Inventar unverändert."
+            exit 0
+          fi
+          git config user.name "tool-inventar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "05 Lösungsansätze/3 Konzept & PoC/Tool-Inventar.md"
+          git commit -m "Tool-Inventar automatisch aktualisiert"
+          git pull --rebase
+          git push

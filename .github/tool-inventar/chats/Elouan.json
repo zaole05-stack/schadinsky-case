@@ -1,0 +1,62 @@
+[
+ {
+  "id": "46124d45-12a0-4eb2-9aa2-a3b79dea6e48",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Langflow"
+  ],
+  "auszuege": [
+   "Ich baue jetzt den Scanner: Er liest alle n8n- und Langflow-Dateien, Python- und JS-Code im ganzen Repo und ordnet jeden Fund der Person zu, in deren Arbeitsplat"
+  ]
+ },
+ {
+  "id": "4d5cf122-5e0d-4266-acd5-3db276209da8",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "ChatGPT",
+   "Claude-Modell / API",
+   "Gemini",
+   "Langflow",
+   "Microsoft 365",
+   "Mistral",
+   "Tavily",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "mittet. **Was er heute findet:** | Wer | Plattform | KI und Dienste (Variante) | |---|---|---| | Ole | n8n, Langflow | Claude Sonnet 5 (Chat und PDF), Mistral Large, Mistral OCR, Outlook, OneDrive, Claude in Python | |",
+   "o | n8n | nur GitHub, keine KI | | Elouan | – | nichts im Repo | **So funktioniert er:** - Er liest n8n- und Langflow-Dateien, Python- und JS-Code. Pro Fund hält er fest: Tool, Modell oder Variante, Anbieter, Kostenart"
+  ]
+ },
+ {
+  "id": "5a10a0c2-da47-4523-8b0c-76c5d01faede",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "OpenAI / GPT"
+  ],
+  "auszuege": [
+   "Alle drei Testfälle erkannt: neues Modell (gpt-5-mini), unbekannter Knoten, unbekannte API. Die Testdatei ist wieder gelöscht. Ich halte noch deine neue"
+  ]
+ },
+ {
+  "id": "d745ca30-8484-4634-b820-24f504984828",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Claude-Modell / API"
+  ],
+  "auszuege": [
+   "n geschwärzt (getestet mit `sk-…` und `tvly-…`). - „Claude Code“ allein zählt nicht. Erst ein Modellname wie „Claude Sonnet“ oder „Anthropic API“ zählt, sonst wäre jede Sitzung ein Treffer. - Einen Fehlalarm habe ich beh"
+  ]
+ }
+]

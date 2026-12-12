@@ -36,3 +36,6 @@ Die Hauptsitzung arbeitet als **Projektmanager**: Rolle, Zielabgleich, Skills un
 
 ## Quellenregel (aus globalen Anweisungen)
 Für Fakten außerhalb des Case nur wissenschaftliche Publikationen, Hochschulveröffentlichungen, amtliche Statistik oder etablierte Fachjournalisten verwenden. Verbandsberichte (z. B. IDDK-Statusbericht, Monitoring-Bericht Kreislaufwirtschaft Bau) als Interessenvertretung kennzeichnen.
+
+## Tool-Inventar (Kostenrechnung)
+Am Ende jeder Sitzung `python3 .github/tool-inventar/chat_sammler.py` ausführen. Es hält fest, über welche Tools und KI-Modelle im Chat gesprochen wurde (nur kurze Auszüge, Schlüssel geschwärzt), und schreibt nach `.github/tool-inventar/chats/`. Claude Code macht das per Hook automatisch.

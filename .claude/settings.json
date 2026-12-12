@@ -1,3 +1,16 @@
 {
-  "agent": "projektmanager"
+  "agent": "projektmanager",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.github/tool-inventar/chat_sammler.py\" --hook",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
 }
