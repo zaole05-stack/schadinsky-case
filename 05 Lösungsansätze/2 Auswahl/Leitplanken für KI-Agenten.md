@@ -24,7 +24,7 @@ Alle harten Vorgaben der drei Ansprechpartner an einem Ort. **Jeder Vorschlag mu
 | Entwürfe für Berichte und Angebote | jede Behördenkommunikation | Freigaben auf der Baustelle (z. B. nach Asbestsanierung) |
 | Fristen überwachen (Analysen 1 Jahr) | schreibender Zugriff auf Systeme (CFO 2B 1.3a) | Preise, Angebote, Vergabeempfehlungen, Verträge |
 | Erinnerungen, Ablage | | kritische Kundengespräche, Reklamationen, Schlüsselkunden |
-| Abgleiche, Grenzwertvergleich, Vollständigkeit, Mengenbilanz | | Beurteilung der Repräsentativität der Probenahme |
+| Abgleiche, Grenzwertvergleich, Vollständigkeit, Mengenbilanz | | Beurteilung der Repräsentativität der Probenahme (BL 2B 1.4) |
 
 **Grundsatz:** „Da steht am Ende ein Mensch mit seinem Namen drunter – und der haftet.“ (GF 1A 1.2)
 

@@ -7,6 +7,184 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 11.12.2026 (2) – Kapitel Dauerbetrieb vor der Abgabe ([[Kapitel Dauerbetrieb – Textbausteine]], Stand 11.12.2026)
+
+**Prüfgegenstand:** ganzes Kapitel, §1–§13, „Was noch fehlt“ und Persona-Notiz (295 Zeilen, `geprueft: nein`). Seit der Prüfung vom 05.12. (unten) ist nur §10 geändert (Commit c758ac9). Das Kapitel bedient Auftragsschritt 4, §10 auch Schritt 3. **Geprüft gegen:** Volltexte Iteration 1 und 3 (GF, CFO, BL); [[Annahmen & Basiswerte]] §7.2, §8.3–§8.5, §8.7 (und Z. 745); [[Widersprüche & Datenlücken]] #2, UA1, UR5, UR25, UR40, UR43–UR45; [[Entscheidungslog]] #19, #24–#29 und „Offene Entscheidungen“; [[Feedback Prof 10.12.md|Feedback Prof 10.12.]]; [[Analyse Team-PoC (10.12.)]]; [[Leitplanken für KI-Agenten]] §1, §2, §4, §6; [[KI-Agent vs. Chatbot vs. Workflow]]; [[EU AI Act – Einordnung PoC]]; [[Benchmarks PoC]] §0, §2, §4, A4; [[Recherche Lizenz- und Nutzungskosten K1]] (Stack A); meine Prüfung vom 05.12. (M1–M6, L1–L12). Zeilen (Z.) beziehen sich auf das Kapitel am 11.12.2026. **Schwere:** schwer / mittel / leicht.
+
+**Urteil: nicht abgabereif.** Zahlen und Zitate stimmen. Alle §10-Codes sind belegt, alle §10-Rechnungen gehen auf. Keine Aussage ist falsch, keine simulierte Aussage steht als Fakt. Das Kapitel beschreibt aber den Dauerbetrieb des Laborwerte-Workflows aus Log #24 (ganzer Kurzbericht, Kapitel 3, 4 und 7, Einfrieren am 08.12.). Der geltende PoC-Umfang nach Log #28/#29 ist das Teilgutachten Asbest ja/nein, nur Berlin, mit Zwischenstand per Klick. Er kommt nur in §10 vor. Außerdem ist die Typfrage (UR45) weiter offen. **Von den 18 Mängeln vom 05.12. ist keiner vollständig behoben.** L9 ist nur teilweise behoben: Die Kontrolle ist jetzt mit 60–65 €/h gerechnet.
+
+Stichprobe: 58 Einträge, davon alle 13 Code-Fundstellen in §10 (Vollprüfung) und 45 Stichproben in §1–§9 und §11–§13 (rund 75 % der übrigen Code-Fundstellen).
+**Ergebnis:** 50 belegt · 6 abgeleitet (davon 1 als `[Vorschlag]` gekennzeichnet, 5 ohne Kennzeichnung) · 2 unbelegt · 0 falsch.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Kap. Z. 218 | CFO rechnet mit 20–30 T€ im Jahr | CFO 2B 1.4 | belegt | Wortlaut: „Tragbar sind höchstens 20.000 bis 30.000 Euro“. Das ist eine Obergrenze, keine Erwartung | „hält höchstens 20–30 T€ für tragbar“ |
+| 2 | Kap. Z. 222 | Lizenzen und API ≤ 1.000 €/Monat | CFO 1C 1.1 | belegt | – | – |
+| 3 | Kap. Z. 223 | Externe Betreuung ≤ 3 T€ | CFO 2B 1.4 | belegt | – | – |
+| 4 | Kap. Z. 224 | Kontrolle ~5 T€, gut 80 h | CFO 2B 1.4, CFO 1B 3.4c | belegt | – | – |
+| 5 | Kap. Z. 225 | Schulung und Weiterentwicklung ≤ 5 T€ | CFO 2B 1.4 | belegt | – | – |
+| 6 | Kap. Z. 226 | Pflege 3–4 h/Monat | GF 1B 3.2a | belegt | – | – |
+| 7 | Kap. Z. 226 | 65 €/h für Blanco | CFO 1B 3.4d | belegt | – | – |
+| 8 | Kap. Z. 226, 229 | Pflege als eigener Posten neben der Kontrolle | CFO 1B 3.4b | belegt | Aufzählung „Lizenzen, externe Betreuung, interne Kontrolle, Pflege“ | – |
+| 9 | Kap. Z. 232 | 400 h decken „knapp 30.000 Euro“ | CFO 2B 1.5 | belegt | – | – |
+| 10 | Kap. Z. 233 | 60–70 % der freien Stunden werden verkauft; neuere Aussage gilt | CFO 1B 3.4b | belegt | Regel „neueste Information“ richtig angewandt (It. 3 vor It. 1) | – |
+| 11 | Kap. Z. 239 | Einführung „rund 22.000 €“; 12 Monate, spätestens 18 | CFO 1B 3.4b, 3.4d | belegt | 3.4d: „gut 12.000 Euro“ für 200 h; 12.500 € ist die Rechnung 100 × 65 + 100 × 60, stimmt | „10.000 € extern“ ohne Code: CFO 1A 1.1 / CFO 2B 1.5 ergänzen (leicht) |
+| 12 | Kap. Z. 240 | Kein Azure-Abo, sonst Kostenposten | CFO 1B 3.2e | belegt | – | – |
+| 13 | Kap. Z. 243 | Netto rechnen; Amortisation ab Dauerbetrieb | CFO 1B 3.4a, 3.4b | belegt | – | – |
+| 14 | Kap. Z. 23 | Zitat „ein Mensch mit seinem Namen drunter“ | GF 1A 1.2 | belegt | – | – |
+| 15 | Kap. Z. 26 | „Alles, was das Haus verlässt …“ | GF 2B 1.3 | abgeleitet | Wortlaut steht in GF 1A 1.2, nicht in GF 2B 1.3 (L1 vom 05.12., offen) | GF 1A 1.2 ergänzen |
+| 16 | Kap. Z. 27–28 | Schreiben nur nach Freigabe; DATEV nur Exporte | CFO 2B 1.3a | belegt | – | – |
+| 17 | Kap. Z. 38–40 | Keine Bewertung, keine Handlungsempfehlung, kein AVV-Schlüssel in Grenzfällen | GF 2B 1.3 | belegt | – | – |
+| 18 | Kap. Z. 41 | Repräsentativität der Probenahme nicht beurteilen | GF 2B 1.3 | **unbelegt** | Steht nicht bei GF 2B 1.3, sondern bei BL 2B 1.4 („die Beurteilung, ob die Probenahme repräsentativ war“). M1 vom 05.12., offen | Code BL 2B 1.4 |
+| 19 | Kap. Z. 42, 44 | Keine Signatur im eANV; keine Preise und Vergabe | GF 2B 1.3 | belegt | – | – |
+| 20 | Kap. Z. 43 | Kein Versand an Kunden oder Behörden | GF 2B 1.3 | abgeleitet | „Kunden“ steht in GF 1A 1.2 (L1, offen) | GF 1A 1.2 ergänzen |
+| 21 | Kap. Z. 45 | „Das sind zwei verschiedene Dinge.“ | GF 1B 3.3b | belegt | – | – |
+| 22 | Kap. Z. 46 | Keine Änderung in bauAV oder DATEV | GF 2B 1.4a | abgeleitet | GF 2B 1.4a gilt „während des Piloten“. Für den Dauerbetrieb trägt nur CFO 2B 1.3a (L5, offen) | `[abgeleitet]` oder GF-Code nur für den Pilot |
+| 23 | Kap. Z. 48 | Darf: Plausibilität, Grenzwertvergleich, Fristen | GF 1A 1.2, BL 2B 1.4 | belegt | BL 2B 1.4 nennt „das Alter der Analysen und andere Fristen“ | – |
+| 24 | Kap. Z. 55 | Stufenplan des GF mit weiter / anpassen / stoppen | GF 2B 1.5 | belegt | – | – |
+| 25 | Kap. Z. 55 | „Der Laborwerte-Workflow gehört zur zweiten Stufe.“ | – | abgeleitet | ohne Kennzeichnung (L6, offen) | `[abgeleitet]` |
+| 26 | Kap. Z. 62 | PoC mit erfundenen Fällen | GF 1B 3.4b | belegt | Beleg „Log #24“ ist überholt, siehe S1 | Log #28/#29 |
+| 27 | Kap. Z. 63 | Datenschutz, Versicherer, Zustimmung der Auftraggeber, Baseline | GF 1B 3.5, GF 1B 3.1b, CFO 1B 3.3, CFO 2B 1.2 | belegt | – | – |
+| 28 | Kap. Z. 64 | Vier-Augen-Prinzip mit Blanco „oder einem erfahrenen Kollegen“ | BL 1A 1.5 | belegt | BL 1A 1.5 trägt nur „Vier-Augen-Prinzip mit mir“. Die Kollegen stehen in BL 2B 1.4 und BL 1B 3.2a (L2, offen; gilt auch für Z. 103) | BL 1B 3.2a ergänzen |
+| 29 | Kap. Z. 66 | Vollbetrieb ausgeschlossen, Unterschrift eines Ingenieurs | GF 1A 1.2, GF 1B 3.1b | belegt | – | – |
+| 30 | Kap. Z. 71 | 600–900 €, 2–3 Wochen, drei Wochen vor dem Pilot | GF 1B 3.5 | belegt | – | – |
+| 31 | Kap. Z. 72 | Zitat „Fehlt eins davon, ist das Thema durch.“ | GF 1B 3.4a | belegt | – | – |
+| 32 | Kap. Z. 73 | Zitat „Ohne diese Antwort starten wir nicht.“ | GF 1B 3.1b | belegt | – | – |
+| 33 | Kap. Z. 75 | Abbruchkriterien unterschrieben von Blanco, CFO und GF | GF 1B 3.1a | belegt | – | – |
+| 34 | Kap. Z. 76 | Baseline vier Wochen; 20–30 Vorgänge | CFO 2B 1.2, CFO 1A 1.4 | belegt | – | – |
+| 35 | Kap. Z. 77 | Blanco räumt die Bausteine auf; nur SharePoint | BL 1B 3.1 | belegt | – | – |
+| 36 | Kap. Z. 79 | GF höchstens drei Monate; CFO zuletzt „dreimonatiger Pilot“ | GF 2B 1.4a, CFO 1B 3.5b | belegt | Zitate stimmen. `[offen]` „strittig“ widerspricht aber UA1 (3 Monate) und der Regel „neueste Information“ (M5 vom 05.12., offen) | siehe Mängel |
+| 37 | Kap. Z. 79, 155 | „CFO Iteration 1“: sechs Monate; monatlich kündbar, keine Vorauszahlung | – | belegt | Steht in CFO 1A 1.1 und CFO 2B 1.5 (Volltext It. 1, Z. 194). Ohne Code (L3, offen) | Codes eintragen |
+| 38 | Kap. Z. 86–88 | Rollen: Blanco fachlich, CFO kaufmännisch, Anbieter Technik; kein IT-Mitarbeiter | GF 1B 3.2a | belegt | – | – |
+| 39 | Kap. Z. 89 | Vertretung; letzter freigegebener Stand | GF 1B 3.2b | belegt | – | – |
+| 40 | Kap. Z. 90, 97 | Entscheidung durch GF; ohne CFO keine Unterschrift | GF 2B 1.4b | belegt | – | – |
+| 41 | Kap. Z. 93 | 17–18 Mitarbeitende | – | **unbelegt** | ohne Quelle; Widerspruch #1 (L12, offen) | Quelle oder Verweis auf #1 |
+| 42 | Kap. Z. 105 | „Vertreter wird benannt“; Haus soll nicht am GF hängen | GF 1B 3.2b, GF 1B 1.5a | belegt | Der GF hat den Kollegen mit rund 20 Jahren im Abfallmanagement schon im Blick (L7, offen) | ergänzen |
+| 43 | Kap. Z. 118 | Nur der freigegebene Stand in SharePoint | GF 1B 3.2b, BL 1B 3.5b | belegt | – | – |
+| 44 | Kap. Z. 125 | „Es bleibt bei Exporten und Dateien. Eine neue Insel entsteht nicht.“ | GF 1A 1.3 | abgeleitet (als `[Vorschlag]`) | Das GF-Zitat ist belegt. §10 Z. 222 rechnet aber mit Stack A: n8n Cloud und Supabase „fest“ ([[Annahmen & Basiswerte]] Z. 745). Siehe Mangel M8 | siehe Mängel |
+| 45 | Kap. Z. 141 | Labor C kürzt auf „P7“ | BL 1B 3.4b | belegt | – | – |
+| 46 | Kap. Z. 142 | Asbest positiv gegen „nicht nachgewiesen“ wird immer geklärt | BL 1B 3.5a | belegt | – | – |
+| 47 | Kap. Z. 144 | Fundstelle je Wert, Ampel, eigene Word-Vorlage | BL 1A 1.5 | belegt | – | – |
+| 48 | Kap. Z. 162 | 5 %, gut 80 h, rund 5.000 €; Stichproben durch Blanco; PL-Prüfung zählt in die Bearbeitungszeit | CFO 1B 3.4c | belegt | – | – |
+| 49 | Kap. Z. 175 | Fünf bis acht Zeilen im Jahr, alle paar Jahre ein Umbau | BL 1B 3.5b | belegt | – | – |
+| 50 | Kap. Z. 177 | Testsatz erfunden; Blanco bietet anonymisierte echte Fälle an | GF 1B 3.4b, BL 2B 1.5 | belegt | – | – |
+| 51 | Kap. Z. 180 | „Die Abbruchkriterien des Piloten gelten im Dauerbetrieb weiter“ | GF 1B 3.1a | abgeleitet | Der GF setzt sie für den Pilot. „10.000 € extern“ (Z. 186) und „sechs Wochen Eingewöhnung“ (Z. 183) passen nicht auf den Dauerbetrieb. Ohne Kennzeichnung (M2 vom 05.12., offen) | `[Vorschlag]`; zwei Kriterien anpassen |
+| 52 | Kap. Z. 181–187 | Sieben Kriterien | GF 1B 3.1a | belegt | Inhalt vollständig und richtig | – |
+| 53 | Kap. Z. 197, 199 | Zitat „einen Arbeitstag … einen halben“; Durchlaufzeit | GF 2B 1.2 | belegt | – | – |
+| 54 | Kap. Z. 204–208 | 73 → 80 %; Liste wird neu eingeführt; B2B; 6–12 Monate | CFO 1B 3.5b | belegt | Z. 206 ohne „und deren Umsatz“ (L8, offen) | ergänzen |
+| 55 | Kap. Z. 251 | Heutige inoffizielle Nutzung von ChatGPT | GF 1B 3.3a | belegt | 3.3a: mündliche Regel, „Ob sich jeder immer daran hält, weiß ich nicht“. „Inoffizielle Nutzung“ wörtlich in 3.3b | – |
+| 56 | Kap. Z. 263 | Eine Seite KI-Regel, Entwurf CFO, Datenschutzberater; offizielles Werkzeug | GF 1B 3.3b | belegt | – | – |
+| 57 | Kap. Z. 272 | Mündliche Regel: keine Namen, Adressen, Objektbefunde | GF 1B 3.3a | belegt | – | – |
+| 58 | Kap. Z. 278 | Nur ein internes Projekt zur Zeit | GF 1B 1.6a | belegt | – | – |
+
+### Zahlen in §10 (nachgerechnet)
+
+| Stelle | Kapitel | Nachrechnung | Ergebnis |
+|---|---|---|---|
+| Z. 227, 229 | Obergrenzen „rund 28 T€“ | 12 + 3 + 5 + 5 + 3,12 = 28,12 T€ | stimmt |
+| Z. 222–227 | L 11.310–22.062,50 € | günstig 1.020 + 3.000 + 4.950 + 0 + 2.340 = 11.310; ungünstig 5.580 + 3.000 + 5.362,50 + 5.000 + 3.120 = 22.062,50 | stimmt mit §7.2/§8.4 |
+| Z. 232 | 400 × 72 € | 28.800 € | stimmt |
+| Z. 233 | 17,3–20,2 T€ | 400 × 72 × 0,6 = 17.280; × 0,7 = 20.160 | stimmt mit §8.5 |
+| Z. 234 | 556–648 h für 28 T€ | 28.000 / 50,4 = 555,6; 28.000 / 43,2 = 648,1 | stimmt mit §8.5. Mit 28.120 € wären es 558–651 h (Rundung, kein Mangel) |
+| Z. 235 | 18 Monate: 515–858 h | (11.310 + 22.000 × 12/18) / 50,4 = 515,4; (22.062,50 + 22.500 × 12/18) / 43,2 = 857,9 | stimmt mit §8.3 |
+| Z. 235 | 12 Monate: 661–1.032 h | 33.310 / 50,4 = 660,9; 44.562,50 / 43,2 = 1.031,5 | stimmt mit §8.3 |
+| Z. 235 | 400 h: 18 Monate in keinem Fall | günstig: 22.000 / ((400 × 50,4 − 11.310) / 12) = 29,8 Monate | stimmt mit §8.5 |
+| Z. 236 | k-Schwelle 52–56 % | 400 / 768 = 0,521; 400 / 720 = 0,556 | stimmt mit §8.3 |
+| Z. 236 | V: 9,6 / 12,2 / 29,9 Monate | günstig 22.000 / (27.397,2 / 12) = 9,6; ungünstig 22.500 / (9.041,5 / 12) = 29,9; mittel 12,2 nach §8.7 | stimmt mit §8.7 |
+| Z. 239 | I 22.000–22.500 € | 100 × 65 + 100 × 60 + 10.000 = 22.500 | stimmt mit §8.4 |
+
+**Alle Zahlen in §10 stimmen.** Die Mängel in §10 liegen in der Deutung (M7, M9, L13).
+
+### Mängel nach Schwere
+
+**Schwer**
+
+| # | Datei, Zeile | Mangel | Fundstelle | Vorschlag |
+|---|---|---|---|---|
+| S1 | Kap. Z. 16, 17, 62, 131, 136, 153, 165–173, 269, 287 | **Falscher Gegenstand.** Das Kapitel beschreibt den Dauerbetrieb des Laborwerte-Workflows nach Log #24: ganzer Kurzbericht, „Kapitel 3, 4 und 7 vorbefüllen“ (Z. 136), System-Prompt „beim Einfrieren am 08.12.“ nach [[Benchmarks PoC]] §2 (Z. 131, 287), Schleifengrenze A4 (Z. 153). Seit 10.12. gilt nach Log #28/#29 (Prof gesetzt, #26): PoC = Teilgutachten Asbest ja/nein, nur Berlin, Zwischenstand per Klick, Gesamtgutachten nur als Erweiterung. Davon steht nur in §10 etwas (Z. 236, 239). Es fehlen: (a) der Asbest-Zuschnitt im Gegenstand, in der Stufentabelle und im Inventar; (b) eine Stufe „Ausbau vom Asbest-Teil zum ganzen Kurzbericht“ mit eigener Go-Entscheidung, obwohl §10 selbst zeigt, dass nur der ganze Kurzbericht die CFO-Kriterien erreicht (Log „Offene Entscheidungen“, Umfang im Business Case); (c) „nur Berlin“ als Grenze der Regeltabelle in Pilot und Regressionstest; (d) der Zwischenstand per Klick in Rechten (§5), Monitoring (§9) und Inventar (§12). Die Benchmarks v5.2 messen den Klärfall-Agenten S50, den nach [[Analyse Team-PoC (10.12.)]] Z. 20 niemand mehr baut. Ob am 08.12. ein Prompt eingefroren wurde, ist im Vault nicht nachweisbar. Leitfrage „passt das Kapitel zum PoC-Umfang Asbest-Berlin?“: **nein** | Log #28, #29; [[Feedback Prof 10.12.md\|Feedback Prof 10.12.]] Z. 24–35; [[Widersprüche & Datenlücken]] UR43, UR44, UR35; [[Analyse Team-PoC (10.12.)]] Z. 20, 107 | Z. 16 und Stufe 0 auf Log #28/#29 umstellen. Ausbaustufe Asbest → ganzer Kurzbericht in §3 aufnehmen, Ausbaukosten als `[offen]` (UR44). „Nur Berlin“ in §5/§8. Zwischenstand in §5, §9, §12. §6 und „Was noch fehlt“ #2 auf den Prompt des Asbest-PoC beziehen oder das Datum streichen |
+| S2 | Kap. Z. 16, 129–153; ganzes Kapitel | **Typ nicht festgelegt, Agentenrahmen ohne Agent.** Das Kapitel sagt nirgends, ob im Dauerbetrieb ein Agent läuft. §6/§7 behandeln das System wie einen Agenten: System-Prompt mit Eskalation, „höchstens sechs Schleifen“ nach A4. A4 ist ein K.-o.-Kriterium nur für V1, die Agent-Variante ([[Benchmarks PoC]] Z. 565). Nach [[Analyse Team-PoC (10.12.)]] Z. 17–21 enthält kein Strang einen Agenten. Asbest ja/nein ist eine Tabellenregel (Log „Offene Entscheidungen“ Z. 45). UR45 ist offen. Der Auftrag heißt „Einsatzbereiche für KI-Agenten“. M4 vom 05.12. war mittel. Jetzt ist der Mangel schwer, weil der Agent, auf den sich A4 bezog, entfallen ist | [[KI-Agent vs. Chatbot vs. Workflow]] (Faustregel, „Falle für die Präsentation“); UR45; Log #19 (nur mündlich) | Typ in §1 festlegen, sobald UR45 entschieden ist. Bei „Workflow“: offen so nennen, mit #19 begründen und die Schleifengrenze streichen oder auf einen benannten Agenten-Anteil beschränken. Bei einem Agenten-Anteil (z. B. Zuordnung „P7“): A4 nur auf diesen Anteil beziehen. **Die Entscheidung trifft Nutzer/Team, nicht der Autor** |
+
+**Mittel**
+
+| # | Datei, Zeile | Mangel | Fundstelle | Vorschlag |
+|---|---|---|---|---|
+| M1 | Kap. Z. 41 | Code GF 2B 1.3 für Repräsentativität (unbelegt). Seit 05.12. offen | BL 2B 1.4 | BL 2B 1.4. Auch in [[Leitplanken für KI-Agenten]] §1 |
+| M2 | Kap. Z. 180–187 | Pilot-Abbruchkriterien als GF-Aussage auf den Dauerbetrieb übertragen; „10.000 € extern“ und „sechs Wochen“ passen nicht. Seit 05.12. offen | GF 1B 3.1a | `[Vorschlag]`; Pilotbudget durch das Kostendach CFO 1C 1.1 ersetzen |
+| M3 | Kap. Z. 212 | „`[offen]` Fehlerquote heute“, obwohl BL eine Schätzung gibt: etwa 3 von 10 mit Korrekturen, 1 von 10 mit zweiter Runde. UR5 setzt sie als Vergleichswert. Seit 05.12. offen | BL 1B 3.2b; UR5 | Schätzung als Ausgangswert nennen |
+| M5 | Kap. Z. 79 | Pilotdauer „strittig“, obwohl UA1 drei Monate setzt (Blanco plus ein PL, 200 h) und CFO 1B 3.5b neuer ist als CFO 1A 1.1 / 2B 1.5. Seit 05.12. offen | W&D #2, #9, UA1 | „3 Monate (UA1)“, Widerspruch in einem Satz |
+| M6 | ganzes Kapitel | Es fehlen: IT-Sicherheit und Schlüssel (wer hält API-Schlüssel und Dienstkonten), Ablauf bei einem Vorfall, Eingangskanal (Sammelpostfach, UR25) und Rückgabe oder Löschung bei Vertragsende (CFO 1B 3.3). Seit 05.12. offen | KI-Governance Folie 4; UR25; CFO 1B 3.3 | je ein bis zwei Sätze, gekennzeichnet |
+| M7 | Kap. Z. 236 | **Szenario A ohne Payback-Aussage.** Für den Asbest-Teil nennt das Kapitel nur die 400-h-Schwelle (k > 0,52–0,56). Laut §8.7 erreicht A bei 30 % Ersparnis den Payback in 12 Monaten nie, in 18 Monaten nur im günstigen Fall ab k ≥ 0,67. Paybackwerte stehen nur für V, obwohl der PoC A baut. Außerdem heißt es, V „erreicht den Payback im … mittleren Fall (12,2)“. 12,2 Monate verfehlen die 12-Monats-Vorgabe und halten nur „spätestens 18“ | [[Annahmen & Basiswerte]] §8.3, §8.7; CFO 1B 3.4b | Je einen Satz zu A (12 Monate nie, 18 nur günstig ab k ≥ 0,67) und zu V („12 Monate nur günstig, 18 Monate günstig und mittel“) |
+| M8 | Kap. Z. 125, 269; vgl. Z. 222 | **Stack und Datenort passen nicht zu den Kosten.** §5 sagt „Es bleibt bei Exporten und Dateien. Eine neue Insel entsteht nicht.“ Im Inventar stehen Anbieter und Serverort auf `[offen]`. §10 rechnet aber mit Stack A: n8n Cloud, Mistral EU und Supabase, „n8n und Supabase fest“ ([[Annahmen & Basiswerte]] Z. 745). Supabase ist ein eigener Datenspeicher und darf laut Recherche dort verarbeiten, wo Unterauftragnehmer Einrichtungen haben (K1 Z. 182, P24). Damit ist GF 1B 3.4a nicht abgeglichen. UR40: Der PoC läuft auf Claude/Gemini, also wechselt das Modell vor dem Pilot. Das Kapitel nennt diesen Wechsel nicht | GF 1A 1.3, GF 1B 3.4a; UR40; [[Recherche Lizenz- und Nutzungskosten K1]] Z. 84–88, 182, 196 | Stack nennen, den die Kosten unterstellen. Datenort je Dienst als Voraussetzung vor Stufe 1 (Z. 70 ff.). Modellwechsel PoC → Pilot als Auslöser des Regressionstests (Z. 170) ausdrücklich nennen. „Keine neue Insel“ einschränken |
+| M9 | Kap. Z. 234 | Das Kapitel sagt, 400 h decken die laufenden Kosten „außer im ungünstigen Fall“. Es fehlt, dass das ein ausdrückliches CFO-Kriterium verletzt: „Die laufenden Kosten müssen ab dem ersten Monat des Dauerbetriebs durch den Nutzen gedeckt sein.“ War L9 vom 05.12. Mit der neuen 400-h-Rechnung ist es mittel | CFO 2B 1.4 (Volltext It. 1, Z. 184) | Kriterium nennen und der Rechnung zuordnen |
+
+**Leicht**
+
+| # | Datei, Zeile | Mangel | Vorschlag |
+|---|---|---|---|
+| L1–L8, L10–L12 | wie 05.12. (Z. 26/43, 64/103, 155, 175, 46, 55, 105, 206, §11, 101, 93) | unverändert offen; Zeilen sind gleich geblieben | wie 05.12. |
+| L13 | Kap. Z. 218 | „rechnet mit 20–30 T€“; die CFO sagt „tragbar höchstens“ | Wortlaut übernehmen |
+| L14 | Kap. Z. 239 | „10.000 € extern“ ohne Code | CFO 1A 1.1 / CFO 2B 1.5 |
+| L15 | Kap. Z. 286–289 | „Was noch fehlt“: #2 hängt am Einfrieren vom 08.12. (S1). #4 „Prüfung durch den Prüfer“ ist zweimal erledigt (05.12., 11.12.) | Liste nachziehen |
+| L16 | Kap. Kopf Z. 12–17 | Nach [[Feedback Prof 10.12.md\|Feedback Prof 10.12.]] gilt für den Bericht ein Umfang von 10.000 Zeichen. Laut Folgerung der Notiz (Z. 44, Team, nicht Prof) werden diese Bausteine „nur noch als Anhang“ geführt. Das Kapitel sagt nicht, welche Teile in den Haupttext kommen | Ein Satz zum Zweck: Anhang; Kernsätze für den Haupttext markieren |
+
+**Markierungen:** `[errechnet]` (Z. 227, 229, 231) und `[abgeleitet]` (Z. 103, 175) stimmen. Ohne Kennzeichnung bleiben die Schlüsse in Z. 46, 55 und 180.
+
+### Typ-Prüfung
+
+Leitfrage: Steht der Lösungsweg vorher fest? **Ja.** Der Weg lautet: Laborwert lesen, Probe zuordnen, Asbest ja/nein nach Tabellenregel, Ampel, Entwurf. Das ist ein **Workflow mit KI-Extraktion**. Offen könnte der Weg nur bei der Zuordnung einer gekürzten Probennummer („P7“, BL 1B 3.4b) sein. Diesen Teil baut nach [[Analyse Team-PoC (10.12.)]] aber niemand als Agenten. Das Kapitel nennt das System nicht Agent; es heißt dort „Laborwerte-Workflow“. Mit System-Prompt, Eskalation und Schleifengrenze trägt es aber den Rahmen eines Agenten (S2). Nach der Definition von [[KI-Agent vs. Chatbot vs. Workflow]] ist das kein Etikettenschwindel im Wortlaut. In der Sache verkauft es einen Workflow aber mit den Kontrollen eines Agenten. Log #19 erlaubt „Workflow“ als Ergebnis. #19 beruht nur auf einer mündlichen Aussage ohne schriftlichen Beleg.
+
+### Konsistenz
+
+- **[[Annahmen & Basiswerte]]:** Alle §10-Zahlen stimmen mit §7.2, §8.3, §8.4, §8.5 und §8.7. Die alte Angabe „höchstens rund 28 T€“, die §8.4 rügt, ist durch die Spalte Business Case ersetzt. Die Deutung zu Szenario A ist unvollständig (M7).
+- **[[Widersprüche & Datenlücken]]:**
+  - UR44 ist richtig zitiert (Z. 239).
+  - UR43 (Bezug der 30-%-Hürde) wird nicht genannt. Z. 197 bezieht die 30 % auf „je Bericht“, ohne zu sagen, ob der ganze Bericht oder der Asbest-Teil gemeint ist. Das gehört zu S1.
+  - UA1 (M5), UR5 (M3), UR25 (M6) und UR40 (M8) sind nicht beachtet.
+  - UR45 ist offen (S2).
+- **[[Entscheidungslog]]:**
+  - #26 (der Prof gilt als gesetzt) und #28/#29 sind im Kapitel außer in §10 nicht umgesetzt (S1).
+  - #19 deckt einen Workflow, verlangt aber eine Begründung im Bericht ([[Analyse Team-PoC (10.12.)]] Z. 21).
+  - Die Persona-Notiz (Z. 292) ist korrekt gekennzeichnet.
+- **Leitplanken:** Alle eingehalten.
+  - Freigabe durch einen Menschen: §1, Z. 66.
+  - EU-Datenschutz: Z. 72, mit der Lücke M8.
+  - Pilot extern ≤ 10 T€: Z. 186, 239.
+  - Lizenzen ≤ 1.000 €/Monat: Z. 154, 203, 222.
+  - DATEV tabu: Z. 28, 121.
+- **Simulierte Aussagen:** Keine `[simuliert]`-Aussage steht als Fakt. Das simulierte CFO-Argument aus §8.3 ist nicht übernommen.
+- **EU AI Act (§11) gegen [[EU AI Act – Einordnung PoC]]:**
+  - Stimmt überein: kein Anhang I oder III, Art. 4 seit 02.02.2025, mildere Fassung seit 27.07.2026, VO (EU) 2026/1744, „wohl auch Anbieter“, Art. 50 Abs. 2 offen.
+  - Offen bleibt L10: „minimal“ ist die Einteilung der Vorlesung, die Art.-6-Leitlinien liegen nur als Entwurf vor, und eine Neuprüfung bei neuem Zweck fehlt.
+  - Für den Asbest-Zuschnitt ändert sich an der Einordnung nichts.
+  - Quellen: EUR-Lex und Kommission (Stufe A). Die Quellenregel ist eingehalten.
+
+### Gegenpositionen
+
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| Dauerbetrieb des „Laborwerte-Workflows“ (S1) | „Ihr beschreibt den Dauerbetrieb eines Systems, das ihr nicht gebaut habt. Euer PoC ist Asbest ja/nein für Berlin. Wo stehen Teilgutachten, Zwischenstand und der Ausbau?“ | Gegenstand auf Log #28/#29 umstellen; Ausbaustufe mit Go-Entscheidung; Zwischenstand und „nur Berlin“ aufnehmen. Eine Fragerunde gibt es nicht mehr (#27). Klären lässt sich nur im Unterricht |
+| Typ (S2) | „Wo entscheidet hier ein Agent? Ihr habt einen Workflow mit Prompt. Schritt 4 verfehlt den Auftrag ‚KI-Agenten‘.“ | UR45 entscheiden. Entweder offen „Workflow“ nach #19, dann #19 beim Prof bestätigen lassen, weil es nur mündlich belegt ist. Oder einen kleinen Agenten-Anteil bauen und messen (z. B. Zuordnung „P7“) und nur darauf A4 anwenden |
+| Wirtschaftlichkeit des Dauerbetriebs (§10, M7, M9) | „Der Asbest-Teil allein trägt sich nach eurer eigenen Rechnung nicht: Payback in 12 Monaten nie, laufende Kosten ab Monat 1 nicht sicher gedeckt (CFO 2B 1.4). Warum sollte die CFO unterschreiben?“ | Offen sagen: Der Dauerbetrieb lohnt sich nur als Stufenplan bis zum ganzen Kurzbericht. Die Ausbaukosten sind `[offen]` (UR44). w (UP8) in der Pilot-Baseline messen. Vorher keine Empfehlung „Dauerbetrieb nur Asbest“ |
+| Datenschutz und Stack (M8) | „Ihr rechnet mit n8n Cloud und Supabase, schreibt aber ‚keine neue Insel‘ und ‚Anbieter offen‘. Erfüllt Stack A die drei Bedingungen des GF?“ | Stack nennen. Den Datenort je Dienst (Mistral EU-Endpunkt, n8n Cloud, Supabase `eu-central-1`, Unterauftragnehmer) als Voraussetzung vor Stufe 1 aufnehmen |
+| Blancos Zeit (§4, vom 05.12.) | „Alles hängt an Blanco, und der Vertreter ist der GF, der nicht mehr der Engpass sein will.“ | Benannten Vertreter einsetzen (L7). Blancos gewonnene Prüfzeit gegenrechnen (BL 1B 3.2a) |
+
+### Empfehlung
+
+**Abgabereif: nein.** Vor der Abgabe am 16.12. nötig:
+1. S1: Gegenstand, Stufen, Rechte, Monitoring und Inventar auf Asbest-Berlin mit Zwischenstand umstellen; Ausbaustufe aufnehmen.
+2. S2: Den Typ festlegen, sobald UR45 entschieden ist. §6/§7 daran anpassen.
+3. M1–M3, M5, M6 vom 05.12. einarbeiten. Die meisten sind Ein-Satz-Korrekturen.
+4. M7–M9 in §10 und §5 ergänzen.
+
+Die leichten Mängel können nachgezogen werden, wenn das Kapitel nur als Anhang dient (L16). Die Codes sollten aber stimmen, weil der Prof im Anhang nachliest.
+
+**Nachbessern:**
+- Projektmanager als Autor des Kapitels. Rolle P4 ist laut [[Analyse Team-PoC (10.12.)]] Z. 22 unbesetzt.
+- S2: Entscheidung durch Nutzer/Team (UR45).
+- M1 in [[Leitplanken für KI-Agenten]] §1: wer die Leitplanken verantwortet.
+
+---
+
 ## Prüfung 11.12.2026 – PoC-Umfang Asbest-Berlin: [[Widersprüche & Datenlücken]], [[Schwachstellen]], [[Annahmen & Basiswerte]] §8, [[Entscheidungsvorlage Asbest-Regel]]
 
 **Prüfgegenstand:** Änderungen vom 11.12. nach [[Entscheidungslog]] #28/#29 und [[Feedback Prof 10.12.md|Feedback Prof 10.12.]]: Widersprüche & Datenlücken (Kopf Z. 21–25, Zählung Z. 176, Abschnitt 0 Z. 182–200, UA24, UP2, UR33–UR42), Schwachstellen (Nachtrag Z. 21–29, S53 Z. 111), Annahmen & Basiswerte (Hinweis Z. 26–28, §8 Z. 590–756; Vermerk [[Problemkosten]] Z. 372), Entscheidungsvorlage Asbest-Regel (neu, 68 Z.). **Geprüft gegen:** Volltexte Iteration 1 und 3 (BL, CFO, GF), Muster KB 25-0815 (pdftotext), [[Feedback Prof 10.12.md|Feedback Prof 10.12.]], [[Grenzwerte Berlin Brandenburg – Entscheidungslogik]], [[Muster – Kurzbericht Schadstofferkundung]], [[Datenvertrag Team-PoC]] Z. 129–131, `werte.js` (Ole), `kern.js` und `grenzwerte_regeln_BE_BB.json` (Jassin). Alle Zahlen in §8.3–8.7 und §8.4 nachgerechnet (rund 60 Werte).
