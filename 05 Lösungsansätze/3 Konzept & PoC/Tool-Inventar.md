@@ -1,0 +1,120 @@
+---
+typ: inventar
+tags: [kosten, tools, poc, automatisch]
+---
+
+# Tool-Inventar (automatisch erzeugt)
+
+> [!warning] Nicht von Hand bearbeiten
+> Diese Datei schreibt `.github/tool-inventar/tool_inventar.py` bei jedem Push neu.
+> Zweck: Grundlage der Kostenrechnung im Business Case. Was hier steht, ist im Code oder in einem
+> Workflow **nachgewiesen**. Abo-Stufe, Hosting und Nutzungsmenge stehen nicht im Code: die fragt man ab.
+
+## 1 Plattformen
+
+| Plattform | Wer | Dateien |
+|---|---|---|
+| Langflow | Ole | 2 |
+| n8n | Carlo | 1 |
+| n8n | Flo | 2 |
+| n8n | Jassin | 2 |
+| n8n | Ole | 2 |
+
+## 2 Tools und Modelle (nachgewiesen)
+
+| Tool | Variante / Modell | Anbieter | Kostenart | Wer | Fundstellen |
+|---|---|---|---|---|---|
+| Claude (Chat-Modell) | claude-sonnet-5 | Anthropic | API, pro Token | Ole | 1 |
+| Claude (Dokument/PDF) | claude-sonnet-5 | Anthropic | API, pro Token | Ole | 1 |
+| Claude SDK | – | Anthropic | API, pro Token | Ole | 3 |
+| Gemini (Chat-Modell) | models/gemini-3.5-flash-lite | Google | API, pro Token (Gratis-Kontingent möglich) | Jassin | 1 |
+| GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Flo | 1 |
+| GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Jassin | 1 |
+| Langflow (Komponente) | – | Langflow / DataStax | Open Source; Hosting offen | Ole | 3 |
+| Mistral (Chat-Modell) | mistral-large-latest | Mistral AI | API, pro Token | Carlo | 1 |
+| Mistral (Chat-Modell) | mistral-large-latest | Mistral AI | API, pro Token | Ole | 1 |
+| Mistral OCR (Dokument lesen) | – | Mistral AI | API, pro Seite | Ole | 1 |
+| OneDrive | – | Microsoft 365 | M365-Lizenz | Ole | 1 |
+| Outlook | – | Microsoft 365 | M365-Lizenz | Ole | 2 |
+| Tavily (Websuche) | – | Tavily | API, pro Suche (Gratis-Kontingent möglich) | Jassin | 2 |
+| pytest (Tests) | – | Open Source | kostenlos | Ole | 2 |
+| python-docx (Word erzeugen) | – | Open Source | kostenlos | Ole | 2 |
+
+## 3 Je Person
+
+### Carlo
+- **n8n**: `07 Arbeitsplätze/Carlo/Schadisnky_S50.json`
+- Mistral (Chat-Modell) · mistral-large-latest · Mistral AI: `07 Arbeitsplätze/Carlo/Schadisnky_S50.json`
+
+### Flo
+- **n8n**: `07 Arbeitsplätze/Jassin/PoC/n8n/Vorlage – Schadinsky - F00 - erster Durchlauf (Flo).json`; `07 Arbeitsplätze/Ole/Konzepte/n8n/Flo – Eingang Laborwerte (Stub).json`
+- GitHub (Dateien laden) · – · GitHub: `07 Arbeitsplätze/Jassin/PoC/n8n/Vorlage – Schadinsky - F00 - erster Durchlauf (Flo).json`
+
+### Jassin
+- **n8n**: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Schadinsky – F00 – mit Grenzwert-Pfad (Jassin).json`
+- Gemini (Chat-Modell) · models/gemini-3.5-flash-lite · Google: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`
+- GitHub (Dateien laden) · – · GitHub: `07 Arbeitsplätze/Jassin/PoC/n8n/Schadinsky – F00 – mit Grenzwert-Pfad (Jassin).json`
+- Tavily (Websuche) · – · Tavily: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/bauen.py`
+
+### Ole
+- **Langflow**: `07 Arbeitsplätze/Ole/PoC-Test/TEST Laborwerte Langflow.json`; `07 Arbeitsplätze/Ole/PoC/langflow/Laborwerte-Workflow.json`
+- **n8n**: `07 Arbeitsplätze/Ole/Konzepte/n8n/Labor-Eingang (Ole).json`; `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
+- Claude (Chat-Modell) · claude-sonnet-5 · Anthropic: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
+- Claude (Dokument/PDF) · claude-sonnet-5 · Anthropic: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
+- Claude SDK · – · Anthropic: `07 Arbeitsplätze/Ole/PoC/laborwerte/lesen.py`; `07 Arbeitsplätze/Ole/PoC/langflow/Laborwerte-Workflow.json`; `07 Arbeitsplätze/Ole/PoC/langflow/baue_flow.py`
+- Langflow (Komponente) · – · Langflow / DataStax: `07 Arbeitsplätze/Ole/PoC-Test/TEST Laborwerte Langflow.json`; `07 Arbeitsplätze/Ole/PoC/langflow/Laborwerte-Workflow.json`; `07 Arbeitsplätze/Ole/PoC/langflow/baue_flow.py`
+- Mistral (Chat-Modell) · mistral-large-latest · Mistral AI: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
+- Mistral OCR (Dokument lesen) · – · Mistral AI: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
+- OneDrive · – · Microsoft 365: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
+- Outlook · – · Microsoft 365: `07 Arbeitsplätze/Ole/Konzepte/n8n/Labor-Eingang (Ole).json`; `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
+- pytest (Tests) · – · Open Source: `07 Arbeitsplätze/Ole/PoC/tests/test_lesen_ausgabe_lauf.py`; `07 Arbeitsplätze/Ole/PoC/tests/test_werte_einlesen.py`
+- python-docx (Word erzeugen) · – · Open Source: `07 Arbeitsplätze/Ole/PoC/laborwerte/ausgabe.py`; `07 Arbeitsplätze/Ole/PoC/tests/test_lesen_ausgabe_lauf.py`
+
+## 4 Unbekannte Knoten (Katalog ergänzen)
+
+Keine. Jeder gefundene Knoten ist im Katalog zugeordnet.
+
+## 5 Nur in Notizen erwähnt (keine Nutzung belegt)
+
+Anzahl Erwähnungen in den Notizen der Arbeitsplätze. Hinweis, wo man nachfragen sollte, kein Nachweis.
+
+| Begriff | Carlo | Elouan | Jassin | Ole |
+|---|---|---|---|---|
+| Azure |  |  |  | 9 |
+| Claude | 2 | 4 |  | 77 |
+| Copilot |  |  |  | 10 |
+| Gemini |  |  | 12 | 2 |
+| Langflow |  |  |  | 30 |
+| Mistral | 22 |  | 1 | 40 |
+| OpenAI / GPT |  |  |  | 10 |
+| Power Automate |  |  |  | 31 |
+| Tavily |  |  | 11 |  |
+| n8n Cloud | 5 |  |  | 8 |
+
+## 6 Aus Chats (Claude Code / Codex)
+
+Stellen, an denen in den KI-Sitzungen über ein Tool gesprochen wurde. Gesammelt von
+`chat_sammler.py` auf dem Rechner jeder Person. **Erwähnt heißt nicht genutzt**:
+Nutzer-Aussagen wiegen mehr als KI-Antworten.
+
+Zählung je Person: Nutzer / KI
+
+| Begriff | Elouan |
+|---|---|
+| ChatGPT | 0 / 1 |
+| Claude-Modell / API | 0 / 1 |
+| Gemini | 0 / 1 |
+| Langflow | 0 / 2 |
+| Microsoft 365 | 0 / 1 |
+| Mistral | 0 / 1 |
+| OpenAI / GPT | 0 / 1 |
+| Tavily | 0 / 1 |
+| n8n Tarif/Hosting | 0 / 1 |
+
+
+## 7 Was der Scanner nicht sieht (abfragen)
+
+- n8n: Cloud oder selbst gehostet, welcher Tarif (Starter/Pro), Anzahl Ausführungen pro Monat
+- KI-Modelle: eigener API-Schlüssel oder Gratis-Kontingent, Tokens pro Lauf
+- Tools außerhalb des Repos (z. B. ChatGPT im Browser, lokale Skripte, die nicht hochgeladen sind)
+- Microsoft 365: bei Schadinsky vorhanden oder Test-Tenant des Teams

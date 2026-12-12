@@ -7,3 +7,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Tool-Inventar: lokaler Name für den Chat-Sammler
+.github/tool-inventar/.person
