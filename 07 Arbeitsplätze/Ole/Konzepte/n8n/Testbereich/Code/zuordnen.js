@@ -9,12 +9,16 @@
 // Die Auftragsnummer des Labors wird gespeichert, aber nicht zum Zuordnen genutzt (sie steht nicht in bauAV).
 // Nachtrag 10.12.: Projekt nur, wenn alle Proben passen. Projektnummer vor der Probe und projekt_referenz zählen zuerst,
 // bei gleichen Probennummern entscheiden die Parameter, sonst Problem mit Kandidatenliste. Neue Spalte material.
+// 13.12. Datenvertrag Team-PoC (Stand 10.12., Abschnitte D, F, H): Status vollstaendig/ausstehend/klaerung mit klaerung_grund,
+// version (Korrekturbericht = höher), medium_labor statt medium, asbest_befund, verfahren_labor.
 
-// Die letzten Spalten (ab status) sind ein Vorschlag für den Feldvertrag mit Flo/Jassin, angehängt, damit nichts verrutscht.
+// Spalten 1–22 und ihre Reihenfolge bleiben. „medium“ heißt jetzt „medium_labor“ (gleiche Stelle).
+// Die vier neuen Spalten ab version hängen hinten an, damit nichts verrutscht.
 const SPALTEN = ['projekt_id', 'pruefbericht_nr', 'labor', 'labor_auftragsnummer', 'laborauftrag_id',
   'probe_id', 'probe', 'labornummer', 'parameter', 'parameter_code', 'wert_roh', 'einheit',
   'wert_art', 'wert_zahl', 'seite', 'im_laborauftrag', 'quelle', 'datei', 'eingang', 'eingetragen_am', 'ki',
-  'status', 'medium', 'bezug', 'bg', 'faserart', 'gehaltsklasse', 'pruefbericht_datum', 'material'];
+  'status', 'medium_labor', 'bezug', 'bg', 'faserart', 'gehaltsklasse', 'pruefbericht_datum', 'material',
+  'version', 'asbest_befund', 'verfahren_labor', 'klaerung_grund'];
 
 // Runde 4 (Si4): Ein Feld, das mit =, +, @, Tab oder CR beginnt, würde Excel als Formel lesen. Davor kommt ein Hochkomma.
 // Ein „-“ am Anfang nur, wenn keine Zahl folgt („-0,5“ bleibt eine Zahl, ein einzelnes „-“ bleibt „keine Einheit“).
@@ -57,7 +61,20 @@ for (const d of $('Dateien wählen').all().map(i => i.json).filter(j => j.typ ==
 }
 
 const auftraege = zeilen.filter(z => z.projekt_id && z.probe_id && z.parameter_code && z.wert_roh === undefined);
-const bisher = zeilen.filter(z => z.projekt_id && z.wert_roh !== undefined);
+// Zeilen aus einer Ergebnis-Datei vor dem Datenvertrag: Status „eingetragen“, Spalte „medium“, keine Version.
+const mediumLabor = s => (/feststoff/i.test(s ?? '') ? 'feststoff' : /eluat/i.test(s ?? '') ? 'eluat' : /luft/i.test(s ?? '') ? 'luft' : '');
+const aufVertrag = z => {
+  const { medium, ...n } = z;
+  if (n.medium_labor === undefined) n.medium_labor = mediumLabor(medium);
+  if (n.status === 'eingetragen') {
+    const fremd = n.im_laborauftrag === 'nein';
+    n.status = fremd ? 'klaerung' : 'vollstaendig';
+    if (fremd && !n.klaerung_grund) n.klaerung_grund = 'nicht beauftragt';
+  }
+  if (n.status !== 'ausstehend') n.version = Number(n.version) || 1;
+  return n;
+};
+const bisher = zeilen.filter(z => z.projekt_id && z.wert_roh !== undefined).map(aufVertrag);
 const ablage = new Map($('Unterordner merken').all().map(i => i.json)
   .filter(j => j.art === 'laborberichte').map(j => [j.projekt, j.id]));
 
@@ -158,17 +175,42 @@ for (const b of $('Werte prüfen').all()) {
   // Gleicher Bericht noch einmal oder Korrekturbericht: alte Zeilen ersetzen, andere Berichte bleiben unberührt.
   const weg = new Set([schluessel({ pruefbericht_nr: r.pruefbericht_nr, datei: r.datei })]);
   if (r.ersetzt_bericht) weg.add(`nr:${r.ersetzt_bericht}`);
-  const liste = neu.get(projekt).filter(z => !weg.has(schluessel(z)) && z.status !== 'ausstehend');
+  // Version (Datenvertrag D): erster Bericht 1, Korrekturbericht eine höher als der ersetzte (mindestens 2).
+  // Derselbe Bericht noch einmal eingelesen behält seine Version.
+  const stand = neu.get(projekt);
+  const hoechste = k => Math.max(0, ...stand.filter(z => schluessel(z) === k).map(z => Number(z.version) || 1));
+  const version = hoechste(schluessel({ pruefbericht_nr: r.pruefbericht_nr, datei: r.datei }))
+    || (r.ersetzt_bericht ? Math.max(1, hoechste(`nr:${r.ersetzt_bericht}`)) + 1 : 1);
+  const liste = stand.filter(z => !weg.has(schluessel(z)) && z.status !== 'ausstehend');
   const ap = projekte.get(projekt) ?? [];
   const hinweise = [];
   for (const m of r.messungen) {
     const zurProbe = ap.filter(a => gleicheProbe(a.probe_id, m.probe));
     const auftrag = zurProbe.find(a => passtParameter(a.parameter_code, m.parameter));
     const wo = `${m.probe}/${m.parameter}`;
-    if (!auftrag) hinweise.push(`Nicht beauftragt: ${wo} = ${m.wert_roh} (${zurProbe.length ? 'Parameter' : 'Probe'} nicht im bauAV-Laborauftrag)`);
-    else if (!einheitPasst(m.einheit, auftrag.einheit_soll)) hinweise.push(`Einheit ${m.einheit} zu ${wo} passt nicht zum Auftrag (${auftrag.einheit_soll})`);
+    // Status (Datenvertrag F): Jeder Grund macht aus der Zeile eine Klärung. Der Wert bleibt trotzdem stehen.
+    const gruende = [];
+    if (!auftrag) {
+      gruende.push('nicht beauftragt');
+      hinweise.push(`Nicht beauftragt: ${wo} = ${m.wert_roh} (${zurProbe.length ? 'Parameter' : 'Probe'} nicht im bauAV-Laborauftrag)`);
+    } else if (!einheitPasst(m.einheit, auftrag.einheit_soll)) {
+      gruende.push(`Einheit ${m.einheit} statt ${auftrag.einheit_soll}`);
+      hinweise.push(`Einheit ${m.einheit} zu ${wo} passt nicht zum Auftrag (${auftrag.einheit_soll})`);
+    }
     const doppelt = liste.find(z => z.status !== 'ausstehend' && gleicheProbe(z.probe, m.probe) && flach(z.parameter) === flach(m.parameter));
-    if (doppelt) hinweise.push(`${wo} steht schon aus Bericht ${doppelt.pruefbericht_nr || doppelt.datei} (${doppelt.wert_roh}) – Korrektur? Beide Zeilen bleiben stehen`);
+    if (doppelt) {
+      gruende.push(`doppelt zu Bericht ${doppelt.pruefbericht_nr || doppelt.datei}`);
+      hinweise.push(`${wo} steht schon aus Bericht ${doppelt.pruefbericht_nr || doppelt.datei} (${doppelt.wert_roh}) – Korrektur? Beide Zeilen bleiben stehen`);
+    }
+    if (m.wert_art === 'nicht_bestimmt') {
+      gruende.push('Wert fehlt');
+      hinweise.push(`Wert fehlt: ${wo} = ${m.wert_roh} (vom Labor nicht bestimmt)`);
+    }
+    // Datenvertrag H: Asbest-Befund nicht eindeutig -> Klärung (GF 1B 3.1a), nie stillschweigend als Befund eintragen.
+    if (m.asbest_befund === 'unklar') {
+      gruende.push('Asbest-Befund unklar');
+      hinweise.push(`Asbest-Befund unklar: ${wo} = ${m.wert_roh}`);
+    }
     liste.push({
       projekt_id: projekt, pruefbericht_nr: r.pruefbericht_nr, labor: r.labor, labor_auftragsnummer: r.labor_auftragsnummer,
       laborauftrag_id: auftrag?.laborauftrag_id ?? '', probe_id: zurProbe[0]?.probe_id ?? '', probe: m.probe,
@@ -176,8 +218,9 @@ for (const b of $('Werte prüfen').all()) {
       wert_roh: m.wert_roh, einheit: m.einheit, wert_art: m.wert_art, wert_zahl: m.wert_zahl, seite: m.seite,
       im_laborauftrag: auftrag ? 'ja' : 'nein', quelle: r.projekt_ordner ? 'ordner' : 'mail',
       datei: r.datei, eingang: r.eingang, eingetragen_am: jetzt, ki: r.ki,
-      status: 'eingetragen', medium: m.medium, bezug: m.bezug, bg: m.bg, faserart: m.faserart,
+      status: gruende.length ? 'klaerung' : 'vollstaendig', medium_labor: m.medium_labor, bezug: m.bezug, bg: m.bg, faserart: m.faserart,
       gehaltsklasse: m.gehaltsklasse, pruefbericht_datum: r.pruefbericht_datum, material: m.material,
+      version, asbest_befund: m.asbest_befund, verfahren_labor: m.verfahren_labor, klaerung_grund: gruende.join('; '),
     });
   }
   neu.set(projekt, liste);
@@ -197,6 +240,7 @@ for (const [p, liste] of neu) {
 
 const speichern = [...neu.entries()].map(([p, liste]) => ({
   json: { art: 'projekt', projektnummer: p, ordner_id: ablage.get(p), datei_name: dateiname(p), zeilen: liste.length,
-    ausstehend: liste.filter(z => z.status === 'ausstehend').length, csv: csv(liste) },
+    ausstehend: liste.filter(z => z.status === 'ausstehend').length,
+    klaerung: liste.filter(z => z.status === 'klaerung').length, csv: csv(liste) },
 }));
 return [...speichern, ...probleme];

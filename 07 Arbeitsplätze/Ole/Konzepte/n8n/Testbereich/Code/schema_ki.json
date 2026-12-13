@@ -57,6 +57,10 @@
      "bestimmungsgrenze": {
       "type": "string",
       "description": "Bestimmungsgrenze für diesen Parameter genau wie im Dokument, falls genannt"
+     },
+     "verfahren": {
+      "type": "string",
+      "description": "Prüfverfahren oder Norm für diesen Parameter genau wie im Dokument, z. B. PLM oder TEM, falls genannt, sonst leer"
      }
     },
     "required": [

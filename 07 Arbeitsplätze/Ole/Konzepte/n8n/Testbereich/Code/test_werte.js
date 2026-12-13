@@ -57,7 +57,7 @@ ok(r.status === 'problem', 'S5 Zahl ohne Einheit fällt auf');
 
 // Fehlalarme
 r = lauf('P-040 Asbest nachgewiesen (Chrysotil)', [M('P-040', 'Asbest', 'nachgewiesen (Chrysotil)', '')]);
-ok(r.status === 'gelesen' && r.messungen[0].wert_art === 'positiv' && r.messungen[0].faserart === 'chrysotil', 'nachgewiesen (Chrysotil) -> positiv, Faserart');
+ok(r.status === 'gelesen' && r.messungen[0].wert_art === 'positiv' && r.messungen[0].faserart === 'Chrysotil', 'nachgewiesen (Chrysotil) -> positiv, Faserart wie im Dokument');
 r = lauf('P-031 PCB <0,5 mg/kg', [M('P-031', 'PCB', '< 0,5')]);
 ok(r.status === 'gelesen', 'Leerzeichen „< 0,5“ gegen „<0,5“');
 r = lauf('P-031 PCB > 100 mg/kg', [M('P-031', 'PCB', '>100')]);
@@ -73,7 +73,7 @@ ok(r.status === 'gelesen' && r.messungen[0].wert_zahl === 35, 'KMF-Index als Zah
 
 // Zusatzfelder
 r = lauf('P-031 PCB < 0,5 mg/kg TS BG 0,5', [{ ...M('P-031', 'PCB', '< 0,5', 'mg/kg TS'), medium: 'Feststoff', bezug: 'TS', bestimmungsgrenze: '0,5' }]);
-ok(r.status === 'gelesen' && r.messungen[0].medium === 'Feststoff' && r.messungen[0].bezug === 'TS' && r.messungen[0].bg === 0.5, 'Medium, Bezug, BG übernommen');
+ok(r.status === 'gelesen' && r.messungen[0].medium_labor === 'feststoff' && r.messungen[0].bezug === 'TS' && r.messungen[0].bg === 0.5, 'Medium (klein, wie im Datenvertrag), Bezug, BG übernommen');
 r = lauf('Keine Werte', []);
 ok(r.status === 'problem' && r.probleme[0] === 'Keine Messwerte erkannt', 'leer -> Problem');
 
@@ -90,9 +90,9 @@ r = lauf('BG PCB 0,5 mg/kg\nP-031 PCB 1,2 mg/kg', [{ ...M('P-031', 'PCB', '1,2')
 ok(r.status === 'gelesen' && r.messungen[0].bg === 0.5, 'N3 BG „0,5 mg/kg“ -> 0,5');
 // N4: Material ist kein Medium
 r = lauf('P-031 Floor-Flex-Platte PCB 1,2 mg/kg', [{ ...M('P-031', 'PCB', '1,2'), medium: 'Floor-Flex-Platte' }]);
-ok(r.messungen[0].material === 'Floor-Flex-Platte' && r.messungen[0].medium === null, 'N4 Material im Feld medium wandert nach material');
+ok(r.messungen[0].material === 'Floor-Flex-Platte' && r.messungen[0].medium_labor === null, 'N4 Material im Feld medium wandert nach material');
 r = lauf('P-031 Putz Eluat PCB 1,2 mg/kg', [{ ...M('P-031', 'PCB', '1,2'), medium: 'Eluat', material: 'Putz' }]);
-ok(r.messungen[0].material === 'Putz' && r.messungen[0].medium === 'Eluat', 'N4 Medium Eluat bleibt, Material Putz bleibt');
+ok(r.messungen[0].material === 'Putz' && r.messungen[0].medium_labor === 'eluat', 'N4 Medium Eluat bleibt, Material Putz bleibt');
 // N6: Probe steht im Dokument, fehlt aber in der KI-Antwort
 r = lauf('P-031 PCB 1,2 mg/kg\nP-032 PCB 0,8 mg/kg\nP-033 PCB 4,0 mg/kg', [M('P-031', 'PCB', '1,2'), M('P-032', 'PCB', '0,8')]);
 ok(r.status === 'problem' && r.probleme.some(p => /P-033/.test(p) && /fehlt/.test(p)), 'N6 ausgelassene Probe P-033 fällt auf');
@@ -119,5 +119,62 @@ ok(r.status === 'gelesen', 'R4-02 leere Kopffelder geben keinen Alarm');
   ok(j.tokens_ein === 900 && j.tokens_aus === 300 && j.modell === 'claude-sonnet-5', 'K1 Token und Modell in der Ausgabe');
   ok(lauf('P-031 PCB 1,2 mg/kg', [M('P-031', 'PCB', '1,2')]).tokens_ein === null, 'K1 ohne Token (KI liest Bericht) -> null');
 }
+
+// Datenvertrag Team-PoC (Stand 10.12.), Abschnitt D (Laborwert) und H (Asbest)
+// asb: eine Asbest-Messung P-040 mit diesem Wert, der Wert steht so im Dokument
+const asb = (wert, text = `P-040 Asbest ${wert}`) => lauf(text, [M('P-040', 'Asbest', wert, '')]);
+let a = asb('nicht nachgewiesen').messungen[0];
+ok(a.asbest_befund === 'nicht_nachgewiesen', 'DV-H „nicht nachgewiesen“ -> asbest_befund nicht_nachgewiesen');
+r = asb('nicht nachgewiesen', 'P-040 Asbest nicht\nnachgewiesen');
+ok(r.status === 'gelesen' && r.messungen[0].asbest_befund === 'nicht_nachgewiesen', 'DV-H Zeilenumbruch „nicht⏎nachgewiesen“ -> nicht_nachgewiesen');
+a = asb('nachgewiesen (Chrysotil)').messungen[0];
+ok(a.asbest_befund === 'nachgewiesen' && a.faserart === 'Chrysotil', 'DV-H „nachgewiesen (Chrysotil)“ -> nachgewiesen, Faserart Chrysotil');
+r = asb('positiv – Aktinolit');
+ok(r.status === 'gelesen' && r.messungen[0].asbest_befund === 'nachgewiesen' && r.messungen[0].faserart === 'Aktinolit', 'DV-H „positiv – Aktinolit“ -> nachgewiesen, Faserart wörtlich');
+r = asb('n. n. – geprüft');
+ok(r.status === 'gelesen' && r.messungen[0].wert_art === 'nn' && r.messungen[0].asbest_befund === 'nicht_nachgewiesen', 'DV-H „n. n. – geprüft“ -> nn, nicht_nachgewiesen: ' + r.messungen[0].wert_art);
+a = asb('Spuren').messungen[0];
+ok(a.asbest_befund === 'nachgewiesen' && a.gehaltsklasse === 'Spuren', 'DV-H „Spuren“ -> nachgewiesen, Gehaltsklasse Spuren (Bewertung macht der Grenzwert-Strang)');
+a = asb('ca. 1–5 Ma.-%').messungen[0];
+ok(a.asbest_befund === 'nachgewiesen' && a.gehaltsklasse === 'ca. 1–5 Ma.-%', 'DV-H Gehaltsklasse ohne Wort -> nachgewiesen');
+a = asb('nachgewiesen (Chrysotil, Amosit)').messungen[0];
+ok(a.faserart === 'Chrysotil, Amosit', 'DV-H zwei Faserarten bleiben beide stehen: ' + a.faserart);
+r = asb('kein Asbest nachgewiesen');
+ok(r.messungen[0].wert_art === 'negativ' && r.messungen[0].asbest_befund === 'nicht_nachgewiesen', 'DV-H „kein Asbest nachgewiesen“ ist kein Befund: ' + r.messungen[0].wert_art);
+r = lauf('P-040 Asbest kein Asbest nachgewiesen', [M('P-040', 'Asbest', 'nachgewiesen', '')]);
+ok(r.status === 'problem', 'DV-H KI liest „nachgewiesen“, im Dokument steht „kein Asbest nachgewiesen“ -> Problem');
+r = lauf('P-040 Asbest < 0,1 Ma.-%', [M('P-040', 'Asbest', '< 0,1', 'Ma.-%')]);
+ok(r.messungen[0].asbest_befund === 'unklar', 'DV-H „< 0,1 Ma.-%“ -> asbest_befund unklar (nicht geraten)');
+r = lauf('P-040 Asbest n. b.', [M('P-040', 'Asbest', 'n. b.', '')]);
+ok(r.messungen[0].asbest_befund === 'unklar', 'DV-H Asbest „n. b.“ -> unklar');
+r = lauf('P-031 PCB 1,2 mg/kg', [M('P-031', 'PCB', '1,2')]);
+ok(r.messungen[0].asbest_befund === null && r.messungen[0].faserart === null, 'DV-H kein Asbest-Parameter -> asbest_befund leer');
+// verfahren_labor
+r = lauf('P-040 Asbest (REM/EDX) nachgewiesen', [{ ...M('P-040', 'Asbest', 'nachgewiesen', ''), verfahren: 'REM/EDX' }]);
+ok(r.status === 'gelesen' && r.messungen[0].verfahren_labor === 'REM/EDX', 'DV-H Verfahren aus dem KI-Feld verfahren');
+r = lauf('P-040 Asbest (REM/EDX) nachgewiesen', [M('P-040', 'Asbest (REM/EDX)', 'nachgewiesen', '')]);
+ok(r.messungen[0].verfahren_labor === 'REM/EDX', 'DV-H Verfahren aus dem Parameter „Asbest (REM/EDX)“');
+r = lauf('P-040 Asbest nachgewiesen', [{ ...M('P-040', 'Asbest', 'nachgewiesen', ''), verfahren: 'PLM' }]);
+ok(r.status === 'gelesen' && r.messungen[0].verfahren_labor === null, 'DV-H Verfahren, das nicht im Dokument steht, wird nicht übernommen');
+// medium_labor: nur feststoff, eluat, luft
+const med = medium => lauf('P-031 Feststoffe Eluat Raumluft Staub PCB 1,2 mg/kg', [{ ...M('P-031', 'PCB', '1,2'), medium }]).messungen[0];
+ok(med('Feststoffe').medium_labor === 'feststoff' && med('Eluat').medium_labor === 'eluat' && med('Raumluft').medium_labor === 'luft', 'DV-D medium_labor: feststoff, eluat, luft');
+ok(med('Staub').medium_labor === null && med('Staub').material === 'Staub', 'DV-D Staub steht nicht in der Liste -> medium_labor leer, Angabe bleibt als Material stehen');
+a = med('Originalsubstanz');
+ok(a.medium_labor === null && a.material === null && a.bezug === 'OS', 'DV-D „Originalsubstanz“ im Feld medium ist ein Bezug, kein Material: ' + JSON.stringify([a.medium_labor, a.material, a.bezug]));
+ok(med('').medium_labor === null, 'DV-D Medium nicht genannt -> leer');
+// bezug: OS, TS oder leer
+const bez = (bezug, einheit = 'mg/kg') => lauf('P-031 PCB 1,2 mg/kg TS TM OS Trockenmasse Originalsubstanz', [{ ...M('P-031', 'PCB', '1,2', einheit), bezug }]).messungen[0].bezug;
+ok(bez('TM') === 'TS' && bez('Trockenmasse') === 'TS' && bez('TS') === 'TS', 'DV-D bezug: TM, Trockenmasse, TS -> TS');
+ok(bez('OS') === 'OS' && bez('Originalsubstanz') === 'OS', 'DV-D bezug: OS, Originalsubstanz -> OS');
+ok(bez('', 'mg/kg TS') === 'TS', 'DV-D bezug fehlt, Einheit „mg/kg TS“ -> TS');
+ok(bez('') === null, 'DV-D bezug nicht angegeben -> leer');
+// pruefbericht_datum als ISO-Datum
+const dat = d => lauf('P-031 PCB 1,2 mg/kg', [M('P-031', 'PCB', '1,2')], {}, { pruefbericht_datum: d }).pruefbericht_datum;
+ok(dat('02.12.2026') === '2026-12-02', 'DV-D Datum 02.12.2026 -> 2026-12-02');
+ok(dat('2. Dezember 2026') === '2026-12-02', 'DV-D Datum „2. Dezember 2026“ -> 2026-12-02');
+ok(dat('2026-12-02') === '2026-12-02', 'DV-D ISO-Datum bleibt');
+ok(dat('November 2026') === 'November 2026' && dat('31.02.2026') === '31.02.2026', 'DV-D nicht eindeutiges Datum bleibt wie im Dokument');
+ok(dat('') === null, 'DV-D kein Datum -> leer');
 
 console.log(`FEHLER: ${fehler}`);

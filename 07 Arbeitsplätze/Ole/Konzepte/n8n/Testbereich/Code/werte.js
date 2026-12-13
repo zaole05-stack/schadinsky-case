@@ -8,11 +8,34 @@
 //  - Einheit muss im Dokument vorkommen.
 // Nachtrag 10.12.: „0.125“ ist nie ein Tausender. Bestimmungsgrenze mit Einheit wird gelesen. Material steht getrennt
 //  vom Medium. Proben, die im Dokument stehen, aber in der KI-Antwort fehlen, werden gemeldet.
+// 13.12. Datenvertrag Team-PoC (Stand 10.12., Abschnitte D und H): medium_labor (feststoff, eluat, luft), bezug (OS, TS),
+//  pruefbericht_datum als ISO-Datum, asbest_befund, verfahren_labor, Faserart in der Schreibweise des Dokuments.
 
-const FASERN = ['chrysotil', 'amosit', 'krokydolith', 'tremolit', 'aktinolith', 'aktinolit', 'anthophyllit'];
+const FASERN = /chrysotil|amosit|krokydolith|tremolit|aktinolith?|anthophyllit/gi;
 const flach = s => String(s ?? '').replace(/\s+/g, ' ').trim();
-// Medium ist die Art der Probe (Feststoff, Eluat, Luft …). Alles andere im Feld „medium“ ist das Material.
-const MEDIUM = /feststoff|eluat|luft|staub|wasser|originalsubstanz/i;
+// Faserarten so, wie sie im Wert stehen („Chrysotil“, „Aktinolit“), mehrere mit Komma getrennt.
+const fasern = roh => [...new Set(roh.match(FASERN) ?? [])].join(', ') || null;
+// Medium laut Datenvertrag: nur feststoff, eluat oder luft. Alles andere im Feld „medium“ ist Material oder Bezug.
+const mediumLabor = s => (/feststoff/i.test(s) ? 'feststoff' : /eluat/i.test(s) ? 'eluat' : /luft/i.test(s) ? 'luft' : null);
+// Bezug laut Datenvertrag: OS, TS oder leer. Trockenmasse (TM) ist dasselbe wie Trockensubstanz (TS).
+const bezugNorm = s => (/^(ts|tm|trockensubstanz|trockenmasse)$/i.test(s) ? 'TS' : /^(os|originalsubstanz)$/i.test(s) ? 'OS' : null);
+// Datum als JJJJ-MM-TT. Ist es nicht eindeutig ein Tag (z. B. „November 2026“), bleibt es wie im Dokument.
+const MONATE = ['januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'];
+function datumIso(roh) {
+  const t = flach(roh);
+  let m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/), j, mo, d;
+  if (m) [j, mo, d] = [m[1], m[2], m[3]].map(Number);
+  else if ((m = t.match(/^(\d{1,2})\. ?(\d{1,2})\. ?(\d{4})$/))) [d, mo, j] = [m[1], m[2], m[3]].map(Number);
+  else if ((m = t.match(/^(\d{1,2})\. ?(\p{L}+) (\d{4})$/u))) [d, mo, j] = [Number(m[1]), MONATE.indexOf(m[2].toLowerCase()) + 1, Number(m[3])];
+  else return t || null;
+  const tag = new Date(Date.UTC(j, mo - 1, d));
+  if (mo < 1 || tag.getUTCFullYear() !== j || tag.getUTCMonth() !== mo - 1 || tag.getUTCDate() !== d) return t;
+  return `${j}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+// Asbest-Befund (Datenvertrag H) aus der Wertart. Was nicht eindeutig ist, bleibt „unklar“ und geht in die Klärung.
+const asbestBefund = art => (['negativ', 'nn'].includes(art) ? 'nicht_nachgewiesen' : ['positiv', 'gehaltsklasse'].includes(art) ? 'nachgewiesen' : 'unklar');
+// Prüfverfahren aus dem Parameter, z. B. „Asbest (REM/EDX)“ -> „REM/EDX“
+const verfahrenAus = parameter => (parameter.match(/\(([^)]*\b(?:REM|EDX|TEM|PLM|VDI|DIN|ISO)\b[^)]*)\)/) ?? [null, null])[1];
 const KOPF = [['projekt_referenz', 'Projektnummer'], ['pruefbericht_nr', 'Prüfbericht-Nr.'],
   ['labor_auftragsnummer', 'Labor-Auftragsnummer'], ['ersetzt_bericht', 'Ersetzter Bericht']];
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -23,7 +46,7 @@ function muster(wert, flags = 'iu') {
   const w = flach(wert);
   if (!w) return null;
   const kern = w.split(/\s+/).map(esc).join('\\s*').replace(/^(<|>|≤|≥)/, '$1\\s*');
-  const davor = /^nachgewiesen/i.test(w) ? '(?<!nicht\\s{1,3})' : '';
+  const davor = /^nachgewiesen/i.test(w) ? '(?<!nicht\\s{1,3})(?<!\\bkeine?\\s+(?:\\p{L}+\\s+){0,2})' : '';
   const danach = /\d$/.test(w) ? '(?!\\d|[.,]\\d)' : '(?![\\p{L}\\p{N}])';
   return new RegExp(`(?<![\\p{L}\\p{N}.,\\-])${davor}${kern}${danach}`, flags);
 }
@@ -58,9 +81,10 @@ function zahl(s, stil) {
 // Wert einordnen: [wert_art, wert_zahl, zusatz]
 function wertArt(roh, stil) {
   const t = roh.toLowerCase().replace(/\s+/g, ' ').trim();
-  const faser = FASERN.find(f => t.includes(f)) ?? null;
-  if (/^nicht nachgewiesen\b/.test(t)) return ['negativ', null, {}];
-  if (/^n\. ?n\.?$/.test(t)) return ['nn', null, {}];
+  const faser = fasern(roh);
+  // Verneinung zuerst: „nicht nachgewiesen“, „kein Asbest nachgewiesen“, „n. n.“, „n. n. – geprüft“
+  if (/^nicht nachgewiesen\b/.test(t) || /^keine? (\p{L}+ ){0,2}nachgewiesen\b/u.test(t)) return ['negativ', null, {}];
+  if (/^n\. ?n\.?( ?[–-] ?geprüft)?$/.test(t)) return ['nn', null, {}];
   if (/^(n\. ?b\.?|nicht bestimmt)$/.test(t)) return ['nicht_bestimmt', null, {}];
   const klasse = (roh.match(/(ca\.?\s*)?\d+(,\d+)?\s*[–-]\s*\d+(,\d+)?\s*(masse|ma\.?|gew\.?)?-?\s*%/i) ?? [null])[0];
   if (/^negativ\b/.test(t)) return ['negativ', null, {}];
@@ -147,12 +171,19 @@ return $input.all().map((item, i) => {
       if (!steht(voll, bgZahl || bgRoh)) probleme.push(`Bestimmungsgrenze ${bgRoh} zu ${wo} steht nicht im Dokument`);
       else if (z && !z.mehrdeutig) bg = z.z;
     }
-    const mediumRoh = flach(m.medium), istMedium = MEDIUM.test(mediumRoh);
+    const mediumRoh = flach(m.medium), medium_labor = mediumLabor(mediumRoh);
+    // Bezug: eigenes Feld, sonst ein Bezug im Feld „medium“, sonst das Kürzel hinter der Einheit („mg/kg TS“).
+    const bezug = bezugNorm(flach(m.bezug)) ?? bezugNorm(mediumRoh) ?? bezugNorm((einheitRoh.match(/ (TS|TM|OS)$/i) ?? [null, ''])[1]);
+    const istAsbest = /asbest/i.test(parameter);
+    // Verfahren nur, wenn es so im Dokument steht. Sonst aus dem Parameter, sonst leer.
+    const verfahrenKi = flach(m.verfahren);
     return {
       probe, parameter, wert_roh, wert_art, wert_zahl,
       einheit: einheitRoh || '–', labornummer: m.labornummer ?? null, seite: m.seite ?? null,
-      medium: istMedium ? mediumRoh : null, material: flach(m.material) || (istMedium ? null : mediumRoh || null), bezug: flach(m.bezug) || null, bg,
+      medium_labor, material: flach(m.material) || (medium_labor || bezugNorm(mediumRoh) ? null : mediumRoh || null), bezug, bg,
       faserart: zusatz.faserart ?? null, gehaltsklasse: zusatz.gehaltsklasse ?? null,
+      asbest_befund: istAsbest ? asbestBefund(wert_art) : null,
+      verfahren_labor: (verfahrenKi && steht(voll, verfahrenKi) ? verfahrenKi : null) ?? verfahrenAus(parameter),
     };
   });
   if (messungen.length === 0) probleme.push('Keine Messwerte erkannt');
@@ -184,7 +215,7 @@ return $input.all().map((item, i) => {
       labor_auftragsnummer: flach(ki.labor_auftragsnummer),
       projekt_referenz: flach(ki.projekt_referenz) || null,
       pruefbericht_nr: flach(ki.pruefbericht_nr) || null,
-      pruefbericht_datum: flach(ki.pruefbericht_datum) || null,
+      pruefbericht_datum: datumIso(ki.pruefbericht_datum),
       ersetzt_bericht: flach(ki.ersetzt_bericht) || null,
       labor: flach(ki.labor) || null,
       datei: meta.dateiname,

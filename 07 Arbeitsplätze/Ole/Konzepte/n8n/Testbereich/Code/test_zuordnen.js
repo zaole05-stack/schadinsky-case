@@ -135,7 +135,7 @@ out = lauf([bericht({ projekt_referenz: '', messungen: [m('P7', 'PCB (Summe 6)',
 ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.test(out[0].json.probleme[0]) && /25-0412/.test(out[0].json.probleme[0]), 'P7 mehrdeutig -> Problem');
 // 21 Material als eigene Spalte
 out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', 'nachgewiesen'), material: 'Putz' }] })]);
-ok(out[0].json.csv.split('\n')[0].endsWith(',material') && out[0].json.csv.split('\n')[1].endsWith(',Putz'), 'Spalte material am Ende');
+ok(out[0].json.csv.split('\n')[0].includes(',pruefbericht_datum,material,') && out[0].json.csv.split('\n')[1].includes(',Putz,'), 'Spalte material hinter pruefbericht_datum');
 
 // Nachtrag 10.12. (BL 1B 3.4b, Labor C): Projektnummer zuerst, dann offene Aufträge
 // 22 Projektnummer im Bericht, die es in bauAV nicht gibt -> Problem, nicht still über Proben zuordnen
@@ -197,17 +197,78 @@ const leseCsv = t => {
 const boese = { pruefbericht_nr: '=HYPERLINK("http://x","PB")', datei: '+SUM(1).pdf', labor: '@Labor', labor_auftragsnummer: '-L-1',
   messungen: [{ ...m('P-031', 'Asbest', '-0,5'), einheit: '\tmg/kg' }] };
 out = lauf([bericht(boese)]);
-const z1 = leseCsv(out[0].json.csv).find(z => z.status === 'eingetragen');
+const z1 = leseCsv(out[0].json.csv).find(z => z.status === 'vollstaendig');
 ok(z1.pruefbericht_nr === `'=HYPERLINK("http://x","PB")` && z1.datei === "'+SUM(1).pdf" && z1.labor === "'@Labor", 'Si4 =, + und @ am Anfang bekommen ein Hochkomma');
 ok(z1.labor_auftragsnummer === "'-L-1" && z1.wert_roh === '-0,5' && z1.einheit === "'\tmg/kg", 'Si4 „-“ vor Text entschärft, „-0,5“ bleibt Zahl, Tab entschärft');
 out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', 'x'), einheit: '-' }] })]);
-ok(leseCsv(out[0].json.csv).find(z => z.status === 'eingetragen').einheit === '-', 'Si4 einzelnes „-“ (keine Einheit) bleibt');
+ok(leseCsv(out[0].json.csv).find(z => z.status === 'vollstaendig').einheit === '-', 'Si4 einzelnes „-“ (keine Einheit) bleibt');
 // Wiedereinlesen: dieselben Schlüssel, der Bericht ersetzt seine alten Zeilen, statt sie zu verdoppeln
 const eins = lauf([bericht(boese)])[0].json;
-const zwei = lauf([bericht(boese)], leseCsv(eins.csv).filter(z => z.status === 'eingetragen'))[0].json;
+const zwei = lauf([bericht(boese)], leseCsv(eins.csv).filter(z => z.status === 'vollstaendig'))[0].json;
 ok(zwei.zeilen === eins.zeilen, `Si4 zweiter Lauf ersetzt statt verdoppelt (${eins.zeilen} -> ${zwei.zeilen})`);
 const ohneZeit = t => t.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, 'ZEIT');
 ok(ohneZeit(zwei.csv) === ohneZeit(eins.csv) && leseCsv(zwei.csv).filter(z => z.pruefbericht_nr === `'=HYPERLINK("http://x","PB")`).length === 1,
   'Si4 Hochkomma wird beim Wiedereinlesen nicht verdoppelt');
+
+// Datenvertrag Team-PoC (Stand 10.12.), Abschnitte D, F und H
+const KOPF_ALT = 'projekt_id,pruefbericht_nr,labor,labor_auftragsnummer,laborauftrag_id,probe_id,probe,labornummer,parameter,parameter_code,wert_roh,einheit,wert_art,wert_zahl,seite,im_laborauftrag,quelle,datei,eingang,eingetragen_am,ki,status,';
+const wert = o => leseCsv(o.json.csv).filter(z => z.status !== 'ausstehend');
+// DV1 Spalten: die ersten 22 bleiben an ihrem Platz, medium heißt medium_labor, neue Spalten hängen hinten an
+out = lauf([bericht()]);
+ok(out[0].json.csv.split('\n')[0] === KOPF_ALT + 'medium_labor,bezug,bg,faserart,gehaltsklasse,pruefbericht_datum,material,version,asbest_befund,verfahren_labor,klaerung_grund',
+  'DV1 Spalten laut Datenvertrag: ' + out[0].json.csv.split('\n')[0]);
+// DV2 Status: vollstaendig statt eingetragen, ausstehend bleibt, Version 1
+let zz = leseCsv(out[0].json.csv);
+ok(zz.filter(z => z.status === 'vollstaendig').length === 2 && zz.filter(z => z.status === 'ausstehend').length === 2 && !zz.some(z => z.status === 'eingetragen'), 'DV2 Status vollstaendig und ausstehend');
+ok(wert(out[0]).every(z => z.version === '1' && z.klaerung_grund === ''), 'DV2 erster Bericht hat Version 1, kein Klärungsgrund');
+// DV3 Felder aus „Werte prüfen“ landen in den neuen Spalten
+out = lauf([bericht({ pruefbericht_datum: '2026-12-02', messungen: [{ ...m('P-031', 'Asbest', 'nachgewiesen (Chrysotil)'), wert_art: 'positiv', medium_labor: 'feststoff',
+  asbest_befund: 'nachgewiesen', verfahren_labor: 'REM/EDX', faserart: 'Chrysotil' }] })]);
+zz = wert(out[0])[0];
+ok(zz.medium_labor === 'feststoff' && zz.asbest_befund === 'nachgewiesen' && zz.verfahren_labor === 'REM/EDX' && zz.faserart === 'Chrysotil' && zz.pruefbericht_datum === '2026-12-02', 'DV3 medium_labor, asbest_befund, verfahren_labor, faserart, Datum in der CSV');
+// DV4 Klärung: nicht beauftragt
+out = lauf([bericht({ messungen: [m('P-031', 'PCB (Summe 6)', '86')] })]);
+zz = wert(out[0])[0];
+ok(zz.status === 'klaerung' && zz.klaerung_grund === 'nicht beauftragt' && zz.im_laborauftrag === 'nein', 'DV4 nicht beauftragt -> klaerung: ' + zz.status + '/' + zz.klaerung_grund);
+// DV5 Klärung: Einheit weicht vom Auftrag ab
+out = lauf([b7({ messungen: [{ ...m('P7', 'PCB (Summe 6)', '1,2'), einheit: 'µg/kg' }] })]);
+zz = wert(out[0])[0];
+ok(zz.status === 'klaerung' && /Einheit/.test(zz.klaerung_grund), 'DV5 Einheit weicht ab -> klaerung: ' + zz.klaerung_grund);
+// DV6 Klärung: gleicher Wert aus zwei Berichten ohne Verweis
+out = lauf([b7({ pruefbericht_nr: 'K-2', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
+zz = wert(out[0]).find(z => z.pruefbericht_nr === 'K-2');
+ok(zz.status === 'klaerung' && /doppelt/.test(zz.klaerung_grund) && /K-1/.test(zz.klaerung_grund), 'DV6 Dublette -> klaerung: ' + zz.klaerung_grund);
+// DV7 Klärung: Asbest-Befund unklar, mit Hinweis an die Sammeladresse (kein stiller Fall)
+out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', '< 0,1'), wert_art: 'kleiner_bg', asbest_befund: 'unklar' }] })]);
+zz = wert(out[0])[0];
+ok(zz.status === 'klaerung' && zz.klaerung_grund === 'Asbest-Befund unklar', 'DV7 Asbest-Befund unklar -> klaerung: ' + zz.klaerung_grund);
+ok(out[1]?.json.eingetragen && /Asbest-Befund unklar/.test(out[1].json.probleme.join(' ')), 'DV7 Hinweis-Mail nennt den unklaren Befund');
+// DV8 Klärung: Wert nicht bestimmt (n. b.)
+out = lauf([bericht({ messungen: [{ ...m('P-034', 'PAK (EPA 16)', 'n. b.'), wert_art: 'nicht_bestimmt', wert_zahl: null }] })]);
+zz = wert(out[0])[0];
+ok(zz.status === 'klaerung' && zz.klaerung_grund === 'Wert fehlt' && /Wert fehlt/.test(out[1]?.json.probleme.join(' ') ?? ''), 'DV8 n. b. -> klaerung „Wert fehlt“ mit Hinweis');
+// DV9 zwei Gründe stehen beide da
+out = lauf([bericht({ messungen: [{ ...m('P-031', 'PCB (Summe 6)', 'n. b.'), wert_art: 'nicht_bestimmt' }] })]);
+ok(wert(out[0])[0].klaerung_grund === 'nicht beauftragt; Wert fehlt', 'DV9 mehrere Gründe: ' + wert(out[0])[0].klaerung_grund);
+// DV10 Version: Korrekturbericht ist Version 2, die Korrektur der Korrektur Version 3
+out = lauf([b7({ pruefbericht_nr: 'K-1a', ersetzt_bericht: 'K-1', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
+ok(wert(out[0]).length === 1 && wert(out[0])[0].version === '2', 'DV10 Korrekturbericht -> Version 2');
+const v2 = wert(out[0]);
+out = lauf([b7({ pruefbericht_nr: 'K-1b', ersetzt_bericht: 'K-1a', messungen: [m('P7', 'PCB (Summe 6)', '1,3')] })], v2);
+ok(wert(out[0]).length === 1 && wert(out[0])[0].version === '3', 'DV10 zweite Korrektur -> Version 3: ' + wert(out[0])[0].version);
+// DV11 derselbe Bericht noch einmal eingelesen behält seine Version
+out = lauf([b7({ pruefbericht_nr: 'K-1a', ersetzt_bericht: 'K-1', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], v2);
+ok(wert(out[0]).length === 1 && wert(out[0])[0].version === '2', 'DV11 Korrekturbericht erneut eingelesen bleibt Version 2: ' + wert(out[0])[0].version);
+// DV12 alte Ergebnis-Datei (Spalte medium, Status eingetragen) wird beim Fortschreiben umgestellt
+const alteDatei = [{ projekt_id: 'F00-SIM', pruefbericht_nr: 'LB-0100', wert_roh: '7,5', probe: 'P-031', parameter: 'Asbest', status: 'eingetragen', medium: 'Feststoff' }];
+out = lauf([bericht()], alteDatei);
+zz = wert(out[0]).find(z => z.pruefbericht_nr === 'LB-0100');
+ok(zz.status === 'vollstaendig' && zz.medium_labor === 'feststoff' && zz.version === '1', 'DV12 alte Zeile: eingetragen -> vollstaendig, medium -> medium_labor, Version 1: ' + JSON.stringify([zz.status, zz.medium_labor, zz.version]));
+out = lauf([bericht()], [{ ...alteDatei[0], im_laborauftrag: 'nein' }]);
+zz = wert(out[0]).find(z => z.pruefbericht_nr === 'LB-0100');
+ok(zz.status === 'klaerung' && zz.klaerung_grund === 'nicht beauftragt', 'DV12 alte Zeile, nicht beauftragt -> klaerung: ' + zz.status + '/' + zz.klaerung_grund);
+// DV13 Zähler für den Projektstatus (Abschnitt G)
+out = lauf([bericht({ messungen: [m('P-030', 'Asbest', 'nicht nachgewiesen'), m('P-031', 'PCB (Summe 6)', '86')] })]);
+ok(out[0].json.klaerung === 1 && out[0].json.ausstehend === 3, 'DV13 Zähler klaerung und ausstehend: ' + out[0].json.klaerung + '/' + out[0].json.ausstehend);
 
 console.log('FEHLER:', fehler);

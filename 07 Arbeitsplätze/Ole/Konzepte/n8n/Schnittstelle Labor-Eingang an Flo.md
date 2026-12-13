@@ -1,13 +1,15 @@
 ---
 typ: konzept
 tags: [poc, n8n, labor, schnittstelle, entwurf]
-stand: 2026-12-11
-status: Entwurf, Feldnamen mit Flo und Jassin abstimmen
+stand: 2026-12-13
+status: Entwurf, folgt dem Datenvertrag Team-PoC (Stand 10.12., noch nicht abgezeichnet)
 ---
 
 # Schnittstelle: Labor-Eingang (Ole) → Projekt-CSV → Flo
 
-**Stand 11.12. (Runde 4, n8n-Version „Runde 4: Prompts“):** Die Notiz beschreibt den Live-Stand in n8n. Der Workflow ist *Labor-Eingang (Ole) v2* (ID `X1GclAl0H6JjZSwG`). Eine Kopie liegt in `Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`.
+**Stand 13.12. (n8n-Version „Datenvertrag Team-PoC umgesetzt“, `f80316eb`):** Die Notiz beschreibt den Live-Stand in n8n. Der Workflow ist *Labor-Eingang (Ole) v2* (ID `X1GclAl0H6JjZSwG`). Eine Kopie liegt in `Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`. Der Dateiname ist geblieben, der Inhalt ist der Stand vom 13.12.
+
+Die Feldnamen folgen jetzt [[Datenvertrag Team-PoC]], Abschnitte D (Laborwert), F (Status) und H (Asbest). Der Vertrag ist ein Entwurf. Ändert das Team ihn, ändert sich diese Schnittstelle mit.
 
 Jedes Projekt hat einen Ordner `Projekte/<projekt>/`, zum Beispiel `F00-SIM`. Darin liegen die Unterordner `bauAV`, `laborberichte`, `manuell_eingetragene_laborberichte` und `mobiplan`.
 - Flo schreibt in `bauAV`. Ole liest dort nur.
@@ -43,29 +45,45 @@ Jedes Projekt hat einen Ordner `Projekte/<projekt>/`, zum Beispiel `F00-SIM`. Da
 5. **Eintragen:**
    - Je Projekt gibt es eine Datei `laborberichte/<projekt>_laborwerte.csv`, eine Zeile je Messwert.
    - Die Datei wird fortgeschrieben: Bisherige Zeilen bleiben.
-   - Kommt derselbe Bericht noch einmal (gleiche Prüfberichtsnummer, sonst gleicher Dateiname), werden seine alten Zeilen ersetzt. Ein Korrekturbericht (`ersetzt_bericht`) ersetzt die Zeilen des alten Berichts.
+   - Kommt derselbe Bericht noch einmal (gleiche Prüfberichtsnummer, sonst gleicher Dateiname), werden seine alten Zeilen ersetzt. Die `version` bleibt gleich.
+   - Ein Korrekturbericht (`ersetzt_bericht`) ersetzt **alle** Zeilen des alten Berichts. Seine `version` ist um eins höher als die des ersetzten Berichts, mindestens `2`.
+   - Jede Zeile mit Wert bekommt `status` = `vollstaendig` oder `klaerung`. Bei `klaerung` steht der Grund in `klaerung_grund`. Der Wert steht trotzdem in der Zeile.
    - Jeder beauftragte Parameter ohne Wert bekommt eine Zeile mit `status` = `ausstehend`. Diese Zeilen werden bei jedem Lauf neu berechnet.
    - Die Datei kann man von Hand bearbeiten, der nächste Lauf liest sie wieder ein.
+   - Eine Datei im alten Format (Status `eingetragen`, Spalte `medium`, ohne `version`) stellt der nächste Lauf beim Einlesen um.
    - Kann der Workflow den Projektordner, `bauAV` oder `laborberichte` nicht öffnen oder die bestehende CSV nicht lesen, wird das Projekt gesperrt. Es wird nichts geschrieben, der Bericht wird ein Problemfall.
 6. **Problemfälle** (nicht zu 100 % gelesen, kein Projekt, gesperrtes Projekt, Absender oder Größe nicht erlaubt):
    - Claude stuft jedes Problem ein, bewertet die Schwere und schreibt einen Prüfvorschlag in einfacher Sprache. Die KI entscheidet nichts.
    - Drei Arten sind immer mindestens „hoch“, auch wenn die KI ausfällt: Wert steht so nicht im Dokument, Wert fehlt in den gelesenen Werten, Antwort abgeschnitten.
    - Danach geht eine Mail mit Anhang an die Sammeladresse `shadinskytest@outlook.de`. Die Dringlichkeit steht im Betreff.
    - Es wird nichts in die CSV geschrieben.
-   - **Ausnahme Hinweis:** Nicht beauftragte Werte, eine falsche Einheit oder ein Wert, der schon aus einem anderen Bericht dasteht, werden eingetragen. Dazu geht ein Hinweis an die Sammeladresse.
+   - **Ausnahme Klärung:** Fünf Fälle werden trotzdem eingetragen, mit `status` = `klaerung`. Dazu geht ein Hinweis an die Sammeladresse.
+
+     | Fall | `klaerung_grund` |
+     |---|---|
+     | Probe oder Parameter steht nicht im bauAV-Laborauftrag | `nicht beauftragt` |
+     | Einheit passt nicht zum Auftrag | `Einheit mg/l statt mg/kg` |
+     | Wert steht schon aus einem anderen Bericht da | `doppelt zu Bericht LB-0417` |
+     | Labor hat den Wert nicht bestimmt („n. b.“) | `Wert fehlt` |
+     | Asbest-Befund ist nicht eindeutig | `Asbest-Befund unklar` |
+
+     Treffen mehrere Fälle zu, stehen die Gründe mit `; ` getrennt hintereinander. Bei einem doppelten Wert wird nur die neue Zeile zur Klärung, die alte bleibt `vollstaendig`.
 7. **Technische Abbrüche** (zum Beispiel ein abgelaufener Zugang): Der Zweig *Fehlermeldung* im selben Workflow schickt eine verständliche Mail an die Sammeladresse. Schlüssel, Adressen, Pfade und IDs sind geschwärzt, die Meldung ist gekürzt. Siehe [[Fehlermeldungen verständlich machen]].
 
 ## Ergebnis-CSV in laborberichte (vorläufig)
 
 - Trenner ist das Komma. Felder mit Komma stehen in Anführungszeichen (`"3,1"`).
 - Ein Feld, das mit `=`, `+`, `@` oder `-` (ohne Zahl danach) beginnt, bekommt ein Hochkomma davor. So liest Excel es nicht als Formel. Beim Wiedereinlesen nimmt der Workflow das Hochkomma wieder ab.
-- Es gibt 29 Spalten. Die ersten 21 sind seit dem 09.12. gleich. Die Spalten ab `status` sind **ein Vorschlag** für den Feldvertrag mit Flo und Jassin. Sie stehen hinten, damit nichts verrutscht.
+- Es gibt 33 Spalten. Die ersten 21 sind seit dem 09.12. gleich, Spalte 22 ist `status`. Spalte 23 hieß bis zum 13.12. `medium` und heißt jetzt `medium_labor`. Die vier Spalten ab `version` sind neu und stehen hinten, damit nichts verrutscht.
+- **Wer die CSV liest, muss drei Dinge umstellen:** Spaltenname `medium_labor` statt `medium`, Statuswert `vollstaendig` statt `eingetragen`, neuer Statuswert `klaerung`.
 - Tokenzahl und Modell der KI stehen **nicht** in der CSV. Sie laufen nur im Workflow mit, für die Kostenmessung im Durchlauftest.
 
 ```csv
-projekt_id,pruefbericht_nr,labor,labor_auftragsnummer,laborauftrag_id,probe_id,probe,labornummer,parameter,parameter_code,wert_roh,einheit,wert_art,wert_zahl,seite,im_laborauftrag,quelle,datei,eingang,eingetragen_am,ki,status,medium,bezug,bg,faserart,gehaltsklasse,pruefbericht_datum,material
-F00-SIM,LB-0417,Prüflabor Muster (erfunden),2026-0417,SIM-LA-B,SIM-P-034,P-034,L26005,PAK (EPA 16),pak_16,"3,1",mg/kg,zahl,3.1,2,ja,mail,laborbericht_F00.pdf,2026-12-09T10:15:00Z,2026-12-09T10:16:02Z,claude,eingetragen,Feststoff,TS,,,,2026-12-08,
+projekt_id,pruefbericht_nr,labor,labor_auftragsnummer,laborauftrag_id,probe_id,probe,labornummer,parameter,parameter_code,wert_roh,einheit,wert_art,wert_zahl,seite,im_laborauftrag,quelle,datei,eingang,eingetragen_am,ki,status,medium_labor,bezug,bg,faserart,gehaltsklasse,pruefbericht_datum,material,version,asbest_befund,verfahren_labor,klaerung_grund
+F00-SIM,LB-0417,Prüflabor Muster (erfunden),2026-0417,SIM-LA-B,SIM-P-034,P-034,L26006,PAK (EPA 16),pak_16,"3,1",mg/kg,zahl,3.1,3,ja,mail,laborbericht_F00.pdf,2026-12-09T10:15:00Z,2026-12-09T10:16:02Z,claude,vollstaendig,,,,,,,,1,,,
 ```
+
+Die Beispielzeile folgt dem Testbericht F00: PAK für P-034 steht auf Seite 3 mit der Labornummer L26006. Der Bericht nennt kein Medium, keinen Bezug und kein Tagesdatum (nur „November 2026“ als Prüfzeitraum). Darum sind `medium_labor` und `bezug` leer. Bei `pruefbericht_datum` hängt es davon ab, was die KI aus dem Kopf liest: leer oder „November 2026“. Die Zeile ist von Hand geschrieben, kein Ergebnis eines Laufs.
 
 | Feld | Herkunft | Bedeutung |
 |---|---|---|
@@ -79,21 +97,47 @@ F00-SIM,LB-0417,Prüflabor Muster (erfunden),2026-0417,SIM-LA-B,SIM-P-034,P-034,
 | `quelle` | Ole | `mail` oder `ordner` |
 | `datei`, `eingang`, `eingetragen_am` | Ole | Dateiname, Eingangszeit, Zeit des Eintrags |
 | `ki` | Ole | welche KI gelesen hat (im PoC `claude`) |
-| **Vorschlag ab hier** | | |
-| `status` | Ole | `eingetragen` oder `ausstehend` (beauftragt, noch kein Wert) |
-| `medium` | Ole (aus dem Bericht) | Art der Probe: Feststoff, Eluat, Luft, Staub, Wasser, Originalsubstanz |
-| `bezug` | Ole (aus dem Bericht) | Bezug des Werts, zum Beispiel TS (Trockensubstanz) |
+| **Ab hier nach Datenvertrag** | | |
+| `status` | Ole | `vollstaendig`, `ausstehend` (beauftragt, noch kein Wert) oder `klaerung` (Wert steht da, ein Mensch muss prüfen) |
+| `medium_labor` | Ole (aus dem Bericht) | nur `feststoff`, `eluat` oder `luft`. Leer, wenn der Bericht kein Medium nennt. Es wird nichts aus der Einheit abgeleitet |
+| `bezug` | Ole (aus dem Bericht) | `TS` (Trockensubstanz, auch für „TM“), `OS` (Originalsubstanz) oder leer. Steht der Bezug hinter der Einheit („mg/kg TS“), wird er von dort übernommen |
 | `bg` | Ole | Bestimmungsgrenze als Zahl, wenn der Bericht sie nennt |
-| `faserart`, `gehaltsklasse` | Ole | nur bei Asbest: Faserart und Gehaltsklasse aus dem Wert |
-| `pruefbericht_datum` | Ole (Kopf des Berichts) | Datum des Prüfberichts |
-| `material` | Ole (aus dem Bericht) | Material der Probe, zum Beispiel Putz oder Estrich, getrennt vom Medium |
+| `faserart` | Ole | nur bei Asbest: Faserart in der Schreibweise des Berichts (`Chrysotil`, `Aktinolit`). Mehrere mit Komma getrennt |
+| `gehaltsklasse` | Ole | nur bei Asbest: Gehaltsklasse aus dem Wert (`Spuren`, `ca. 1–5 Ma.-%`) |
+| `pruefbericht_datum` | Ole (Kopf des Berichts) | Datum als `JJJJ-MM-TT`. Ist es kein eindeutiger Tag („November 2026“), bleibt es wie im Bericht |
+| `material` | Ole (aus dem Bericht) | Material der Probe, zum Beispiel Putz oder Estrich. Auch „Staub“ und „Wasser“ landen hier, weil der Vertrag sie nicht als Medium kennt |
+| `version` | Ole | `1` beim ersten Bericht, Korrekturbericht eine höher. Zeilen mit `ausstehend` haben keine Version |
+| `asbest_befund` | Ole | nur bei Asbest: `nachgewiesen`, `nicht_nachgewiesen` oder `unklar`. `unklar` führt immer zu `status` = `klaerung` (GF 1B 3.1a) |
+| `verfahren_labor` | Ole (aus dem Bericht) | Prüfverfahren, zum Beispiel `REM/EDX`. Nur, wenn es wörtlich im Bericht steht |
+| `klaerung_grund` | Ole | Grund der Klärung, siehe Tabelle oben. Sonst leer |
+
+**So entsteht `asbest_befund`:**
+
+| Wert im Bericht | `wert_art` | `asbest_befund` |
+|---|---|---|
+| „nicht nachgewiesen“, „kein Asbest nachgewiesen“, „negativ“, „n. n.“ | `negativ` oder `nn` | `nicht_nachgewiesen` |
+| „nachgewiesen“, „positiv (Chrysotil)“, „Spuren“ | `positiv` | `nachgewiesen` |
+| „ca. 1–5 Ma.-%“ | `gehaltsklasse` | `nachgewiesen` |
+| eine Zahl mit Einheit („1200 F/m³“), „< 0,1“ mit Einheit „Ma.-%“, „n. b.“ | `zahl`, `kleiner_bg`, `nicht_bestimmt` | `unklar` |
+
+Ein Wert, den der Workflow gar nicht einordnen kann (zum Beispiel „fraglich“ oder eine Zahl ohne Einheit), kommt nicht in die CSV. Dann wird der ganze Bericht ein Problemfall, wie in Schritt 6 beschrieben.
+
+Ob „Spuren“ ein Befund ist, entscheidet nicht dieser Workflow. Das bewertet der Grenzwert-Strang (Jassin) anhand von `gehaltsklasse`.
 
 ## Offen
 
 - Die Spalten von `bauAV_Laborauftraege.csv` mit Flo festhalten. Gebraucht werden `projekt_id`, `probe_id`, `parameter_code`, `laborauftrag_id` und `einheit_soll`.
-- `probe` und `parameter` mit Jassin abstimmen, weil sie der Schlüssel für die Grenzwerte sind. Dazu die Vorschlags-Spalten ab `status` mit Flo und Jassin bestätigen oder streichen.
+- `probe` und `parameter` mit Jassin abstimmen, weil sie der Schlüssel für die Grenzwerte sind.
+- **Datenvertrag abzeichnen** (Ole, Flo, Jassin). Bis dahin ist diese Schnittstelle ein Entwurf.
+- **Offen gegenüber dem Vertrag, Entscheidung im Team:**
+  - `wert_art` hat vier Werte, die der Vertrag nicht nennt: `groesser`, `gehaltsklasse`, `nicht_bestimmt`, `unklar`. In den Vertrag aufnehmen oder hier abbilden?
+  - `medium_labor`, `bezug` und `pruefbericht_datum` sind laut Vertrag Pflicht. Nennt der Bericht sie nicht, bleiben sie leer. Es gibt dafür keine Klärung. Der Testbericht F00 nennt keines der drei.
+  - Asbest als Zahl (zum Beispiel Fasern je m³ bei Luftmessungen) wird `asbest_befund` = `unklar` und damit eine Klärung. Im PoC-Umfang (Material, Feststoff) kommt das nicht vor.
+  - Ein Korrekturbericht ersetzt alle Zeilen des alten Berichts. Korrigiert er nur einen Teil, fehlen danach die übrigen Werte. Der Vertrag sagt nur „es gilt die höchste Version“.
+  - Widersprüchliche Parallelproben (`parallelprobe_zu`) prüft dieser Workflow nicht. Das Feld kommt aus mobiplan (Flo), das Oles Workflow nicht liest.
+  - Jassins `kern.js` liest noch `ergebnis_roh` statt `wert_roh` und wertet `asbest_befund` nicht aus.
 - Zwei Läufe gleichzeitig auf dieselbe Ergebnis-CSV überschreiben sich (der letzte gewinnt). Im Test unkritisch, für den Dauerbetrieb klären (R4-12).
 - Ein Upload in OneDrive darf höchstens 4 MB je Datei haben.
 - Ungetestet: ob der Ordner-Trigger (Ereignis „Datei geändert“, Unterordner eingeschlossen) auch neu angelegte Dateien meldet.
-- Ungetestet: Die Ergebnis-CSV ist in n8n noch nie geschrieben worden. Der Runde-4-Stand ist nie in n8n gelaufen.
+- Ungetestet: Die Ergebnis-CSV ist in n8n noch nie geschrieben worden. Weder der Runde-4-Stand noch der Stand vom 13.12. ist in n8n gelaufen. Geprüft ist nur der Code der Knoten mit den Tests in `Testbereich/Code`. Ob die KI das neue Feld `verfahren` füllt, zeigt erst ein Lauf.
 - Gemeinsamer Ordner im PoC: OneDrive im Microsoft-Testkonto. SharePoint gibt es nur mit einem M365-Firmenkonto, und n8n Cloud erreicht keinen Firmenserver. Belege für Dateiserver und M365: CFO 1B 3.2a–e, CFO 2B 1.3a.

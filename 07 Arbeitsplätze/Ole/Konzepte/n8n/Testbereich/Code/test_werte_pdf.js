@@ -53,7 +53,11 @@ const A = [
 const rA = pruefe('A richtig, nur PR-07 „n. a.“ geht zum Menschen', 'Prüfbericht_Variante_A_NordAnalytik', A, 'problem');
 ok(rA.probleme.length === 1 && /PR-07/.test(rA.probleme[0]), 'A: einzige Meldung ist PR-07 n. a.');
 ok(lauf('Prüfbericht_Variante_A_NordAnalytik', A.filter(m => m.probe !== 'PR-07')).probleme.some(x => /PR-07 steht im Dokument/.test(x)), 'A: ausgelassene PR-07 fällt auf');
-ok(rA.messungen[7].wert_zahl === 12400 && rA.messungen[1].faserart === 'chrysotil', 'A 12.400 = 12400, Chrysotil erkannt');
+ok(rA.messungen[7].wert_zahl === 12400 && rA.messungen[1].faserart === 'Chrysotil', 'A 12.400 = 12400, Chrysotil erkannt');
+// Datenvertrag Team-PoC (D und H): Asbest-Befund, Verfahren und Bezug aus dem Testbericht A
+ok(rA.messungen[1].asbest_befund === 'nachgewiesen' && rA.messungen[6].asbest_befund === 'nicht_nachgewiesen', 'A DV: PR-01 nachgewiesen, PR-05 nicht_nachgewiesen');
+ok(rA.messungen[1].verfahren_labor === 'REM/EDX' && rA.messungen[0].verfahren_labor === null, 'A DV: Verfahren REM/EDX bei Asbest, leer bei PAK');
+ok(rA.messungen[0].bezug === 'TS' && rA.messungen[1].bezug === null, 'A DV: Bezug TS aus „mg/kg TS“, bei Asbest leer');
 pruefe('A Blei/Chrom vertauscht', 'Prüfbericht_Variante_A_NordAnalytik',
   A.map(m => m.probe === 'PR-06' ? { ...m, wert_roh: m.wert_roh === '12.400' ? '1.950' : '12.400' } : m), 'problem');
 
