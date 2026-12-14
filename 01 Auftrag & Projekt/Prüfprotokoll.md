@@ -7,6 +7,7 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+<<<<<<< Updated upstream
 ## Prüfung 12.12.2026 – Kapitel Dauerbetrieb (Zweitprüfung) ([[Kapitel Dauerbetrieb – Textbausteine]], Stand 12.12.2026, Commit 5febe55; [[Leitplanken für KI-Agenten]] Z. 27)
 
 **Prüfgegenstand:** das vom Projektmanager am 12.12. überarbeitete Kapitel (354 Zeilen), verglichen mit dem Stand c758ac9; dazu die geänderte Zeile 27 in den Leitplanken. **Geprüft gegen:** meine Mängelliste vom 11.12. (unten, S1, S2, M1–M9, L1–L16); Volltexte Iteration 1 und 3 (GF, CFO, BL); [[Annahmen & Basiswerte]] §7.2, §8.1–§8.7; [[Widersprüche & Datenlücken]] #1, UA1, UA23, UR5, UR25, UR40, UR43–UR45, UP8; [[Feedback Prof 10.12.md|Feedback Prof 10.12.]]; [[Entscheidungslog]] #9, #14, #19, #24, #26, #28, #29 und „Offene Entscheidungen“; [[Datenvertrag Team-PoC]] Kopf, F, G, H; [[Entscheidungsvorlage Asbest-Regel]] §2–§4; [[Recherche Lizenz- und Nutzungskosten K1]] §7.2, §7.3, §8; [[EU AI Act – Einordnung PoC]]; [[KI-Governance & EU AI Act]]; [[Impuls 3 – Einbettung KI-Agent]] Z. 58; [[Tool-Inventar]] §1–§7. Zeilen (Z.) beziehen sich auf das Kapitel am 12.12.2026, Volltext-Zeilen auf die Dateien in `03 Interviews/Iteration N/Volltext/`. **Schwere:** schwer / mittel / leicht.
@@ -134,10 +135,96 @@ Leitfrage „Steht der Lösungsweg vorher fest?“: Für Asbest ja/nein ja (DV H
 - **Annahmen & Basiswerte §8:** Zahlen in §10 stimmen mit Z. 608, 677, 688–696, 745, 754 überein. Abweichung nur in der Lesart (N1) und in der Stack-Zuordnung (N2).
 - **Tool-Inventar:** §5 und §12 widersprechen ihm nicht hart, weil sie den Zielbetrieb beschreiben. Sie sagen aber nicht, dass der PoC auf anderen Diensten läuft und Supabase gar nicht nutzt (N8). Log #14 verlangt dafür einen Lauf derselben 5–10 Testfälle auf dem Zielprodukt; das Kapitel verweist nur auf den Regressionstest beim Modellwechsel.
 - **DV H gegen EV:** DV H nennt `Befund` „(gefährlicher Abfall)“, EV §3 und Kap. Z. 43 schließen die Gesamtaussage aus. Kein Kapitelfehler, aber im Datenvertrag nachziehen.
+=======
+## Prüfung 14.12.2026 – Kostenrechnung Team-Workflow ([[Kostenrechnung Team-Workflow]] + `.xlsx`, Hinweiskasten [[Annahmen & Basiswerte]] §8.4)
+
+**Prüfgegenstand:** Notiz (85 Zeilen, `status: Entwurf, ungeprüft`), Rechenblatt `Kostenrechnung Team-Workflow.xlsx` (6 Blätter, alle Formeln mit openpyxl gelesen und mit dem Paket `formulas` sowie unabhängig in Python nachgerechnet), Hinweiskasten „Neu 14.12.“ in [[Annahmen & Basiswerte]] Z. 708. **Geprüft gegen:** [[Recherche Preise je Modell (EU-Hosting)]]; [[Annahmen & Basiswerte]] §7.1, §7.2, §8.3, §8.4 (Z. 757), §8.7 (Z. 800); [[Recherche Lizenz- und Nutzungskosten K1]] §4–§5; Volltexte CFO 1B 3.1, 3.4; CFO 1C 1.1, CFO 2B 1.4; GF 1B 3.4a/b; BL 1B 3.4a/b; [[Entscheidungslog]] #29, #30; [[Leitplanken für KI-Agenten]] §1; [[Analyse Team-PoC (10.12.)]]; [[Datenvertrag Team-PoC]]; Carlo `Bauplan Agent V1.md`, `Bauplan n8n Bericht-Workflow.md`; Flows `Labor-Eingang (Ole) v2.json`, `Jassin – Grenzwerte Berlin Schule1.json` (beide Downloads, 14.12.), `07 Arbeitsplätze/Carlo/Schadisnky_S50.json` (Dateidatum 08.12.). Z. = Zeile der Notiz am 14.12.2026.
+
+**Urteil: Rechnung richtig, Kernaussage trägt, Flow-Abgleich mit zwei Fehlern.** Alle Zahlen der beiden Ergebnistabellen, des Ausblicks und des Hinweiskastens gehen auf (Abweichung nur durch Rundung). Die Probe „bisher = §7.2 / §8.3“ stimmt. Die Kernaussage „Tool-Kosten klein, der Payback hängt an k und Z_A“ hält auch bei ungünstigeren Annahmen (siehe M2, Gegenposition 1). Falsch ist aber, wie zwei Flows gelesen wurden: Carlos Schritt beruht auf dem veralteten Klärfall-Agenten S50, und Oles OCR-Weg ist verkehrt herum beschrieben. Dazu fehlt ein geändertes CFO-Urteil (Kostendeckung ab Monat 1).
+
+Stichprobe: 33 Aussagen. Darin alle 6 Interview-Codes, alle Preise, alle Ergebniszellen und 12 Payback-Zellen sowie jede Flow-Aussage.
+**Ergebnis:** 19 belegt · 7 abgeleitet · 2 unbelegt · 5 falsch.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Notiz Z. 31; xlsx Annahmen!C4 | 320 Gutachten/Jahr | CFO 1B 3.1 | belegt | Die CFO sagt: „Für Ihre Hochrechnung nehmen Sie bitte diese Zahl.“ | – |
+| 2 | Notiz Z. 31 | 320 sind die „Obergrenze“ | CFO 1B 3.1 | **falsch** | Oles Flow startet bei **jeder** Mail mit Anhang (Outlook-Trigger) und bei jeder Datei im Ordner. Laborberichte kommen für alle Projekte, rund 3.500 Proben/Jahr (BL 1B 3.4a, 3.4b), nicht nur für die 320 Standardberichte. Dazu kommen 60 weitere Kurzberichte und 90 Kataster (CFO 1B 3.1). Die Wirkung in € ist klein (Oles Schritt ≈ 0,01–0,03 € je Bericht), solange es unter 2.500 Ausführungen im Monat bleibt | „Obergrenze“ streichen; Oles Schritt und die Ausführungen an der Zahl der Laborberichte festmachen, nicht an der Zahl der Gutachten. Oder ausdrücklich als Untergrenze kennzeichnen |
+| 3 | Notiz Z. 28; xlsx Monat & Jahr!C15–E17 | Kostendach 1.000 €/Monat eingehalten (2,5–4,4 %) | CFO 1C 1.1 | belegt | Betrag und Quote stimmen. Dieselbe Antwort stellt aber eine Bedingung: „Nutzungsabhängige Preise ohne Obergrenze unterschreibe ich nicht.“ n8n ist gedeckelt (Recherche Q26). Ob sich die Mistral-API hart deckeln lässt, prüft die Notiz nicht | Nachweis, dass es ein hartes Ausgabenlimit gibt (beim Anbieter oder als Sperre in n8n), sonst als offenen Punkt aufnehmen (→ M3) |
+| 4 | Notiz Z. 16, 54 | Schulung 5.000 € | CFO 2B 1.4 | belegt | „Schulung und Weiterentwicklung: max 5.000 Euro“ | – |
+| 5 | Notiz Z. 16 | Der Rest von L ist „Personal: Kontrolle, Pflege, Betreuung, Schulung“ | CFO 1B 3.4b–d, CFO 2B 1.4 | abgeleitet | Die Codes stimmen. Betreuung ist aber **extern** (CFO 2B 1.4: „Externe Betreuung und Wartung“), kein eigenes Personal | „Personal und externe Betreuung“ |
+| 6 | Notiz Z. 64; xlsx Monat & Jahr!F23 | US-Hosting ist für echte Daten unzulässig | GF 1B 3.4b | belegt | „Für den Piloten mit echten Daten: nein.“ | – |
+| 7 | xlsx Preise!C4:C5 | Mistral Large 4 EU 0,77 $ / 2,31 $ | Recherche Z. 44, 107 | belegt | – | – |
+| 8 | xlsx Preise!C6 | Mistral OCR EU 4,40 $ je 1.000 Seiten | Recherche §2.4 | belegt | Der höhere Wert, wie die Recherche empfiehlt | – |
+| 9 | Notiz Z. 25; xlsx Preise!D7 | n8n Starter 24 €/Monat, 2.500 Ausführungen, Frankfurt | Recherche Q26 | belegt | – | – |
+| 10 | xlsx Preise!C11:C12 | Claude Sonnet 5 über Vertex EU 2,20 $ / 11 $ | Recherche Q5 | belegt | – | – |
+| 11 | xlsx Preise!C13, Annahmen!C21 | Tavily 0,008 $ je Credit; Suche „advanced“ = 2 Credits | Recherche Q12, Q13 | belegt | Der Flow setzt `search_depth: 'advanced'` | – |
+| 12 | xlsx Annahmen!C26:E26 | Wechselkurs 1,081 $/€ „aus Preis-Recherche“ | Recherche Q33 | **falsch** | Die Recherche nennt 1,0820 (EZB, 11.12.2026). 1,081 ist aus „2 $ = 1,85 €“ zurückgerechnet. Wirkung rund 0,1 % | 1,082 eintragen |
+| 13 | xlsx Annahmen!G8; Notiz Z. 72 | „Scan ohne Text?“ → Mistral OCR; OCR nur für den Scan-Anteil 0/30/100 % | Flow Ole | **falsch** | Im Flow geht der Ja-Zweig von „Scan ohne Text?“ an **„Problemfall aufbereiten“**, also an die KI-Bewertung und die Mail. Der Nein-Zweig führt über „Wie lesen?“: Bei `ki = mistral` läuft **jedes** PDF mit Textschicht durch Mistral OCR. Soll: OCR-Seiten = alle PDF-Seiten (3 / 8 / 15). Tool-Kosten dann 25,36 / 28,94 / 43,78 €/Monat statt 25,04 / 28,33 / 43,78 € (Jahr 304 / 347 / 525 €). Scans erhöhen dagegen die Problemquote | Annahme und Formel `Je Gutachten`!C20:E20 an den Flow anpassen (OCR = Laborberichte × Seiten × PDF-Anteil); Scan-Anteil in die Problemquote |
+| 14 | xlsx Je Gutachten A4–A9 | Ole: drei KI-Aufrufe (liest Bericht, bewertet Problem, erklärt Fehler) | Flow Ole | belegt | Alle drei hängen am Modellschalter (Claude/Mistral). Zusätzlich gibt es „Claude liest PDF“ (Claude-Weg, PDF als Dokument, `maxTokens` 16.000). Er betrifft nur den Ausblick „Teststand heute“, der damit eher zu niedrig liegt, weil PDF-Seiten als Dokument mehr Token kosten als Text | Im Ausblick vermerken |
+| 15 | xlsx Annahmen!G17 | Jassins Agent läuft nur bei Lücken | Flow Jassin | belegt | IF-Knoten „Lücken für den Agenten?“: `luecken.length > 0` | – |
+| 16 | xlsx Annahmen!G18, G20 | ≤ 6 Durchgänge, ≤ 3 Suchen, 5 Treffer × 3 Ausschnitte | Flow Jassin | belegt | `maxIterations` 6, Systemtext „Höchstens 3 Suchen“, `max_results` 5, `chunks_per_source` 3. Nicht gerechnet: Der Ausgabeparser hat `autoFix: true` (bei einem Formfehler ein zusätzlicher Modellaufruf); die Ausgabe ist auf 1.500 Token je Aufruf begrenzt | Als Annahme vermerken, Wirkung gering |
+| 17 | xlsx Je Gutachten!F10; Notiz Z. 81 | Im EU-Ergebnis läuft Jassins Agent mit Mistral, **ohne** Websuche | Flow Jassin, Log #30 | abgeleitet | Die Eingabe-Token je Lücke (8.000–40.000) sind mit den Suchtreffern begründet (G18), die es ohne Websuche nicht gibt. Ohne Werkzeug ist der Schritt außerdem kein Agent mehr (→ Typ-Prüfung). Die Rechnung ist damit eher zu hoch, die Bezeichnung trifft nicht zu | Im EU-Ergebnis Jassins Schritt auf 0 setzen (Lücke geht an die PL, so Z. 81) oder als „Platzhalter für eine EU-Suche“ kennzeichnen |
+| 18 | Notiz Z. 74; xlsx Annahmen!A22:G23 | „Carlos Gutachten-Agent“: 4 Werkzeuge, Ausgabe „Gutachtentext + Klärungsliste“, läuft je Gutachten | Flow Carlo S50 | **falsch** | S50 ist der **V1-Klärfall-Agent**. Er startet nur, wenn zwei Parallelproben sich widersprechen (`Bauplan Agent V1.md` Z. 14; Systemtext: „Zwei Parallelproben widersprechen sich“). Er liefert JSON mit Status, Fundstellen und Optionen, keinen Gutachtentext; die Klärungsliste baut Elouan (Datenvertrag Z. 174). Laut [[Analyse Team-PoC (10.12.)]] Z. 81 ist S50 veraltet, Carlo baut jetzt den Word-Entwurf. Für diesen Schritt liegt kein Flow vor. Nur die 4 Werkzeuge stimmen (deren `workflowId` ist leer). Der Posten ist der größte Token-Block (Eingabe 82 / 67 / 56 % im Fall niedrig / mittel / hoch) | Schritt umbenennen und neu begründen: Entweder (a) Klärfall-Agent S50 mit Häufigkeit „Anteil Gutachten mit Parallelproben-Widerspruch“ (A), oder (b) Carlos aktueller Gutachten-Schritt, mit seinen tatsächlichen KI-Aufrufen (bei Carlo erfragen; 0, wenn er die Vorlage nur mit Feldern füllt) |
+| 19 | xlsx Annahmen!E23, E24 | hoch: 20.000 Ausgabe-Token × Faktor 2 = 40.000 je Gutachten | Flow Carlo S50 | unbelegt | Ein Lauf schafft höchstens rund 7 Modellaufrufe × 1.500 Token (`maxTokens` 1.500, `maxIterations` 6), also etwa 10.500. 40.000 gehen nur mit mehreren Läufen je Gutachten. Die Richtung ist vorsichtig (zu hoch) | Mit M-S1 neu fassen |
+| 20 | xlsx Legende!B11 | Flows „Stand 14.12.“ inkl. Carlo S50 | – | **falsch** | Die S50-Datei stammt vom 08.12. und ist laut Analyse 10.12. überholt | Datum und Status richtigstellen |
+| 21 | xlsx Legende!B4 | Der Zweck umfasst Flos Flow (bauAV/mobiplan) | – | unbelegt | Für Flo gibt es weder einen Schritt noch eine Annahme, und es liegt kein Flow vor ([[Analyse Team-PoC (10.12.)]] Z. 70) | Eine Zeile „Flo: keine KI-Aufrufe angenommen (Flow liegt nicht vor), nur n8n-Ausführungen“ |
+| 22 | Notiz Z. 22–29 | Ergebnistabelle (Token, €/Gutachten, Ausführungen, €/Monat, €/Jahr, Dach, Pilot) | E | belegt | Alle 24 Zellen nachgerechnet: 36.540/6.056 · 154.300/20.050 · 719.500/78.700 Token; 0,039/0,163/0,742 €; 160/320/667; 25,04/28,33/43,78 €; 300,5/340,0/525,4 €; 2,5/2,8/4,4 %; 75/170/263 € | – |
+| 23 | Notiz Z. 39–50 | L bisher/neu, Unterschied und 12 Payback-Zellen | E | belegt | L neu 10.590,47 / 17.007,85 / 12.007,85 €. Paybacks alle richtig (z. B. 0,7/30 %: 16,0 · 56,7 · 27,6) | – |
+| 24 | Notiz Z. 57; xlsx Payback!F15 | Probe: „bisher“ ergibt §7.2 und §8.3 | §7.2, §8.3 | belegt | 11.310 / 22.062,50 / 12.922,50 €; 12,6 / 70,0 / 20,8 und 9,6 / 29,9 / 14,9 Monate | – |
+| 25 | Notiz Z. 55; Annahmen Z. 708 | „Bei Z_A = 30 % bleiben die Urteile aus §8.3“ | §8.3, §8.4 | abgeleitet | Für 400 h, 12 und 18 Monate stimmt das. **Ein CFO-Urteil kippt aber:** „Laufende Kosten ab Monat 1 gedeckt“ (CFO 2B 1.4). Soll bei 30 %: ungünstig ab k ≥ **0,55** statt 0,71, also jetzt **in** der Spanne; günstig ab 0,27 statt 0,29, Stack A o. S. ab 0,39 statt 0,42. [[Annahmen & Basiswerte]] Z. 757 und Z. 800 („ungünstig nicht in der Spanne“) werden damit falsch, sobald die Tool-Kosten übernommen sind. Außerdem wird aus „kein Payback“ bei k = 0,6 und 0,7 jetzt 163,2 bzw. 56,7 Monate | In Notiz und Hinweiskasten ergänzen; beim Übernehmen Z. 757 und Z. 800 anpassen |
+| 26 | Notiz Z. 56 | Geänderte Urteile bei höherer Ersparnis: 0,7/50 % und 0,6/70 % | E | abgeleitet | Richtig, aber unvollständig: Auch **k = 0,5 / 70 %** fällt von 19,0 auf 14,0 Monate (jetzt unter 18) | Ergänzen |
+| 27 | Notiz Z. 54 | Ungünstig „fällt fast auf ‚ungünstig ohne Schulung‘ zusammen“ | E | abgeleitet | L unterscheidet sich um genau 5.000 €. Die Paybacks liegen weit auseinander (0,5/50 %: 30,3 gegen 19,4; 0,7/30 %: 56,7 gegen 27,6). „Fast zusammen“ führt in die Irre | „Der Abstand ist jetzt nur noch die Schulung (5.000 €), und die wirkt stark“ |
+| 28 | Notiz Z. 16 | Tool-Kosten = „rund 3–4 %“ von L | E | abgeleitet | Soll 2,8 / 3,1 / 4,4 % (Payback!B18:D18) | „rund 3–4,4 %“ oder „unter 5 %“ |
+| 29 | Notiz Z. 33 | n8n = 55–96 % der Tool-Kosten | E | belegt | 54,8–95,8 % | – |
+| 30 | Notiz Z. 75 | Starter reicht bis rund 94 Ausführungen je Gutachten | E | belegt | 2.500 ÷ 26,67 = 93,75 | – |
+| 31 | Notiz Z. 63, 66 | Claude EU 28/38/86 €; unter 10 % des Dachs | E | belegt | 27,6 / 38,1 / 86,0 €; 8,6 % | – |
+| 32 | Notiz Z. 81 | Suchbegriffe ohne Projektdaten (nur Parameter, Material, Materialklasse, Bundesland) | Flow Jassin | belegt | Code-Knoten „Lücken an den Agenten“: „Nur Parameter, Material und Land gehen hinaus“. `material` ist allerdings ein Freitext aus mobiplan | Hinweis: Freitext kann Objektbezug enthalten |
+| 33 | xlsx Payback!C14:D14; Notiz Z. 54 | „ungünstig“ = Team-Workflow im Fall hoch (Mistral) | §7.2 (Logik „teuerster Stack“) | abgeleitet | Das ungünstige Ende ist jetzt billiger als Varianten, die die Notiz selbst offenlässt: Claude EU, falls Mistral den Benchmark nicht schafft (Ausblick, 86 €/Monat), und eine Datenbank (bisher Supabase 22,82 €/Monat, Z. 84). Soll mit beiden: 1.306 €/Jahr, L ungünstig 17.789 €. Die Urteile bleiben (0,7/50 % → 14,6 Monate; 0,6/70 % → 10,5; Kostendeckung bei 30 % ab k ≥ 0,57) | Ungünstig mit Claude EU + DB rechnen oder ausdrücklich sagen, dass ungünstig nur das Mengenrisiko abdeckt und nicht das Stack-Risiko |
+
+### Mängel nach Schwere
+
+**Schwer**
+- **S1 Carlos Schritt beruht auf dem falschen Flow** (#18, #19, #20; Notiz Z. 74, xlsx Annahmen!A22:G24, Legende!B11). Der größte Token-Posten wird als „Gutachten-Agent mit Gutachtentext“ ausgegeben, gestützt auf S50. S50 ist aber ein Klärfall-Agent für Parallelproben-Widersprüche und laut Analyse 10.12. überholt. Für Carlos aktuellen Schritt gibt es keinen Flow. Die Zahl wirkt sich kaum aus (Richtung zu hoch), aber die Quellenangabe ist falsch. Wer die Flows gegenliest, findet das sofort.
+
+**Mittel**
+- **M1 Ein geändertes CFO-Urteil fehlt** (#25; Notiz Z. 55, Annahmen Z. 708). Kostendeckung ab Monat 1, ungünstig: ab k ≥ 0,55 statt 0,71. Damit stimmen Z. 757 und Z. 800 nicht mehr.
+- **M2 „Ungünstig“ ist nicht mehr das ungünstige Ende** (#33). Das betrifft vor allem die Lesart „Ungünstig wird deutlich besser (−5.055 €)“. Nachgerechnet bleiben die Urteile mit Claude EU + DB gleich, die Aussage ist also robust, muss aber so begründet werden.
+- **M3 Die Bedingung „festes Kostendach“ ist nicht geprüft** (#3; CFO 1C 1.1). Die Modell-API rechnet nach Verbrauch ab. Ohne Nachweis einer harten Obergrenze ist der Satz „Kostendach eingehalten“ nur zur Hälfte belegt.
+- **M4 „320 als Obergrenze“ stimmt nicht** (#2). Oles Labor-Eingang verarbeitet alle eingehenden Laborberichte. Die Wirkung in € ist gering, aber die Begründung „eher zu hoch“ (Z. 77) stützt sich zum Teil darauf.
+- **M5 Im EU-Ergebnis ist kein Agent mehr enthalten, ohne dass die Notiz das sagt** (#17, Typ-Prüfung). Jassins Schritt ohne Werkzeug ist ein einzelner Modellaufruf, Carlos S50 ist überholt. Die Notiz spricht trotzdem von „Jassins Agent“ und „Carlos Gutachten-Agent“.
+
+**Leicht**
+- L1 OCR-Weg in Oles Flow verkehrt beschrieben (#13). Soll 25,36 / 28,94 / 43,78 €/Monat.
+- L2 Wechselkurs 1,081 statt 1,0820 (#12).
+- L3 „rund 3–4 %“ statt 2,8–4,4 % (#28).
+- L4 „fast zusammen“ führt in die Irre (#27).
+- L5 Geändertes Urteil 0,5/70 % fehlt (#26).
+- L6 Betreuung ist kein eigenes Personal (#5).
+- L7 Flos Teil ohne Aussage (#21).
+- L8 EU-Bedingungen nicht vollständig genannt: Der Mistral-EU-Endpunkt umfasst auch EFTA-Rechenzentren (Recherche Z. 44); Training ist nur nach Opt-out ausgeschlossen (Recherche §2.4, K1 §7). GF 1B 3.4a verlangt AVV, EU und kein Training zusammen. Die Spalte „zulässig für echte Daten? ja“ (Z. 63) braucht diese Bedingungen.
+- L9 Der Ausblick „Teststand heute“ rechnet Claudes PDF-Lesen als Text-Token (#14).
+- L10 `autoFix`-Zusatzaufrufe bei Jassin und Carlo sind nicht gerechnet (#16).
+- L11 §8.4 „Pilot, davon Lizenzen Stack A 255–720 €“ und der Rest „Einrichtung und Beratung“ ändern sich mit 75–263 €. Das steht nicht im Hinweiskasten.
+
+### Typ-Prüfung
+Leitfrage nach [[KI-Agent vs. Chatbot vs. Workflow]]: Steht der Lösungsweg vorher fest?
+- **Ole, Labor-Eingang:** Der Weg steht fest. Es ist ein Workflow mit KI-Extraktion. Die Notiz nennt ihn nicht Agent. Korrekt.
+- **Jassin, Recherche-Agent:** Mit Tavily wählt das Modell Suchanfragen und Reihenfolge selbst (≤ 3 Suchen, ≤ 6 Durchgänge). Das ist ein begrenzter Agent. **Im EU-Ergebnis ist die Websuche gestrichen.** Ohne Werkzeug bleibt ein einzelner Modellaufruf, kein Agent. Die Notiz nennt ihn trotzdem „Jassins Agent“.
+- **Carlo, S50:** Ein echter Agent (wählt die nächste Quelle nach dem letzten Fund), aber überholt und kein „Gutachten-Agent“. Ob Carlos aktueller Word-Schritt überhaupt ein Modell nutzt, ist offen.
+- **Folge:** Das gerechnete EU-Ergebnis ist ein Workflow ohne Agent-Anteil. Das ist zulässig (Log #19), muss aber so dastehen, weil der Auftrag nach KI-Agenten fragt. Ein Workflow wird hier nicht als Agent verkauft. Die Bezeichnungen „Agent“ in Z. 73–74, 77 und 81 erwecken aber diesen Eindruck.
+
+### Konsistenz
+- **Zahlen:** Die Ergebnistabelle und der Hinweiskasten §8.4 (Z. 708) stimmen überein. Die Probe gegen §7.2 und §8.3 stimmt.
+- **Widerspruch zu §8.4 und §8.7:** Z. 757 und Z. 800 sagen „ungünstig nicht in der Spanne“. Mit den neuen Tool-Kosten gilt ab k ≥ 0,55 (M1). §8.4 Z. „n8n und Supabase fest (83 €/Monat)“ widerspricht der neuen Rechnung (n8n Starter 24 €, keine Datenbank). Der Hinweiskasten sagt, dass die Tabellen bis zur Prüfung stehen bleiben. Das ist zulässig, die Liste der Stellen, die nachzuziehen sind, fehlt aber.
+- **Neueste Information:** 320 (CFO 1B 3.1) ist die neueste Zahl. Beim Wechselkurs gilt der neuere Kurs 1,0820 (12.12.), nicht ein zurückgerechneter (L2).
+- **Log #30:** Eingehalten. US-Varianten stehen nur im Ausblick, GitHub ist durch OneDrive ersetzt. Tavily ist weggelassen und als Entscheidung offen.
+- **Problem-IDs:** keine verwendet.
+>>>>>>> Stashed changes
 
 ### Gegenpositionen
 | Befund | Stärkster Einwand | Wie entkräften |
 |---|---|---|
+<<<<<<< Updated upstream
 | „Asbest allein trägt sich nicht“ (Z. 68, 283) | „Ihr rechnet nur 30 % Ersparnis auf dem Asbest-Teil. Eine feste Tabellenregel spart dort viel mehr. Bei 50 % hält schon k = 0,40 die 18 Monate.“ | Bedingung im Satz nennen (N1); die im PoC gemessene Ersparnis auf dem Asbest-Schritt nennen, sobald der Gesamtlauf vorliegt; UP8 als Messpunkt der Baseline |
 | Stufenplan Asbest → ganzer Kurzbericht (Z. 68–75) | „Die Wirtschaftlichkeit beruht auf V, gebaut wird A. Die Ausbaukosten fehlen (UR44). Damit ist der empfohlene Dauerbetrieb nicht gerechnet.“ | Ausbaukosten als Spanne beziffern oder begründen, warum I sie deckt; Entscheidung „Stufenplan ja/nein“ im Log treffen |
 | Stack A erfüllt die drei GF-Bedingungen (Z. 140–145, 321) | „Mistral trainiert ab Werk mit euren Daten, der Endpunkt schließt die Schweiz ein, und euer PoC läuft gar nicht auf Stack A.“ | Opt-out und ZDR als Voraussetzung vor Stufe 1 nennen (N3); Bedingung aus Log #14 erfüllen: 5–10 Testfälle einmal auf Mistral EU |
@@ -150,6 +237,15 @@ Leitfrage „Steht der Lösungsweg vorher fest?“: Für Asbest ja/nein ja (DV H
 - **Quantifizierer:** UR44 beziffern; Stack-A-Werte für V in §8.7 so ausweisen, dass das Kapitel sie übernehmen kann.
 
 ---
+=======
+| Kernaussage: Tool-Kosten 25–44 €/Monat, Payback hängt an k und Z_A | „Sie rechnen Token für einen Workflow, der nie als Ganzes gelaufen ist: Flos Teil fehlt, Carlos Teil ist ein alter Agent, die Websuche ist gestrichen. Keine Zahl ist gemessen.“ | (1) Einen Durchlauf F00 mit Mistral EU fahren und `usage` je Aufruf sowie die Ausführungen protokollieren (Carlos Bauplan sieht das Protokoll schon vor). (2) Bis dahin die Robustheit zeigen: Selbst 10-mal so viele Token wie im Fall hoch ergeben rund 207 €/Monat (mit 10-mal OCR rund 222 €), also gut 20 % des Dachs. Die Aussage „der Payback hängt nicht an den Modellpreisen“ hält damit |
+| „Ungünstig wird deutlich besser (−5.055 €)“ | „Sie haben das Stack-Risiko einfach gestrichen. Ungünstig heißt jetzt: Mistral reicht. Das ist unbewiesen.“ | Ungünstig mit Claude EU + Datenbank rechnen (L 17.789 €). Die Urteile bleiben (14,6 / 10,5 Monate). Die Lesart als „Mengenrisiko, nicht Stack-Risiko“ kennzeichnen |
+| „Kostendach eingehalten“ | CFO 1C 1.1: „Nutzungsabhängige Preise ohne Obergrenze unterschreibe ich nicht.“ Die Mistral-API ist nutzungsabhängig | Ein hartes Ausgabenlimit beim Anbieter belegen (Stufe C) oder als Workflow-Sperre in n8n vorsehen, z. B. einen Monatszähler, der Aufrufe stoppt. Das schriftlich in die Eckpunkte Dauerbetrieb aufnehmen |
+| EU-Ergebnis ist zulässig für echte Daten | GF 1B 3.4a: „Fehlt eins davon, ist das Thema durch.“ Der EU-Endpunkt ist in n8n nicht einstellbar, OCR auf dem EU-Endpunkt ist ungetestet, der Endpunkt umfasst EFTA, Training gibt es nur nach Opt-out | Vor TP 2 einen HTTP-Request an `api.eu.mistral.ai` (Chat und OCR) testen, das Opt-out und den AVV nachweisen und die EFTA-Frage beim Datenschutzberater als offen führen |
+| Die Kostenrechnung bedient den Auftrag „KI-Agenten“ | „Im gerechneten Ergebnis steckt kein Agent mehr.“ | Im Text offen sagen: Gerechnet ist ein Workflow (Log #19). Der Agent-Anteil (Jassins Suche, gegebenenfalls ein Klärfall-Agent) steht im Ausblick, mit Kosten und EU-Hürde |
+
+**Nachbessern:** Projektmanager (Autor von Notiz, xlsx und Hinweiskasten): S1, M1–M5, L1–L11. Carlo liefert die tatsächlichen KI-Aufrufe seines aktuellen Gutachten-Schritts (S1). Jassin bestätigt, was im EU-Ergebnis mit dem Recherche-Schritt passiert (M5).
+>>>>>>> Stashed changes
 
 ## Prüfung 11.12.2026 (2) – Kapitel Dauerbetrieb vor der Abgabe ([[Kapitel Dauerbetrieb – Textbausteine]], Stand 11.12.2026)
 

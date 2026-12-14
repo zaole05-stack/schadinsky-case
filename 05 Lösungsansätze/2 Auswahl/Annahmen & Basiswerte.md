@@ -705,6 +705,15 @@ Welche Lesart gilt, ist nicht belegt. Das bleibt eine Lücke und muss vor dem Pi
 
 ### 8.4 Kostenseite: Aufbau, Pilot, laufend
 
+> [!note] Neu 14.12.: Tool-Kosten des Team-Workflows (Entwurf, nach Prüfung 14.12. nachgebessert)
+> [[Kostenrechnung Team-Workflow]] rechnet den Workflow, den das Team in n8n baut, nur mit EU-Varianten (Log #30): **rund 25–49 €/Monat, 300–590 €/Jahr** (E aus A). Für diesen Workflow ersetzt das die Zeile „Lizenzen/API“ (Stack A–C). L sinkt auf 10.591 / 17.068 / 12.068 €.
+> **Urteile, die sich ändern:**
+> - Kostendeckung ab Monat 1 im ungünstigen Fall: ab k ≥ 0,55 statt 0,71, also jetzt in der Spanne.
+> - 18 Monate im ungünstigen Fall: k = 0,5 / 70 % und k = 0,7 / 50 % kommen auf 14,0 Monate.
+> - 12 Monate: k = 0,6 / 70 % kommt auf 10,2 Monate.
+>
+> Bei Z_A = 30 % bleibt das Payback-Urteil gleich. Die Tabellen in diesem Abschnitt sind noch nicht umgestellt.
+
 | Phase | Posten | Betrag | Kennung | Quelle / Rechenweg |
 |---|---|---|---|---|
 | Aufbau PoC (bis TP 2) | Arbeit des Studierendenteams | **0 €** für Schadinsky | **A** | Studienleistung, wird nicht berechnet. Die CFO zählt nur interne Zeit von Schadinsky und externe Kosten (CFO 1A 1.1, 1A 1.4). Würde ein Dienstleister den PoC bauen, fiele das unter die ≤ 10.000 € extern |
@@ -752,6 +761,7 @@ Die Urteile (12 / 18 Monate gehalten?) ändern sich dadurch nicht. Alle Werte E.
   - Mit den Kosten aus §7.2: 224 h (günstig) bis 511 h (ungünstig), Stack A o. S. 299 h.
   - Bei 28 T€: 556–648 h.
   - Asbest-Szenario bei 30 %: gedeckt im günstigen Fall ab k ≥ 0,29, mit Stack A o. S. ab k ≥ 0,42. Im ungünstigen Fall erst ab k ≥ 0,71, also nicht in der Spanne.
+  - *Nachtrag 14.12.:* Mit den Tool-Kosten des Team-Workflows ([[Kostenrechnung Team-Workflow]]) gelten: günstig ab k ≥ 0,27, ohne Schulung ab 0,39, **ungünstig ab 0,55, also in der Spanne** (E aus A).
 
 ### 8.5 Die 400 h decken nicht „knapp 30.000 Euro“ (Widerspruch)
 
@@ -794,7 +804,7 @@ Dieser Nutzen fällt in einem anderen Arbeitsschritt an als die Schreibzeit des 
 | ≥ 30 % weniger Zeit (CFO 2B 1.5) | Auf dem Asbest-Teil zeigt das erst die Pilotmessung. Auf den ganzen Bericht bezogen höchstens 17,5–49 %; 30 % ab w ≥ 0,43 | Basisfall genau 30 %; erreichbar ab a ≥ 0,43–0,71 (§7.3a) |
 | ≥ 400 freigesetzte h/Jahr | bei 30 %: 90–538 h. Hält **nur ab k ≥ 0,52–0,56**, also nicht bei k ≤ 0,5 | 720–768 h → ja |
 | Payback ≤ 18 / 12 Monate | bei 30 %: 18 Monate nur im günstigen Fall ab k ≥ 0,67 (k = 0,7: 16,7 Monate); 12 Monate in der Spanne nie | 9,6 / 12,2 / 29,9 Monate; Stack A o. S. 14,9. I ohne Ausbau zum ganzen Bericht |
-| laufende Kosten ab Monat 1 | bei 30 %: günstig ab k ≥ 0,29, Stack A ab 0,42, ungünstig nicht in der Spanne | ja, in allen drei Fällen |
+| laufende Kosten ab Monat 1 | bei 30 %: günstig ab k ≥ 0,29, Stack A ab 0,42, ungünstig nicht in der Spanne. *Mit Team-Workflow (14.12.): 0,27 / 0,39 / ungünstig 0,55, also in der Spanne* | ja, in allen drei Fällen |
 | Lizenzen ≤ 1.000 €/Monat | ja (85–120 €) | ja (85–465 €) |
 | Pilot extern ≤ 10.000 € | ja (bekannte Posten 0,9–1,8 T€) | ja |
 

@@ -24,7 +24,9 @@ Hier entwickle ich Ideen und Konzepte, bevor sie ins gemeinsame Projekt gehen. D
 | [[Idee – Wissensbasis aus Outlook]] | Problem geklärt (28.11.) | weiter im Konzept |
 
 ## Konzepte
-*keine offenen*
+| Konzept | Stand | Nächster Schritt |
+|---|---|---|
+| [[Bauplan UI Laborwerte-Workflow]] | Richtung C festgelegt (08.12.) | Wireframes U1–U5, Mockup „Meine Projekte“ |
 
 ## Übernommen ins Projekt
 | Baustein | Wohin | Datum |

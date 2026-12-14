@@ -1,5 +1,89 @@
 [
  {
+  "id": "0c4c2fe0-53ff-485b-9f15-c611a2f3d872",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Mistral",
+   "Ollama",
+   "OpenAI / GPT",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "Wissensstand bis Mitte 2026, nicht recherchiert): | Modell | Größe | Lizenz | Eignung | |---|---|---|---| | Mistral Small (3.x) | 24 B | Apache 2.0 | erste Wahl: europäischer Anbieter, gutes Deutsch, strukturierte Ausg",
+   "Fragen auslösen | | Docling (IBM) | – | MIT | kein Sprachmodell. Liest PDFs mit Tabellen aus und ersetzt die Mistral-OCR für Scans | Llama würde ich meiden: Die Lizenz von Meta hat Einschränkungen für die EU. **Was di"
+  ]
+ },
+ {
+  "id": "0ee8d038-5ba9-4db2-9cd1-d2149d2c2a5d",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Claude-Modell / API",
+   "Gemini",
+   "Microsoft 365",
+   "Mistral",
+   "Tavily",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "m 11.12.). | Baustein | Was heute im Flow steckt | Ohne US-Hosting möglich? | EU-Preis | |---|---|---|---| | n8n Cloud | Plattform | ja, Frankfurt | Starter 24 €/Monat (2.500 Ausführungen), Pro 60 € (10.000) | | Mistral",
+   "oten in n8n | **nur über den EU-Endpunkt**, siehe unten | 0,77 $ Eingabe / 2,31 $ Ausgabe je 1 Mio. Token | | Mistral OCR (Ole) | OCR-Knoten in n8n | wie oben, auf dem EU-Endpunkt eventuell gar nicht verfügbar | 4,40 $ j"
+  ]
+ },
+ {
+  "id": "1631e0d0-a2cc-417b-b9ec-f30b2318d764",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Claude-Modell / API",
+   "Mistral"
+  ],
+  "auszuege": [
+   "Ich prüfe drei Kernaussagen an den Originalseiten: Mistral-Zugang in n8n, Tarife von n8n und den Preis für Claude Sonnet 5."
+  ]
+ },
+ {
+  "id": "1cf0e6b4-2f28-4ad3-a23b-0bf772ef1978",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Claude-Modell / API",
+   "Gemini",
+   "Langflow",
+   "Microsoft 365",
+   "Mistral",
+   "Tavily",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "ventar.md)): | Wer | Baustein | Kostet Geld | Kostenlos | |---|---|---|---| | Ole | Labor-Eingang (n8n v2) | Claude Sonnet 5 (Chat und PDF), Mistral Large, Mistral OCR | Outlook, OneDrive (M365 vorausgesetzt) | | Jassin",
+   "lash Lite, Tavily (beide wohl im Gratis-Kontingent, nicht belegt) | – | | Carlo | S50, Parallelproben (n8n) | Mistral Large | – | | Flo | bauAV und mobiplan (n8n) | – | nur GitHub | | alle | Plattform | n8n (Tarif offen)"
+  ]
+ },
+ {
+  "id": "29e12ed8-5f1d-4318-8333-838e7e747b99",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Mistral",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "n Gewerbestrompreis - Miete von GPU-Servern in der EU, zum Beispiel bei Hetzner - einen Jahresvergleich gegen Mistral über den EU-Endpunkt Er klärt auch, ob n8n Cloud ein lokales Modell überhaupt erreichen kann. Wenn d"
+  ]
+ },
+ {
   "id": "46124d45-12a0-4eb2-9aa2-a3b79dea6e48",
   "datum": "2026-12-12",
   "quelle": "claude",
@@ -47,6 +131,54 @@
   ]
  },
  {
+  "id": "8d5067ac-e494-4777-a22f-8ac65e86c091",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Mistral",
+   "OpenAI / GPT"
+  ],
+  "auszuege": [
+   "** (alle Apache 2.0, Herstellerangaben): | Modell | Herkunft | Läuft auf | |---|---|---| | Ministral 3 14B | Mistral, Frankreich | Mac mini 64 GB | | Mistral Small 4 (119 B, 6 B aktiv) | Mistral, Frankreich | erst ab 96",
+   "| Google, USA | Mac mini 64 GB | | Qwen4-35B-A3B | Alibaba, China | Mac mini 64 GB | | gpt-oss-20b / -120b | OpenAI, USA | 64 GB / ab 96 GB | Ausgeschlossen sind Llama 4, weil die Lizenz Firmen mit Sitz in der EU einsc"
+  ]
+ },
+ {
+  "id": "95b7644e-30cb-4fdd-b0f4-991f5e4cfc24",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Claude-Modell / API",
+   "Gemini",
+   "Mistral",
+   "Tavily",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "beitung in der EU. Oles Claude-Zweig geht also nur über Bedrock oder Vertex mit EU-Endpunkt, sonst bleibt nur Mistral. - **Mistral:** Nur der Endpunkt `api.eu.mistral.ai` sagt einen Ort in der EU zu, dazu muss man dem Tr"
+  ]
+ },
+ {
+  "id": "9dcb836d-7315-4840-9831-699089c31eea",
+  "datum": "2026-12-12",
+  "quelle": "claude",
+  "sitzung": "95e0a103",
+  "rolle": "KI",
+  "begriffe": [
+   "Copilot",
+   "Microsoft 365",
+   "Mistral",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "Vieles ist schon recherchiert: Claude (28.11.), Mistral, n8n Cloud, M365 und Copilot (02.12.). Der Recherche-Agent bekommt nur die Lücken."
+  ]
+ },
+ {
   "id": "d745ca30-8484-4634-b820-24f504984828",
   "datum": "2026-12-12",
   "quelle": "claude",
@@ -57,6 +189,114 @@
   ],
   "auszuege": [
    "n geschwärzt (getestet mit `sk-…` und `tvly-…`). - „Claude Code“ allein zählt nicht. Erst ein Modellname wie „Claude Sonnet“ oder „Anthropic API“ zählt, sonst wäre jede Sitzung ein Treffer. - Einen Fehlalarm habe ich beh"
+  ]
+ },
+ {
+  "id": "00d09e92-b089-439d-8032-ab8025f3a82e",
+  "datum": "2026-12-14",
+  "quelle": "claude",
+  "sitzung": "5b9e0c28",
+  "rolle": "Nutzer",
+  "begriffe": [
+   "Gemini",
+   "Mistral",
+   "OpenAI / GPT",
+   "Tavily"
+  ],
+  "auszuege": [
+   "ich bei n8n eigentlich den workflow teilen @⁨Flo⁩ [12.12.26, 13:35:31] Jassin: hab nur einen ageneten aktuell gemini weils einfach kostenlos ist nur für die veranschaulichung am ende kann man das modell wechseln auf irge",
+   "lt sind [12.12.26, 13:35:56] Ole Za: Export ale json [12.12.26, 13:36:54] Ole Za: Ich habe aktuell Claude und Mistral angebunden als Schalter das ich mit Claude teste und direkt auf Mistral switchen kann[12.12.26, 13:40:"
+  ]
+ },
+ {
+  "id": "5373cc0c-b08b-42dc-a2e4-585f702a0502",
+  "datum": "2026-12-14",
+  "quelle": "claude",
+  "sitzung": "5b9e0c28",
+  "rolle": "Nutzer",
+  "begriffe": [
+   "Mistral"
+  ],
+  "auszuege": [
+   "prüfe pnukt 2 ob man mistral deckeln kann"
+  ]
+ },
+ {
+  "id": "641a1038-c973-4423-af36-7bcc41ec0360",
+  "datum": "2026-12-14",
+  "quelle": "claude",
+  "sitzung": "5b9e0c28",
+  "rolle": "KI",
+  "begriffe": [
+   "Mistral"
+  ],
+  "auszuege": [
+   "Ja, laut Mistral-Doku lässt sich die Nutzung hart begrenzen. Damit lässt sich die Bedingung der CFO erfüllen, „keine nu",
+   "Workspace oder einen einzelnen API-Key setzen, zum Beispiel pro Kalendermonat. Ist das Limit erreicht, lehnt Mistral jede weitere Anfrage ab (Fehler HTTP 402), bis der Monat vorbei ist oder ein Admin das Limit erhöht. E"
+  ]
+ },
+ {
+  "id": "8bdeafcb-dc23-4d5d-8316-d0229e58cbf0",
+  "datum": "2026-12-14",
+  "quelle": "claude",
+  "sitzung": "5b9e0c28",
+  "rolle": "KI",
+  "begriffe": [
+   "Mistral"
+  ],
+  "auszuege": [
+   "lproben widersprechen. Für Carlos Word-Entwurf gibt es keinen Flow, er ist jetzt als Annahme gerechnet. - Bei Mistral geht jedes PDF durch die OCR, nicht nur Scans. - Oles Flow läuft für jede Labormail, also auch für Pro",
+   "rn.“ Ihr fehlen eine Schätzung, was der Umbau auf EU-Endpunkte kostet, ein fest vereinbartes Ausgabelimit bei Mistral und der Nachweis, dass Z_A ohne Websuche hält. Die Belege für Kostendach und Baseline habe ich im Voll"
+  ]
+ },
+ {
+  "id": "a88c8a13-f50e-48b7-8422-7406b2021625",
+  "datum": "2026-12-14",
+  "quelle": "claude",
+  "sitzung": "5b9e0c28",
+  "rolle": "KI",
+  "begriffe": [
+   "Gemini",
+   "Microsoft 365",
+   "Mistral",
+   "Tavily",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "en Stacks A–C, also 85–465 €/Monat für Lizenzen. Der Workflow, den das Team jetzt baut, ist ein anderer: n8n, Mistral, OCR, M365. **Die Erkenntnis: Die Tool-Kosten sind nicht der Hebel.** Grob überschlagen mit EU-Preise",
+   "im Jahr und rund 27 Läufen im Monat: | Posten | €/Monat | |---|---| | n8n Cloud Starter, Frankfurt | 24 | | Mistral Large 4 EU, 0,08–0,28 € je Bericht | 2–8 | | Mistral OCR EU | ≤ 2 | | Outlook und OneDrive (M365 ist s"
+  ]
+ },
+ {
+  "id": "b9266358-e923-420f-930f-edae2609d6af",
+  "datum": "2026-12-14",
+  "quelle": "claude",
+  "sitzung": "5b9e0c28",
+  "rolle": "KI",
+  "begriffe": [
+   "Claude-Modell / API",
+   "Gemini",
+   "Mistral",
+   "Tavily"
+  ],
+  "auszuege": [
+   "ilt Entscheidung #30, also nur EU-Hosting.** | Wer | Im Test | In der Kostenrechnung | |---|---|---| | Ole | Claude Sonnet 5 direkt (USA) oder Mistral Large, per Schalter | Mistral (`api.eu.mistral.ai`) | | Jassin | Gem",
+   ", gibt es weniger Kosten, weniger Zugangsdaten und weniger Fehlerquellen. Mein Vorschlag fürs Team: **überall Mistral als Standard.** Claude und Gemini bleiben nur zum Testen. **4. Flos Frage „Geht es auch ohne KI?“ ist"
+  ]
+ },
+ {
+  "id": "f76e6b20-df04-476a-8866-026e205cf874",
+  "datum": "2026-12-14",
+  "quelle": "claude",
+  "sitzung": "5b9e0c28",
+  "rolle": "KI",
+  "begriffe": [
+   "Tavily",
+   "n8n Tarif/Hosting"
+  ],
+  "auszuege": [
+   "340 € | 525 € | | Anteil am Kostendach von 1.000 €/Monat | 2,5 % | 2,8 % | 4,4 % | - **Der größte Posten ist n8n Starter mit 24 € im Monat.** Die KI-Aufrufe kosten fast nichts. - **Die laufenden Kosten L sinken.** Im gü",
+   "8.3. Die Formeln stimmen also mit dem bisherigen Rechenweg überein. **Diese Entscheidung braucht das Team:** Tavily hat keine EU-Variante, die allgemein verfügbar ist. Im EU-Ergebnis ist die Websuche deshalb weggelassen"
   ]
  }
 ]

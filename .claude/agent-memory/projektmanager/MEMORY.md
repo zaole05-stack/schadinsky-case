@@ -10,7 +10,7 @@
 - [Erst Teamstand](feedback_erst_teamstand.md) — vor Arbeit pullen; Fragen-Entwurf direkt als Text liefern
 - [Direkt antworten](feedback_direkt_antworten.md) — Sachfrage zuerst beantworten, Einwände danach kurz
 - [Arbeitsplatz](project_arbeitsplatz.md) — Elouans eigener Ordner 07 Arbeitsplätze/Elouan/ für Ideen und Konzepte, ungeprüft
-- [Werkzeug-Haltung](project_werkzeug_haltung.md) — Elouan: andere Tools im PoC offen, auch US-Server; Grenze echte Daten nur EU (#14)
+- [Werkzeug-Haltung](project_werkzeug_haltung.md) — seit 12.12.: Kostenrechnung erster Durchlauf nur ohne US-Hosting (#30); vorher US offen
 - [Entscheidung akzeptieren](feedback_entscheidung_akzeptieren.md) — nach endgültiger Entscheidung nicht erneut widersprechen, Einwand einmal notieren
 - [Testberichte A–E](project_testberichte_ae.md) — Oles Gemini-Prüfberichte, Herkunft je Fall, Soll fehlt noch
 - [Oles Bereich](feedback_ole_bereich.md) — ab 05.12. Ole-Ordner/Python nur auf Oles Wunsch; Team-Flow in n8n
@@ -19,3 +19,4 @@
 - [Erst planen](feedback_erst_planen.md) — bei geteiltem Stand reden/planen, nicht ungefragt Code bauen (08.12.)
 - [Feedback Prof 10.12.](project_feedback_1012.md) — 10.000 Zeichen GF-Bericht, Teilgutachten, Zwischenstand per Klick, nur Berlin
 - [Labor-Eingang Runde 4](project_labor_eingang_r4.md) — Oles n8n-Workflow umgebaut (11.12.), nur Unit-Tests, kein Lauf; offen R4-07, R4-10, Durchlauftest
+- [Kostenrechnung](project_kostenrechnung.md) — Excel+Notiz Team-Workflow EU, 25–49 €/Monat, geprüft 14.12.; offene Teamfragen
