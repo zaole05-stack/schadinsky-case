@@ -15,7 +15,7 @@ tags: [kosten, tools, poc, automatisch]
 | Plattform | Wer | Dateien |
 |---|---|---|
 | Langflow | Ole | 2 |
-| n8n | Carlo | 1 |
+| n8n | Carlo | 2 |
 | n8n | Flo | 2 |
 | n8n | Jassin | 2 |
 | n8n | Ole | 2 |
@@ -44,7 +44,7 @@ tags: [kosten, tools, poc, automatisch]
 ## 3 Je Person
 
 ### Carlo
-- **n8n**: `07 Arbeitsplätze/Carlo/s50/Schadisnky_S50.json`
+- **n8n**: `07 Arbeitsplätze/Carlo/Schadinsky-Gutachtenentwurf.json`; `07 Arbeitsplätze/Carlo/s50/Schadisnky_S50.json`
 - Mistral (Chat-Modell) · mistral-large-latest · Mistral AI: `07 Arbeitsplätze/Carlo/s50/Schadisnky_S50.json`
 
 ### Elouan
@@ -93,7 +93,7 @@ Anzahl Erwähnungen in den Notizen der Arbeitsplätze. Hinweis, wo man nachfrage
 | OpenAI / GPT |  |  |  | 10 |
 | Power Automate |  |  |  | 31 |
 | Tavily |  |  | 11 |  |
-| n8n Cloud | 5 |  |  | 8 |
+| n8n Cloud | 6 |  |  | 8 |
 
 ## 6 Aus Chats (Claude Code / Codex)
 
