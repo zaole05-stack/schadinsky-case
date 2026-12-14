@@ -20,4 +20,23 @@ ok(r.json.messungen.length === 3 && r.json.messungen_gesamt === 3, 'K6 alle Mess
 r = lauf({ datei: 'd.pdf', probleme: ['Bericht nennt keine Projektnummer'], messungen: mess });
 ok(Array.isArray(r.json.messungen_problem) && r.json.messungen_problem.length === 0, 'K6 Problem ohne Probe: keine Messungen an die KI');
 
+// Lauf 43 (14.12.): Ganzer Bericht gesperrt („Mehrzahl der Werte“). Die Mail muss die beanstandeten Werte einzeln nennen,
+// und die KI-Bewertung muss die Messungen dieser Proben bekommen.
+const zeilenMess = [
+  { probe: 'MP-01', parameter: 'Asbest', wert_roh: 'Spuren', probleme: ['Wert Spuren zu MP-01/Asbest steht so nicht bei dieser Probe im Dokument'] },
+  { probe: 'MP-01', parameter: 'PAK', wert_roh: '4.120', probleme: ['Wert 4.120 zu MP-01/PAK steht so nicht bei dieser Probe im Dokument'] },
+  { probe: 'MP-02', parameter: 'PAK', wert_roh: '2.390', probleme: [] },
+];
+r = lauf({ datei: 'g3.pdf', status: 'problem', probleme: ['Mehrzahl der Werte (2 von 3) steht so nicht im Dokument'], messungen: zeilenMess });
+ok(r.json.probleme.includes('Wert Spuren zu MP-01/Asbest steht so nicht bei dieser Probe im Dokument')
+  && r.json.probleme.includes('Wert 4.120 zu MP-01/PAK steht so nicht bei dieser Probe im Dokument'),
+  'Lauf 43: gesperrter Bericht nennt die beanstandeten Werte einzeln: ' + JSON.stringify(r.json.probleme));
+ok(r.json.probleme[0].startsWith('Mehrzahl der Werte'), 'Lauf 43: Sammelmeldung bleibt vorn');
+ok(r.json.messungen_problem.length === 2 && r.json.messungen_problem.every(m => m.probe === 'MP-01'),
+  'Lauf 43: KI-Bewertung bekommt die Messungen der beanstandeten Probe');
+r = lauf({ datei: 'g3.pdf', status: 'problem', probleme: ['Mehrzahl', zeilenMess[0].probleme[0]], messungen: zeilenMess });
+ok(r.json.probleme.filter(p => p === zeilenMess[0].probleme[0]).length === 1, 'Meldung je Wert nicht doppelt');
+r = lauf({ datei: 'g5.pdf', status: 'hinweis', probleme: ['Hinweis X'], messungen: zeilenMess });
+ok(!r.json.probleme.some(p => p.startsWith('Wert ')), 'Hinweis-Fall: Liste aus „Zuordnen“ bleibt unverändert');
+
 console.log(`FEHLER: ${fehler}`);
