@@ -7,9 +7,9 @@ D2;;;;;;;
 E;;;;;;;
 F00;;;;;;;
 G1;;;;;;;
-G2;;;;;;;
-G3;;;;;;;
-G4;;;;;;;
-G5;;;;;;;
-G6;;;;;;;
-G7;;;;;;;
+G2;41;50;nein;eingetragen;Korrektur ersetzt G1, Projekt war als abgeschlossen markiert und wurde trotzdem geöffnet;4660;3165
+G3;45;85;nein;eingetragen;7 von 7 Werten eingetragen (Matrix-Layout). Vorher Fehlalarme: Lauf 40 (Matrix nicht erkannt, Einheit 4.120mg/kg), Lauf 43 (KI nannte Proben nach Beschreibung statt MP-01; behoben über Labornummer);4338;3756
+G4;41;50;nein;eingetragen;Seitenumbruch in MP-03 sauber gelesen;6553;4276
+G5;41;50;ja;hinweis;eingetragen, Hinweis nicht beauftragt MP-02/Blei, MP-03/asbest ausstehend;4348;3684
+G6;42;57;ja;problem;Projekt nicht zugeordnet, nicht geraten. 0431 war als abgeschlossen übersprungen, daher kein Kandidat genannt;4215;375
+G7;41;50;ja;hinweis;eingetragen, Asbest-Befund unklar LP-01, LP-02 (Klärung);4238;1092

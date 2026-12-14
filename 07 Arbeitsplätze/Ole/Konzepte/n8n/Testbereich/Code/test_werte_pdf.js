@@ -134,4 +134,39 @@ ok(kopfAlarm('Prüfbericht_Variante_E_Sektioniert', E, { projekt_referenz: '2026
 ok(kopfAlarm('Prüfbericht_Variante_C_Mehrseitig', C, { pruefbericht_nr: 'LAB-7731-2026' }).length === 1,
   'R4-02 C: falsche Prüfprotokoll-Nr. fällt auf');
 
+// G3 (Durchlauftest 14.12., Lauf 40): Matrix-Layout, Proben als Spalten, Einheit ohne Leerzeichen („4.120mg/kg“).
+// Claude hat alle 7 Werte richtig gelesen, „Werte prüfen“ meldete trotzdem „4 von 7 stehen nicht im Dokument“.
+KOPF['G3_BBL-26-0592'] = { pruefbericht_nr: 'BBL-26-0592', projekt_referenz: '2026-0418', labor_auftragsnummer: 'B-2026-4410' };
+const G3 = [
+  M('MP-01', 'Asbest', 'Spuren', ''), M('MP-01', 'Asbest Faserart', 'Chrysotil', ''),
+  M('MP-01', 'PAK Summe 16 EPA', '4.120', 'mg/kg'), M('MP-01', 'Kohlenwasserstoffe C10 bis C40 (MKW)', '1.840,5', 'mg/kg'),
+  M('MP-02', 'Asbest', 'nicht nachgewiesen', ''), M('MP-02', 'PAK Summe 16 EPA', '2.390', 'mg/kg'),
+  M('MP-02', 'PCB Summe 6 Kongenere', '< 0,05', 'mg/kg'),
+];
+// Die Zusatzzeile „Asbest Faserart: Chrysotil“ ist als Wert „unklar“; sie stört laut „Zuordnen und eintragen“ nicht (G1, 14.12.).
+// Deshalb hier nicht mitzählen, sonst bestünden die Fehlerfälle unten schon wegen dieser Zeile.
+const g3lauf = ms => {
+  const r = lauf('G3_BBL-26-0592', ms), probleme = r.probleme.filter(p => !/Faserart nicht eindeutig lesbar$/.test(p));
+  return { ...r, probleme, status: probleme.length ? 'problem' : 'gelesen' };
+};
+const g3pruefe = (name, ms, soll) => { const r = g3lauf(ms); ok(r.status === soll, `${name}: ${r.status}${r.probleme.length ? ' – ' + r.probleme.join(' | ') : ''}`); };
+const g3 = g3lauf(G3);
+g3pruefe('G3 Matrix richtig gelesen gibt keinen Fehlalarm', G3, 'gelesen');
+ok(!g3.probleme.some(p => /Einheit/.test(p)), 'G3 Einheit direkt hinter der Zahl („4.120mg/kg“) gilt als im Dokument');
+g3pruefe('G3 PAK-Werte zwischen MP-01 und MP-02 vertauscht',
+  G3.map(m => m.parameter.startsWith('PAK') ? { ...m, wert_roh: m.probe === 'MP-01' ? '2.390' : '4.120' } : m), 'problem');
+g3pruefe('G3 MKW-Wert bei PAK eingetragen',
+  G3.map(m => m.probe === 'MP-01' && m.parameter.startsWith('PAK') ? { ...m, wert_roh: '1.840,5' } : m), 'problem');
+g3pruefe('G3 Asbest MP-01 und MP-02 vertauscht',
+  G3.map(m => m.parameter === 'Asbest' ? { ...m, wert_roh: m.probe === 'MP-01' ? 'nicht nachgewiesen' : 'Spuren' } : m), 'problem');
+g3pruefe('G3 erfundener Wert',
+  G3.map(m => m.probe === 'MP-02' && m.parameter.startsWith('PAK') ? { ...m, wert_roh: '2.930' } : m), 'problem');
+// Lauf 43 (14.12.): Claude nannte die Proben nach ihrer Beschreibung statt „MP-01“. In der Kopfzeile steht dann nur die Labornummer.
+const G3B = G3.map(m => m.probe === 'MP-01'
+  ? { ...m, probe: 'Parkettkleber schwarz, Aula Erdgeschoss', labornummer: 'B4410-1' }
+  : { ...m, probe: 'Dachbahnenbitumen, Suedfluegel Dachflaeche', labornummer: 'B4410-2' });
+g3pruefe('G3 Proben mit Beschreibung benannt (Lauf 43) gibt keinen Fehlalarm', G3B, 'gelesen');
+g3pruefe('G3 Proben mit Beschreibung benannt, PAK vertauscht',
+  G3B.map(m => m.parameter.startsWith('PAK') ? { ...m, wert_roh: m.labornummer === 'B4410-1' ? '2.390' : '4.120' } : m), 'problem');
+
 console.log(`FEHLER: ${fehler}`);

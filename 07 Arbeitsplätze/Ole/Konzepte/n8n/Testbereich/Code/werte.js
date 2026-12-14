@@ -57,6 +57,12 @@ function muster(wert, flags = 'iu') {
 }
 const steht = (text, wert) => { const m = muster(wert); return !!m && m.test(text); };
 const stellen = (text, wert) => { const m = muster(wert, 'giu'); return m ? [...text.matchAll(m)].map(x => x.index) : []; };
+const treffer = (text, wert) => { const m = muster(wert, 'giu'); return m ? [...text.matchAll(m)].map(x => [x.index, x[0].length]) : []; };
+// Einheit darf direkt an der Zahl kleben („4.120mg/kg“, G3 14.12.), aber nicht an Buchstaben („µg/kg“ ist nicht „g/kg“).
+const einheitSteht = (text, e) => {
+  const w = flach(e);
+  return !!w && new RegExp(`(?<![\\p{L}])${w.split(/\s+/).map(esc).join('\\s*')}(?![\\p{L}\\p{N}])`, 'iu').test(text);
+};
 
 // Zahlformat des Dokuments: deutsch (12,4) oder englisch (12.4)?
 function zahlStil(text) {
@@ -156,6 +162,42 @@ return $input.all().map((item, i) => {
     });
   }
 
+  // Matrix-Layout (G3, 14.12.): eine Kopfzeile nennt mehrere Proben, die Werte stehen darunter in Spalten.
+  // Dann gilt: in der Zeile des Parameters steht der Wert, und die Werte der anderen Proben stehen in Spaltenreihenfolge
+  // davor bzw. dahinter. Der Block-Vergleich oben taugt dafür nicht: alles hinter der Kopfzeile fiele in den Block der letzten Probe.
+  const zeilenText = vergleich.split(/\r?\n/);
+  // Die Probe steht in der Kopfzeile mit Namen oder mit Labornummer (Lauf 43: KI nannte die Probe nach ihrer Beschreibung).
+  const laborNr = new Map(alleProben.map(p => [p, flach(alle.find(m => flach(m.probe) === p && flach(m.labornummer))?.labornummer)]));
+  const koepfe = zeilenText.map((z, i) => {
+    const spalten = alleProben.map(p => [p, Math.min(...[p, laborNr.get(p)].filter(Boolean).flatMap(s => stellen(flach(z), s)))])
+      .filter(([, x]) => x !== Infinity)
+      .sort((a, b) => a[1] - b[1]).map(([p]) => p);
+    return spalten.length >= 2 ? { spalten, rest: zeilenText.slice(i + 1).join('\n') } : null;
+  }).filter(Boolean);
+  const alleParams = [...new Set(alle.map(m => flach(m.parameter)).filter(Boolean))];
+  // true/false: Matrix-Prüfung greift. null: keine Matrix mit dieser Probe und diesem Parameter, dann gilt der Block-Vergleich.
+  function matrixPasst(probe, parameter, wert) {
+    let greift = false;
+    for (const { spalten, rest } of koepfe) {
+      const k = spalten.indexOf(probe);
+      if (k < 0) continue;
+      const reihe = spalten.map(p => flach(alle.find(m => flach(m.probe) === p && flach(m.parameter) === parameter)?.wert_roh));
+      const grenzen = alleParams.flatMap(p => stellen(rest, p));
+      for (const [start, laenge] of treffer(rest, parameter)) {
+        greift = true;
+        // Zeile des Parameters: bis zum nächsten Parameter, höchstens bis zum Ende der ersten Zeile mit Inhalt (Name kann umbrechen).
+        const ab = start + laenge;
+        const inhalt = rest.slice(ab).search(/\S/);
+        const zeilenEnde = inhalt < 0 ? rest.length : (i => (i < 0 ? rest.length : i))(rest.indexOf('\n', ab + inhalt));
+        const zeile = flach(rest.slice(ab, Math.min(zeilenEnde, ...grenzen.filter(x => x > start))));
+        const ok = stellen(zeile, wert).some(o => reihe.every((v, j) => j === k || !v
+          || (j < k ? stellen(zeile, v).some(x => x < o) : stellen(zeile, v).some(x => x > o))));
+        if (ok) return true;
+      }
+    }
+    return greift ? false : null;
+  }
+
   let nichtGefunden = 0;
   const messungen = alle.map(m => {
     const probe = flach(m.probe), parameter = flach(m.parameter), wert_roh = flach(m.wert_roh);
@@ -165,12 +207,12 @@ return $input.all().map((item, i) => {
     // 14.12.: Probleme je Zeile. Sie sperren nicht mehr den ganzen Bericht, die Zeile geht in die Klärung.
     // Ob ein unklarer Wert stört, entscheidet „Zuordnen und eintragen“ (eine Zusatzzeile wie „Faserart Chrysotil“ stört nicht).
     const zeile = [];
-    const gefunden = bloecke(probe).some(b => passt(b, probe, parameter, wert_roh));
+    const gefunden = matrixPasst(probe, parameter, wert_roh) ?? bloecke(probe).some(b => passt(b, probe, parameter, wert_roh));
     if (!gefunden) { zeile.push(`Wert ${wert_roh} zu ${wo} steht so nicht bei dieser Probe im Dokument`); nichtGefunden++; }
     const istIndex = /\bKI\b|index/i.test(parameter) || /^KI\b/i.test(wert_roh); // KMF-Kanzerogenitätsindex hat keine Einheit
     const brauchtEinheit = ['zahl', 'kleiner_bg', 'groesser'].includes(wert_art) && !istIndex;
     if (brauchtEinheit && !einheitRoh) zeile.push(`Einheit fehlt zu ${wo}`);
-    if (einheitRoh && !/^[-–]$/.test(einheitRoh) && !steht(voll, einheitRoh)) zeile.push(`Einheit ${einheitRoh} zu ${wo} steht nicht im Dokument`);
+    if (einheitRoh && !/^[-–]$/.test(einheitRoh) && !einheitSteht(voll, einheitRoh)) zeile.push(`Einheit ${einheitRoh} zu ${wo} steht nicht im Dokument`);
     const bgRoh = flach(m.bestimmungsgrenze);
     let bg = wert_art === 'kleiner_bg' ? wert_zahl : null;
     if (bgRoh) {
