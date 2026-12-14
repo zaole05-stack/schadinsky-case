@@ -153,6 +153,38 @@ function findeProjekt(r) {
   return { fehler: `Bericht nennt keine Projektnummer (Auftragsnummer des Labors: ${r.labor_auftragsnummer || 'fehlt'}). ${hilfe}` };
 }
 
+// ---------- Befund je beauftragtem Parameter (14.12.) ----------
+const FASERN = /chrysotil|amosit|krokydolith|tremolit|aktinolith?|anthophyllit/gi;
+const ohneEinheit = e => !e || /^(qualitativ|[-–])$/i.test(String(e).trim());
+const mitEinheit = t => (ohneEinheit(t.einheit) || String(t.wert_roh).endsWith(t.einheit) ? t.wert_roh : `${t.wert_roh} ${t.einheit}`);
+const woerter = s => String(s ?? '').split(/[^\p{L}\p{N}]+/u).filter(Boolean).length;
+// Hauptwert = Messung mit dem kürzesten Parameternamen („Asbest“ vor „Asbest Faserart“). Der Code deutet den Text,
+// die KI liefert ihre eigene Deutung (befund_ki). Stimmen beide nicht überein oder kann der Code nicht deuten,
+// geht die Zeile in die Klärung (GF 1B 3.1a: Asbest nie stillschweigend eintragen). Der Vorschlag der KI steht im Grund.
+function befund(teile, auftrag) {
+  const haupt = teile.reduce((a, b) => (woerter(b.parameter) < woerter(a.parameter) ? b : a));
+  const extra = teile.filter(t => t !== haupt);
+  const gruende = [...new Set(teile.flatMap(t => t.probleme ?? []))];
+  const wert_roh = extra.length ? `${haupt.wert_roh} (${extra.map(mitEinheit).join('; ')})` : haupt.wert_roh;
+  const fasern = [...new Set(teile.flatMap(t => String(t.wert_roh ?? '').match(FASERN) ?? []))];
+  const faserart = fasern.join(', ') || haupt.faserart || null;
+  const klasseTeil = extra.find(t => t.wert_art === 'gehaltsklasse');
+  const gehaltsklasse = haupt.gehaltsklasse ?? (klasseTeil ? mitEinheit(klasseTeil) : null);
+  const istAsbest = auftrag ? /^asbest/i.test(auftrag.parameter_code) : /asbest/i.test(haupt.parameter ?? '');
+  let asbest_befund = null;
+  if (istAsbest) {
+    const positiv = teile.some(t => ['positiv', 'gehaltsklasse'].includes(t.wert_art)) || fasern.length > 0;
+    const negativ = ['negativ', 'nn'].includes(haupt.wert_art);
+    const text = negativ && positiv ? 'widerspruch' : negativ ? 'nicht_nachgewiesen' : positiv ? 'nachgewiesen' : 'unklar';
+    const ki = teile.map(t => t.befund_ki).find(b => b && b !== 'unklar') ?? null;
+    if (text === 'widerspruch') { asbest_befund = 'unklar'; gruende.push('Widerspruch im Bericht: nicht nachgewiesen, aber Faserart oder Gehalt genannt'); }
+    else if (text === 'unklar') { asbest_befund = 'unklar'; gruende.push(ki ? `Asbest-Befund unklar, KI schlägt ${ki} vor, bitte bestätigen` : 'Asbest-Befund unklar'); }
+    else if (ki && ki !== text) { asbest_befund = 'unklar'; gruende.push(`KI deutet ${ki}, der Text ergibt ${text}`); }
+    else asbest_befund = text;
+  } else if (haupt.wert_art === 'unklar') gruende.push(`Wert nicht eindeutig lesbar (${haupt.unklar_grund ?? 'Wert nicht deutbar'})`);
+  return { ...haupt, wert_roh, faserart, gehaltsklasse, asbest_befund, gruende };
+}
+
 const csv = liste => [SPALTEN.join(','), ...liste.map(z => SPALTEN.map(k => csvFeld(z[k])).join(','))].join('\n') + '\n';
 const dateiname = p => String(p).replace(/[\\/:*?"<>|]/g, '-') + '_laborwerte.csv';
 const schluessel = z => z.pruefbericht_nr ? `nr:${z.pruefbericht_nr}` : `datei:${z.datei}`;
@@ -184,12 +216,22 @@ for (const b of $('Werte prüfen').all()) {
   const liste = stand.filter(z => !weg.has(schluessel(z)) && z.status !== 'ausstehend');
   const ap = projekte.get(projekt) ?? [];
   const hinweise = [];
+  // 14.12.: Eine Zeile je Probe und beauftragtem Parameter. Zusatzzeilen des Labors („Asbest Faserart“,
+  // „Asbest Gehaltsklasse“) gehören zum selben Auftrag und werden mit dem Hauptwert zu einem Befund zusammengefasst.
+  const gruppen = [];
   for (const m of r.messungen) {
     const zurProbe = ap.filter(a => gleicheProbe(a.probe_id, m.probe));
     const auftrag = zurProbe.find(a => passtParameter(a.parameter_code, m.parameter));
+    const g = auftrag && gruppen.find(x => x.auftrag === auftrag && gleicheProbe(x.teile[0].probe, m.probe));
+    if (g) g.teile.push(m); else gruppen.push({ auftrag, zurProbe, teile: [m] });
+  }
+  for (const { auftrag, zurProbe, teile } of gruppen) {
+    const m = befund(teile, auftrag);
     const wo = `${m.probe}/${m.parameter}`;
     // Status (Datenvertrag F): Jeder Grund macht aus der Zeile eine Klärung. Der Wert bleibt trotzdem stehen.
     const gruende = [];
+    // Probleme aus „Werte prüfen“ (Wert oder Einheit steht nicht im Dokument) und aus dem Befund
+    for (const p of m.gruende) { gruende.push(p); hinweise.push(`${wo}: ${p}`); }
     if (!auftrag) {
       gruende.push('nicht beauftragt');
       hinweise.push(`Nicht beauftragt: ${wo} = ${m.wert_roh} (${zurProbe.length ? 'Parameter' : 'Probe'} nicht im bauAV-Laborauftrag)`);
@@ -205,11 +247,6 @@ for (const b of $('Werte prüfen').all()) {
     if (m.wert_art === 'nicht_bestimmt') {
       gruende.push('Wert fehlt');
       hinweise.push(`Wert fehlt: ${wo} = ${m.wert_roh} (vom Labor nicht bestimmt)`);
-    }
-    // Datenvertrag H: Asbest-Befund nicht eindeutig -> Klärung (GF 1B 3.1a), nie stillschweigend als Befund eintragen.
-    if (m.asbest_befund === 'unklar') {
-      gruende.push('Asbest-Befund unklar');
-      hinweise.push(`Asbest-Befund unklar: ${wo} = ${m.wert_roh}`);
     }
     liste.push({
       projekt_id: projekt, pruefbericht_nr: r.pruefbericht_nr, labor: r.labor, labor_auftragsnummer: r.labor_auftragsnummer,

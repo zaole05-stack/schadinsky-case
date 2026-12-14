@@ -61,6 +61,10 @@
      "verfahren": {
       "type": "string",
       "description": "Prüfverfahren oder Norm für diesen Parameter genau wie im Dokument, z. B. PLM oder TEM, falls genannt, sonst leer"
+     },
+     "befund": {
+      "type": "string",
+      "description": "Nur bei qualitativen Ergebnissen ohne Messzahl: nachgewiesen, nicht_nachgewiesen oder unklar, sonst leer"
      }
     },
     "required": [

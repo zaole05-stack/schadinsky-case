@@ -1,0 +1,8 @@
+﻿probe;parameter;wert_roh;einheit;bemerkung
+MP-01;Asbest;Spuren;;aus HTML
+MP-02;Asbest;nicht nachgewiesen;;aus HTML
+MP-01;Asbest Faserart;Chrysotil;;aus HTML
+MP-01;PAK Summe 16 EPA;4.120;mg/kg;aus HTML
+MP-02;PAK Summe 16 EPA;2.390;mg/kg;aus HTML
+MP-01;Kohlenwasserstoffe C10 bis C40 (MKW);1.840,5;mg/kg;aus HTML
+MP-02;PCB Summe 6 Kongenere;< 0,05;mg/kg;aus HTML

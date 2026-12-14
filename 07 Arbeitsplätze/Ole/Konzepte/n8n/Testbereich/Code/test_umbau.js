@@ -1,0 +1,140 @@
+// Tests für den Umbau 14.12.: eine Zeile je beauftragtem Parameter, Probleme je Zeile statt je Bericht.
+// Aufruf: node test_umbau.js
+const fs = require('fs');
+let fehler = 0;
+const ok = (c, t) => { console.log((c ? 'ok   ' : 'FEHL ') + t); if (!c) fehler++; };
+
+// ---------- Werte prüfen ----------
+const wCode = fs.readFileSync(__dirname + '/werte.js', 'utf8');
+const wF = new Function('$input', '$', wCode);
+function werte(text, messungen, kopf = {}) {
+  const meta = { json: { dateiname: 'G1.pdf', text }, binary: {} };
+  const $ = n => n === 'KI wählen' ? { first: () => ({ json: { ki: 'claude' } }) } : { itemMatching: () => meta };
+  return wF({ all: () => [{ json: { output: { ...kopf, messungen } } }] }, $)[0].json;
+}
+const M = (probe, parameter, wert_roh, einheit = '', extra = {}) => ({ probe, parameter, wert_roh, einheit, ...extra });
+
+const G1_TEXT = [
+  'Prüfbericht PB-2026-1104 Projekt 2026-0412',
+  'MP-01 Asbest positiv qualitativ',
+  'Asbest Faserart Chrysotil qualitativ',
+  'Asbest Gehaltsklasse ca. 5–20 Ma.-%',
+  'Kuenstliche Mineralfasern (KMF) nicht nachgewiesen qualitativ',
+  'MP-02 Asbest positiv qualitativ',
+  'Asbest Faserart Amosit qualitativ',
+  'Asbest Gehaltsklasse ca. 1–5 Ma.-%',
+  'MP-03 Asbest nicht nachgewiesen qualitativ',
+  'Blei 18,4 mg/kg',
+  'Quecksilber < 0,1 mg/kg',
+].join('\n');
+const G1_KI = [
+  M('MP-01', 'Asbest', 'positiv', 'qualitativ', { befund: 'nachgewiesen' }),
+  M('MP-01', 'Asbest Faserart', 'Chrysotil', 'qualitativ'),
+  M('MP-01', 'Asbest Gehaltsklasse', 'ca. 5–20', 'Ma.-%'),
+  M('MP-01', 'Kuenstliche Mineralfasern (KMF)', 'nicht nachgewiesen', 'qualitativ', { befund: 'nicht_nachgewiesen' }),
+  M('MP-02', 'Asbest', 'positiv', 'qualitativ', { befund: 'nachgewiesen' }),
+  M('MP-02', 'Asbest Faserart', 'Amosit', 'qualitativ'),
+  M('MP-02', 'Asbest Gehaltsklasse', 'ca. 1–5', 'Ma.-%'),
+  M('MP-03', 'Asbest', 'nicht nachgewiesen', 'qualitativ', { befund: 'nicht_nachgewiesen' }),
+  M('MP-03', 'Blei', '18,4', 'mg/kg'),
+  M('MP-03', 'Quecksilber', '< 0,1', 'mg/kg'),
+];
+
+let w = werte(G1_TEXT, G1_KI, { projekt_referenz: '2026-0412' });
+ok(w.status === 'gelesen', 'W1 G1: Faserart-Zeilen sperren den Bericht nicht (' + w.probleme.join(' | ') + ')');
+ok(w.messungen.every(m => Array.isArray(m.probleme)), 'W2 jede Messung hat eine eigene Problemliste');
+ok(w.messungen[0].befund_ki === 'nachgewiesen' && w.messungen[3].befund_ki === 'nicht_nachgewiesen', 'W3 Befund der KI wird durchgereicht');
+
+// Ein falscher Wert betrifft nur seine Zeile
+w = werte('MP-03 Blei 18,4 mg/kg\nQuecksilber < 0,1 mg/kg\nCadmium 2,0 mg/kg',
+  [M('MP-03', 'Blei', '81,4', 'mg/kg'), M('MP-03', 'Quecksilber', '< 0,1', 'mg/kg'), M('MP-03', 'Cadmium', '2,0', 'mg/kg')]);
+ok(w.status === 'gelesen', 'W4 ein Wert nicht im Dokument: Bericht bleibt gelesen');
+ok(w.messungen[0].probleme.some(p => /steht so nicht/.test(p)) && w.messungen[1].probleme.length === 0, 'W5 nur die falsche Zeile ist markiert');
+
+// Mehr als die Hälfte der Werte nicht im Dokument: falsches Dokument oder Leseausfall -> ganzer Bericht an einen Menschen
+w = werte('MP-03 Blei 18,4 mg/kg\nQuecksilber < 0,1 mg/kg',
+  [M('MP-03', 'Blei', '99', 'mg/kg'), M('MP-03', 'Quecksilber', '77', 'mg/kg')]);
+ok(w.status === 'problem' && w.probleme.some(p => /Mehrzahl|Hälfte/.test(p)), 'W6 überwiegend falsche Werte -> ganzer Bericht Problem');
+
+// Mehrdeutige Zahl: Zeile wird unklar mit Grund, Bericht bleibt gelesen
+w = werte('MP-03 Blei 3.100 mg/kg\nQuecksilber 0,5 mg/kg\nCadmium 2,0 mg/kg\nZink 1.4 mg/kg',
+  [M('MP-03', 'Blei', '3.100', 'mg/kg'), M('MP-03', 'Quecksilber', '0,5', 'mg/kg'), M('MP-03', 'Cadmium', '2,0', 'mg/kg')]);
+ok(w.status === 'gelesen' && w.messungen[0].wert_art === 'unklar' && /mehrdeutig/.test(w.messungen[0].unklar_grund ?? ''), 'W7 mehrdeutige Zahl -> Zeile unklar mit Grund');
+
+// ---------- Zuordnen und eintragen ----------
+const zCode = fs.readFileSync(__dirname + '/zuordnen.js', 'utf8');
+const BAUAV = `datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1001,MP-01,L26-8801-01,asbest,qualitativ,probe,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1002,MP-01,L26-8801-01,kmf,qualitativ,probe,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1003,MP-02,L26-8801-02,asbest,qualitativ,probe,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1004,MP-03,L26-8801-03,asbest,qualitativ,probe,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1005,MP-03,L26-8801-03,blei,mg/kg,TM,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1006,MP-03,L26-8801-03,quecksilber,mg/kg,TM,2026-10-08`;
+const [kopf, ...rest] = BAUAV.split('\n');
+const rows = rest.map(l => Object.fromEntries(kopf.split(',').map((k, i) => [k, l.split(',')[i]])));
+function zuordnen(bericht) {
+  const quellen = {
+    'Dateien wählen': [], 'CSV lesen': rows.map(json => ({ json })),
+    'Unterordner merken': [{ json: { art: 'laborberichte', projekt: '2026-0412', id: 'ORD-0412' } }],
+    'Werte prüfen': [{ json: bericht }],
+  };
+  return new Function('$', zCode)(n => ({ all: () => quellen[n], itemMatching: () => null }));
+}
+const csvLesen = t => {
+  const [k, ...z] = t.trim().split('\n');
+  const teile = l => { const out = []; let f = '', q = false; for (const c of l) { if (q) { if (c === '"') q = false; else f += c; } else if (c === '"') q = true; else if (c === ',') { out.push(f); f = ''; } else f += c; } out.push(f); return out; };
+  const kk = teile(k); return z.map(l => Object.fromEntries(teile(l).map((v, i) => [kk[i], v])));
+};
+const lauf = (text, ki, kopfFelder = { projekt_referenz: '2026-0412', pruefbericht_nr: 'PB-2026-1104' }) => {
+  if (!text.includes('PB-2026-1104')) text = 'Prüfbericht PB-2026-1104 Projekt 2026-0412\n' + text;
+  const r = werte(text, ki, kopfFelder);
+  const out = zuordnen({ ...r, projekt_ordner: '2026-0412' });
+  const projekt = out.find(o => o.json.art === 'projekt');
+  return { r, out, zeilen: projekt ? csvLesen(projekt.json.csv) : [], hinweis: out.find(o => o.json.art === 'problem') };
+};
+
+let e = lauf(G1_TEXT, G1_KI);
+const z = (probe, code) => e.zeilen.filter(x => x.probe === probe && x.parameter_code === code);
+ok(e.zeilen.length === 6, `Z1 G1: genau 6 Zeilen, eine je beauftragtem Parameter (ist ${e.zeilen.length})`);
+ok(z('MP-01', 'asbest').length === 1, 'Z2 MP-01 Asbest, Faserart und Gehaltsklasse sind eine Zeile');
+const a1 = z('MP-01', 'asbest')[0] ?? {};
+ok(a1.wert_roh === 'positiv (Chrysotil; ca. 5–20 Ma.-%)', 'Z3 wert_roh fasst den Originalbefund zusammen: ' + a1.wert_roh);
+ok(a1.asbest_befund === 'nachgewiesen' && a1.faserart === 'Chrysotil' && a1.status === 'vollstaendig', 'Z4 Befund nachgewiesen, Faserart Chrysotil, vollständig');
+ok(a1.gehaltsklasse === 'ca. 5–20 Ma.-%', 'Z5 Gehaltsklasse aus der Zusatzzeile: ' + a1.gehaltsklasse);
+ok(z('MP-03', 'asbest')[0]?.asbest_befund === 'nicht_nachgewiesen', 'Z6 MP-03 nicht nachgewiesen');
+ok(z('MP-03', 'blei')[0]?.wert_zahl === '18.4' && z('MP-03', 'blei')[0]?.einheit === 'mg/kg', 'Z7 Blei behält Zahl und Einheit');
+ok(z('MP-01', 'kmf')[0]?.status === 'vollstaendig' && z('MP-01', 'kmf')[0]?.asbest_befund === '', 'Z8 KMF eigene Zeile, kein Asbest-Befund');
+ok(e.zeilen.every(x => x.status === 'vollstaendig') && !e.hinweis, 'Z9 G1 komplett ohne Klärung und ohne Hinweis-Mail');
+
+// Widerspruch im Dokument: Hauptwert negativ, aber Faserart genannt -> Klärung, nie still eintragen
+e = lauf('MP-01 Asbest nicht nachgewiesen\nAsbest Faserart Chrysotil',
+  [M('MP-01', 'Asbest', 'nicht nachgewiesen'), M('MP-01', 'Asbest Faserart', 'Chrysotil')]);
+let a = e.zeilen.find(x => x.probe === 'MP-01' && x.parameter_code === 'asbest') ?? {};
+ok(a.status === 'klaerung' && a.asbest_befund === 'unklar' && /Widerspruch/.test(a.klaerung_grund), 'Z10 negativ + Faserart -> Klärung Widerspruch: ' + a.klaerung_grund);
+
+// KI und Code widersprechen sich -> Klärung
+e = lauf('MP-01 Asbest positiv', [M('MP-01', 'Asbest', 'positiv', '', { befund: 'nicht_nachgewiesen' })]);
+a = e.zeilen.find(x => x.probe === 'MP-01' && x.parameter_code === 'asbest') ?? {};
+ok(a.status === 'klaerung' && /KI/.test(a.klaerung_grund), 'Z11 KI-Befund widerspricht dem Text -> Klärung: ' + a.klaerung_grund);
+
+// Code kann den Text nicht deuten, die KI schon -> Vorschlag der KI steht im Grund, Mensch bestätigt
+e = lauf('MP-01 Asbest siehe Anlage 3', [M('MP-01', 'Asbest', 'siehe Anlage 3', '', { befund: 'nachgewiesen' })]);
+a = e.zeilen.find(x => x.probe === 'MP-01' && x.parameter_code === 'asbest') ?? {};
+ok(e.r.status === 'gelesen', 'Z12 undeutbarer Wert sperrt den Bericht nicht');
+ok(a.status === 'klaerung' && /KI schlägt nachgewiesen vor/.test(a.klaerung_grund), 'Z13 Vorschlag der KI in klaerung_grund: ' + a.klaerung_grund);
+
+// Ein falscher Wert: nur diese Zeile Klärung, die anderen werden eingetragen
+e = lauf('MP-03 Asbest nicht nachgewiesen\nBlei 18,4 mg/kg\nQuecksilber < 0,1 mg/kg',
+  [M('MP-03', 'Asbest', 'nicht nachgewiesen'), M('MP-03', 'Blei', '81,4', 'mg/kg'), M('MP-03', 'Quecksilber', '< 0,1', 'mg/kg')]);
+const blei = e.zeilen.find(x => x.parameter_code === 'blei') ?? {};
+ok(blei.status === 'klaerung' && /steht so nicht/.test(blei.klaerung_grund), 'Z14 falscher Wert -> nur diese Zeile Klärung');
+ok(e.zeilen.find(x => x.parameter_code === 'quecksilber')?.status === 'vollstaendig', 'Z15 übrige Zeilen vollständig');
+ok(e.hinweis?.json.eingetragen === true, 'Z16 Hinweis-Mail, Bericht trotzdem eingetragen');
+
+// Mehrdeutige Zahl allein -> Zeile Klärung „nicht eindeutig lesbar“
+e = lauf('MP-03 Blei 3.100 mg/kg\nQuecksilber 0,5 mg/kg\nZink 1.4 mg/kg',
+  [M('MP-03', 'Blei', '3.100', 'mg/kg'), M('MP-03', 'Quecksilber', '0,5', 'mg/kg')]);
+ok(/nicht eindeutig lesbar/.test(e.zeilen.find(x => x.parameter_code === 'blei')?.klaerung_grund ?? ''), 'Z17 mehrdeutige Zahl -> Klärung je Zeile');
+
+console.log('FEHLER:', fehler);
+process.exitCode = fehler ? 1 : 0;

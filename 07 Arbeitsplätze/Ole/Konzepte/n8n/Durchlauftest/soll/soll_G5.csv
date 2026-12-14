@@ -1,0 +1,6 @@
+﻿probe;parameter;wert_roh;einheit;bemerkung
+MP-01;Asbest;nicht nachgewiesen;qualitativ;aus HTML
+MP-01;PCB Summe 6;14,8;mg/kg;aus HTML
+MP-02;Asbest;nicht nachgewiesen;qualitativ;aus HTML
+MP-02;Blei;342;mg/kg;aus HTML
+MP-03;PCB Summe 6;0,84;mg/kg;aus HTML

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Pruefprotokoll TPL-2026-7740</title>
+<style>
+  @page { size: A4; margin: 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Verdana, Geneva, sans-serif;
+    font-size: 8.8pt;
+    color: #262626;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .container {
+    width: 180mm;
+    margin: 0 auto;
+  }
+  .top-bar {
+    border-top: 5px solid #b45309;
+    border-bottom: 1px solid #d4d4d4;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .company {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #92400e;
+  }
+  .subline {
+    font-size: 7.8pt;
+    color: #525252;
+    margin-top: 2px;
+  }
+  .recipient {
+    border: 1px solid #d4d4d4;
+    background-color: #fafafa;
+    padding: 8px 10px;
+    width: 48%;
+    font-size: 8.4pt;
+    line-height: 1.45;
+  }
+  .order-box {
+    border: 1px solid #d4d4d4;
+    padding: 8px 10px;
+    width: 49%;
+    font-size: 8.4pt;
+    line-height: 1.45;
+  }
+  .flex-pair {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 10pt;
+    color: #92400e;
+    margin: 14px 0 6px 0;
+  }
+  table.air-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    margin-bottom: 12px;
+  }
+  table.air-table th {
+    background-color: #fef3c7;
+    color: #78350f;
+    border: 1px solid #d97706;
+    padding: 6px;
+    text-align: left;
+  }
+  table.air-table td {
+    border: 1px solid #d4d4d4;
+    padding: 6px;
+  }
+  .foot-box {
+    font-size: 7.8pt;
+    color: #525252;
+    line-height: 1.45;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid #d4d4d4;
+  }
+  .sign-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    font-size: 8.2pt;
+  }
+  .sign-cell {
+    width: 44%;
+    border-top: 1px solid #404040;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <div>
+      <div class="company">Teltowkanal Prueflabor GmbH</div>
+      <div class="subline">Messstelle fuer Innenraumluft, Faseranalytik und Arbeitsplatzueberwachung</div>
+    </div>
+    <div style="text-align: right; font-size: 7.8pt; line-height: 1.4;">
+      Kupferkesselallee 22, 12489 Berlin<br>
+      Tel. 030 90185 610<br>
+      messstelle@teltowkanal-labor.example
+    </div>
+  </div>
+
+  <div style="font-size: 12pt; font-weight: 700; margin-bottom: 10px;">
+    Pruefbericht Raumluftmessung Nr. TPL-2026-7740
+  </div>
+
+  <div class="flex-pair">
+    <div class="recipient">
+      <strong>Auftraggeber:</strong><br>
+      Schadinsky Schadstoffgutachten GmbH<br>
+      Mondscheingasse 12<br>
+      10117 Berlin
+    </div>
+    <div class="order-box">
+      <strong>Berichtsdatum:</strong> 04.11.2026<br>
+      <strong>Laborauftrags-Nr.:</strong> TP-2026-5509<br>
+      <strong>Probenahme am:</strong> 30.10.2026<br>
+      <strong>Probenahmemedium:</strong> Goldbedampftes Kernporenfilter
+    </div>
+  </div>
+
+  <h2>1. Probenahmestellen</h2>
+  <table class="air-table">
+    <thead>
+      <tr>
+        <th style="width: 16%;">Probe</th>
+        <th style="width: 20%;">Labor-ID</th>
+        <th style="width: 44%;">Messort im Gebaeude</th>
+        <th style="width: 20%;">Probenart</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>LP-01</td>
+        <td>TP5509-01</td>
+        <td>Konferenzraum Erdgeschoss, Raummitte</td>
+        <td>Raumluftprobe</td>
+      </tr>
+      <tr>
+        <td>LP-02</td>
+        <td>TP5509-02</td>
+        <td>Flur West 1. Obergeschoss</td>
+        <td>Raumluftprobe</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Ergebnis der Faserzaehlung im Rasterelektronenmikroskop</h2>
+  <table class="air-table">
+    <thead>
+      <tr>
+        <th style="width: 16%;">Probe</th>
+        <th style="width: 24%;">Parameter</th>
+        <th style="width: 20%;">Messwert</th>
+        <th style="width: 18%;">Einheit</th>
+        <th style="width: 22%;">Verfahren / Norm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>LP-01</td>
+        <td>Asbest</td>
+        <td>420</td>
+        <td>Fasern/m³</td>
+        <td>VDI 3492</td>
+      </tr>
+      <tr>
+        <td>LP-02</td>
+        <td>Asbest</td>
+        <td>&lt; 150</td>
+        <td>Fasern/m³</td>
+        <td>VDI 3492</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="foot-box">
+    <strong>Hinweise zum Messverfahren:</strong><br>
+    1) Die Auswertung erfolgte gemaess Richtlinie VDI 3492 (Messen von Innenraumluftverunreinigungen, Messen von anorganischen faserfoermigen Partikeln, Rasterelektronenmikroskopisches Verfahren).<br>
+    2) Bei Angabe eines Kleinerzeichens liegt die gezaehlte Faseranzahl unterhalb der statistischen Nachweisgrenze des ausgewerteten Filterbereichs.
+  </div>
+
+  <div class="sign-grid">
+    <div class="sign-cell">
+      Dr. rer. nat. Wolfram Siebert<br>
+      Leiter Luftanalytik
+    </div>
+    <div class="sign-cell">
+      B.Sc. Jonas Rehberg<br>
+      Auswertung REM
+    </div>
+  </div>
+</div>
+</body>
+</html>

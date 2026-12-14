@@ -56,7 +56,29 @@ const asbestUrteil = w => {
 };
 const probenIn = text => (String(text ?? '').match(/[A-Za-z]+-?\d+/g) || []).map(normProbe);
 
+// 14.12.: Der Workflow schreibt eine Zeile je beauftragtem Parameter. Asbest-Zusatzzeilen (Faserart, Gehaltsklasse)
+// stehen dort im Wert: „positiv (Chrysotil; ca. 5–20 Ma.-%)“. Das Soll wird hier genauso gebündelt.
+const ohneEinh = e => !e || /^(qualitativ|[-–])$/i.test(String(e).trim());
+const mitEinh = s => (ohneEinh(s.einheit) || String(s.wert_roh).endsWith(s.einheit) ? s.wert_roh : `${s.wert_roh} ${s.einheit}`);
+function buendeln(sollZeilen) {
+  const aus = [], gruppen = new Map();
+  for (const s of sollZeilen) {
+    if (!istAsbest(s.parameter)) { aus.push(s); continue; }
+    const k = normProbe(s.probe);
+    if (!gruppen.has(k)) { gruppen.set(k, []); aus.push({ gruppe: k }); }
+    gruppen.get(k).push(s);
+  }
+  return aus.map(s => {
+    if (!s.gruppe) return s;
+    const teile = gruppen.get(s.gruppe);
+    const haupt = teile.reduce((a, b) => (tokens(b.parameter).length < tokens(a.parameter).length ? b : a));
+    const extra = teile.filter(t => t !== haupt);
+    return { ...haupt, wert_roh: extra.length ? `${haupt.wert_roh} (${extra.map(mitEinh).join('; ')})` : haupt.wert_roh };
+  });
+}
+
 function werteFall(f, sollZeilen, ist, prot) {
+  sollZeilen = buendeln(sollZeilen);
   const e = { fall: f.fall, soll_routing: f.soll_routing, richtig: 0, falsch: 0, einheit_falsch: 0, fehlend: 0, erfunden: 0,
     asbest_falsch: 0, dubletten: 0, still: 0, fehlalarm: 0, routing_falsch: 0, details: [] };
   const mail = String(prot?.problem_mail ?? '').toLowerCase() === 'ja';

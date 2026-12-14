@@ -16,3 +16,7 @@ Stand 13.12. mittags, auf Oles Auftrag „passe den workflow an den datenvertrag
 **Why:** Ohne Durchlauf gibt es zur Abgabe am 16.12. keine Kennzahl für den PoC. Der PDF-Weg (einziger belegt funktionierender Weg) wurde auf `simplify: false` umgestellt, ohne Lauf.
 
 **How to apply:** Bei Fragen zum Workflow zuerst prüfen, ob inzwischen ein Lauf existiert (`search_workflow_executions`). Erster Lauf muss Fall A sein. Offene Entscheidungen von Ole: R4-07 (Gegenprobe manuelle Ablage), R4-10 (Filter „ungelesen“), Altdateien löschen, Commit. Der Baustein ist ein Workflow mit KI-Extraktion, kein Agent, siehe [[project-workflow-erlaubt]]. Mistral ist geparkt (kein Zugang); Schalter „KI wählen“ nicht auf `mistral` stellen.
+
+Stand 14.12.: Ole priorisiert „Flow muss perfekt passen“ vor dem GF-Bericht. Weiter kein Lauf seit Nr. 28. n8n-versionId jetzt `84b259f8` (updatedAt 13.12. 13:36). Soll-Dateien nur Kopfzeile. Trigger (Outlook, OneDrive) über MCP nicht startbar – Ole muss in der n8n-Oberfläche starten. Mein Vorschlag: Zeitfenster bis 15.12. mittags, danach Freeze.
+
+Stand 14.12. nachmittags: Gemini-Fälle G1–G7 im Durchlauftest (Soll per soll_aus_html.js aus HTML, nicht von LLM). Microsoft-365-Connector verbunden = n8n-Testkonto shadinskytest@outlook.de (driveId 6fde7fa88c3015ab), kann OneDrive lesen/schreiben und Mail senden (Senden nur mit Oles Ja). OneDrive `Projekte` am 14.12. umgebaut (Flos 2026-0042…0045 + 04_Ergebnisse); A–F00-Projekte fehlen dort. 5 Gemini-Projekte angelegt, IDs in Durchlauftest/gemini/onedrive_ids.csv.

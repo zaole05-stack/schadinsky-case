@@ -1,0 +1,13 @@
+﻿probe;parameter;wert_roh;einheit;bemerkung
+MP-01;Asbest;positiv;qualitativ;aus HTML
+MP-01;Asbest Faserart;Chrysotil;qualitativ;aus HTML
+MP-01;Asbest Gehaltsklasse;ca. 5–20;Ma.-%;aus HTML
+MP-01;Kuenstliche Mineralfasern (KMF);nicht nachgewiesen;qualitativ;aus HTML
+MP-02;Asbest;positiv;qualitativ;aus HTML
+MP-02;Asbest Faserart;Amosit;qualitativ;aus HTML
+MP-02;Asbest Gehaltsklasse;ca. 1–5;Ma.-%;aus HTML
+MP-03;Asbest (revidiert);positiv;qualitativ;aus HTML
+MP-03;Asbest Faserart (revidiert);Chrysotil;qualitativ;aus HTML
+MP-03;Asbest Gehaltsklasse (revidiert);ca. 1–5;Ma.-%;aus HTML
+MP-03;Blei;18,4;mg/kg;aus HTML
+MP-03;Quecksilber;< 0,1;mg/kg;aus HTML

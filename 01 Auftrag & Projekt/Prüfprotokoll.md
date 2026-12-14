@@ -7,6 +7,150 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 12.12.2026 – Kapitel Dauerbetrieb (Zweitprüfung) ([[Kapitel Dauerbetrieb – Textbausteine]], Stand 12.12.2026, Commit 5febe55; [[Leitplanken für KI-Agenten]] Z. 27)
+
+**Prüfgegenstand:** das vom Projektmanager am 12.12. überarbeitete Kapitel (354 Zeilen), verglichen mit dem Stand c758ac9; dazu die geänderte Zeile 27 in den Leitplanken. **Geprüft gegen:** meine Mängelliste vom 11.12. (unten, S1, S2, M1–M9, L1–L16); Volltexte Iteration 1 und 3 (GF, CFO, BL); [[Annahmen & Basiswerte]] §7.2, §8.1–§8.7; [[Widersprüche & Datenlücken]] #1, UA1, UA23, UR5, UR25, UR40, UR43–UR45, UP8; [[Feedback Prof 10.12.md|Feedback Prof 10.12.]]; [[Entscheidungslog]] #9, #14, #19, #24, #26, #28, #29 und „Offene Entscheidungen“; [[Datenvertrag Team-PoC]] Kopf, F, G, H; [[Entscheidungsvorlage Asbest-Regel]] §2–§4; [[Recherche Lizenz- und Nutzungskosten K1]] §7.2, §7.3, §8; [[EU AI Act – Einordnung PoC]]; [[KI-Governance & EU AI Act]]; [[Impuls 3 – Einbettung KI-Agent]] Z. 58; [[Tool-Inventar]] §1–§7. Zeilen (Z.) beziehen sich auf das Kapitel am 12.12.2026, Volltext-Zeilen auf die Dateien in `03 Interviews/Iteration N/Volltext/`. **Schwere:** schwer / mittel / leicht.
+
+**Urteil: abgesehen von S2 fast abgabereif.** S1 ist behoben: Gegenstand, Stufen, Rechte, Monitoring, Inventar und Prompt-Abschnitt beziehen sich jetzt auf Asbest-Berlin mit Zwischenstand. Von den 25 Mängeln vom 11.12. sind 23 behoben, M8 nur teilweise, S2 bleibt wie verabredet offen und ist ehrlich markiert. Alle neuen Interview-Codes stimmen, keine Aussage ist falsch. Neu sind **0 schwere, 4 mittlere und 6 leichte Mängel**. Die vier mittleren betreffen den Business Case im Kapitel: ein überzeichneter Kernsatz zu Asbest, die Stack-Angabe in §5, die unvollständigen EU-Bedingungen und die offene Bezugsgröße der 30 % (UR43). Jeder lässt sich mit ein bis zwei Sätzen beheben.
+
+Stichprobe: 50 Aussagen, alle neu gegenüber c758ac9 oder bei der Überarbeitung umformuliert (rund 85 % der neuen Code-Fundstellen). Vorrang hatten Stufenplan (§3), Payback (§3, §10), §5, §8 (Vorfall) und §9 (Fehlerquote).
+**Ergebnis:** 36 belegt · 11 abgeleitet (6 gekennzeichnet, 5 ohne Kennzeichnung oder überzeichnet) · 3 unbelegt · 0 falsch.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Kap. Z. 16, 19–20 | Gegenstand Asbest ja/nein, Berlin, Zwischenstand; Typ `[offen]` | Log #28/#29; UR45 | belegt | – | – |
+| 2 | Kap. Z. 29, 49 | „ein Mensch mit seinem Namen drunter“; kein Versand ohne Freigabe | GF 1A 1.2 | belegt | It. 1 GF Z. 37 | – |
+| 3 | Kap. Z. 43 | Keine Gesamtaussage „gefährlicher Abfall“ | EV §2–3; `Muster KB 25-0815` P02 | belegt | EV §3 B stützt es. Hinweis: [[Datenvertrag Team-PoC]] H nennt den Ausgabewert `Befund` „(gefährlicher Abfall)“. Das widerspricht der EV, nicht dem Kapitel | DV H angleichen (Team) |
+| 4 | Kap. Z. 45 | Andere Parameter mitgelesen, nicht bewertet | Log #29; DV H; EV §3 | belegt | – | – |
+| 5 | Kap. Z. 46, 130 | Nur Berlin | Prof 10.12. | belegt | Feedback Prof Z. 35 | – |
+| 6 | Kap. Z. 47; Leitplanken Z. 27 | Repräsentativität der Probenahme nicht beurteilen | BL 2B 1.4 | belegt | It. 1 BL Z. 476. M1 behoben, in Kapitel und Leitplanken | – |
+| 7 | Kap. Z. 52 | Kein Eingriff in bauAV/DATEV auch im Dauerbetrieb | CFO 2B 1.3a; GF 2B 1.4a | abgeleitet (gekennzeichnet) | GF nennt nur den Pilot (It. 1 GF Z. 333) | – |
+| 8 | Kap. Z. 56 | Zwei Aussagen „asbesthaltig“ und „≥ 0,1 %“; gelb `[offen]` | EV §4 | belegt | – | – |
+| 9 | Kap. Z. 65 | GF-Stufenplan; System gehört zu Stufe 2 | GF 2B 1.5 | abgeleitet (gekennzeichnet) | Stufenplan wörtlich It. 1 GF Z. 356–360 | – |
+| 10 | Kap. Z. 68 ★ | „trägt sich ein Dauerbetrieb nur mit dem Asbest-Teil bei 30 % Ersparnis nicht“ | A&B §8.7 | abgeleitet, **überzeichnet** | A&B Z. 802: „hängt an k“; Z. 695: 18 Monate im günstigen Fall ab k ≥ 0,67, also in der Spanne erreichbar. Siehe N1 | Bedingung nennen |
+| 11 | Kap. Z. 68, 284 | V: 9,6 / 12,2 / 29,9 Monate; 18 Monate günstig und mittel, 12 nur günstig | A&B §8.4 | belegt (errechnet) | A&B Z. 608, 677. Ungünstig = Stack C, siehe N2 | – |
+| 12 | Kap. Z. 73 | Schattenstufe misst den Asbest-Anteil | UP8 | belegt | W&D UP8: Messung in der Baseline vor dem Pilot | – |
+| 13 | Kap. Z. 74 | Vier-Augen mit Blanco oder erfahrenem Kollegen | BL 1B 3.2a; BL 1A 1.5 | belegt | It. 3 BL Z. 54; It. 1 BL Z. 93 | – |
+| 14 | Kap. Z. 75 | Stufe 2a „ganzer Kurzbericht“ gestützt auf Prof „Erweiterung“ | Prof 10.12. | abgeleitet, **ohne Kennzeichnung** | Feedback Prof Z. 23 meint „Gesamtgutachten / Schadstoffkataster mit mehreren Teilberichten“. Gleichsetzung mit dem Kurzbericht ist ein Schluss (A&B §8.1). N7 | `[abgeleitet]` |
+| 15 | Kap. Z. 76 | Brandenburg „Erweiterung später möglich“ | Prof 10.12. | belegt | Feedback Prof Z. 35 | – |
+| 16 | Kap. Z. 91 | Pilot 3 Monate; CFO früher sechs; neuere Aussage gilt | CFO 1A 1.1; CFO 1B 3.5b; GF 2B 1.4a; UA1 | belegt | It. 1 CFO Z. 20; It. 3 CFO Z. 178; It. 1 GF Z. 330. Regel „neueste Information“ richtig angewandt. M5 behoben | – |
+| 17 | Kap. Z. 98 | Blanco pflegt Regeln inkl. Asbest-Regel, 3–4 h/Monat | GF 1B 3.2a | belegt | It. 3 GF Z. 63 | – |
+| 18 | Kap. Z. 105 | 17–18 Mitarbeitende | W&D #1 | belegt | – | – |
+| 19 | Kap. Z. 113 | Programm passt nicht, ein Projekt zur Zeit | GF 1B 1.6a | abgeleitet (gekennzeichnet) | It. 1 GF Z. 192. „Linie/Stabsstelle“ ist laut [[Impuls 3 – Einbettung KI-Agent]] Z. 58 eine Form. L11 behoben | – |
+| 20 | Kap. Z. 117 | Vertreter: Kollege mit fast 20 Jahren Abfallmanagement; Haus soll nicht am GF hängen | GF 1B 3.2b; GF 1B 1.5a | belegt | It. 3 GF Z. 78; It. 1 GF Z. 167 | – |
+| 21 | Kap. Z. 130 | Nur der freigegebene Stand in SharePoint | GF 1B 3.2b; BL 1B 3.5b | belegt | It. 3 GF Z. 76; It. 3 BL Z. 169 | – |
+| 22 | Kap. Z. 140 | „Der Business Case rechnet aber mit Stack A“ | A&B §8.4 | **unbelegt** (zu eng) | A&B Z. 724, 730 und §7.2 Z. 322: Lizenzen 1.020–5.580 €, ungünstig = Stack C; Stack A nur günstig und als Variante „Stack A o. S.“. Kap. Z. 261 sagt selbst „Stack A und andere Stacks“. N2 | „rechnet mit drei Stacks, Leitstack A (Log #9)“ |
+| 23 | Kap. Z. 141 | Mistral: EU nur über `api.eu.mistral.ai`; Speicherung und AVV offen | K1 §7.2 | belegt, **unvollständig** | K1 Z. 182–185: Endpunkt umfasst EU **und EFTA**; „kein Training“ nur per Opt-out, „nicht ab Werk“. N3 | ergänzen |
+| 24 | Kap. Z. 142 | n8n Cloud: AV-Vertrag zum Gegenzeichnen | K1 §7.2 | belegt | K1 Z. 180. Ausführungsprotokolle bis 30 Tage (Z. 183) fehlen, gehören ins Löschkonzept | – |
+| 25 | Kap. Z. 143 | Supabase: Region `eu-central-1` | K1 §7.2 | belegt, **unvollständig** | K1 Z. 182–183: Verarbeitung auch dort, wo Unterauftragnehmer Einrichtungen haben; Metadaten und Logs woanders. N3 | ergänzen |
+| 26 | Kap. Z. 145 | Datenschutzberater prüft vor Stufe 1 | GF 1B 3.5 | belegt | It. 3 GF Z. 145, 149 | – |
+| 27 | Kap. Z. 147 | Modellwechsel PoC → Pilot löst Regressionstest aus | UR40; GF 1B 3.4b | abgeleitet (gekennzeichnet) | It. 3 GF Z. 128 | – |
+| 28 | Kap. Z. 149 | CFO verwaltet Schlüssel | GF 1B 3.2a | abgeleitet (als `[Vorschlag]`) | It. 3 GF Z. 65: „Benutzer und Rechte“. Schluss zulässig | – |
+| 29 | Kap. Z. 151 | Laborbericht geht an den auslösenden PL; Sammelpostfach als Annahme | BL 1B 3.4b; UR25 | belegt | It. 3 BL Z. 134 | – |
+| 30 | Kap. Z. 153 | Rückgabe oder Löschung nach Vertragsende | CFO 1B 3.3 | belegt | It. 3 CFO Z. 98 | – |
+| 31 | Kap. Z. 159 | „Zuordnung, Asbest-Regel und Ampel sind feste Regeln (DV H)“ | DV H | **unbelegt** | DV H regelt Asbest-Bewertung, Berlin und `klaerung`, nicht die Zuordnung. Die steht nur im DV-Kopf (Z. 25, Ole). Kap. Z. 178 nennt die Zuordnung selbst als möglichen Agenten-Anteil; [[Tool-Inventar]] §3 zeigt Carlos S50 mit Mistral-Chatmodell. N5 | Quelle korrigieren, Zuordnung `[offen: UR45]` |
+| 32 | Kap. Z. 197 | Testsatz mit den drei Prüffällen der Asbest-Regel | EV §4 | belegt | – | – |
+| 33 | Kap. Z. 216, 219 | Sechs Wochen nur im Pilot; Kostendach statt Pilotbudget | GF 1B 3.1a; CFO 1C 1.1 | belegt (Übertragung als `[Vorschlag]`) | It. 1 CFO Z. 79. M2 behoben | – |
+| 34 | Kap. Z. 223 | Operative Ebene meldet Vorfälle | KI-Governance Folie 2 | belegt | [[KI-Governance & EU AI Act]] Z. 19 | – |
+| 35 | Kap. Z. 225 | CFO zieht Datenschutzberater hinzu | GF 1B 3.5 | abgeleitet (im `[Vorschlag]`-Block) | GF 1B 3.5 betrifft die Prüfung vor der Einführung, nicht Vorfälle. Als Vorschlag zulässig | – |
+| 36 | Kap. Z. 225 | Meldung nach Art. 33 DSGVO binnen 72 h, „wenn ein Risiko für Betroffene besteht“ | – | **unbelegt** | Keine Quelle im Vault. Art. 33 Abs. 1 DSGVO kehrt die Schwelle um: Meldung binnen 72 h nach Bekanntwerden, **außer** die Verletzung führt voraussichtlich nicht zu einem Risiko. N6 | Wortlaut und Quelle (EUR-Lex) |
+| 37 | Kap. Z. 226 | Datenschutzvorfall ist Abbruchkriterium | GF 1B 3.1a | belegt | It. 3 GF Z. 36 | – |
+| 38 | Kap. Z. 236 | GF: „einen Arbeitstag und danach einen halben“ | GF 2B 1.2 | belegt | It. 1 GF Z. 304 | – |
+| 39 | Kap. Z. 247, 249 | B2B-Aufträge „und deren Umsatz“; „kein Ertrag“; 6–12 Monate | CFO 1B 3.5b | belegt | It. 3 CFO Z. 173, 176, 178. L8 behoben | – |
+| 40 | Kap. Z. 251 | Zwischenstand nicht beziffert; GF nennt Erklären nur allgemein | GF 1C 1.2; UA23 | belegt | It. 1 GF Z. 248 | – |
+| 41 | Kap. Z. 255 | Fehlerquote: 3 von 10 mit Korrekturen, 1 von 10 zweite Runde | BL 1B 3.2b; UR5 | belegt | It. 3 BL Z. 61; als Schätzung gekennzeichnet. M3 behoben | – |
+| 42 | Kap. Z. 261 | CFO hält „höchstens 20–30 T€“ für tragbar | CFO 2B 1.4 | belegt | It. 1 CFO Z. 178. L13 behoben | – |
+| 43 | Kap. Z. 272 | Laufende Kosten sinken bei Asbest nicht; n8n und Supabase fest | A&B Z. 745 | belegt | Gilt für den Business Case. Im PoC ist Supabase nicht verbaut (N8) | – |
+| 44 | Kap. Z. 274, 279 | Drei CFO-Kriterien; ungünstig verletzt „ab dem ersten Monat“ | CFO 1B 3.4b; CFO 2B 1.4; CFO 2B 1.5 | belegt | It. 3 CFO Z. 130; It. 1 CFO Z. 184, 200. M9 behoben | – |
+| 45 | Kap. Z. 283 | Asbest: 400 h ab 52–56 %; 18 Monate nur günstig ab 67 %; laufende Kosten ungünstig nicht gedeckt | A&B §8.7 | belegt (errechnet) | A&B Z. 694, 695, 754. M7 behoben | – |
+| 46 | Kap. Z. 283 ★ | „Asbest allein trägt sich nicht“; „12 Monaten erreicht er nie“ | A&B §8.7 | abgeleitet, **überzeichnet** | A&B Z. 696, 796: 12 Monate „in der Spanne nie“ (k ≤ 0,7, Z_A = 30 %); bei Z_A = 50 % reicht für 18 Monate günstig k ≥ 0,40 (Z. 688). N1 | Bedingung nennen |
+| 47 | Kap. Z. 289 | 10.000 € extern sind Obergrenze | CFO 1A 1.1 | belegt | It. 1 CFO Z. 20. L14 behoben | – |
+| 48 | Kap. Z. 289 | „Für den ganzen Kurzbericht ist der Payback damit zu günstig gerechnet“ | UR44 | abgeleitet, **ohne Kennzeichnung** | UR44 führt den Satz als `[abgeleitet]` mit „Fehlt der Ausbau …“. N7 | `[abgeleitet]` |
+| 49 | Kap. Z. 321 | Inventar: Stack A (n8n Cloud, Mistral EU, Supabase) als Anbieter | K1; [[Tool-Inventar]] | abgeleitet (Zielstack) | Tool-Inventar §1–§2: kein Supabase im Code; n8n-Hosting unbekannt (§7); Endpunkt aus dem Export nicht prüfbar. Kein harter Widerspruch, weil das Inventar den Dauerbetrieb beschreibt. N8 | „Zielstack, im PoC nicht verbaut“ |
+| 50 | Kap. Z. 330 | Stufe 2a ist kein neues Projekt | GF 1B 1.6a | abgeleitet (gekennzeichnet) | – | – |
+
+### Stand der Mängel vom 11.12.
+
+| Mangel | Status | Fundstelle im Kapitel (12.12.) |
+|---|---|---|
+| S1 Falscher Gegenstand | **behoben** | (a) Z. 16, 72, 321; (b) Stufe 2a Z. 75 mit UR44; (c) Berlin Z. 46, 130, 200; (d) Zwischenstand Z. 57, 133, 251, 321; Prompt Z. 178; Einfrieren 08.12. gestrichen |
+| S2 Typ (UR45) | **offen, wie verabredet; ehrlich markiert** | Z. 19–20, 178, 185, 338. Siehe N9 |
+| M1 Repräsentativität | behoben | Z. 47; Leitplanken Z. 27 |
+| M2 Abbruchkriterien | behoben | Z. 213–220 |
+| M3 Fehlerquote | behoben | Z. 255 |
+| M4 (05.12.) | in S2 aufgegangen | – |
+| M5 Pilotdauer | behoben | Z. 91 |
+| M6 Schlüssel, Vorfall, Eingang, Vertragsende | behoben | Z. 149, 222–226, 151, 153, 333. Art. 33 siehe N6 |
+| M7 Payback Szenario A | behoben | Z. 283–284. Kopfsatz überzeichnet, siehe N1 |
+| M8 Stack und Datenort | **teilweise behoben** | Stack genannt, „keine Insel“ eingeschränkt, Modellwechsel drin (Z. 140, 147). Offen: Stack-Angabe zu eng (N2), EU-Bedingungen unvollständig (N3), Dienste des PoC außer dem Modell (N8) |
+| M9 „ab dem ersten Monat“ | behoben | Z. 274, 279 |
+| L1 | behoben | Z. 29, 49 |
+| L2 | behoben | Z. 74, 115 |
+| L3 | behoben | Z. 187 |
+| L4 | behoben | Z. 208 |
+| L5 | behoben | Z. 52 |
+| L6 | behoben | Z. 65 |
+| L7 | behoben | Z. 117 |
+| L8 | behoben | Z. 236, 247, 249 |
+| L9 | in M9 aufgegangen, behoben | Z. 279 |
+| L10 | behoben | Z. 301, 307 |
+| L11 | behoben | Z. 113 |
+| L12 | behoben | Z. 105, 176 |
+| L13 | behoben | Z. 261 |
+| L14 | behoben | Z. 289 |
+| L15 | behoben | Z. 338–345 |
+| L16 | behoben | Z. 13 (Zweck Anhang), ★ |
+
+### Neue Mängel
+
+**Mittel**
+
+| # | Kap. Z. | Mangel | Beleg | Vorschlag |
+|---|---|---|---|---|
+| N1 | 68, 283 (★) | **Kernsatz zu Asbest überzeichnet.** „Asbest allein trägt sich nicht“ und „12 Monaten erreicht er nie“ gelten nur bei 30 % Ersparnis auf dem Asbest-Teil und k ≤ 0,7. In der Spanne hält A im günstigen Fall ab k ≥ 0,67 die 18 Monate, also die harte Grenze der CFO („spätestens in 18“). Die Folgesätze in Z. 283 stimmen, der ★-Satz geht aber ohne sie in den Haupttext für den GF | A&B Z. 695–696, 796, 802 („hängt an k“); CFO 1B 3.4b (It. 3 CFO Z. 130) | „Bei 30 % Ersparnis und dem angenommenen Asbest-Anteil trägt sich Asbest allein nur im günstigsten Fall …“; in Z. 68 ebenso |
+| N2 | 140 (vgl. 68, 261–270, 284) | **Stack-Angabe zu eng.** §5 sagt, der Business Case rechne mit Stack A. Er rechnet mit drei Stacks; der ungünstige Fall (L 22.062,50 €, 29,9 Monate) ist Stack C. Mit Stack A ungünstig sind es 14,9 Monate ohne und 20,5 mit Schulung. Für V ändert das das 18-Monats-Urteil in Z. 68 und 284: Mit Stack A ohne Schulung halten alle drei Fälle 18 Monate | A&B Z. 322, 724, 730, 734 | In Z. 140 „Leitstack A (Log #9); der ungünstige Fall rechnet mit Stack C“; in Z. 284 die Stack-A-Werte in einem Halbsatz |
+| N3 | 141–143 | **EU-Bedingungen unvollständig.** Die Liste „Stand der Recherche“ lässt die K.-o.-Bedingung „kein Training“ weg: Bei Mistral ist sie nur per Opt-out erfüllbar, „nicht ab Werk“, nicht für Labs- und Preview-Modelle. Der EU-Endpunkt umfasst auch EFTA-Rechenzentren; der GF sagt „EU“. Bei Supabase fehlt, dass Unterauftragnehmer, Metadaten und Logs außerhalb der Region verarbeiten können | GF 1B 3.4a (It. 3 GF Z. 119: „Fehlt eins davon, ist das Thema durch“); K1 Z. 182–185, 191, 194 | je Dienst einen Halbsatz ergänzen; Z. 145 `[offen]` bleibt |
+| N4 | 236 vs. 283 | **Bezugsgröße der 30 % uneinheitlich (UR43).** §9 setzt das Go-Kriterium „30 % weniger Bearbeitungszeit je Bericht“, also auf den ganzen Bericht. §10 rechnet mit 30 % auf dem Asbest-Teil (Z_A). Bezogen auf den ganzen Bericht braucht Asbest allein w ≥ 0,43, selbst bei 70 % auf dem Asbest-Teil. UR43 verlangt, beide Lesarten zu zeigen und die Festlegung als offene Entscheidung zu nennen. Das Kapitel nennt UR43 nicht | UR43; A&B Z. 650, 794; CFO 2B 1.5 (It. 1 CFO Z. 199) | Ein Satz in §9: Bezugsgröße `[offen]` (UR43), vor dem Pilot schriftlich festlegen; §10 rechnet mit dem Asbest-Teil |
+
+**Leicht**
+
+| # | Kap. Z. | Mangel | Vorschlag |
+|---|---|---|---|
+| N5 | 159 | „Zuordnung … feste Regeln ([[Datenvertrag Team-PoC]] Abschnitt H)“: DV H regelt die Zuordnung nicht. Z. 178 nennt die Zuordnung selbst als möglichen Agenten-Anteil | Quelle DV-Kopf; Zuordnung bis UR45 `[offen]` |
+| N6 | 225 | Art. 33 DSGVO ohne Quelle, Schwelle umgekehrt formuliert (Pflicht gilt, außer ein Risiko ist unwahrscheinlich; Frist ab Bekanntwerden) | Wortlaut angleichen, Quelle nennen |
+| N7 | 75, 289 | Zwei Schlüsse ohne `[abgeleitet]`: Prof-„Erweiterung“ = ganzer Kurzbericht (Feedback Prof Z. 23 meint Gesamtgutachten/Kataster); „Payback zu günstig gerechnet“ (UR44 führt ihn als abgeleitet) | Kennzeichnen |
+| N8 | 147, 321 | Laut [[Tool-Inventar]] nutzt der PoC außer Modellen auch Mistral OCR (Verfügbarkeit auf dem EU-Endpunkt nicht geprüft, K1 §8 Nr. 3), Tavily und Gemini (Jassin), Claude und Langflow (Ole). Supabase steht in keiner Datei, das n8n-Hosting ist unbekannt (§7). §5 nennt nur den Wechsel des Modells | Z. 147 „Modell und weitere Dienste (OCR, Websuche)“; Z. 321 als Zielstack kennzeichnen |
+| N9 | 20 | Log #19 verlangt, die Zulässigkeit eines Workflows „offen als mündliche Vorgabe“ zu nennen. Z. 20 zitiert #19 ohne diesen Zusatz | „(mündlich, Log #19)“ |
+| N10 | 348 | Überarbeitungsnotiz „M1 steckt noch in [[Leitplanken für KI-Agenten]] §1“ ist überholt, Leitplanken Z. 27 trägt jetzt BL 2B 1.4 | Satz streichen |
+
+Keine Reste von „Grenzwerttabelle allgemein“ gefunden: Z. 98 gibt die GF-Aussage wieder (GF 1B 3.2a), Z. 130 und 200 sagen „Berlin“, Z. 208 begründet Varianten mit Log #24. Alle Verweise „Abschnitt N“ zeigen auf den richtigen Abschnitt.
+
+### Typ-Prüfung
+Leitfrage „Steht der Lösungsweg vorher fest?“: Für Asbest ja/nein ja (DV H, EV). Das Kapitel verkauft den Workflow nirgends als Agenten. Z. 159 (ein Modellschritt), Z. 185 (feste Schritte, keine Schleifen) und DV G („Workflow, kein Agent“ für den Zwischenstand) beschreiben einen **Workflow mit KI-Extraktion**. Agenten-Teile stehen nur bedingt und mit `[offen: UR45]` da (Z. 178, 185). S2 ist damit ehrlich offen. Einzige Unschärfe: Z. 159 legt die Zuordnung schon als feste Regel fest, obwohl sie der Kandidat für einen Agenten-Anteil ist (N5).
+
+### Konsistenz
+- **W&D:** UA1, UR5, UR25, UR40, UR44, UR45, UP8 korrekt übernommen. **UR43 fehlt** (N4). „Neueste Information gilt“ bei Pilotdauer (Z. 91) und Verkaufsquote 60–70 % (Z. 278) richtig angewandt.
+- **Entscheidungslog:** #26 (Prof gesetzt), #28, #29 eingehalten. #24 nur noch für Ort/Objekt/Nutzung (Z. 208), passt. #19 ohne „mündlich“ (N9). Stufenplan und Asbest-Regel als offene Entscheidungen markiert (Z. 68, 56, 339), passt zu „Offene Entscheidungen“.
+- **Annahmen & Basiswerte §8:** Zahlen in §10 stimmen mit Z. 608, 677, 688–696, 745, 754 überein. Abweichung nur in der Lesart (N1) und in der Stack-Zuordnung (N2).
+- **Tool-Inventar:** §5 und §12 widersprechen ihm nicht hart, weil sie den Zielbetrieb beschreiben. Sie sagen aber nicht, dass der PoC auf anderen Diensten läuft und Supabase gar nicht nutzt (N8). Log #14 verlangt dafür einen Lauf derselben 5–10 Testfälle auf dem Zielprodukt; das Kapitel verweist nur auf den Regressionstest beim Modellwechsel.
+- **DV H gegen EV:** DV H nennt `Befund` „(gefährlicher Abfall)“, EV §3 und Kap. Z. 43 schließen die Gesamtaussage aus. Kein Kapitelfehler, aber im Datenvertrag nachziehen.
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| „Asbest allein trägt sich nicht“ (Z. 68, 283) | „Ihr rechnet nur 30 % Ersparnis auf dem Asbest-Teil. Eine feste Tabellenregel spart dort viel mehr. Bei 50 % hält schon k = 0,40 die 18 Monate.“ | Bedingung im Satz nennen (N1); die im PoC gemessene Ersparnis auf dem Asbest-Schritt nennen, sobald der Gesamtlauf vorliegt; UP8 als Messpunkt der Baseline |
+| Stufenplan Asbest → ganzer Kurzbericht (Z. 68–75) | „Die Wirtschaftlichkeit beruht auf V, gebaut wird A. Die Ausbaukosten fehlen (UR44). Damit ist der empfohlene Dauerbetrieb nicht gerechnet.“ | Ausbaukosten als Spanne beziffern oder begründen, warum I sie deckt; Entscheidung „Stufenplan ja/nein“ im Log treffen |
+| Stack A erfüllt die drei GF-Bedingungen (Z. 140–145, 321) | „Mistral trainiert ab Werk mit euren Daten, der Endpunkt schließt die Schweiz ein, und euer PoC läuft gar nicht auf Stack A.“ | Opt-out und ZDR als Voraussetzung vor Stufe 1 nennen (N3); Bedingung aus Log #14 erfüllen: 5–10 Testfälle einmal auf Mistral EU |
+| 30-%-Go-Kriterium (Z. 236) | „30 % von was? Vom ganzen Bericht schafft der Asbest-Teil das nur bei großem Anteil, vom Asbest-Teil sagt es der CFO wenig.“ | UR43 im Kapitel nennen, beide Lesarten mit Ergebnis zeigen, Festlegung vor dem Pilot (N4) |
+| Typ (S2) | „Das ist ein Workflow mit KI-Extraktion. Der Auftrag heißt KI-Agenten, und #19 ist nur mündlich.“ | Teamentscheidung zu UR45; #19 im Text als mündlich nennen (N9); falls möglich Bestätigung des Prof im Unterricht |
+
+### Empfehlung
+- **Projektmanager (Autor):** N1–N4 vor der Abgabe beheben, je ein bis zwei Sätze. N5–N10 nach Zeit. Danach ist das Kapitel bis auf S2 abgabereif. Eine weitere Vollprüfung ist dafür nicht nötig; eine Sichtprüfung der geänderten Sätze reicht.
+- **Nutzer/Team:** S2 (UR45), Stufenplan und Asbest-Regel entscheiden; Stack für den Pilot bestätigen und Tool-Inventar §7 beantworten (n8n Cloud oder selbst gehostet). DV H an EV §3 angleichen (Befund ≠ gefährlicher Abfall).
+- **Quantifizierer:** UR44 beziffern; Stack-A-Werte für V in §8.7 so ausweisen, dass das Kapitel sie übernehmen kann.
+
+---
+
 ## Prüfung 11.12.2026 (2) – Kapitel Dauerbetrieb vor der Abgabe ([[Kapitel Dauerbetrieb – Textbausteine]], Stand 11.12.2026)
 
 **Prüfgegenstand:** ganzes Kapitel, §1–§13, „Was noch fehlt“ und Persona-Notiz (295 Zeilen, `geprueft: nein`). Seit der Prüfung vom 05.12. (unten) ist nur §10 geändert (Commit c758ac9). Das Kapitel bedient Auftragsschritt 4, §10 auch Schritt 3. **Geprüft gegen:** Volltexte Iteration 1 und 3 (GF, CFO, BL); [[Annahmen & Basiswerte]] §7.2, §8.3–§8.5, §8.7 (und Z. 745); [[Widersprüche & Datenlücken]] #2, UA1, UR5, UR25, UR40, UR43–UR45; [[Entscheidungslog]] #19, #24–#29 und „Offene Entscheidungen“; [[Feedback Prof 10.12.md|Feedback Prof 10.12.]]; [[Analyse Team-PoC (10.12.)]]; [[Leitplanken für KI-Agenten]] §1, §2, §4, §6; [[KI-Agent vs. Chatbot vs. Workflow]]; [[EU AI Act – Einordnung PoC]]; [[Benchmarks PoC]] §0, §2, §4, A4; [[Recherche Lizenz- und Nutzungskosten K1]] (Stack A); meine Prüfung vom 05.12. (M1–M6, L1–L12). Zeilen (Z.) beziehen sich auf das Kapitel am 11.12.2026. **Schwere:** schwer / mittel / leicht.

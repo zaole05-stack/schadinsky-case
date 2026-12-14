@@ -9,7 +9,15 @@ const text = n => fs.readFileSync(path.join(__dirname, '..', 'fixtures', n + '.t
 function lauf(datei, messungen, kopf = KOPF[datei] ?? {}) {
   const meta = { json: { dateiname: datei, text: text(datei) }, binary: {} };
   const $ = n => n === 'KI wählen' ? { first: () => ({ json: { ki: 'claude' } }) } : { itemMatching: () => meta };
-  return f({ all: () => [{ json: { output: { ...kopf, messungen } } }] }, $)[0].json;
+  return alt(f({ all: () => [{ json: { output: { ...kopf, messungen } } }] }, $)[0].json);
+}
+// Seit 14.12. sperren Probleme einer Zeile nicht mehr den Bericht (Tests dazu: test_umbau.js).
+// Diese Tests prüfen weiter, OB ein Fehler auffällt: Zeilenprobleme und unklare Werte zählen hier wie früher als Problem.
+function alt(r) {
+  const zeilen = (r.messungen ?? []).flatMap(m => [...(m.probleme ?? []),
+    ...(m.wert_art === 'unklar' ? [`Wert ${m.wert_roh} zu ${m.probe}/${m.parameter} nicht eindeutig lesbar${m.unklar_grund && m.unklar_grund !== 'Wert nicht deutbar' ? ` (${m.unklar_grund})` : ''}`] : [])]);
+  const probleme = [...r.probleme.filter(p => !/^Mehrzahl der Werte/.test(p)), ...zeilen];
+  return { ...r, probleme, status: probleme.length ? 'problem' : 'gelesen' };
 }
 // Echte Kopfwerte aus den Textebenen (R4-02): diese dürfen keinen Fehlalarm geben.
 var KOPF = {

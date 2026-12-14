@@ -1,0 +1,11 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6001,MP-01,HB3094-01,asbest,qualitativ,probe,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6002,MP-02,HB3094-02,asbest,qualitativ,probe,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6003,MP-02,HB3094-02,blei,mg/kg,TM,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6004,MP-03,HB3094-03,asbest,qualitativ,probe,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6005,MP-03,HB3094-03,pak_16,mg/kg,TM,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6006,MP-03,HB3094-03,pcb_6,mg/kg,TM,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6007,MP-03,HB3094-03,mkw,mg/kg,TM,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6008,MP-03,HB3094-03,quecksilber,mg/kg,TM,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6009,MP-04,HB3094-04,asbest,qualitativ,probe,2026-11-05
+simuliert,2026-0439,AUF-2026-119,HB-26-3094,UNT-6010,MP-04,HB3094-04,kmf,qualitativ,probe,2026-11-05

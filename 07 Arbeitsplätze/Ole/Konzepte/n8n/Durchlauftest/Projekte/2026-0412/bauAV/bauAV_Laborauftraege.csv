@@ -1,0 +1,7 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1001,MP-01,L26-8801-01,asbest,qualitativ,probe,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1002,MP-01,L26-8801-01,kmf,qualitativ,probe,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1003,MP-02,L26-8801-02,asbest,qualitativ,probe,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1004,MP-03,L26-8801-03,asbest,qualitativ,probe,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1005,MP-03,L26-8801-03,blei,mg/kg,TM,2026-10-08
+simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1006,MP-03,L26-8801-03,quecksilber,mg/kg,TM,2026-10-08

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Pruefbericht HMA-2026-6120</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    font-size: 9.2pt;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .a4-page {
+    width: 186mm;
+    min-height: 270mm;
+    margin: 0 auto;
+    padding: 4mm 6mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+  .header-accent {
+    border-left: 6px solid #0f4c81;
+    padding-left: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .lab-logo {
+    font-size: 14.5pt;
+    font-weight: 700;
+    color: #0f4c81;
+  }
+  .lab-desc {
+    font-size: 8.2pt;
+    color: #475569;
+  }
+  .page-tag {
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #0f4c81;
+    background-color: #e0f2fe;
+    padding: 4px 8px;
+  }
+  table.meta {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 8.6pt;
+  }
+  table.meta td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 8px;
+  }
+  table.meta td.lbl {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    width: 22%;
+  }
+  h2 {
+    font-size: 10.2pt;
+    color: #0f4c81;
+    margin: 12px 0 6px 0;
+    border-bottom: 1.5px solid #0f4c81;
+    padding-bottom: 2px;
+  }
+  table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.7pt;
+    margin-bottom: 10px;
+  }
+  table.grid th {
+    background-color: #0f4c81;
+    color: #ffffff;
+    padding: 6px 7px;
+    text-align: left;
+  }
+  table.grid td {
+    border: 1px solid #cbd5e1;
+    padding: 5.5px 7px;
+  }
+  .split-notice {
+    font-size: 8.2pt;
+    font-style: italic;
+    color: #0f4c81;
+    text-align: right;
+    margin-top: 4px;
+  }
+  .cont-banner {
+    background-color: #f1f5f9;
+    border-left: 4px solid #0f4c81;
+    padding: 5px 8px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .page-footer {
+    border-top: 1px solid #94a3b8;
+    padding-top: 5px;
+    font-size: 7.8pt;
+    color: #475569;
+    display: flex;
+    justify-content: space-between;
+  }
+  .foot-text {
+    font-size: 8pt;
+    color: #334155;
+    line-height: 1.45;
+    margin-top: 10px;
+  }
+  .sig-wrap {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    font-size: 8.5pt;
+  }
+  .sig-block {
+    width: 44%;
+    border-top: 1px solid #1e293b;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="a4-page page-break">
+  <div>
+    <div class="header-accent">
+      <div>
+        <div class="lab-logo">Havelblick Materialanalytik GmbH</div>
+        <div class="lab-desc">Zentrum fuer Gebaeudeschadstoffe, Faserdiagnostik und Umweltchemie | Sternenstaubgasse 5, 10557 Berlin</div>
+      </div>
+      <div class="page-tag">Seite 1 von 2</div>
+    </div>
+
+    <div style="font-size: 13pt; font-weight: 700; color: #0f172a; margin-bottom: 10px;">
+      Pruefbericht Nr. HMA-2026-6120
+    </div>
+
+    <table class="meta">
+      <tr>
+        <td class="lbl">Auftraggeber</td>
+        <td>Schadinsky Schadstoffgutachten GmbH<br>Mondscheingasse 12, 10117 Berlin</td>
+        <td class="lbl">Berichtsdatum</td>
+        <td>12.11.2026</td>
+      </tr>
+      <tr>
+        <td class="lbl">Projekt-Nr. Schadinsky</td>
+        <td><strong>2026-0439</strong></td>
+        <td class="lbl">Laborauftrag</td>
+        <td>HB-26-3094</td>
+      </tr>
+      <tr>
+        <td class="lbl">Bestellzeichen</td>
+        <td>AUF-2026-119</td>
+        <td class="lbl">Probeneingang</td>
+        <td>05.11.2026</td>
+      </tr>
+    </table>
+
+    <h2>1. Probenuebersicht</h2>
+    <table class="grid">
+      <thead>
+        <tr>
+          <th style="width: 15%;">Probe</th>
+          <th style="width: 19%;">Labornummer</th>
+          <th style="width: 46%;">Materialansprache und Entnahmeort</th>
+          <th style="width: 20%;">Probenart</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MP-01</td>
+          <td>HB3094-01</td>
+          <td>Bodenbelag PVC, Kellerflur Ost</td>
+          <td>Feststoffprobe</td>
+        </tr>
+        <tr>
+          <td>MP-02</td>
+          <td>HB3094-02</td>
+          <td>Putzmoertel, Treppenhaus Zwischengeschoss</td>
+          <td>Feststoffprobe</td>
+        </tr>
+        <tr>
+          <td>MP-03</td>
+          <td>HB3094-03</td>
+          <td>Spachtelmasse und Kleberest, Altbausaal</td>
+          <td>Feststoffprobe</td>
+        </tr>
+        <tr>
+          <td>MP-04</td>
+          <td>HB3094-04</td>
+          <td>Mineralwolle Daemmung, Dachboden Nord</td>
+          <td>Feststoffprobe</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Analysenergebnisse (Teil 1)</h2>
+    <table class="grid">
+      <thead>
+        <tr>
+          <th style="width: 14%;">Probe</th>
+          <th style="width: 32%;">Parameter</th>
+          <th style="width: 20%;">Ergebnis</th>
+          <th style="width: 12%;">Einheit</th>
+          <th style="width: 22%;">Verfahren / Norm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MP-01</td>
+          <td>Asbest</td>
+          <td style="font-weight: 700; color: #991b1b;">positiv</td>
+          <td>qualitativ</td>
+          <td>VDI 3866 Blatt 5</td>
+        </tr>
+        <tr>
+          <td>MP-01</td>
+          <td>Asbest Faserart</td>
+          <td style="font-weight: 700; color: #991b1b;">Chrysotil</td>
+          <td>qualitativ</td>
+          <td>VDI 3866 Blatt 5</td>
+        </tr>
+        <tr>
+          <td>MP-01</td>
+          <td>Asbest Gehaltsklasse</td>
+          <td style="font-weight: 700; color: #991b1b;">ca. 1–5</td>
+          <td>Ma.-%</td>
+          <td>VDI 3866 Blatt 5</td>
+        </tr>
+        <tr>
+          <td>MP-02</td>
+          <td>Asbest</td>
+          <td>nicht nachgewiesen</td>
+          <td>qualitativ</td>
+          <td>VDI 3866 Blatt 5</td>
+        </tr>
+        <tr>
+          <td>MP-02</td>
+          <td>Blei</td>
+          <td>42,5</td>
+          <td>mg/kg</td>
+          <td>DIN EN ISO 17294-2</td>
+        </tr>
+        <tr>
+          <td>MP-03</td>
+          <td>Asbest</td>
+          <td>nicht nachgewiesen</td>
+          <td>qualitativ</td>
+          <td>VDI 3866 Blatt 5</td>
+        </tr>
+        <tr>
+          <td>MP-03</td>
+          <td>PAK Summe 16 EPA</td>
+          <td>28,4</td>
+          <td>mg/kg</td>
+          <td>DIN ISO 18287</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="split-notice">Fortsetzung der Ergebnistabelle fuer Probe MP-03 auf Seite 2</div>
+  </div>
+
+  <div class="page-footer">
+    <span>Havelblick Materialanalytik GmbH | Bericht HMA-2026-6120 | Projekt-Nr. Schadinsky: 2026-0439</span>
+    <span>Seite 1 von 2</span>
+  </div>
+</div>
+
+<div class="a4-page">
+  <div>
+    <div class="header-accent">
+      <div>
+        <div class="lab-logo">Havelblick Materialanalytik GmbH</div>
+        <div class="lab-desc">Pruefbericht Nr. HMA-2026-6120 vom 12.11.2026 | Projekt-Nr. Schadinsky: 2026-0439</div>
+      </div>
+      <div class="page-tag">Seite 2 von 2</div>
+    </div>
+
+    <div class="cont-banner">Fortsetzung Analysenergebnisse (Probe MP-03 und Probe MP-04)</div>
+
+    <table class="grid">
+      <thead>
+        <tr>
+          <th style="width: 14%;">Probe</th>
+          <th style="width: 32%;">Parameter</th>
+          <th style="width: 20%;">Ergebnis</th>
+          <th style="width: 12%;">Einheit</th>
+          <th style="width: 22%;">Verfahren / Norm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MP-03</td>
+          <td>PCB Summe 6 Kongenere</td>
+          <td>1,92</td>
+          <td>mg/kg</td>
+          <td>DIN EN 15308</td>
+        </tr>
+        <tr>
+          <td>MP-03</td>
+          <td>Kohlenwasserstoffe C10 bis C40 (MKW)</td>
+          <td>615</td>
+          <td>mg/kg</td>
+          <td>DIN EN 16703</td>
+        </tr>
+        <tr>
+          <td>MP-03</td>
+          <td>Quecksilber</td>
+          <td>&lt; 0,05</td>
+          <td>mg/kg</td>
+          <td>DIN EN ISO 12846</td>
+        </tr>
+        <tr>
+          <td>MP-04</td>
+          <td>Asbest</td>
+          <td>nicht nachgewiesen</td>
+          <td>qualitativ</td>
+          <td>VDI 3866 Blatt 5</td>
+        </tr>
+        <tr>
+          <td>MP-04</td>
+          <td>Kuenstliche Mineralfasern (KMF)</td>
+          <td style="font-weight: 700; color: #92400e;">positiv</td>
+          <td>qualitativ</td>
+          <td>VDI 3492 Anhang A</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="foot-text">
+      <strong>Erlaeuterungen und Fussnoten:</strong><br>
+      1) Die Ergebnisse gelten ausschliesslich fuer die untersuchten Teilproben im Anlieferungszustand.<br>
+      2) Chemische Messwerte in mg/kg beziehen sich auf die Trockenmasse (TM).<br>
+      3) Der Nachweis von Asbest und kuenstlichen Mineralfasern erfolgte rasterelektronenmikroskopisch (REM/EDX).
+    </div>
+
+    <div class="sig-wrap">
+      <div class="sig-block">
+        Dr. rer. nat. Margret Osterloh<br>
+        Gesamtleitung Prueflabor
+      </div>
+      <div class="sig-block">
+        Dipl.-Biol. Stefan Weigand<br>
+        Pruefleitung Faseranalytik
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Havelblick Materialanalytik GmbH | Bericht HMA-2026-6120 | Projekt-Nr. Schadinsky: 2026-0439</span>
+    <span>Seite 2 von 2</span>
+  </div>
+</div>
+
+</body>
+</html>

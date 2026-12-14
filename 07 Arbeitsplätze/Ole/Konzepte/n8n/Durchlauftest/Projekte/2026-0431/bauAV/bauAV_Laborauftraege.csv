@@ -1,0 +1,3 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0431,AUF-2026-112,TP-2026-5509,UNT-5001,LP-01,TP5509-01,asbest,qualitativ,probe,2026-10-30
+simuliert,2026-0431,AUF-2026-112,TP-2026-5509,UNT-5002,LP-02,TP5509-02,asbest,qualitativ,probe,2026-10-30

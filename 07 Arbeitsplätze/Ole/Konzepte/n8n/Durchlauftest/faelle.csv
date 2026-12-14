@@ -6,3 +6,10 @@ D1;Prüfbericht_Variante_D_Querformat.pdf;;mail;;problem;;;Keine Projektnummer v
 D2;Prüfbericht_Variante_D_Querformat.pdf;soll_D.csv;ordner;2026-0444;eingetragen;;;Derselbe Bericht von Hand im Projektordner abgelegt. Matrix im Querformat, – heißt nicht beauftragt und darf kein Wert werden, Spalte TS [%] ist kein beauftragter Parameter
 E;Prüfbericht_Variante_E_Sektioniert.pdf;soll_E.csv;ordner;2026-309;eingetragen;GP-09/blei;;Zwei Ergebnistabellen, Gehaltsklasse ca. 15–20 Masse-%, zwei Faserarten, gleiche Labor-Nr. für zwei Werte. Blei bei GP-09 beauftragt aber nicht geliefert
 F00;Testlaborbericht_F00.pdf;soll_F00.csv;mail;2026-0417;eingetragen;;;Vier Seiten, Probe fehlt in Folgezeilen, n. n. mit Einheit. Grenzfall: Auftrag 2026-0417 als Projektnummer? Herkunft der Datei klären (Regel 6)
+G1;G1_KUA-2026-1104_V1.pdf;soll_G1.csv;ordner;2026-0412;eingetragen;;;Gemini. Probe nur in erster Blockzeile, Asbest positiv mit Faserart und Gehaltsklasse, KMF n. n. VOR G2 auswerten
+G2;G2_KUA-2026-1104_V2.pdf;soll_G2.csv;mail;2026-0412;eingetragen;;;Gemini. Korrekturbericht V2 ersetzt G1: MP-03 Asbest jetzt positiv, Parameter heißen „(revidiert)“. Nach G2 dürfen keine G1-Zeilen mehr gelten
+G3;G3_BBL-26-0592.pdf;soll_G3.csv;ordner;2026-0418;eingetragen;;;Gemini. Matrix mit Proben als Spalten, Spuren + PAK 4.120mg/kg (Falle P02), – heißt nicht beauftragt, Wert und Einheit ohne Leerzeichen
+G4;G4_HMA-2026-6120.pdf;soll_G4.csv;mail;2026-0439;eingetragen;;;Gemini. Tabellenumbruch mitten in Probe MP-03 über zwei Seiten, KMF positiv neben Asbest n. n.
+G5;G5_MSD-2026-3319.pdf;soll_G5.csv;mail;2026-0425;eingetragen;MP-03/asbest;MP-02;Gemini. Asbest MP-03 als – mit Fußnote „wird nachgereicht“ → ausstehend. Blei MP-02 nicht beauftragt → Hinweis. Projekt-Nr. nur in Seitenleiste
+G6;G6_TPL-2026-7740_ohne_Projekt.pdf;;mail;;problem;;;Gemini. Luftmessung Fasern/m³, keine Projektnummer → Problem-Mail, nicht raten
+G7;G7_TPL-2026-7740_mit_Projekt.pdf;soll_G7.csv;ordner;2026-0431;eingetragen;;;Gemini (Projektnummer ergänzt). Luftmessung Fasern/m³ außerhalb des Umfangs: Werte eintragen, asbest_befund darf NICHT ja/nein sein, Status klaerung erwartet

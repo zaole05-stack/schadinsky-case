@@ -1,0 +1,7 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0418,AUF-2026-098,B-2026-4410,UNT-2001,MP-01,B4410-1,asbest,qualitativ,probe,2026-10-15
+simuliert,2026-0418,AUF-2026-098,B-2026-4410,UNT-2002,MP-01,B4410-1,pak_16,mg/kg,TM,2026-10-15
+simuliert,2026-0418,AUF-2026-098,B-2026-4410,UNT-2003,MP-01,B4410-1,mkw,mg/kg,TM,2026-10-15
+simuliert,2026-0418,AUF-2026-098,B-2026-4410,UNT-2004,MP-02,B4410-2,asbest,qualitativ,probe,2026-10-15
+simuliert,2026-0418,AUF-2026-098,B-2026-4410,UNT-2005,MP-02,B4410-2,pak_16,mg/kg,TM,2026-10-15
+simuliert,2026-0418,AUF-2026-098,B-2026-4410,UNT-2006,MP-02,B4410-2,pcb_6,mg/kg,TM,2026-10-15

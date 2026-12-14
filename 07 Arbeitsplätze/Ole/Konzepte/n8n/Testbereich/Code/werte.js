@@ -34,6 +34,11 @@ function datumIso(roh) {
 }
 // Asbest-Befund (Datenvertrag H) aus der Wertart. Was nicht eindeutig ist, bleibt „unklar“ und geht in die Klärung.
 const asbestBefund = art => (['negativ', 'nn'].includes(art) ? 'nicht_nachgewiesen' : ['positiv', 'gehaltsklasse'].includes(art) ? 'nachgewiesen' : 'unklar');
+// Befund, den die KI selbst gedeutet hat (14.12.). Nur die drei festen Werte, sonst leer.
+const befundNorm = s => {
+  const t = String(s ?? '').toLowerCase().trim().replace(/[\s-]+/g, '_');
+  return ['nachgewiesen', 'nicht_nachgewiesen', 'unklar'].includes(t) ? t : null;
+};
 // Prüfverfahren aus dem Parameter, z. B. „Asbest (REM/EDX)“ -> „REM/EDX“
 const verfahrenAus = parameter => (parameter.match(/\(([^)]*\b(?:REM|EDX|TEM|PLM|VDI|DIN|ISO)\b[^)]*)\)/) ?? [null, null])[1];
 const KOPF = [['projekt_referenz', 'Projektnummer'], ['pruefbericht_nr', 'Prüfbericht-Nr.'],
@@ -151,24 +156,27 @@ return $input.all().map((item, i) => {
     });
   }
 
+  let nichtGefunden = 0;
   const messungen = alle.map(m => {
     const probe = flach(m.probe), parameter = flach(m.parameter), wert_roh = flach(m.wert_roh);
     const einheitRoh = flach(m.einheit);
     const [wert_art, wert_zahl, zusatz] = wertArt(wert_roh, stil);
     const wo = `${probe}/${parameter}`;
+    // 14.12.: Probleme je Zeile. Sie sperren nicht mehr den ganzen Bericht, die Zeile geht in die Klärung.
+    // Ob ein unklarer Wert stört, entscheidet „Zuordnen und eintragen“ (eine Zusatzzeile wie „Faserart Chrysotil“ stört nicht).
+    const zeile = [];
     const gefunden = bloecke(probe).some(b => passt(b, probe, parameter, wert_roh));
-    if (!gefunden) probleme.push(`Wert ${wert_roh} zu ${wo} steht so nicht bei dieser Probe im Dokument`);
-    if (wert_art === 'unklar') probleme.push(`Wert ${wert_roh} zu ${wo} nicht eindeutig lesbar${zusatz.grund ? ` (${zusatz.grund})` : ''}`);
+    if (!gefunden) { zeile.push(`Wert ${wert_roh} zu ${wo} steht so nicht bei dieser Probe im Dokument`); nichtGefunden++; }
     const istIndex = /\bKI\b|index/i.test(parameter) || /^KI\b/i.test(wert_roh); // KMF-Kanzerogenitätsindex hat keine Einheit
     const brauchtEinheit = ['zahl', 'kleiner_bg', 'groesser'].includes(wert_art) && !istIndex;
-    if (brauchtEinheit && !einheitRoh) probleme.push(`Einheit fehlt zu ${wo}`);
-    if (einheitRoh && !/^[-–]$/.test(einheitRoh) && !steht(voll, einheitRoh)) probleme.push(`Einheit ${einheitRoh} zu ${wo} steht nicht im Dokument`);
+    if (brauchtEinheit && !einheitRoh) zeile.push(`Einheit fehlt zu ${wo}`);
+    if (einheitRoh && !/^[-–]$/.test(einheitRoh) && !steht(voll, einheitRoh)) zeile.push(`Einheit ${einheitRoh} zu ${wo} steht nicht im Dokument`);
     const bgRoh = flach(m.bestimmungsgrenze);
     let bg = wert_art === 'kleiner_bg' ? wert_zahl : null;
     if (bgRoh) {
       const bgZahl = (bgRoh.replace(/^[<≤]\s*/, '').match(/^\d[\d.,]*\d|^\d/) ?? [''])[0]; // „0,5 mg/kg“ -> „0,5“
       const z = zahl(bgZahl, stil);
-      if (!steht(voll, bgZahl || bgRoh)) probleme.push(`Bestimmungsgrenze ${bgRoh} zu ${wo} steht nicht im Dokument`);
+      if (!steht(voll, bgZahl || bgRoh)) zeile.push(`Bestimmungsgrenze ${bgRoh} zu ${wo} steht nicht im Dokument`);
       else if (z && !z.mehrdeutig) bg = z.z;
     }
     const mediumRoh = flach(m.medium), medium_labor = mediumLabor(mediumRoh);
@@ -184,9 +192,14 @@ return $input.all().map((item, i) => {
       faserart: zusatz.faserart ?? null, gehaltsklasse: zusatz.gehaltsklasse ?? null,
       asbest_befund: istAsbest ? asbestBefund(wert_art) : null,
       verfahren_labor: (verfahrenKi && steht(voll, verfahrenKi) ? verfahrenKi : null) ?? verfahrenAus(parameter),
+      befund_ki: befundNorm(m.befund), unklar_grund: wert_art === 'unklar' ? (zusatz.grund ?? 'Wert nicht deutbar') : null,
+      probleme: zeile,
     };
   });
   if (messungen.length === 0) probleme.push('Keine Messwerte erkannt');
+  // Steht die Mehrzahl der Werte nicht im Dokument, hat die KI falsch gelesen (oder ein anderes Dokument): ganzer Bericht an einen Menschen.
+  if (messungen.length && nichtGefunden * 2 > messungen.length)
+    probleme.push(`Mehrzahl der Werte (${nichtGefunden} von ${messungen.length}) steht so nicht im Dokument`);
   // Vollständigkeit: Probennummern mit demselben Aufbau wie die gelesenen (P-031 -> P-<Zahl>), die im Dokument
   // stehen, aber in der KI-Antwort fehlen. Nur bei Nummern mit Buchstaben, reine Zahlen wären zu ungenau.
   const formen = [...new Set(alleProben.filter(p => /\p{L}/u.test(p) && /\d/.test(p))

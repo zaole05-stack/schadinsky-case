@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Untersuchungsbericht BBL-26-0592</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.2pt;
+    color: #222222;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 182mm;
+    margin: 0 auto;
+  }
+  .banner {
+    background-color: #2b2d42;
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .banner h1 {
+    margin: 0;
+    font-size: 14pt;
+    letter-spacing: 0.5px;
+  }
+  .banner .sub {
+    font-size: 8.2pt;
+    color: #d8e2dc;
+    margin-top: 3px;
+  }
+  .banner .addr {
+    text-align: right;
+    font-size: 8pt;
+    line-height: 1.4;
+    color: #edf2f4;
+  }
+  .info-strip {
+    display: flex;
+    justify-content: space-between;
+    background-color: #edf2f4;
+    border-bottom: 2px solid #8d99ae;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 8.7pt;
+  }
+  .info-col {
+    width: 48%;
+    line-height: 1.5;
+  }
+  .section-head {
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #2b2d42;
+    margin: 14px 0 6px 0;
+    letter-spacing: 0.4px;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.7pt;
+    margin-bottom: 14px;
+  }
+  table.matrix th {
+    background-color: #8d99ae;
+    color: #ffffff;
+    padding: 6px 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+  table.matrix td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+  }
+  table.matrix tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  .warn {
+    font-weight: 700;
+    color: #b45309;
+  }
+  .notes {
+    background-color: #f8fafc;
+    border-left: 3px solid #2b2d42;
+    padding: 8px 12px;
+    font-size: 8pt;
+    line-height: 1.45;
+    margin-top: 12px;
+  }
+  .sig-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    font-size: 8.5pt;
+  }
+  .sig-item {
+    width: 45%;
+    border-top: 1px dashed #4a5568;
+    padding-top: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="banner">
+    <div>
+      <h1>Berolina Baustofflabor AG</h1>
+      <div class="sub">Analytisches Institut fuer Altlasten, Bitumen und Gebaeudeschadstoffe</div>
+    </div>
+    <div class="addr">
+      Wolkenbruchstrasse 88, 13088 Berlin<br>
+      Tel. 030 90183 700 | info@berolina-labor.example<br>
+      Vorstand: Dr. H. von der Heide
+    </div>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-col">
+      <strong>Auftraggeber:</strong><br>
+      Schadinsky Schadstoffgutachten GmbH<br>
+      Mondscheingasse 12, 10117 Berlin<br>
+      <strong>Ihr Projekt: 2026-0418</strong>
+    </div>
+    <div class="info-col">
+      <strong>Untersuchungsbericht:</strong> BBL-26-0592<br>
+      <strong>Datum:</strong> 21.10.2026<br>
+      <strong>Laborauftrag:</strong> B-2026-4410<br>
+      <strong>Bestellzeichen:</strong> AUF-2026-098
+    </div>
+  </div>
+
+  <div class="section-head">Probenverzeichnis</div>
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th style="width: 15%;">Probe</th>
+        <th style="width: 18%;">Laborcode</th>
+        <th style="width: 47%;">Probenbezeichnung</th>
+        <th style="width: 20%;">Eingangsdatum</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>MP-01</td>
+        <td>B4410-1</td>
+        <td>Parkettkleber schwarz, Aula Erdgeschoss</td>
+        <td>15.10.2026</td>
+      </tr>
+      <tr>
+        <td>MP-02</td>
+        <td>B4410-2</td>
+        <td>Dachbahnenbitumen, Suedfluegel Dachflaeche</td>
+        <td>15.10.2026</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-head">Ergebnistabelle Feststoffanalytik</div>
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Parameter</th>
+        <th style="width: 24%;">Pruefverfahren</th>
+        <th style="width: 24%;">MP-01 (B4410-1)</th>
+        <th style="width: 24%;">MP-02 (B4410-2)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Asbest</td>
+        <td>VDI 3866 Blatt 5</td>
+        <td class="warn">Spuren</td>
+        <td>nicht nachgewiesen</td>
+      </tr>
+      <tr>
+        <td>Asbest Faserart</td>
+        <td>VDI 3866 Blatt 5</td>
+        <td class="warn">Chrysotil</td>
+        <td>–</td>
+      </tr>
+      <tr>
+        <td>PAK Summe 16 EPA</td>
+        <td>DIN ISO 18287</td>
+        <td class="warn">4.120mg/kg</td>
+        <td>2.390mg/kg</td>
+      </tr>
+      <tr>
+        <td>Kohlenwasserstoffe C10 bis C40 (MKW)</td>
+        <td>DIN EN 16703</td>
+        <td>1.840,5mg/kg</td>
+        <td>–</td>
+      </tr>
+      <tr>
+        <td>PCB Summe 6 Kongenere</td>
+        <td>DIN EN 15308</td>
+        <td>–</td>
+        <td>&lt; 0,05mg/kg</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="notes">
+    <strong>Hinweise zum Pruefbericht:</strong><br>
+    1) Mit Strich (–) gekennzeichnete Felder wurden fuer die jeweilige Probe nicht beauftragt.<br>
+    2) Massenbezogene Analysenwerte beziehen sich auf die Trockenmasse (TM).<br>
+    3) Befund Spuren bedeutet den vereinzelten Nachweis von Asbestfasern unterhalb von 1 Massenprozent gemaess VDI 3866 Blatt 5.
+  </div>
+
+  <div class="sig-row">
+    <div class="sig-item">
+      Dr. phil. nat. Hartmut von der Heide<br>
+      Laborleitung
+    </div>
+    <div class="sig-item">
+      M.Sc. Verena Lindemann<br>
+      Fachbereich Organische Spurenanalytik
+    </div>
+  </div>
+</div>
+</body>
+</html>

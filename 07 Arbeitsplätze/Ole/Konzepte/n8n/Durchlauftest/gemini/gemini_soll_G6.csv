@@ -1,0 +1,4 @@
+probe;parameter;wert_roh;einheit;bemerkung
+LP-01;asbest;420;Fasern/m³;Luftmessung statt Feststoffprobe ausserhalb des Umfangs
+LP-02;asbest;< 150;Fasern/m³;Luftmessung statt Feststoffprobe ausserhalb des Umfangs
+#KOMMENTAR;;;;ERWARTET_ROUTING: problem

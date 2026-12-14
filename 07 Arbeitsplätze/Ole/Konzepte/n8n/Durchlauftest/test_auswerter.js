@@ -87,5 +87,14 @@ ok(t.length === 1 && t[0].probe === 'K-1' && t[0].wert_roh === '7,5', 'Semikolon
 t = leseCsv('a,b,c\n1,"x, ""y""",3\n\n');
 ok(t.length === 1 && t[0].b === 'x, "y"' && t[0].c === '3', 'Komma, Anführungszeichen, Leerzeile');
 
+// 14.12.: Der Workflow fasst Asbest-Zusatzzeilen zu einer Zeile je beauftragtem Parameter zusammen.
+// Das Soll aus den Testberichten hat sie noch getrennt; der Auswerter bündelt es genauso.
+const sollZ = [S('M-1', 'Asbest', 'positiv', 'qualitativ'), S('M-1', 'Asbest Faserart', 'Chrysotil', 'qualitativ'),
+  S('M-1', 'Asbest Gehaltsklasse', 'ca. 5–20', 'Ma.-%'), S('M-1', 'Blei', '18,4')];
+r = lauf([I('M-1', 'Asbest', 'positiv (Chrysotil; ca. 5–20 Ma.-%)', 'qualitativ'), I('M-1', 'Blei', '18,4')], { soll: sollZ });
+ok(r.summe.richtig === 2 && r.summe.fehlend === 0 && r.summe.erfunden === 0, 'Asbest mit Zusatzzeilen: Soll gebündelt, 2 richtig');
+r = lauf([I('M-1', 'Asbest', 'positiv (Amosit; ca. 5–20 Ma.-%)', 'qualitativ'), I('M-1', 'Blei', '18,4')], { soll: sollZ });
+ok(r.summe.falsch === 1, 'falsche Faserart im gebündelten Wert fällt auf');
+
 console.log(`\nFEHLER: ${fehler}`);
 process.exitCode = fehler ? 1 : 0;

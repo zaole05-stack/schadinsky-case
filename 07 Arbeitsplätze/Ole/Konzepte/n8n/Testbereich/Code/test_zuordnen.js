@@ -10,7 +10,9 @@ simuliert,F01-SIM,SIM-A-002,SIM-LA-C,SIM-U-101,SIM-P-101,SIM-LAB-A,asbest,qualit
 const [kopf, ...rest] = bauav.split('\n');
 const rows = rest.map(l => Object.fromEntries(kopf.split(',').map((k, i) => [k, l.split(',')[i]])));
 
-const m = (probe, parameter, wert_roh) => ({ probe, parameter, wert_roh, einheit: 'mg/kg', wert_art: 'zahl', wert_zahl: 1, labornummer: 'L1', seite: 2 });
+// wert_art wie aus „Werte prüfen“ (seit 14.12. leitet „Zuordnen“ den Asbest-Befund daraus ab)
+const artVon = w => (/nicht nachgewiesen/.test(w) ? 'negativ' : /nachgewiesen|positiv/.test(w) ? 'positiv' : 'zahl');
+const m = (probe, parameter, wert_roh) => ({ probe, parameter, wert_roh, einheit: 'mg/kg', wert_art: artVon(wert_roh), wert_zahl: 1, labornummer: 'L1', seite: 2 });
 const bericht = (o) => ({ json: { status: 'gelesen', probleme: [], ki: 'claude', labor_auftragsnummer: '2026-0417', pruefbericht_nr: 'LB-0417', labor: 'Muster', datei: 'F00.pdf', absender: 'a@b.de', eingang: 'x', projekt_ordner: null, projekt_referenz: 'F00-SIM', messungen: [m('P-030', 'Asbest', 'nicht nachgewiesen'), m('P-034', 'PAK (EPA 16)', '3,1')], ...o } });
 
 function lauf(berichte, bisher = [], dateien = [], herkunft = () => null, ordnerExtra = []) {
@@ -197,14 +199,14 @@ const leseCsv = t => {
 const boese = { pruefbericht_nr: '=HYPERLINK("http://x","PB")', datei: '+SUM(1).pdf', labor: '@Labor', labor_auftragsnummer: '-L-1',
   messungen: [{ ...m('P-031', 'Asbest', '-0,5'), einheit: '\tmg/kg' }] };
 out = lauf([bericht(boese)]);
-const z1 = leseCsv(out[0].json.csv).find(z => z.status === 'vollstaendig');
+const z1 = leseCsv(out[0].json.csv).find(z => z.status !== 'ausstehend'); // Asbest mit Zahl ist seit 14.12. Klärung, hier geht es nur um das Hochkomma
 ok(z1.pruefbericht_nr === `'=HYPERLINK("http://x","PB")` && z1.datei === "'+SUM(1).pdf" && z1.labor === "'@Labor", 'Si4 =, + und @ am Anfang bekommen ein Hochkomma');
 ok(z1.labor_auftragsnummer === "'-L-1" && z1.wert_roh === '-0,5' && z1.einheit === "'\tmg/kg", 'Si4 „-“ vor Text entschärft, „-0,5“ bleibt Zahl, Tab entschärft');
 out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', 'x'), einheit: '-' }] })]);
-ok(leseCsv(out[0].json.csv).find(z => z.status === 'vollstaendig').einheit === '-', 'Si4 einzelnes „-“ (keine Einheit) bleibt');
+ok(leseCsv(out[0].json.csv).find(z => z.status !== 'ausstehend').einheit === '-', 'Si4 einzelnes „-“ (keine Einheit) bleibt');
 // Wiedereinlesen: dieselben Schlüssel, der Bericht ersetzt seine alten Zeilen, statt sie zu verdoppeln
 const eins = lauf([bericht(boese)])[0].json;
-const zwei = lauf([bericht(boese)], leseCsv(eins.csv).filter(z => z.status === 'vollstaendig'))[0].json;
+const zwei = lauf([bericht(boese)], leseCsv(eins.csv).filter(z => z.status !== 'ausstehend'))[0].json;
 ok(zwei.zeilen === eins.zeilen, `Si4 zweiter Lauf ersetzt statt verdoppelt (${eins.zeilen} -> ${zwei.zeilen})`);
 const ohneZeit = t => t.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, 'ZEIT');
 ok(ohneZeit(zwei.csv) === ohneZeit(eins.csv) && leseCsv(zwei.csv).filter(z => z.pruefbericht_nr === `'=HYPERLINK("http://x","PB")`).length === 1,

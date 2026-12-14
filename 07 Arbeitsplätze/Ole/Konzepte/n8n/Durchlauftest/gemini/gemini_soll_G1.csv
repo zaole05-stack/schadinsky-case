@@ -1,0 +1,11 @@
+probe;parameter;wert_roh;einheit;bemerkung
+MP-01;asbest;positiv;qualitativ;Asbestnachweis mittels REM und EDX
+MP-01;asbest_faserart;Chrysotil;qualitativ;Bestandteil der beauftragten Asbestanalyse
+MP-01;asbest_gehaltsklasse;ca. 5–20;Ma.-%;Bestandteil der beauftragten Asbestanalyse
+MP-01;kmf;nicht nachgewiesen;qualitativ;Kuenstliche Mineralfasern nicht nachgewiesen
+MP-02;asbest;positiv;qualitativ;Asbestnachweis mittels REM und EDX
+MP-02;asbest_faserart;Amosit;qualitativ;Bestandteil der beauftragten Asbestanalyse
+MP-02;asbest_gehaltsklasse;ca. 1–5;Ma.-%;Bestandteil der beauftragten Asbestanalyse
+MP-03;asbest;nicht nachgewiesen;qualitativ;Kein Asbest nachgewiesen
+MP-03;blei;18,4;mg/kg;Schwermetallanalyse im Feststoff
+MP-03;quecksilber;< 0,1;mg/kg;Unterhalb der Bestimmungsgrenze
