@@ -1,0 +1,11 @@
+projekt_id,pruefbericht_nr,labor_auftragsnummer,probe,parameter_code,wert_roh,asbest_befund,datei
+2026-0439,HMA-2026-6120,HB-26-3094,MP-01,asbest,"positiv (Chrysotil, ca. 1–5 Ma.-%)",nachgewiesen,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-02,asbest,nicht nachgewiesen,nicht_nachgewiesen,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-02,blei,"42,5",,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-03,asbest,nicht nachgewiesen,nicht_nachgewiesen,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-03,pak_16,"28,4",,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-03,pcb_6,"1,92",,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-03,mkw,615,,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-03,quecksilber,"< 0,05",,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-04,asbest,nicht nachgewiesen,nicht_nachgewiesen,G4_HMA-2026-6120.pdf
+2026-0439,HMA-2026-6120,HB-26-3094,MP-04,kmf,positiv,,G4_HMA-2026-6120.pdf

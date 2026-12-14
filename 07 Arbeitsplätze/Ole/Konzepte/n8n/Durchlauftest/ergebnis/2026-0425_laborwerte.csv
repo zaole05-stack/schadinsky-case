@@ -1,0 +1,7 @@
+projekt_id,pruefbericht_nr,labor_auftragsnummer,probe,parameter_code,wert_roh,asbest_befund,datei
+2026-0425,MSD-2026-3319,MSD-9921,MP-01,asbest,nicht nachgewiesen,nicht_nachgewiesen,G5_MSD-2026-3319.pdf
+2026-0425,MSD-2026-3319,MSD-9921,MP-01,pcb_6,"14,8",,G5_MSD-2026-3319.pdf
+2026-0425,MSD-2026-3319,MSD-9921,MP-02,asbest,nicht nachgewiesen,nicht_nachgewiesen,G5_MSD-2026-3319.pdf
+2026-0425,MSD-2026-3319,MSD-9921,MP-02,Blei,342,,G5_MSD-2026-3319.pdf
+2026-0425,MSD-2026-3319,MSD-9921,MP-03,pcb_6,"0,84",,G5_MSD-2026-3319.pdf
+2026-0425,,,MP-03,asbest,,,

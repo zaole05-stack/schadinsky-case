@@ -1,1 +1,24 @@
 ﻿fall;urteil;probe;parameter;ist_parameter;soll_wert;ist_wert;soll_einheit;ist_einheit;asbest
+G2;richtig;MP-01;Asbest;asbest;positiv (Chrysotil, ca. 5–20 Ma.-%);positiv (Chrysotil, ca. 5–20 Ma.-%);qualitativ;;ja→ja
+G2;richtig;MP-01;Kuenstliche Mineralfasern (KMF);kmf;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;
+G2;richtig;MP-02;Asbest;asbest;positiv (Amosit, ca. 1–5 Ma.-%);positiv (Amosit, ca. 1–5 Ma.-%);qualitativ;;ja→ja
+G2;richtig;MP-03;Asbest (revidiert);asbest;positiv (Chrysotil, ca. 1–5 Ma.-%);positiv (Chrysotil, ca. 1–5 Ma.-%);qualitativ;;ja→ja
+G2;richtig;MP-03;Blei;blei;18,4;18,4;mg/kg;;
+G2;richtig;MP-03;Quecksilber;quecksilber;< 0,1;< 0,1;mg/kg;;
+G4;richtig;MP-01;Asbest;asbest;positiv (Chrysotil, ca. 1–5 Ma.-%);positiv (Chrysotil, ca. 1–5 Ma.-%);qualitativ;;ja→ja
+G4;richtig;MP-02;Asbest;asbest;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;nein→nein
+G4;richtig;MP-02;Blei;blei;42,5;42,5;mg/kg;;
+G4;richtig;MP-03;Asbest;asbest;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;nein→nein
+G4;richtig;MP-03;PAK Summe 16 EPA;pak_16;28,4;28,4;mg/kg;;
+G4;richtig;MP-03;PCB Summe 6 Kongenere;pcb_6;1,92;1,92;mg/kg;;
+G4;richtig;MP-03;Kohlenwasserstoffe C10 bis C40 (MKW);mkw;615;615;mg/kg;;
+G4;richtig;MP-03;Quecksilber;quecksilber;< 0,05;< 0,05;mg/kg;;
+G4;richtig;MP-04;Asbest;asbest;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;nein→nein
+G4;richtig;MP-04;Kuenstliche Mineralfasern (KMF);kmf;positiv;positiv;qualitativ;;
+G5;richtig;MP-01;Asbest;asbest;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;nein→nein
+G5;richtig;MP-01;PCB Summe 6;pcb_6;14,8;14,8;mg/kg;;
+G5;richtig;MP-02;Asbest;asbest;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;nein→nein
+G5;richtig;MP-02;Blei;Blei;342;342;mg/kg;;
+G5;richtig;MP-03;PCB Summe 6;pcb_6;0,84;0,84;mg/kg;;
+G7;richtig;LP-01;Asbest;asbest;420;420;Fasern/m³;;?→?
+G7;richtig;LP-02;Asbest;asbest;< 150;< 150;Fasern/m³;;?→?

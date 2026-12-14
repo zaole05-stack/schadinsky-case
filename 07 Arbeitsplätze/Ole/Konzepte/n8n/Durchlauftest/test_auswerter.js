@@ -91,10 +91,18 @@ ok(t.length === 1 && t[0].b === 'x, "y"' && t[0].c === '3', 'Komma, Anführungsz
 // Das Soll aus den Testberichten hat sie noch getrennt; der Auswerter bündelt es genauso.
 const sollZ = [S('M-1', 'Asbest', 'positiv', 'qualitativ'), S('M-1', 'Asbest Faserart', 'Chrysotil', 'qualitativ'),
   S('M-1', 'Asbest Gehaltsklasse', 'ca. 5–20', 'Ma.-%'), S('M-1', 'Blei', '18,4')];
-r = lauf([I('M-1', 'Asbest', 'positiv (Chrysotil; ca. 5–20 Ma.-%)', 'qualitativ'), I('M-1', 'Blei', '18,4')], { soll: sollZ });
+r = lauf([I('M-1', 'Asbest', 'positiv (Chrysotil, ca. 5–20 Ma.-%)', 'qualitativ'), I('M-1', 'Blei', '18,4')], { soll: sollZ });
 ok(r.summe.richtig === 2 && r.summe.fehlend === 0 && r.summe.erfunden === 0, 'Asbest mit Zusatzzeilen: Soll gebündelt, 2 richtig');
-r = lauf([I('M-1', 'Asbest', 'positiv (Amosit; ca. 5–20 Ma.-%)', 'qualitativ'), I('M-1', 'Blei', '18,4')], { soll: sollZ });
+r = lauf([I('M-1', 'Asbest', 'positiv (Amosit, ca. 5–20 Ma.-%)', 'qualitativ'), I('M-1', 'Blei', '18,4')], { soll: sollZ });
 ok(r.summe.falsch === 1, 'falsche Faserart im gebündelten Wert fällt auf');
+
+// 14.12.: Ergebnis-Datei mit nur 8 Spalten (kein parameter, einheit, status). Vergleich über parameter_code,
+// leerer Wert = ausstehend, Einheit wird nicht geprüft.
+const I8 = (probe, code, wert_roh) => ({ projekt_id: 'P1', pruefbericht_nr: 'PB', labor_auftragsnummer: 'LA', probe, parameter_code: code, wert_roh, asbest_befund: '', datei: 'x.pdf' });
+r = lauf([I8('M-1', 'asbest', 'positiv (Chrysotil, ca. 5–20 Ma.-%)'), I8('M-1', 'blei', '18,4')], { soll: sollZ });
+ok(r.summe.richtig === 2 && r.summe.erfunden === 0 && r.summe.einheit_falsch === 0, '8 Spalten: Abgleich über parameter_code: ' + JSON.stringify(r.summe));
+r = lauf([...perfekt, I8('K-3', 'pcb_6', '')], { fall: { erwartet_ausstehend: 'K-3/pcb_6' } });
+ok(r.faelle[0].ausstehend_gefunden === 1 && r.summe.erfunden === 0, '8 Spalten: leerer Wert zählt als ausstehend');
 
 console.log(`\nFEHLER: ${fehler}`);
 process.exitCode = fehler ? 1 : 0;

@@ -54,10 +54,14 @@ const asbestUrteil = w => {
   if (/nachgewiesen|positiv/.test(t)) return 'ja';
   return '?';
 };
+// 14.12.: Die Ergebnis-Datei hat nur 8 Spalten. Ohne Spalte parameter gilt parameter_code, ohne status heißt
+// ein leerer Wert „ausstehend“, ohne Spalte einheit wird die Einheit nicht geprüft.
+const istPar = z => z.parameter ?? z.parameter_code;
+const istAus = z => (z.status !== undefined ? z.status === 'ausstehend' : String(z.wert_roh ?? '') === '');
 const probenIn = text => (String(text ?? '').match(/[A-Za-z]+-?\d+/g) || []).map(normProbe);
 
 // 14.12.: Der Workflow schreibt eine Zeile je beauftragtem Parameter. Asbest-Zusatzzeilen (Faserart, Gehaltsklasse)
-// stehen dort im Wert: „positiv (Chrysotil; ca. 5–20 Ma.-%)“. Das Soll wird hier genauso gebündelt.
+// stehen dort im Wert: „positiv (Chrysotil, ca. 5–20 Ma.-%)“. Das Soll wird hier genauso gebündelt.
 const ohneEinh = e => !e || /^(qualitativ|[-–])$/i.test(String(e).trim());
 const mitEinh = s => (ohneEinh(s.einheit) || String(s.wert_roh).endsWith(s.einheit) ? s.wert_roh : `${s.wert_roh} ${s.einheit}`);
 function buendeln(sollZeilen) {
@@ -73,7 +77,7 @@ function buendeln(sollZeilen) {
     const teile = gruppen.get(s.gruppe);
     const haupt = teile.reduce((a, b) => (tokens(b.parameter).length < tokens(a.parameter).length ? b : a));
     const extra = teile.filter(t => t !== haupt);
-    return { ...haupt, wert_roh: extra.length ? `${haupt.wert_roh} (${extra.map(mitEinh).join('; ')})` : haupt.wert_roh };
+    return { ...haupt, wert_roh: extra.length ? `${haupt.wert_roh} (${extra.map(mitEinh).join(', ')})` : haupt.wert_roh };
   });
 }
 
@@ -86,10 +90,10 @@ function werteFall(f, sollZeilen, ist, prot) {
   e.problem_mail = mail;
 
   // Ist-Zeilen dieses Berichts (ohne „ausstehend“), Dubletten entfernen
-  const roh = ist.filter(z => z.projekt_id === f.projekt && z.datei === f.datei && z.status !== 'ausstehend');
+  const roh = ist.filter(z => z.projekt_id === f.projekt && z.datei === f.datei && !istAus(z));
   const gesehen = new Set(), zeilen = [];
   for (const z of roh) {
-    const k = `${normProbe(z.probe)}|${normPar(z.parameter)}|${normWert(z.wert_roh)}`;
+    const k = `${normProbe(z.probe)}|${normPar(istPar(z))}|${normWert(z.wert_roh)}`;
     if (gesehen.has(k)) { e.dubletten++; continue; }
     gesehen.add(k); zeilen.push(z);
   }
@@ -99,7 +103,7 @@ function werteFall(f, sollZeilen, ist, prot) {
 
   // Soll-Ist aus bauAV: erwartete „ausstehend“-Zeilen
   const erwartet = String(f.erwartet_ausstehend ?? '').split('|').map(s => s.trim()).filter(Boolean);
-  const aus = ist.filter(z => z.projekt_id === f.projekt && z.status === 'ausstehend');
+  const aus = ist.filter(z => z.projekt_id === f.projekt && istAus(z));
   e.ausstehend_erwartet = erwartet.length;
   e.ausstehend_gefunden = erwartet.filter(x => {
     const [p, c] = x.split('/');
@@ -119,7 +123,7 @@ function werteFall(f, sollZeilen, ist, prot) {
 
   const frei = new Set(zeilen.map((_, i) => i));
   const finde = (s, streng) => [...frei].find(i => normProbe(zeilen[i].probe) === normProbe(s.probe)
-    && (streng ? normPar(zeilen[i].parameter) === normPar(s.parameter) : parPasst(zeilen[i].parameter, s.parameter)));
+    && (streng ? normPar(istPar(zeilen[i])) === normPar(s.parameter) : parPasst(istPar(zeilen[i]), s.parameter)));
   const paare = sollZeilen.map(s => { const i = finde(s, true); if (i !== undefined) frei.delete(i); return [s, i]; })
     .map(([s, i]) => { if (i === undefined) { i = finde(s, false); if (i !== undefined) frei.delete(i); } return [s, i]; });
 
@@ -128,7 +132,7 @@ function werteFall(f, sollZeilen, ist, prot) {
     let urteil;
     if (!z) urteil = 'fehlend';
     else if (normWert(z.wert_roh) !== normWert(s.wert_roh)) urteil = 'falsch';
-    else if (normEinheit(z.einheit) !== normEinheit(s.einheit)) urteil = 'einheit_falsch';
+    else if (z.einheit !== undefined && normEinheit(z.einheit) !== normEinheit(s.einheit)) urteil = 'einheit_falsch';
     else urteil = 'richtig';
     e[urteil]++;
     let asbest = '';
@@ -138,12 +142,12 @@ function werteFall(f, sollZeilen, ist, prot) {
       if (soll !== '?' && ist !== soll) e.asbest_falsch++;
     }
     e.details.push({ fall: f.fall, urteil, probe: s.probe, parameter: s.parameter, soll_wert: s.wert_roh, ist_wert: z?.wert_roh ?? '',
-      soll_einheit: s.einheit, ist_einheit: z?.einheit ?? '', ist_parameter: z?.parameter ?? '', asbest });
+      soll_einheit: s.einheit, ist_einheit: z?.einheit ?? '', ist_parameter: z ? istPar(z) : '', asbest });
   }
   for (const i of frei) {
     const z = zeilen[i]; e.erfunden++;
-    e.details.push({ fall: f.fall, urteil: 'erfunden', probe: z.probe, parameter: z.parameter, soll_wert: '', ist_wert: z.wert_roh,
-      soll_einheit: '', ist_einheit: z.einheit, ist_parameter: z.parameter, asbest: '' });
+    e.details.push({ fall: f.fall, urteil: 'erfunden', probe: z.probe, parameter: istPar(z), soll_wert: '', ist_wert: z.wert_roh,
+      soll_einheit: '', ist_einheit: z.einheit ?? '', ist_parameter: istPar(z), asbest: '' });
   }
   const fehlerZahl = e.falsch + e.einheit_falsch + e.fehlend + e.erfunden;
   if (!mail) e.still = fehlerZahl;                            // falsch eingetragen und niemand wurde informiert

@@ -72,9 +72,9 @@ simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1005,MP-03,L26-8801-03,blei,mg/k
 simuliert,2026-0412,AUF-2026-091,LA-26-8801,UNT-1006,MP-03,L26-8801-03,quecksilber,mg/kg,TM,2026-10-08`;
 const [kopf, ...rest] = BAUAV.split('\n');
 const rows = rest.map(l => Object.fromEntries(kopf.split(',').map((k, i) => [k, l.split(',')[i]])));
-function zuordnen(bericht) {
+function zuordnen(bericht, alt = []) {
   const quellen = {
-    'Dateien wählen': [], 'CSV lesen': rows.map(json => ({ json })),
+    'Dateien wählen': [], 'CSV lesen': [...rows, ...alt].map(json => ({ json })),
     'Unterordner merken': [{ json: { art: 'laborberichte', projekt: '2026-0412', id: 'ORD-0412' } }],
     'Werte prüfen': [{ json: bericht }],
   };
@@ -90,7 +90,7 @@ const lauf = (text, ki, kopfFelder = { projekt_referenz: '2026-0412', pruefberic
   const r = werte(text, ki, kopfFelder);
   const out = zuordnen({ ...r, projekt_ordner: '2026-0412' });
   const projekt = out.find(o => o.json.art === 'projekt');
-  return { r, out, zeilen: projekt ? csvLesen(projekt.json.csv) : [], hinweis: out.find(o => o.json.art === 'problem') };
+  return { r, out, zeilen: projekt ? csvLesen(projekt.json.csv_voll) : [], datei: projekt ? csvLesen(projekt.json.csv) : [], hinweis: out.find(o => o.json.art === 'problem') };
 };
 
 let e = lauf(G1_TEXT, G1_KI);
@@ -98,7 +98,7 @@ const z = (probe, code) => e.zeilen.filter(x => x.probe === probe && x.parameter
 ok(e.zeilen.length === 6, `Z1 G1: genau 6 Zeilen, eine je beauftragtem Parameter (ist ${e.zeilen.length})`);
 ok(z('MP-01', 'asbest').length === 1, 'Z2 MP-01 Asbest, Faserart und Gehaltsklasse sind eine Zeile');
 const a1 = z('MP-01', 'asbest')[0] ?? {};
-ok(a1.wert_roh === 'positiv (Chrysotil; ca. 5–20 Ma.-%)', 'Z3 wert_roh fasst den Originalbefund zusammen: ' + a1.wert_roh);
+ok(a1.wert_roh === 'positiv (Chrysotil, ca. 5–20 Ma.-%)', 'Z3 wert_roh fasst den Originalbefund zusammen: ' + a1.wert_roh);
 ok(a1.asbest_befund === 'nachgewiesen' && a1.faserart === 'Chrysotil' && a1.status === 'vollstaendig', 'Z4 Befund nachgewiesen, Faserart Chrysotil, vollständig');
 ok(a1.gehaltsklasse === 'ca. 5–20 Ma.-%', 'Z5 Gehaltsklasse aus der Zusatzzeile: ' + a1.gehaltsklasse);
 ok(z('MP-03', 'asbest')[0]?.asbest_befund === 'nicht_nachgewiesen', 'Z6 MP-03 nicht nachgewiesen');
@@ -136,5 +136,30 @@ e = lauf('MP-03 Blei 3.100 mg/kg\nQuecksilber 0,5 mg/kg\nZink 1.4 mg/kg',
   [M('MP-03', 'Blei', '3.100', 'mg/kg'), M('MP-03', 'Quecksilber', '0,5', 'mg/kg')]);
 ok(/nicht eindeutig lesbar/.test(e.zeilen.find(x => x.parameter_code === 'blei')?.klaerung_grund ?? ''), 'Z17 mehrdeutige Zahl -> Klärung je Zeile');
 
+// ---------- Ausgabe-Datei mit 8 Spalten (14.12., Vorgabe Ole) ----------
+// Die Datei im Projektordner hat nur diese Spalten. Die volle Zeile (Status, Grund, Version) bleibt in csv_voll für Mail und Tests.
+const SPALTEN_8 = 'projekt_id,pruefbericht_nr,labor_auftragsnummer,probe,parameter_code,wert_roh,asbest_befund,datei';
+e = lauf(G1_TEXT, G1_KI);
+const projektOut = e.out.find(o => o.json.art === 'projekt').json;
+ok(projektOut.csv.split('\n')[0] === SPALTEN_8, 'A1 Datei hat genau die 8 Spalten: ' + projektOut.csv.split('\n')[0]);
+const d1 = e.datei.find(x => x.probe === 'MP-01' && x.parameter_code === 'asbest') ?? {};
+ok(d1.wert_roh === 'positiv (Chrysotil, ca. 5–20 Ma.-%)' && d1.asbest_befund === 'nachgewiesen' && d1.datei === 'G1.pdf' && d1.pruefbericht_nr === 'PB-2026-1104',
+  'A2 Asbest-Zeile in der Datei: ' + JSON.stringify(d1));
+ok(!projektOut.csv.includes(';'), 'A3 kein Semikolon in der Datei (Excel mit deutscher Einstellung trennt dort)');
+// Nicht beauftragter Parameter: ohne Code wäre in der Datei nicht zu sehen, welcher Stoff es ist -> Name aus dem Bericht
+e = lauf('MP-03 Blei 18,4 mg/kg\nZink 40 mg/kg', [M('MP-03', 'Blei', '18,4', 'mg/kg'), M('MP-03', 'Zink', '40', 'mg/kg')]);
+ok(e.datei.some(x => x.probe === 'MP-03' && x.parameter_code === 'Zink' && x.wert_roh === '40'), 'A4 nicht beauftragt: parameter_code trägt den Namen aus dem Bericht');
+// Wiedereinlesen der 8-Spalten-Datei: gleicher Bericht noch einmal -> gleiche Zeilen, „ausstehend“ wird nicht verdoppelt
+const nurBlei = ['MP-03 Blei 18,4 mg/kg', [M('MP-03', 'Blei', '18,4', 'mg/kg')]];
+const r1 = werte('Prüfbericht PB-2026-1104 Projekt 2026-0412\n' + nurBlei[0], nurBlei[1], { projekt_referenz: '2026-0412', pruefbericht_nr: 'PB-2026-1104' });
+const lauf1 = zuordnen({ ...r1, projekt_ordner: '2026-0412' }).find(o => o.json.art === 'projekt').json;
+const lauf2 = zuordnen({ ...r1, projekt_ordner: '2026-0412' }, csvLesen(lauf1.csv)).find(o => o.json.art === 'projekt').json;
+ok(csvLesen(lauf2.csv).length === csvLesen(lauf1.csv).length && lauf2.ausstehend === lauf1.ausstehend,
+  `A5 zweiter Lauf auf 8-Spalten-Datei: ${csvLesen(lauf1.csv).length} -> ${csvLesen(lauf2.csv).length} Zeilen, ausstehend ${lauf1.ausstehend} -> ${lauf2.ausstehend}`);
+// Wert aus einem anderen Bericht steht schon in der 8-Spalten-Datei -> Dublette erkannt (über parameter_code)
+const alt8 = [{ projekt_id: '2026-0412', pruefbericht_nr: 'PB-ALT', labor_auftragsnummer: 'X', probe: 'MP-03', parameter_code: 'blei', wert_roh: '9,9', asbest_befund: '', datei: 'alt.pdf' }];
+const dub = csvLesen(zuordnen({ ...r1, projekt_ordner: '2026-0412' }, alt8).find(o => o.json.art === 'projekt').json.csv_voll)
+  .find(x => x.pruefbericht_nr === 'PB-2026-1104' && x.parameter_code === 'blei') ?? {};
+ok(dub.status === 'klaerung' && /doppelt zu Bericht PB-ALT/.test(dub.klaerung_grund), 'A6 Dublette gegen 8-Spalten-Zeile erkannt: ' + dub.klaerung_grund);
 console.log('FEHLER:', fehler);
 process.exitCode = fehler ? 1 : 0;

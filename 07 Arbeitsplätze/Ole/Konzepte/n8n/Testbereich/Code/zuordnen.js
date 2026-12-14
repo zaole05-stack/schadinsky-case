@@ -19,6 +19,9 @@ const SPALTEN = ['projekt_id', 'pruefbericht_nr', 'labor', 'labor_auftragsnummer
   'wert_art', 'wert_zahl', 'seite', 'im_laborauftrag', 'quelle', 'datei', 'eingang', 'eingetragen_am', 'ki',
   'status', 'medium_labor', 'bezug', 'bg', 'faserart', 'gehaltsklasse', 'pruefbericht_datum', 'material',
   'version', 'asbest_befund', 'verfahren_labor', 'klaerung_grund'];
+// 14.12. (Vorgabe Ole): Die Datei im Projektordner hat nur diese 8 Spalten. Die volle Zeile mit Status, Klärungsgrund
+// und Version gibt es weiter als csv_voll im Ausgang des Knotens (für Prüfung und Tests), gespeichert wird sie nicht.
+const AUSGABE = ['projekt_id', 'pruefbericht_nr', 'labor_auftragsnummer', 'probe', 'parameter_code', 'wert_roh', 'asbest_befund', 'datei'];
 
 // Runde 4 (Si4): Ein Feld, das mit =, +, @, Tab oder CR beginnt, würde Excel als Formel lesen. Davor kommt ein Hochkomma.
 // Ein „-“ am Anfang nur, wenn keine Zahl folgt („-0,5“ bleibt eine Zahl, ein einzelnes „-“ bleibt „keine Einheit“).
@@ -66,6 +69,8 @@ const mediumLabor = s => (/feststoff/i.test(s ?? '') ? 'feststoff' : /eluat/i.te
 const aufVertrag = z => {
   const { medium, ...n } = z;
   if (n.medium_labor === undefined) n.medium_labor = mediumLabor(medium);
+  // 8-Spalten-Datei hat keinen Status: leerer Wert = ausstehend (wird neu berechnet), sonst vollständig.
+  if (n.status === undefined) n.status = n.wert_roh === '' ? 'ausstehend' : 'vollstaendig';
   if (n.status === 'eingetragen') {
     const fremd = n.im_laborauftrag === 'nein';
     n.status = fremd ? 'klaerung' : 'vollstaendig';
@@ -165,7 +170,7 @@ function befund(teile, auftrag) {
   const haupt = teile.reduce((a, b) => (woerter(b.parameter) < woerter(a.parameter) ? b : a));
   const extra = teile.filter(t => t !== haupt);
   const gruende = [...new Set(teile.flatMap(t => t.probleme ?? []))];
-  const wert_roh = extra.length ? `${haupt.wert_roh} (${extra.map(mitEinheit).join('; ')})` : haupt.wert_roh;
+  const wert_roh = extra.length ? `${haupt.wert_roh} (${extra.map(mitEinheit).join(', ')})` : haupt.wert_roh;
   const fasern = [...new Set(teile.flatMap(t => String(t.wert_roh ?? '').match(FASERN) ?? []))];
   const faserart = fasern.join(', ') || haupt.faserart || null;
   const klasseTeil = extra.find(t => t.wert_art === 'gehaltsklasse');
@@ -185,7 +190,9 @@ function befund(teile, auftrag) {
   return { ...haupt, wert_roh, faserart, gehaltsklasse, asbest_befund, gruende };
 }
 
-const csv = liste => [SPALTEN.join(','), ...liste.map(z => SPALTEN.map(k => csvFeld(z[k])).join(','))].join('\n') + '\n';
+const csv = (liste, spalten = SPALTEN) => [spalten.join(','), ...liste.map(z => spalten.map(k => csvFeld(z[k])).join(','))].join('\n') + '\n';
+// Nicht beauftragter Wert hat keinen Code: in der Datei steht dann der Name aus dem Bericht, sonst wäre der Stoff unbekannt.
+const fuerDatei = liste => liste.map(z => ({ ...z, parameter_code: z.parameter_code || z.parameter || '' }));
 const dateiname = p => String(p).replace(/[\\/:*?"<>|]/g, '-') + '_laborwerte.csv';
 const schluessel = z => z.pruefbericht_nr ? `nr:${z.pruefbericht_nr}` : `datei:${z.datei}`;
 
@@ -239,7 +246,10 @@ for (const b of $('Werte prüfen').all()) {
       gruende.push(`Einheit ${m.einheit} statt ${auftrag.einheit_soll}`);
       hinweise.push(`Einheit ${m.einheit} zu ${wo} passt nicht zum Auftrag (${auftrag.einheit_soll})`);
     }
-    const doppelt = liste.find(z => z.status !== 'ausstehend' && gleicheProbe(z.probe, m.probe) && flach(z.parameter) === flach(m.parameter));
+    // Zeilen aus der 8-Spalten-Datei haben keinen Parameternamen: dann über den Code vergleichen.
+    const gleicherParameter = z => (z.parameter ? flach(z.parameter) === flach(m.parameter)
+      : !!z.parameter_code && (z.parameter_code === auftrag?.parameter_code || flach(z.parameter_code) === flach(m.parameter)));
+    const doppelt = liste.find(z => z.status !== 'ausstehend' && gleicheProbe(z.probe, m.probe) && gleicherParameter(z));
     if (doppelt) {
       gruende.push(`doppelt zu Bericht ${doppelt.pruefbericht_nr || doppelt.datei}`);
       hinweise.push(`${wo} steht schon aus Bericht ${doppelt.pruefbericht_nr || doppelt.datei} (${doppelt.wert_roh}) – Korrektur? Beide Zeilen bleiben stehen`);
@@ -278,6 +288,6 @@ for (const [p, liste] of neu) {
 const speichern = [...neu.entries()].map(([p, liste]) => ({
   json: { art: 'projekt', projektnummer: p, ordner_id: ablage.get(p), datei_name: dateiname(p), zeilen: liste.length,
     ausstehend: liste.filter(z => z.status === 'ausstehend').length,
-    klaerung: liste.filter(z => z.status === 'klaerung').length, csv: csv(liste) },
+    klaerung: liste.filter(z => z.status === 'klaerung').length, csv: csv(fuerDatei(liste), AUSGABE), csv_voll: csv(liste) },
 }));
 return [...speichern, ...probleme];

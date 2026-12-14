@@ -1,4 +1,5 @@
 // Test für zuordnen.js: node test_zuordnen.js
+// 14.12.: Die Datei im Projektordner hat nur 8 Spalten (test_umbau.js A1–A6). Diese Tests prüfen die volle Zeile in csv_voll.
 const fs = require('fs');
 const code = fs.readFileSync(__dirname + '/zuordnen.js', 'utf8');
 const bauav = `datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
@@ -36,14 +37,14 @@ let out = lauf([bericht()]);
 ok(out.length === 1 && out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'Zuordnung F00 über Projektnummer');
 ok(out[0].json.ausstehend === 2, 'Soll-Ist: P-030 PAK und P-031 Asbest ausstehend');
 ok(out[0].json.ordner_id === 'ORD-F00' && out[0].json.datei_name === 'F00-SIM_laborwerte.csv', 'Ablageordner und Dateiname');
-const csvZeilen = out[0].json.csv.trim().split('\n');
+const csvZeilen = out[0].json.csv_voll.trim().split('\n');
 ok(csvZeilen.length === 5 && csvZeilen.filter(z => z.includes(',ausstehend,')).length === 2, 'Kopf + 2 Werte + 2 ausstehend');
 ok(csvZeilen[2].includes('"3,1"') && csvZeilen[2].includes('SIM-LA-B') && csvZeilen[2].includes('pak_16'), 'Komma im Wert gequotet, Laborauftrag und Code aus bauAV: ' + csvZeilen[2]);
 ok(csvZeilen[1].includes('SIM-LA-A') && csvZeilen[1].includes(',ja,'), 'Asbest P-030 -> SIM-LA-A');
 
 // 2 Parameter nicht beauftragt -> im_laborauftrag nein, trotzdem eingetragen
 out = lauf([bericht({ messungen: [m('P-031', 'PCB (Summe 6)', '86')] })]);
-ok(out[0].json.csv.includes(',nein,'), 'nicht beauftragter Parameter markiert');
+ok(out[0].json.csv_voll.includes(',nein,'), 'nicht beauftragter Parameter markiert');
 ok(out[1]?.json.art === 'problem' && out[1].json.eingetragen && /Nicht beauftragt: P-031/.test(out[1].json.probleme[0]), 'S7 nicht beauftragt -> Hinweis-Mail');
 
 // 3 Probe steht nicht im genannten Projekt -> Problem
@@ -61,21 +62,21 @@ const alt = [
   { '﻿projekt_id': 'F01-SIM', pruefbericht_nr: 'LB-9', wert_roh: 'fremd' },
 ];
 out = lauf([bericht()], alt);
-const c = out[0].json.csv;
+const c = out[0].json.csv_voll;
 ok(!c.includes(',alt,') && c.includes('bleibt') && !c.includes('fremd') && out[0].json.zeilen === 4, 'Fortschreiben: ' + c);
 
 // 6 Problemfall aus Werte prüfen läuft durch
 // 4b Manuell: „Werte prüfen“ reicht projekt_ordner aus dem Eingang durch
 out = lauf([bericht({ datei: 'manuell.pdf', projekt_ordner: 'F01-SIM' })]);
-ok(out[0].json.projektnummer === 'F01-SIM' && out[0].json.csv.includes(',ordner,'), 'Projekt über Ordner der manuellen Ablage');
+ok(out[0].json.projektnummer === 'F01-SIM' && out[0].json.csv_voll.includes(',ordner,'), 'Projekt über Ordner der manuellen Ablage');
 // 5b Runde 4 (BOM): Excel schreibt ein unsichtbares Zeichen vor die erste Spalte. Die alte Zeile muss trotzdem bleiben.
 out = lauf([bericht()], [{ '\uFEFFprojekt_id': 'F00-SIM', pruefbericht_nr: 'LB-0100', wert_roh: 'bleibt-bom', probe: 'P-031', parameter: 'Asbest' }]);
-ok(out[0].json.art === 'projekt' && out[0].json.csv.includes('bleibt-bom'), 'BOM vor projekt_id: alte Zeile bleibt erhalten');
+ok(out[0].json.art === 'projekt' && out[0].json.csv_voll.includes('bleibt-bom'), 'BOM vor projekt_id: alte Zeile bleibt erhalten');
 
 // 4c Runde 4 (Aufräumen ordnerVon): Mail-Anhang mit demselben Namen wie eine manuell abgelegte Datei
 // darf nicht über den Dateinamen in deren Projekt rutschen (projekt_ordner ist bei Mails null).
 out = lauf([bericht({ datei: 'manuell.pdf', projekt_ordner: null, projekt_referenz: 'F00-SIM' })]);
-ok(out[0].json.projektnummer === 'F00-SIM' && out[0].json.csv.includes(',mail,') && !out[0].json.csv.includes(',ordner,'), 'gleicher Dateiname aus Mail -> Projekt aus dem Bericht, Quelle mail');
+ok(out[0].json.projektnummer === 'F00-SIM' && out[0].json.csv_voll.includes(',mail,') && !out[0].json.csv_voll.includes(',ordner,'), 'gleicher Dateiname aus Mail -> Projekt aus dem Bericht, Quelle mail');
 
 out = lauf([bericht({ status: 'problem', probleme: ['x'] })]);
 ok(out[0].json.art === 'problem', 'Problem bleibt Problem');
@@ -89,20 +90,20 @@ ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.te
 rows.push({ projekt_id: 'F07-SIM', probe_id: 'SIM-P-007', parameter_code: 'pcb_6', laborauftrag_id: 'LA-7', einheit_soll: 'mg/kg' });
 const b7 = o => bericht({ projekt_referenz: 'F07-SIM', ...o });
 out = lauf([b7({ messungen: [m('P07', 'PCB (Summe 6)', '1,2')] })]);
-ok(out[0].json.projektnummer === 'F07-SIM' && out[0].json.csv.includes('LA-7'), 'P07 == SIM-P-007');
+ok(out[0].json.projektnummer === 'F07-SIM' && out[0].json.csv_voll.includes('LA-7'), 'P07 == SIM-P-007');
 // 9 PCB 7 passt nicht auf Auftrag pcb_6
 out = lauf([b7({ messungen: [m('P7', 'PCB (Summe 7)', '1,2')] })]);
-ok(out[0].json.csv.includes(',nein,') && /Nicht beauftragt/.test(out[1].json.probleme[0]), 'PCB Summe 7 ≠ pcb_6');
+ok(out[0].json.csv_voll.includes(',nein,') && /Nicht beauftragt/.test(out[1].json.probleme[0]), 'PCB Summe 7 ≠ pcb_6');
 // 10 Einheit gegen Soll
 out = lauf([b7({ messungen: [{ ...m('P7', 'PCB (Summe 6)', '1,2'), einheit: 'µg/kg' }] })]);
 ok(/Einheit µg\/kg/.test(out[1]?.json.probleme[0]), 'Einheit weicht vom Auftrag ab');
 // 11 Korrekturbericht ersetzt alten Bericht
 const altK = [{ projekt_id: 'F07-SIM', pruefbericht_nr: 'K-1', wert_roh: '9,9', probe: 'P-007', parameter: 'PCB (Summe 6)', status: 'eingetragen' }];
 out = lauf([b7({ pruefbericht_nr: 'K-1a', ersetzt_bericht: 'K-1', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
-ok(!out[0].json.csv.includes('9,9') && out.length === 1, 'Korrekturbericht ersetzt K-1');
+ok(!out[0].json.csv_voll.includes('9,9') && out.length === 1, 'Korrekturbericht ersetzt K-1');
 // 12 Neuer Bericht mit gleicher Probe/Parameter ohne Verweis -> Hinweis auf Dublette
 out = lauf([b7({ pruefbericht_nr: 'K-2', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], altK);
-ok(out[0].json.csv.includes('9,9') && /steht schon aus Bericht K-1/.test(out[1].json.probleme[0]), 'S8 Dublette gemeldet');
+ok(out[0].json.csv_voll.includes('9,9') && /steht schon aus Bericht K-1/.test(out[1].json.probleme[0]), 'S8 Dublette gemeldet');
 // 13 D1: bestehende Ergebnis-Datei nicht lesbar -> nicht überschreiben
 const fehlerItem = { error: { message: 'download failed' } };
 out = lauf([bericht()], [fehlerItem], [{ projekt: 'F00-SIM', typ: 'werte', id: 'W1', groesse: 5000 }],
@@ -131,13 +132,13 @@ ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.te
 rows.push({ projekt_id: '25-0412', probe_id: '25-0412-P07', parameter_code: 'pcb_6', laborauftrag_id: 'LA-12', einheit_soll: 'mg/kg' });
 rows.push({ projekt_id: '25-0413', probe_id: '25-0413-P07', parameter_code: 'pcb_6', laborauftrag_id: 'LA-13', einheit_soll: 'mg/kg' });
 out = lauf([bericht({ projekt_referenz: '', messungen: [m('25-0413-P07', 'PCB (Summe 6)', '1,2')] })]);
-ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === '25-0413' && out[0].json.csv.includes('LA-13') && !out[0].json.csv.includes('LA-12'), 'Projektnummer in der Probe entscheidet');
+ok(out[0].json.art === 'projekt' && out[0].json.projektnummer === '25-0413' && out[0].json.csv_voll.includes('LA-13') && !out[0].json.csv_voll.includes('LA-12'), 'Projektnummer in der Probe entscheidet');
 // 20 Labor C: Kurzform P7 ohne Projektnummer -> Problem mit Kandidaten
 out = lauf([bericht({ projekt_referenz: '', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })]);
 ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.test(out[0].json.probleme[0]) && /25-0412/.test(out[0].json.probleme[0]), 'P7 mehrdeutig -> Problem');
 // 21 Material als eigene Spalte
 out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', 'nachgewiesen'), material: 'Putz' }] })]);
-ok(out[0].json.csv.split('\n')[0].includes(',pruefbericht_datum,material,') && out[0].json.csv.split('\n')[1].includes(',Putz,'), 'Spalte material hinter pruefbericht_datum');
+ok(out[0].json.csv_voll.split('\n')[0].includes(',pruefbericht_datum,material,') && out[0].json.csv_voll.split('\n')[1].includes(',Putz,'), 'Spalte material hinter pruefbericht_datum');
 
 // Nachtrag 10.12. (BL 1B 3.4b, Labor C): Projektnummer zuerst, dann offene Aufträge
 // 22 Projektnummer im Bericht, die es in bauAV nicht gibt -> Problem, nicht still über Proben zuordnen
@@ -155,7 +156,7 @@ out = lauf([bericht({ projekt_referenz: '', pruefbericht_nr: 'C-3', messungen: [
 ok(out.length === 1 && out[0].json.art === 'problem' && /keine Projektnummer/.test(out[0].json.probleme[0]) && /25-0413/.test(out[0].json.probleme[0]), 'P7 ohne Projektnummer -> Mensch, auch wenn nur ein Projekt offen ist: ' + (out[0].json.projektnummer ?? out[0].json.probleme?.[0]));
 // 25 Labor C kürzt die Probe, nennt aber die Projektnummer -> zugeordnet
 out = lauf([bericht({ projekt_referenz: '25-0413', pruefbericht_nr: 'C-3', messungen: [m('P7', 'PCB (Summe 6)', '1,2')] })], erledigt);
-ok(out.length === 1 && out[0].json.art === 'projekt' && out[0].json.projektnummer === '25-0413' && out[0].json.csv.includes('LA-13'), 'P7 mit Projektnummer 25-0413 -> zugeordnet');
+ok(out.length === 1 && out[0].json.art === 'projekt' && out[0].json.projektnummer === '25-0413' && out[0].json.csv_voll.includes('LA-13'), 'P7 mit Projektnummer 25-0413 -> zugeordnet');
 // 26 Projektnummer im Bericht und vor der Probe zeigen auf verschiedene Projekte -> Problem
 out = lauf([bericht({ projekt_referenz: '25-0412', messungen: [m('25-0413-P07', 'PCB (Summe 6)', '1,2')] })]);
 ok(out.length === 1 && out[0].json.art === 'problem' && /mehrere Projekte/.test(out[0].json.probleme[0]), 'Projektnummer und Probe widersprechen sich -> Problem');
@@ -199,28 +200,28 @@ const leseCsv = t => {
 const boese = { pruefbericht_nr: '=HYPERLINK("http://x","PB")', datei: '+SUM(1).pdf', labor: '@Labor', labor_auftragsnummer: '-L-1',
   messungen: [{ ...m('P-031', 'Asbest', '-0,5'), einheit: '\tmg/kg' }] };
 out = lauf([bericht(boese)]);
-const z1 = leseCsv(out[0].json.csv).find(z => z.status !== 'ausstehend'); // Asbest mit Zahl ist seit 14.12. Klärung, hier geht es nur um das Hochkomma
+const z1 = leseCsv(out[0].json.csv_voll).find(z => z.status !== 'ausstehend'); // Asbest mit Zahl ist seit 14.12. Klärung, hier geht es nur um das Hochkomma
 ok(z1.pruefbericht_nr === `'=HYPERLINK("http://x","PB")` && z1.datei === "'+SUM(1).pdf" && z1.labor === "'@Labor", 'Si4 =, + und @ am Anfang bekommen ein Hochkomma');
 ok(z1.labor_auftragsnummer === "'-L-1" && z1.wert_roh === '-0,5' && z1.einheit === "'\tmg/kg", 'Si4 „-“ vor Text entschärft, „-0,5“ bleibt Zahl, Tab entschärft');
 out = lauf([bericht({ messungen: [{ ...m('P-031', 'Asbest', 'x'), einheit: '-' }] })]);
-ok(leseCsv(out[0].json.csv).find(z => z.status !== 'ausstehend').einheit === '-', 'Si4 einzelnes „-“ (keine Einheit) bleibt');
+ok(leseCsv(out[0].json.csv_voll).find(z => z.status !== 'ausstehend').einheit === '-', 'Si4 einzelnes „-“ (keine Einheit) bleibt');
 // Wiedereinlesen: dieselben Schlüssel, der Bericht ersetzt seine alten Zeilen, statt sie zu verdoppeln
 const eins = lauf([bericht(boese)])[0].json;
-const zwei = lauf([bericht(boese)], leseCsv(eins.csv).filter(z => z.status !== 'ausstehend'))[0].json;
+const zwei = lauf([bericht(boese)], leseCsv(eins.csv_voll).filter(z => z.status !== 'ausstehend'))[0].json;
 ok(zwei.zeilen === eins.zeilen, `Si4 zweiter Lauf ersetzt statt verdoppelt (${eins.zeilen} -> ${zwei.zeilen})`);
 const ohneZeit = t => t.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, 'ZEIT');
-ok(ohneZeit(zwei.csv) === ohneZeit(eins.csv) && leseCsv(zwei.csv).filter(z => z.pruefbericht_nr === `'=HYPERLINK("http://x","PB")`).length === 1,
+ok(ohneZeit(zwei.csv_voll) === ohneZeit(eins.csv_voll) && leseCsv(zwei.csv_voll).filter(z => z.pruefbericht_nr === `'=HYPERLINK("http://x","PB")`).length === 1,
   'Si4 Hochkomma wird beim Wiedereinlesen nicht verdoppelt');
 
 // Datenvertrag Team-PoC (Stand 10.12.), Abschnitte D, F und H
 const KOPF_ALT = 'projekt_id,pruefbericht_nr,labor,labor_auftragsnummer,laborauftrag_id,probe_id,probe,labornummer,parameter,parameter_code,wert_roh,einheit,wert_art,wert_zahl,seite,im_laborauftrag,quelle,datei,eingang,eingetragen_am,ki,status,';
-const wert = o => leseCsv(o.json.csv).filter(z => z.status !== 'ausstehend');
+const wert = o => leseCsv(o.json.csv_voll).filter(z => z.status !== 'ausstehend');
 // DV1 Spalten: die ersten 22 bleiben an ihrem Platz, medium heißt medium_labor, neue Spalten hängen hinten an
 out = lauf([bericht()]);
-ok(out[0].json.csv.split('\n')[0] === KOPF_ALT + 'medium_labor,bezug,bg,faserart,gehaltsklasse,pruefbericht_datum,material,version,asbest_befund,verfahren_labor,klaerung_grund',
-  'DV1 Spalten laut Datenvertrag: ' + out[0].json.csv.split('\n')[0]);
+ok(out[0].json.csv_voll.split('\n')[0] === KOPF_ALT + 'medium_labor,bezug,bg,faserart,gehaltsklasse,pruefbericht_datum,material,version,asbest_befund,verfahren_labor,klaerung_grund',
+  'DV1 Spalten laut Datenvertrag: ' + out[0].json.csv_voll.split('\n')[0]);
 // DV2 Status: vollstaendig statt eingetragen, ausstehend bleibt, Version 1
-let zz = leseCsv(out[0].json.csv);
+let zz = leseCsv(out[0].json.csv_voll);
 ok(zz.filter(z => z.status === 'vollstaendig').length === 2 && zz.filter(z => z.status === 'ausstehend').length === 2 && !zz.some(z => z.status === 'eingetragen'), 'DV2 Status vollstaendig und ausstehend');
 ok(wert(out[0]).every(z => z.version === '1' && z.klaerung_grund === ''), 'DV2 erster Bericht hat Version 1, kein Klärungsgrund');
 // DV3 Felder aus „Werte prüfen“ landen in den neuen Spalten

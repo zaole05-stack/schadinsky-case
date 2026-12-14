@@ -28,4 +28,24 @@ ok(o.length===1&&o[0].json.typ==='fehler'&&o[0].json.art==='laborberichte','R4-0
 const src3={'Unterordner merken':[{json:{projekt:'F00-SIM',art:'fehler',grund:'x'}}]};
 o=run('dateien.js',it([{error:'x'},{name:'irgendwas.csv',id:'r1',parentReference:{id:'ROOT'}}]),n=>({all:()=>src3[n],itemMatching:()=>src3[n][0]}));
 ok(o.length===1&&o[0].json.leer,'R4-03 Sperre aus Unterordner merken wird nicht doppelt gemeldet');
+
+// 14.12. (Vorgabe Ole): Abgeschlossene Projekte werden nicht mehr durchsucht. Merkmal: Datei _abgeschlossen_<projekt>.txt im Ordner Projekte.
+const liste=[{name:'2026-0412',id:'P1',folder:{}},{name:'2026-0418',id:'P2',folder:{}},{name:'2026-0425',id:'P3',folder:{}},
+ {name:'_abgeschlossen_2026-0412.txt',id:'M1'},{name:'_abgeschlossen_2026-0418.txt',id:'M2'}];
+const mitBerichten=b=>n=>({all:()=>n==='Werte prüfen'?b.map(json=>({json})):[]});
+o=run('projektordner.js',it(liste),mitBerichten([{projekt_referenz:'2026-0425'}]));
+ok(o.length===1&&o[0].json.projekt==='2026-0425','AB1 abgeschlossene Projekte übersprungen '+JSON.stringify(o.map(x=>x.json.projekt)));
+o=run('projektordner.js',it(liste),mitBerichten([{projekt_referenz:'2026-0412'}]));
+ok(o.map(x=>x.json.projekt).sort().join()==='2026-0412,2026-0425','AB2 Korrektur: abgeschlossenes Projekt, das der Bericht nennt, wird doch durchsucht '+JSON.stringify(o.map(x=>x.json.projekt)));
+o=run('projektordner.js',it(liste),mitBerichten([{projekt_ordner:'2026-0418'},{projekt_referenz:' 2026-0412 '}]));
+ok(o.map(x=>x.json.projekt).sort().join()==='2026-0412,2026-0418,2026-0425','AB3 auch Ablageordner und Leerzeichen '+JSON.stringify(o.map(x=>x.json.projekt)));
+o=run('projektordner.js',it(liste.slice(0,1).concat(liste.slice(3,4))),mitBerichten([{}]));
+ok(o.length===1&&o[0].json.leer,'AB4 alles abgeschlossen -> Leer-Item '+JSON.stringify(o));
+// Abschluss vermerken: Projekt ohne ausstehende Zeile bekommt die Merkdatei, sonst nicht.
+const zu=[{art:'projekt',projektnummer:'2026-0412',zeilen:5,ausstehend:0},{art:'projekt',projektnummer:'2026-0425',zeilen:4,ausstehend:2},
+ {art:'problem',projektnummer:'2026-0418'},{art:'projekt',projektnummer:'2026-0431',zeilen:0,ausstehend:0}];
+o=run('abschluss.js',it([{id:'x'},{id:'y'},{id:'z'}]),n=>({all:()=>n==='Zuordnen und eintragen'?zu.map(json=>({json})):[]}));
+ok(o.length===1&&o[0].json.datei_name==='_abgeschlossen_2026-0412.txt'&&o[0].json.projektnummer==='2026-0412'&&/löschen/.test(o[0].json.inhalt),'AB5 Merkdatei nur bei 0 ausstehend '+JSON.stringify(o));
+o=run('abschluss.js',it([]),n=>({all:()=>[{json:{art:'projekt',projektnummer:'A/B',zeilen:1,ausstehend:0}}]}));
+ok(o.length===1&&o[0].json.datei_name==='_abgeschlossen_A-B.txt','AB6 Dateiname ohne Sonderzeichen '+JSON.stringify(o));
 console.log('FEHLER:',bad);
