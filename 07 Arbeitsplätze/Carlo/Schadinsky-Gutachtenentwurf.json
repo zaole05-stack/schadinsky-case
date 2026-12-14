@@ -1,0 +1,277 @@
+{
+  "name": "Schadinsky - Gutachtenentwurf (Baustein Carlo)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ea7d0842-b54c-409c-a7d2-e3612adf5644",
+      "name": "Workflow starten",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// K1: Formt die Daten des Vorgängerknotens in die Struktur, die die Vorlage braucht.\n// Keine Bewertung, keine Einstufung. Fehlende Felder werden zu sichtbaren Lücken.\n// Eingang: neues Format mit Block \"gutachten\", Rückfall auf das alte Format ohne Block.\nfunction dec(v) {\n  if (typeof v === 'string') {\n    return v.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&amp;/g, '&');\n  }\n  if (Array.isArray(v)) { return v.map(dec); }\n  if (v && typeof v === 'object') {\n    const o = {};\n    for (const key of Object.keys(v)) { o[key] = dec(v[key]); }\n    return o;\n  }\n  return v;\n}\nconst eingang = $input.first().json;\nconst q = dec(eingang.gutachten && typeof eingang.gutachten === 'object' ? eingang.gutachten : eingang);\nconst kopf = Object.assign({}, q.kopf || {});\n// Flo liefert den Projektleiter als projektleiter. Er ist der Bearbeiter des Berichts.\nif (!kopf.bearbeiter && kopf.projektleiter) { kopf.bearbeiter = kopf.projektleiter; }\nconst heute = $now.toFormat('dd.MM.yyyy');\n\n// ISO-Datum (2026-11-18) in TT.MM.JJJJ umwandeln, alles andere bleibt unverändert.\nfunction datum(s) {\n  const m = String(s == null ? '' : s).trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ].*)?$/);\n  return m ? m[3] + '.' + m[2] + '.' + m[1] : String(s == null ? '' : s).trim();\n}\nconst DATUMSFELDER = ['beauftragung_datum', 'begehung_datum', 'laborbericht_datum', 'grenzwert_stand', 'berichtsdatum'];\n// Einheit \"-\" bedeutet: keine Einheit.\nfunction einh(v) {\n  const s = String(v == null ? '' : v).trim();\n  return (s === '-' || s === '–' || s === '—') ? '' : s;\n}\nfunction text(v) {\n  if (Array.isArray(v)) { return v.map(text).filter(function (x) { return x.length > 0; }).join(' | '); }\n  if (v && typeof v === 'object') { return Object.keys(v).map(function (key) { return text(v[key]); }).filter(function (x) { return x.length > 0; }).join(' '); }\n  return String(v == null ? '' : v).trim();\n}\n\nconst FELDER = [\n  ['berichtsnummer', 'Berichtsnummer'],\n  ['auftrags_id', 'Auftrags-ID'],\n  ['abrufnummer', 'Abrufnummer / Rahmenvertrag'],\n  ['projektnummer', 'Projektnummer'],\n  ['objekt', 'Objektbezeichnung'],\n  ['objekt_nr', 'Objektnummer'],\n  ['adresse', 'Objektadresse'],\n  ['lage', 'Lage im Objekt'],\n  ['baujahr', 'Baujahr'],\n  ['gebaeudetyp', 'Gebäudetyp'],\n  ['modernisierungen', 'Bekannte Modernisierungen'],\n  ['raeume', 'Größe und Räume'],\n  ['belaege', 'Bodenbeläge'],\n  ['waende', 'Wände'],\n  ['nutzung', 'Nutzung'],\n  ['zustand', 'Zustand bei Begehung'],\n  ['zugaenglichkeit', 'Zugänglichkeit'],\n  ['auftraggeber', 'Auftraggeber'],\n  ['auftraggeber_adresse', 'Anschrift Auftraggeber'],\n  ['anlass', 'Anlass der Untersuchung'],\n  ['vorhaben', 'Vorhaben des Auftraggebers'],\n  ['beauftragung_datum', 'Datum der Beauftragung'],\n  ['begehung_datum', 'Datum der Begehung'],\n  ['probenehmer', 'Probenehmer'],\n  ['sachkunde', 'Sachkunde des Probenehmers'],\n  ['labor', 'Labor'],\n  ['laborbericht_datum', 'Datum des Laborberichts'],\n  ['grenzwert_stand', 'Stand der Bewertungstabelle'],\n  ['bearbeiter', 'Bearbeiter'],\n  ['pruefer', 'Prüfer'],\n  ['berichtsdatum', 'Berichtsdatum']\n];\n\nfunction norm(v, trenner) {\n  if (Array.isArray(v)) {\n    return v.map(function (x) { return String(x == null ? '' : x).trim(); })\n      .filter(function (x) { return x.length > 0; }).join(trenner);\n  }\n  return String(v == null ? '' : v).trim();\n}\n\nconst fehlende_felder = [];\nconst k = {};\nfor (const paar of FELDER) {\n  const trenner = paar[0] === 'vorhaben' ? '\\n' : ', ';\n  let wert = norm(kopf[paar[0]], trenner);\n  if (DATUMSFELDER.indexOf(paar[0]) >= 0) { wert = datum(wert); }\n  if (paar[0] === 'berichtsdatum' && wert.length === 0) {\n    // Das Berichtsdatum entsteht erst bei der Freigabe. Der Entwurf trägt sein Erzeugungsdatum.\n    k[paar[0]] = 'Entwurf vom ' + heute;\n    continue;\n  }\n  if (wert.length > 0) {\n    k[paar[0]] = wert;\n  } else {\n    k[paar[0]] = '__LUECKE__' + paar[1];\n    fehlende_felder.push(paar[1]);\n  }\n}\n\nfunction istOffen(b) {\n  const s = String(b == null ? '' : b);\n  return s === 'Prüfung erforderlich' || s === 'Pruefung erforderlich';\n}\n\n// Eingang normalisieren: Bewertung vereinheitlichen, fehlende Listen abfangen.\nconst proben = (Array.isArray(q.proben) ? q.proben : []).map(function (p) {\n  const ms = (Array.isArray(p.messungen) ? p.messungen : []).map(function (m) {\n    return Object.assign({}, m, {\n      einheit: einh(m.einheit),\n      bewertung: istOffen(m.bewertung) ? 'Prüfung erforderlich' : String(m.bewertung == null ? '' : m.bewertung)\n    });\n  });\n  return Object.assign({}, p, { parallelprobe_zu: p.parallelprobe_zu || null, messungen: ms });\n});\n\n// Alle Messungen flach ziehen.\nconst flach = [];\nfor (const p of proben) {\n  for (const m of p.messungen) {\n    flach.push({\n      probe: p.probe, raum: p.raum, bauteil: p.bauteil, material: p.material,\n      notiz: p.notiz, parallelprobe_zu: p.parallelprobe_zu,\n      parameter: m.parameter, ergebnis: m.ergebnis, einheit: m.einheit || '',\n      vergleichswert: m.testgrenzwert, bewertung: m.bewertung,\n      verfahren: m.verfahren || '', bg: m.bestimmungsgrenze || '', bemerkung: m.bemerkung || '',\n      labornummer: m.labornummer, seite: m.seite\n    });\n  }\n}\n\n// Nach Schadstoff gruppieren (für die Kurzfassung).\nconst gruppen = [];\nconst index = {};\nfor (const m of flach) {\n  const name = String(m.parameter || 'Ohne Angabe');\n  if (index[name] === undefined) {\n    index[name] = gruppen.length;\n    gruppen.push({ parameter: name, zeilen: [], befunde: 0, offen: 0 });\n  }\n  const g = gruppen[index[name]];\n  g.zeilen.push(m);\n  if (m.bewertung === 'Befund') { g.befunde = g.befunde + 1; }\n  if (m.bewertung === 'Prüfung erforderlich') { g.offen = g.offen + 1; }\n}\n\n// Parallelproben: nur melden, wenn die Bewertung beim selben Parameter abweicht.\nconst nachSchluessel = {};\nfor (const m of flach) { nachSchluessel[m.probe + '|' + m.parameter] = m; }\nconst auffaelligkeiten = [];\nfor (const m of flach) {\n  if (!m.parallelprobe_zu) { continue; }\n  const partner = nachSchluessel[m.parallelprobe_zu + '|' + m.parameter];\n  if (partner && partner.bewertung !== m.bewertung) {\n    auffaelligkeiten.push({\n      parameter: m.parameter, raum: m.raum,\n      a: { probe: partner.probe, ergebnis: partner.ergebnis, einheit: partner.einheit, bewertung: partner.bewertung },\n      b: { probe: m.probe, ergebnis: m.ergebnis, einheit: m.einheit, bewertung: m.bewertung }\n    });\n  }\n}\n\n// Labore: optional als Liste, sonst Rückfall auf die Kopfdaten.\nconst labore = (Array.isArray(q.labore) ? q.labore : []).map(function (l) {\n  return {\n    name: norm(l.name, ', '), parameter: norm(l.parameter, ', '), proben: norm(l.proben, ', '),\n    verfahren: norm(l.verfahren, ', '), pruefbericht: norm(l.pruefbericht, ', '), datum: datum(norm(l.datum, ', '))\n  };\n});\n\n// Datenlücken, die nicht im Kopf liegen: je Art eine Sammelzeile für die Prüfliste.\nconst datenluecken = [];\nfunction luecke(art, betrifft, text, fundstelle) {\n  datenluecken.push({ art: art, betrifft: betrifft, pruefen: text, fundstelle: fundstelle });\n}\nconst nOhneVerf = flach.filter(function (m) { return !m.verfahren; }).length;\nif (nOhneVerf > 0) {\n  luecke('Fehlende Angabe', 'Tabelle 2, Verfahren', 'Bei ' + nOhneVerf + ' von ' + flach.length + ' Messwerten fehlt das Analyseverfahren.', 'Laborbericht');\n}\nconst nOhneGeschoss = proben.filter(function (p) { return !p.geschoss; }).length;\nif (nOhneGeschoss > 0) {\n  luecke('Fehlende Angabe', 'Tabelle 1, Geschoss', 'Bei ' + nOhneGeschoss + ' von ' + proben.length + ' Proben fehlt das Geschoss.', 'mobiplan');\n}\nconst nOhneArt = proben.filter(function (p) { return !p.probenart; }).length;\nif (nOhneArt > 0) {\n  luecke('Fehlende Angabe', 'Tabelle 1, Probenart', 'Bei ' + nOhneArt + ' von ' + proben.length + ' Proben fehlt die Probenart (z. B. Einzelprobe).', 'mobiplan');\n}\nconst nOhneBild = proben.filter(function (p) { return !(p.bilder || p.foto); }).length;\nif (nOhneBild > 0) {\n  luecke('Fehlende Angabe', 'Fotos', 'Bei ' + nOhneBild + ' von ' + proben.length + ' Proben ist kein Foto zugeordnet.', 'mobiplan');\n}\nif (labore.length === 0) {\n  luecke('Fehlende Angabe', 'Kapitel 3.2, Analytik', 'Keine Laborliste übergeben. Labor, Verfahren, Prüfbericht und Datum je Labor ergänzen.', 'Laborbericht');\n}\n\n// Rückfragen, Annahmen und Quellen der Beurteilungswerte aus den Messungen (alle Felder optional).\nconst klaerungen = [];\nconst annahmen = [];\nconst grenzwertquellen = [];\nconst gesehenA = {};\nconst gesehenQ = {};\nfor (const p of proben) {\n  for (const m of p.messungen) {\n    const grund = text(m.klaerung_grund);\n    const fragen = text(m.klaerung);\n    const status = String(m.status == null ? '' : m.status).trim();\n    if (grund || fragen) {\n      klaerungen.push({ probe: p.probe, parameter: m.parameter, grund: grund, fragen: fragen, seite: m.seite });\n    } else if (status && status !== 'vollstaendig') {\n      klaerungen.push({ probe: p.probe, parameter: m.parameter, grund: 'Status: ' + status, fragen: '', seite: m.seite });\n    }\n    const hinweis = text(m.grenzwert_hinweis);\n    if (hinweis && !gesehenA[m.parameter + '|' + hinweis]) {\n      gesehenA[m.parameter + '|' + hinweis] = true;\n      annahmen.push({ parameter: m.parameter, hinweis: hinweis });\n    }\n    const quelle = text(m.grenzwert_quelle);\n    if (quelle && !gesehenQ[m.parameter + '|' + quelle]) {\n      gesehenQ[m.parameter + '|' + quelle] = true;\n      grenzwertquellen.push({ parameter: m.parameter, quelle: quelle, bezug: text(m.grenzwert_bezug) });\n    }\n  }\n}\n\nreturn [{ json: { bericht: {\n  klaerungen: klaerungen,\n  annahmen: annahmen,\n  grenzwertquellen: grenzwertquellen,\n  fall: q.fall || '',\n  status: q.status || 'Entwurf zur fachlichen Prüfung',\n  kopf: k,\n  fehlende_felder: fehlende_felder,\n  datenluecken: datenluecken,\n  quellen: q.quellen || {},\n  labore: labore,\n  kennzahlen: {\n    proben: proben.length,\n    messungen: flach.length,\n    befunde: flach.filter(function (m) { return m.bewertung === 'Befund'; }).length,\n    offen: flach.filter(function (m) { return m.bewertung === 'Prüfung erforderlich'; }).length\n  },\n  proben: proben,\n  gruppen: gruppen,\n  auffaelligkeiten: auffaelligkeiten,\n  offene_messungen: Array.isArray(q.offene_messungen) ? q.offene_messungen : [],\n  erzeugt_am: $now.toFormat('dd.MM.yyyy HH:mm')\n} } }];\n"
+      },
+      "id": "5750f88e-2a97-4f7b-9535-394690a87bb4",
+      "name": "K1 Berichtsdaten aufbereiten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// K2: Baut aus den aufbereiteten Daten den Kurzbericht im Aufbau des Schadinsky-Musters.\n// Hier sitzt das gesamte Layout. Wer die Optik ändert, ändert nur diesen Knoten.\nconst b = $input.first().json.bericht;\nconst k = b.kopf;\n\nfunction esc(v) {\n  return String(v == null ? '' : v)\n    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n}\nfunction luecke(text) {\n  return '<span class=\"luecke\">[Bitte ergänzen: ' + esc(text) + ']</span>';\n}\nfunction feld(v) {\n  const s = String(v == null ? '' : v);\n  if (s.indexOf('__LUECKE__') === 0) { return luecke(s.substring(10)); }\n  return esc(s);\n}\nfunction leer(v) {\n  const s = String(v == null ? '' : v).trim();\n  return s.length === 0 || s.indexOf('__LUECKE__') === 0;\n}\nfunction kv(name, wert) {\n  return '<tr><th>' + esc(name) + '</th><td>' + feld(wert) + '</td></tr>';\n}\nfunction kvHtml(name, html) {\n  return '<tr><th>' + esc(name) + '</th><td>' + html + '</td></tr>';\n}\nfunction foto(text) {\n  return '<table class=\"foto\"><tr><td style=\"background:#E5E9ED;border:1pt dashed #8A97A3;height:90pt;text-align:center;vertical-align:middle;color:#5A6872;\">' + esc(text) + '<br><span class=\"klein\">Platzhalter, hier das Foto einfügen</span></td></tr></table><p style=\"margin:0\">&nbsp;</p>';\n}\nfunction baustein(text) {\n  return '<div class=\"baustein\">' + esc(text) + '</div>';\n}\nfunction klasse(bewertung) {\n  if (bewertung === 'Befund') { return ' class=\"befund\"'; }\n  if (bewertung === 'Prüfung erforderlich') { return ' class=\"offen\"'; }\n  if (bewertung === 'Kein Befund') { return ' class=\"ok\"'; }\n  return '';\n}\nfunction zellStil(bewertung) {\n  if (bewertung === 'Befund') { return ' style=\"background:#FDECEC;color:#9B1C1C;\"'; }\n  if (bewertung === 'Prüfung erforderlich') { return ' style=\"background:#FFF8DB;\"'; }\n  if (bewertung === 'Kein Befund') { return ' style=\"background:#EAF5EC;\"'; }\n  return '';\n}\nfunction unique(liste) {\n  const aus = [];\n  for (const x of liste) { if (aus.indexOf(x) < 0) { aus.push(x); } }\n  return aus;\n}\nconst MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];\nfunction einJahrSpaeter(text) {\n  const s = String(text || '');\n  let m = s.match(/^(\\d{1,2})\\.(\\d{1,2})\\.(\\d{4})$/);\n  let monat; let jahr;\n  if (m) { monat = parseInt(m[2], 10); jahr = parseInt(m[3], 10); }\n  else {\n    m = s.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);\n    if (m) { monat = parseInt(m[2], 10); jahr = parseInt(m[1], 10); }\n  }\n  if (!monat || monat < 1 || monat > 12) { return null; }\n  return MONATE[monat - 1] + ' ' + (jahr + 1);\n}\nfunction bildNr(i) { return i + 2; } // Bild 1 ist das Übersichtsfoto auf dem Deckblatt.\n\nconst proben = b.proben;\nconst hatAsbest = b.gruppen.some(function (g) { return /asbest/i.test(g.parameter); });\nconst hatPak = b.gruppen.some(function (g) { return /pak/i.test(g.parameter); });\nconst t = [];\nconst SEITENUMBRUCH = '<br clear=\"all\" style=\"mso-special-character:line-break;page-break-before:always\">';\n\nt.push('<html xmlns:w=\"urn:schemas-microsoft-com:office:word\"><head><meta charset=\"utf-8\">');\nt.push('<title>Kurzbericht zur Schadstofferkundung ' + esc(b.fall) + '</title>');\nt.push('<style>');\nt.push('@page { size: A4; margin: 2.5cm 2.5cm 2cm 2.5cm; }');\nt.push('body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.3; color: #1F2933; }');\nt.push('h1 { font-size: 22pt; margin: 6pt 0 4pt 0; color: #22333F; }');\nt.push('h2 { font-size: 14pt; margin: 18pt 0 6pt 0; color: #22333F; border-bottom: 1.5pt solid #22333F; padding-bottom: 3pt; }');\nt.push('h3 { font-size: 12pt; margin: 12pt 0 4pt 0; color: #22333F; }');\nt.push('table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; font-size: 10pt; }');\nt.push('th, td { border: 0.5pt solid #B8C2CC; padding: 4pt 6pt; text-align: left; vertical-align: top; }');\nt.push('th { background: #EDF1F5; font-weight: bold; }');\nt.push('table.kv th { width: 32%; }');\nt.push('table.eng { font-size: 8pt; width: 100%; }');\nt.push('table.eng th, table.eng td { padding: 2pt 3pt; }');\nt.push('tr.befund td { background: #FDECEC; color: #9B1C1C; }');\nt.push('tr.offen td { background: #FFF8DB; }');\nt.push('tr.ok td { background: #EAF5EC; }');\nt.push('.luecke { background: #FFF3B0; border-bottom: 1pt dotted #B8860B; padding: 0 2pt; }');\nt.push('.entwurf { border: 1.5pt solid #9B1C1C; background: #FDECEC; color: #9B1C1C; padding: 8pt 10pt; margin: 12pt 0; }');\nt.push('.kennzahlen { background: #EDF1F5; padding: 8pt 10pt; margin: 10pt 0; }');\nt.push('.baustein { background: #FFF3B0; border: 1pt dashed #B8860B; padding: 8pt 10pt; margin: 8pt 0; }');\nt.push('table.foto td { background: #E5E9ED; border: 1pt dashed #8A97A3; height: 90pt; text-align: center; vertical-align: middle; color: #5A6872; }');\nt.push('.klein { font-size: 9pt; color: #5A6872; }');\nt.push('.freigabe td { height: 36pt; }');\nt.push('.kopfzeile { font-size: 9pt; color: #5A6872; }');\nt.push('</style></head><body>');\n\n// Deckblatt\nt.push('<p class=\"kopfzeile\"><b>SCHADINSKY GmbH</b>, Ingenieurbüro für Schadstoffmanagement, Berlin</p>');\nt.push('<h1>Kurzbericht zur Schadstofferkundung</h1>');\nt.push('<p style=\"font-size:13pt;\">' + feld(k.objekt) + ', ' + feld(k.adresse) + '</p>');\nt.push('<div class=\"entwurf\"><b>ENTWURF, nicht freigegeben.</b><br>Automatisch aus Auftrags-, Probe- und Labordaten erzeugt am ' + esc(b.erzeugt_am) + '. Alle gelb markierten Stellen sind zu ergänzen. Die fachliche Prüfung und die Freigabe durch den Projektleiter stehen aus.</div>');\nt.push('<table class=\"kv\">');\nt.push(kv('Berichtsnummer', k.berichtsnummer));\nt.push('<tr><th>Auftraggeber</th><td>' + feld(k.auftraggeber) + '<br>' + feld(k.auftraggeber_adresse) + '</td></tr>');\nt.push(kv('Abrufnummer', k.abrufnummer));\nt.push(kvHtml('Objekt', feld(k.objekt) + ', ' + feld(k.adresse)));\nt.push(kv('Lage im Objekt', k.lage));\nt.push(kv('Auftragnehmer', 'Schadinsky GmbH, Berlin'));\nt.push(kv('Projektnummer', k.projektnummer));\nt.push(kv('Bearbeiter', k.bearbeiter));\nt.push(kv('Prüfer', k.pruefer));\nt.push(kv('Datum', k.berichtsdatum));\nt.push('</table>');\nt.push(foto('Bild 1: Übersichtsfoto'));\nt.push('<table><tr><th>Prüfvermerk</th><td>Bearbeitet: ' + feld(k.bearbeiter) + ', ' + luecke('Datum') + '</td><td>Geprüft (Vier-Augen-Prinzip): ' + feld(k.pruefer) + ', ' + luecke('Datum') + '</td><td>Freigabe und Versand: ' + luecke('Name, Datum') + '</td></tr></table>');\nt.push('<p class=\"klein\">Auszugsweise Vervielfältigung nur mit schriftlicher Genehmigung der Schadinsky GmbH.</p>');\n\n// Inhalt und Abkürzungen\nt.push(SEITENUMBRUCH);\nt.push('<h2>Inhalt</h2><ul>');\nt.push('<li>1 Anlass und Auftrag</li><li>2 Objektbeschreibung</li>');\nt.push('<li>3 Vorgehensweise und Probenahme (3.1 Begehung und Probenahme, 3.2 Analytik, 3.3 Regelwerke und Beurteilungsgrundlagen, 3.4 Probenübersicht)</li>');\nt.push('<li>4 Untersuchungsergebnisse</li><li>5 Bewertung</li>');\nt.push('<li>6 Handlungsempfehlung (6.1 Empfehlungen je Bauteil, 6.2 Allgemeine Hinweise zur Ausführung und Entsorgung)</li>');\nt.push('<li>7 Hinweise und Grenzen der Untersuchung</li><li>Unterschriften</li>');\nt.push('<li>Anlagenverzeichnis, Anlage 1 Laborberichte, Anlage 2 Fotodokumentation, Anlage 3 Grundriss mit Probenahmestellen</li></ul>');\nt.push('<p class=\"klein\">Seitenzahlen: in Word über Referenzen, Inhaltsverzeichnis einfügen, sobald die Überschriften formatiert sind.</p>');\nt.push('<h3>Abkürzungen</h3>');\nt.push('<table><tr><th>Kürzel</th><th>Bedeutung</th><th>Kürzel</th><th>Bedeutung</th></tr>');\nt.push('<tr><td>AG</td><td>Auftraggeber</td><td>GefStoffV</td><td>Gefahrstoffverordnung</td></tr>');\nt.push('<tr><td>ASN</td><td>Abfallschlüsselnummer nach AVV</td><td>Ma.-%</td><td>Massenprozent</td></tr>');\nt.push('<tr><td>AVV</td><td>Abfallverzeichnis-Verordnung</td><td>OG</td><td>Obergeschoss</td></tr>');\nt.push('<tr><td>BaP</td><td>Benzo[a]pyren</td><td>PAK</td><td>polyzyklische aromatische Kohlenwasserstoffe</td></tr>');\nt.push('<tr><td>BG</td><td>Bestimmungsgrenze</td><td>PSF</td><td>Putze, Spachtelmassen und Fliesenkleber</td></tr>');\nt.push('<tr><td>eANV</td><td>elektronisches Abfallnachweisverfahren</td><td>TRGS</td><td>Technische Regel für Gefahrstoffe</td></tr>');\nt.push('<tr><td>EPA</td><td>US-Umweltbehörde (Liste der 16 PAK)</td><td></td><td></td></tr></table>');\n\n// 1 Anlass und Auftrag\nt.push(SEITENUMBRUCH);\nt.push('<h2>1 Anlass und Auftrag</h2>');\nt.push('<p>' + feld(k.auftraggeber) + ' (nachfolgend Auftraggeber) plant Arbeiten am Objekt ' + feld(k.objekt) + ', ' + feld(k.lage) + '. Anlass der Untersuchung: ' + feld(k.anlass) + '.</p>');\nt.push('<p>Nach Angaben des Auftraggebers sind vorgesehen:</p>');\nif (leer(k.vorhaben)) {\n  t.push('<p>' + luecke('Vorhaben des Auftraggebers, eine Zeile je Maßnahme') + '</p>');\n} else {\n  t.push('<ul>' + String(k.vorhaben).split('\\n').map(function (z) { return '<li>' + esc(z) + '</li>'; }).join('') + '</ul>');\n}\nconst bj = parseInt(String(k.baujahr).replace(/[^0-9]/g, '').substring(0, 4), 10);\nif (!leer(k.baujahr) && bj > 0 && bj < 1993) {\n  t.push('<p>Das Gebäude wurde vor dem 31.10.1993 errichtet (Baujahr ' + esc(k.baujahr) + '). Vor Arbeiten an Bauteilen ist daher nach der Gefahrstoffverordnung zu ermitteln, ob asbesthaltige oder andere gefahrstoffhaltige Materialien vorhanden sind.</p>');\n}\nt.push('<p>Die Schadinsky GmbH wurde am ' + feld(k.beauftragung_datum) + ' unter ' + feld(k.abrufnummer) + ' (Auftrags-ID ' + feld(k.auftrags_id) + ') beauftragt,</p><ul>');\nt.push('<li>die von der Maßnahme betroffenen Bauteile zu begehen und verdächtige Materialien zu beproben,</li>');\nconst params = unique(b.gruppen.map(function (g) { return g.parameter; }));\nt.push('<li>die Proben auf ' + (params.length > 0 ? esc(params.join(', ')) : luecke('untersuchte Parameter')) + ' untersuchen zu lassen,</li>');\nt.push('<li>die Ergebnisse zu bewerten und Empfehlungen für die Ausführung der Arbeiten und die Entsorgung zu geben.</li></ul>');\n\n// 2 Objektbeschreibung\nt.push('<h2>2 Objektbeschreibung</h2><table class=\"kv\">');\nt.push(kvHtml('Objekt', feld(k.objekt) + ', ' + feld(k.adresse)));\nt.push(kv('Gebäudetyp', k.gebaeudetyp));\nt.push(kv('Baujahr', k.baujahr));\nt.push(kv('Bekannte Modernisierungen', k.modernisierungen));\nt.push(kv('Lage im Objekt', k.lage));\nt.push(kv('Größe und Räume', k.raeume));\nt.push(kv('Bodenbeläge', k.belaege));\nt.push(kv('Wände', k.waende));\nt.push(kv('Nutzung', k.nutzung));\nt.push(kv('Zustand bei Begehung', k.zustand));\nt.push(kv('Zugänglichkeit', k.zugaenglichkeit));\nt.push('</table>');\n\n// 3 Vorgehensweise\nt.push('<h2>3 Vorgehensweise und Probenahme</h2>');\nt.push('<h3>3.1 Begehung und Probenahme</h3>');\nconst ersteProbe = proben.length > 0 ? proben[0].probe : '';\nconst letzteProbe = proben.length > 0 ? proben[proben.length - 1].probe : '';\nt.push('<p>Die Begehung fand am ' + feld(k.begehung_datum) + ' statt. Probenehmer: ' + feld(k.probenehmer) + ', Sachkunde: ' + feld(k.sachkunde) + '.</p>');\nt.push('<p>Die Probenahme erfolgte verdachtsbezogen gemäß VDI 6202 Blatt 3. Entnommen wurden ' + esc(b.kennzahlen.proben) + ' Proben' + (proben.length > 1 ? ' (' + esc(ersteProbe) + ' bis ' + esc(letzteProbe) + ')' : '') + '. Bei Haufwerken gilt LAGA PN 98. ' + luecke('Auswahl der Materialien und Besonderheiten der Probenahme') + '</p>');\nt.push('<h3>3.2 Analytik</h3>');\nif (b.labore.length === 0) {\n  t.push('<p>Analysiert hat: ' + feld(k.labor) + '. Prüfbericht vom ' + feld(k.laborbericht_datum) + (b.quellen.laborbericht ? ' (' + esc(b.quellen.laborbericht) + ')' : '') + '.</p>');\n  t.push('<p>' + luecke('Labore, Parameter, Verfahren und Prüfberichtsnummern je Labor') + '</p>');\n} else {\n  t.push('<p>Die Proben wurden an akkreditierte Prüflabore übergeben:</p><ul>');\n  for (const l of b.labore) {\n    t.push('<li>' + (l.name ? esc(l.name) : luecke('Labor')) + (l.parameter ? ' (' + esc(l.parameter) + ')' : '') + ': Proben ' + (l.proben ? esc(l.proben) : luecke('Proben')) + ', Verfahren ' + (l.verfahren ? esc(l.verfahren) : luecke('Verfahren')) + '. Prüfbericht ' + (l.pruefbericht ? esc(l.pruefbericht) : luecke('Prüfberichtsnummer')) + ' vom ' + (l.datum ? esc(l.datum) : luecke('Datum')) + '.</li>');\n  }\n  t.push('</ul>');\n}\nt.push('<h3>3.3 Regelwerke und Beurteilungsgrundlagen</h3>');\nt.push('<p>Der Untersuchung und Bewertung liegen insbesondere zugrunde, jeweils in der zum Berichtsdatum gültigen Fassung:</p><ul>');\nt.push('<li>Gefahrstoffverordnung (GefStoffV)</li>');\nt.push('<li>TRGS 519 „Asbest: Abbruch-, Sanierungs- oder Instandhaltungsarbeiten“</li>');\nt.push('<li>TRGS 551 „Teer und andere Pyrolyseprodukte aus organischem Material“</li>');\nt.push('<li>VDI 6202 Blatt 1 und Blatt 3 (Schadstoffbelastete bauliche und technische Anlagen; Asbest, Erkundung und Bewertung)</li>');\nt.push('<li>VDI 3866 Blatt 1 und Blatt 5, VDI 3876 (Probenahme und Analytik Asbest)</li>');\nt.push('<li>Kreislaufwirtschaftsgesetz (KrWG), Abfallverzeichnis-Verordnung (AVV), Nachweisverordnung (NachwV), LAGA-Mitteilung 23 (Entsorgung asbesthaltiger Abfälle)</li>');\nt.push('<li>Bewertungstabelle ' + (b.quellen.testregeln ? '(' + esc(b.quellen.testregeln) + ')' : '') + ', Stand ' + feld(k.grenzwert_stand) + '</li></ul>');\nt.push('<h3>3.4 Probenübersicht</h3>');\nt.push('<p>Tabelle 1: Probenübersicht</p>');\nt.push('<table class=\"eng\"><tr><th>Probe</th><th>Geschoss / Raum</th><th>Bauteil</th><th>Material / Beschreibung</th><th>Probenart</th><th>Parameter</th><th>Bilder</th></tr>');\nif (proben.length === 0) { t.push('<tr><td colspan=\"7\">Keine Probendaten übergeben.</td></tr>'); }\nfor (const p of proben) {\n  const ort = (p.geschoss ? esc(p.geschoss) + ' / ' : '') + esc(p.raum);\n  const beschr = esc(p.material) + (p.notiz ? ', ' + esc(p.notiz) : '');\n  const ps = unique(p.messungen.map(function (m) { return m.parameter; })).map(esc).join(', ');\n  const bilder = p.bilder || p.foto;\n  t.push('<tr><td>' + esc(p.probe) + '</td><td>' + ort + '</td><td>' + esc(p.bauteil) + '</td><td>' + beschr + '</td><td>' + (p.probenart ? esc(p.probenart) : luecke('Art')) + '</td><td>' + ps + '</td><td>' + (bilder ? esc(bilder) : luecke('Bild')) + '</td></tr>');\n}\nt.push('</table>');\n\n// 4 Untersuchungsergebnisse\nt.push('<h2>4 Untersuchungsergebnisse</h2>');\nt.push('<p>Tabelle 2 fasst die Ergebnisse der Laborberichte zusammen. Die Beurteilungswerte stammen aus der Bewertungstabelle, Stand ' + feld(k.grenzwert_stand) + '. Die vollständigen Prüfberichte enthält Anlage 1. Im Pilotbetrieb ist die Bewertungstabelle eine Testtabelle, für den Echtbetrieb ist die Herkunft je Parameter zu belegen.</p>');\nt.push('<p>Tabelle 2: Untersuchungsergebnisse</p>');\nt.push('<table class=\"eng\" style=\"width:600px\"><tr><th width=\"10%\">Probe / Raum</th><th width=\"16%\">Material</th><th width=\"10%\">Parameter</th><th width=\"14%\">Ergebnis</th><th width=\"10%\">Verfahren</th><th width=\"10%\">Beurteilungswert</th><th width=\"9%\">Bewertung</th><th width=\"21%\">Bemerkung, Fundstelle</th></tr>');\nlet zeilenAnzahl = 0;\nfor (const p of proben) {\n  for (const m of p.messungen) {\n    zeilenAnzahl = zeilenAnzahl + 1;\n    const fn = /asbest/i.test(m.parameter) ? '<sup>1</sup>' : (/pak/i.test(m.parameter) ? '<sup>2</sup>' : '');\n    const bem = [];\n    if (m.bemerkung) { bem.push(esc(m.bemerkung)); }\n    if (m.bestimmungsgrenze) { bem.push('BG ' + esc(m.bestimmungsgrenze)); }\n    if (m.bewertung === 'Prüfung erforderlich') { bem.push('siehe Prüfliste'); }\n    bem.push(esc(m.labornummer) + ', S. ' + esc(m.seite));\n    const zus = [];\n    if (m.faserart && String(m.ergebnis).indexOf(m.faserart) < 0) { zus.push(m.faserart); }\n    if (m.gehaltsklasse && String(m.ergebnis).indexOf(m.gehaltsklasse) < 0) { zus.push(m.gehaltsklasse); }\n    const z = zellStil(m.bewertung);\n    const zellen = [\n      esc(p.probe) + '<br>' + esc(p.raum), esc(p.material), esc(m.parameter),\n      esc(m.ergebnis) + (zus.length > 0 ? ', ' + esc(zus.join(', ')) : '') + (m.einheit ? ' ' + esc(m.einheit) : ''),\n      m.verfahren ? esc(m.verfahren) : luecke('Verfahren'),\n      esc(m.testgrenzwert) + fn, esc(m.bewertung), bem.join('; ')\n    ];\n    t.push('<tr>' + zellen.map(function (c) { return '<td' + z + '>' + c + '</td>'; }).join('') + '</tr>');\n  }\n}\nif (zeilenAnzahl === 0) { t.push('<tr><td colspan=\"8\">Es liegen keine Messwerte vor.</td></tr>'); }\nt.push('</table>');\nt.push('<p class=\"klein\">Legende Bewertung: rot = Befund bzw. Beurteilungswert überschritten, gelb = fachliche Bewertung erforderlich, grün = Kein Befund.</p>');\nif (b.grenzwertquellen && b.grenzwertquellen.length > 0) {\n  t.push('<p class=\"klein\">Quelle der Beurteilungswerte: ' + b.grenzwertquellen.map(function (g) { return esc(g.parameter) + ': ' + esc(g.quelle) + (g.bezug ? ' (Bezug ' + esc(g.bezug) + ')' : ''); }).join('; ') + '.</p>');\n}\nif (hatAsbest) {\n  t.push('<p class=\"klein\"><sup>1</sup> Asbest: Jeder Nachweis führt zur Einstufung als asbesthaltig im Sinne von GefStoffV und TRGS 519. Abfallrechtlich gefährlich ab 0,1 Ma.-%. Asbest ist nach CLP-Verordnung (EG) Nr. 1272/2008 als krebserzeugend Kategorie 1A eingestuft. Angabe als Gehaltsklasse nach VDI 3866 Blatt 5: nicht nachgewiesen, Spuren, ca. 1 bis 5, ca. 5 bis 20, ca. 20 bis 50, über 50 Ma.-%.</p>');\n}\nif (hatPak) {\n  t.push('<p class=\"klein\"><sup>2</sup> PAK: Summe der 16 Einzelstoffe nach EPA. „&lt; BG“ bedeutet: kein Einzelstoff oberhalb der Bestimmungsgrenze.</p>');\n}\n\n// 5 Bewertung\nt.push('<h2>5 Bewertung</h2>');\nt.push('<p>Die folgenden Absätze nennen je Probe die Messwerte und die regelbasierte Bewertung. Die fachliche Einordnung trägt der Projektleiter ein.</p>');\nlet nr = 0;\nfor (const p of proben) {\n  nr = nr + 1;\n  t.push('<h3>5.' + nr + ' ' + esc(p.material) + ', ' + esc(p.raum) + ' (' + esc(p.probe) + ')</h3>');\n  if (p.messungen.length === 0) {\n    t.push('<p>Für diese Probe liegen keine Messwerte vor.</p>');\n  } else {\n    t.push('<ul>');\n    for (const m of p.messungen) {\n      const wert = esc(m.ergebnis) + (m.einheit ? ' ' + esc(m.einheit) : '');\n      const vgl = m.testgrenzwert ? ', Beurteilungswert ' + esc(m.testgrenzwert) : '';\n      t.push('<li>' + esc(m.parameter) + ': ' + wert + vgl + ', Bewertung: ' + esc(m.bewertung) + '.</li>');\n    }\n    t.push('</ul>');\n  }\n  t.push('<p>' + luecke('Fachliche Einordnung durch den Projektleiter') + '</p>');\n}\nif (proben.length === 0) { t.push('<p>Es liegen keine Messwerte vor.</p>'); }\nnr = nr + 1;\nt.push('<h3>5.' + nr + ' Parallelproben und Unsicherheiten</h3>');\nif (b.auffaelligkeiten.length === 0) {\n  t.push('<p>Es wurden keine Parallelproben mit abweichender Bewertung festgestellt.</p>');\n}\nfor (const a of b.auffaelligkeiten) {\n  t.push('<p><b>' + esc(a.parameter) + ', Raum ' + esc(a.raum) + ':</b> Probe ' + esc(a.a.probe) + ' ergibt ' + esc(a.a.ergebnis) + ' ' + esc(a.a.einheit) + ' (' + esc(a.a.bewertung) + '), die Parallelprobe ' + esc(a.b.probe) + ' ergibt ' + esc(a.b.ergebnis) + ' ' + esc(a.b.einheit) + ' (' + esc(a.b.bewertung) + '). Die Abweichung ist fachlich zu bewerten. Dieser Entwurf trifft dazu keine Aussage.</p>');\n}\nnr = nr + 1;\nt.push('<h3>5.' + nr + ' Ergebnis in Kürze</h3>');\nt.push('<div class=\"kennzahlen\"><b>' + esc(b.kennzahlen.proben) + '</b> Proben, <b>' + esc(b.kennzahlen.messungen) + '</b> Messwerte, davon <b>' + esc(b.kennzahlen.befunde) + '</b> Befunde und <b>' + esc(b.kennzahlen.offen) + '</b> offene Punkte.</div>');\nconst mitBefund = b.gruppen.filter(function (g) { return g.befunde > 0; });\nif (mitBefund.length > 0) {\n  t.push('<p>Befunde liegen bei folgenden Parametern vor:</p><ul>');\n  for (const g of mitBefund) {\n    t.push('<li>' + esc(g.parameter) + ', ' + esc(g.befunde) + ' von ' + esc(g.zeilen.length) + ' Messwerten</li>');\n  }\n  t.push('</ul>');\n} else {\n  t.push('<p>In den vorliegenden Messwerten wurde kein Befund festgestellt.</p>');\n}\nif (b.kennzahlen.offen > 0) {\n  t.push('<p><b>Hinweis:</b> ' + esc(b.kennzahlen.offen) + ' Messwerte konnten regelbasiert nicht bewertet werden. Sie stehen in der Prüfliste und sind vor der Freigabe zu klären.</p>');\n}\nt.push('<p>' + luecke('Zusammenfassung in zwei bis drei Sätzen durch den Projektleiter') + '</p>');\n\n// 6 Handlungsempfehlung\nt.push('<h2>6 Handlungsempfehlung</h2>');\nt.push('<p>Die Empfehlungen beziehen sich auf die geplante Maßnahme nach Kapitel 1. Ändert sich das Vorhaben, sind sie zu überprüfen.</p>');\nt.push('<h3>6.1 Empfehlungen je Bauteil</h3>');\nt.push('<p>Tabelle 3: Empfehlungen und Abfalleinstufung (Mengen grob geschätzt, keine Massenermittlung)</p>');\nt.push('<table class=\"eng\"><tr><th>Bereich / Bauteil (Probe)</th><th>Befund</th><th>Empfehlung</th><th>Abfallschlüssel (Vorschlag)</th><th>gefährlicher Abfall</th><th>Menge ca.</th></tr>');\nif (proben.length === 0) { t.push('<tr><td colspan=\"6\">Keine Probendaten übergeben.</td></tr>'); }\nfor (const p of proben) {\n  const befund = p.messungen.map(function (m) { return esc(m.parameter) + ': ' + esc(m.ergebnis) + (m.einheit ? ' ' + esc(m.einheit) : '') + ' (' + esc(m.bewertung) + ')'; }).join('<br>');\n  t.push('<tr><td>' + esc(p.raum) + ': ' + esc(p.bauteil) + ', ' + esc(p.material) + ' (' + esc(p.probe) + ')</td><td>' + befund + '</td><td>' + luecke('Empfehlung') + '</td><td>' + luecke('ASN') + '</td><td>' + luecke('ja / nein') + '</td><td>' + luecke('Menge') + '</td></tr>');\n}\nt.push('</table>');\nt.push('<p>Dieser Entwurf schlägt bewusst keinen Abfallschlüssel vor. Die Einstufung, besonders bei Spiegeleinträgen, erfolgt nach den Vollzugshinweisen zu Anlage IV Tabelle 4 und ist fachlich zu treffen.</p>');\nt.push('<p>' + luecke('Hier trägt der Projektleiter die Handlungsempfehlung und die Sanierungsdringlichkeit ein') + '</p>');\nt.push('<h3>6.2 Allgemeine Hinweise zur Ausführung und Entsorgung</h3><ul>');\nt.push('<li>Tätigkeiten an asbesthaltigen Materialien sind vor Beginn der zuständigen Behörde und dem Unfallversicherungsträger anzuzeigen, in der Regel mindestens sieben Tage vorher. Die Anzeige erstellt die ausführende Fachfirma.</li>');\nt.push('<li>Asbesthaltige Abfälle staubdicht verpacken, kennzeichnen und getrennt von anderen Abfällen bereitstellen. Gefährliche Abfälle werden über das elektronische Nachweisverfahren (eANV) entsorgt.</li>');\nconst gueltig = einJahrSpaeter(k.laborbericht_datum);\nt.push('<li>Für die Entsorgung werden Analysen in der Regel bis zu einem Jahr anerkannt (Merkblatt 4, S. 5). ' + (gueltig ? 'Die vorliegenden Analysen sind somit bis etwa ' + esc(gueltig) + ' verwendbar.' : luecke('Gültigkeit der Analysen, ein Jahr ab Datum des Laborberichts')) + '</li>');\nt.push('<li>Auf Wunsch übernimmt die Schadinsky GmbH Ausschreibung, Fachbauleitung und Abfallmanagement.</li></ul>');\n\n// 7 Hinweise und Grenzen\nt.push('<h2>7 Hinweise und Grenzen der Untersuchung</h2><ul>');\nt.push('<li>Die Untersuchung ist eine Stichprobe. Die Ergebnisse gelten nur für die beprobten Materialien an den dokumentierten Entnahmestellen.</li>');\nt.push('<li>Ein „nicht nachgewiesen“ bei Putzen, Spachtelmassen und Fliesenklebern schließt Asbest an anderer Stelle nicht sicher aus.</li>');\nt.push('<li>Verdeckte Bauteile, nicht zugängliche Bereiche und nachträglich eingebrachte Materialien sind nicht erfasst.</li>');\nt.push('<li>Werden bei den Arbeiten weitere verdächtige Materialien angetroffen, sind die Arbeiten in diesem Bereich zu unterbrechen und die Fachbauleitung zu informieren.</li>');\nt.push('<li>Eine Übertragung der Ergebnisse auf andere, baugleiche Bereiche ist nur nach fachlicher Prüfung möglich.</li>');\nt.push('<li>Grundlage der Bewertung sind die Bewertungstabelle, Stand ' + feld(k.grenzwert_stand) + ', und das zum Berichtsdatum geltende Regelwerk.</li>');\nt.push('<li>' + luecke('Nicht untersuchte Bereiche und Besonderheiten dieses Falls') + '</li>');\nt.push('<li>Der Bericht ist nur mit allen Anlagen vollständig.</li></ul>');\n\n// Unterschriften\nt.push('<h2>Unterschriften</h2>');\nt.push('<p>Berlin, den ' + luecke('Datum') + '<br>Schadinsky GmbH</p>');\nt.push('<p>Dieser Entwurf ist ohne Prüfung und Unterschrift nicht gültig. Der Workflow trägt hier nichts ein.</p>');\nt.push('<table class=\"freigabe\"><tr><th>Bearbeitung</th><th>Prüfung (Vier-Augen-Prinzip)</th></tr>');\nt.push('<tr><td>' + feld(k.bearbeiter) + '</td><td>' + feld(k.pruefer) + '</td></tr>');\nt.push('<tr><td>Datum:</td><td>Datum:</td></tr><tr><td>Unterschrift:</td><td>Unterschrift:</td></tr></table>');\n\n// Anlagenverzeichnis\nt.push('<h2>Anlagenverzeichnis</h2><table class=\"kv\">');\nt.push('<tr><th>Anlage 1</th><td>Laborberichte (Auszug): ' + (b.labore.length > 0 ? b.labore.map(function (l) { return esc(l.name) + ', Prüfbericht ' + esc(l.pruefbericht); }).join('; ') : esc(b.quellen.laborbericht || 'beizufügen')) + '</td></tr>');\nt.push('<tr><th>Anlage 2</th><td>Fotodokumentation, Bilder 1 bis ' + esc(Math.max(1, proben.length + 1)) + '</td></tr>');\nt.push('<tr><th>Anlage 3</th><td>Grundriss mit Probenahmestellen [beizufügen]</td></tr></table>');\n\n// Anlage 1\nt.push(SEITENUMBRUCH);\nt.push('<h2>Anlage 1: Laborberichte</h2>');\nt.push(baustein('Hier die vollständigen Prüfberichte der Labore einfügen' + (b.quellen.laborbericht ? ' (' + b.quellen.laborbericht + ')' : '') + '.'));\n\n// Anlage 2\nt.push(SEITENUMBRUCH);\nt.push('<h2>Anlage 2: Fotodokumentation</h2>');\nt.push('<table><tr><th>Bild</th><th>Geschoss</th><th>Raum</th><th>Gegenstand</th><th>Datei</th></tr>');\nt.push('<tr><td>1</td><td></td><td></td><td>Übersichtsfoto</td><td></td></tr>');\nlet bi = 0;\nfor (const p of proben) {\n  t.push('<tr><td>' + bildNr(bi) + '</td><td>' + (p.geschoss ? esc(p.geschoss) : luecke('Geschoss')) + '</td><td>' + esc(p.raum) + '</td><td>Entnahmestelle ' + esc(p.probe) + ', ' + esc(p.material) + '</td><td>' + esc(p.bilder || p.foto || '') + '</td></tr>');\n  bi = bi + 1;\n}\nt.push('</table>');\nt.push(foto('Bild 1: Übersichtsfoto'));\nbi = 0;\nfor (const p of proben) {\n  t.push(foto('Bild ' + bildNr(bi) + ': Entnahmestelle ' + p.probe + ', ' + p.raum + (p.foto ? ' (' + p.foto + ')' : '')));\n  bi = bi + 1;\n}\n\n// Anlage 3\nt.push(SEITENUMBRUCH);\nt.push('<h2>Anlage 3: Grundriss mit Probenahmestellen</h2>');\nt.push(foto('Grundriss mit Probenahmestellen ' + (proben.length > 0 ? proben.map(function (p) { return p.probe; }).join(', ') : '')));\nt.push('<p class=\"klein\">Planunterlage und Stand: ' + luecke('Planunterlage und Stand') + '</p>');\n\nt.push('</body></html>');\n\nconst html = t.join(String.fromCharCode(10))\n  .replace(/<table/g, '<table border=\"1\" cellspacing=\"0\" cellpadding=\"3\" width=\"600\"');\n\nreturn [{ json: {\n  dateiname: 'Gutachtenentwurf_' + (b.fall || 'ohne-Fall') + '.doc',\n  html: html\n} }];\n"
+      },
+      "id": "cff3b507-f7c4-4c73-9572-943cbe58dac6",
+      "name": "K2 Gutachten HTML bauen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "html",
+        "binaryPropertyName": "gutachten",
+        "options": {
+          "encoding": "utf8",
+          "fileName": "={{ $json.dateiname }}"
+        }
+      },
+      "id": "00ccf295-955f-4481-a2e5-97a276b419da",
+      "name": "K3 Gutachten als Datei",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        944,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// K4: Interne Prüfliste für die Vier-Augen-Prüfung. Geht nicht an den Kunden.\nconst b = $input.first().json.bericht;\n\nfunction esc(v) {\n  return String(v == null ? '' : v)\n    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n}\n\nconst zeilen = [];\nconst klaerungen = b.klaerungen || [];\nconst geklaert = {};\nfor (const c of klaerungen) {\n  geklaert[String(c.probe) + '|' + String(c.parameter)] = true;\n  zeilen.push({\n    art: 'Klärung durch Projektleiter',\n    betrifft: String(c.probe) + ', ' + String(c.parameter),\n    pruefen: (c.grund ? c.grund + '. ' : '') + (c.fragen ? 'Fragen: ' + c.fragen : ''),\n    fundstelle: 'Laborbericht, S. ' + String(c.seite)\n  });\n}\nfor (const m of b.offene_messungen) {\n  if (geklaert[String(m.probe) + '|' + String(m.parameter)]) { continue; }\n  zeilen.push({\n    art: 'Offener Messwert',\n    betrifft: String(m.probe) + ', ' + String(m.parameter),\n    pruefen: 'Regelbasiert nicht bewertbar, Ergebnis ' + String(m.ergebnis) + '. Einheit und Vergleichswert prüfen.',\n    fundstelle: 'Laborbericht, S. ' + String(m.seite)\n  });\n}\nfor (const a of b.auffaelligkeiten) {\n  zeilen.push({\n    art: 'Parallelprobe',\n    betrifft: String(a.a.probe) + ' und ' + String(a.b.probe) + ', ' + String(a.parameter),\n    pruefen: 'Bewertungen weichen voneinander ab: ' + String(a.a.bewertung) + ' gegen ' + String(a.b.bewertung) + '. Fachlich klären.',\n    fundstelle: 'Raum ' + String(a.raum)\n  });\n}\nfor (const f of b.fehlende_felder) {\n  zeilen.push({\n    art: 'Fehlende Angabe',\n    betrifft: f,\n    pruefen: 'Feld im Entwurf gelb markiert, bitte ergänzen.',\n    fundstelle: 'Auftrags- und Projektdaten'\n  });\n}\nfor (const a of (b.annahmen || [])) {\n  zeilen.push({ art: 'Annahme Beurteilungswert', betrifft: a.parameter, pruefen: a.hinweis, fundstelle: 'Bewertungstabelle' });\n}\nfor (const d of b.datenluecken) { zeilen.push(d); }\n// Kapitel, die immer der Projektleiter füllt.\nzeilen.push({ art: 'Fachliche Eingabe', betrifft: 'Kapitel 5', pruefen: 'Fachliche Einordnung je Probe und Zusammenfassung eintragen.', fundstelle: 'Projektleiter' });\nzeilen.push({ art: 'Fachliche Eingabe', betrifft: 'Kapitel 6', pruefen: 'Empfehlung, Abfallschlüssel, gefährlich ja oder nein und Menge je Bauteil eintragen.', fundstelle: 'Projektleiter' });\nzeilen.push({ art: 'Fachliche Eingabe', betrifft: 'Kapitel 7', pruefen: 'Nicht untersuchte Bereiche und Besonderheiten des Falls ergänzen.', fundstelle: 'Projektleiter' });\nzeilen.push({ art: 'Anlagen', betrifft: 'Anlagen 1 bis 3, Deckblatt', pruefen: 'Prüfberichte, Fotos, Grundriss und Übersichtsfoto an den Platzhaltern einfügen.', fundstelle: 'mobiplan, Labore' });\nzeilen.push({ art: 'Freigabe', betrifft: 'Unterschriften, Prüfvermerk', pruefen: 'Prüfung, Datum und Unterschrift durch die Fachpersonen. Der Workflow trägt nichts ein.', fundstelle: 'Projektleiter, Prüfer' });\n\nconst objekt = String(b.kopf.objekt).indexOf('__LUECKE__') === 0 ? 'Objekt offen' : b.kopf.objekt;\nconst t = [];\nt.push('<html><head><meta charset=\"utf-8\"><title>Prüfliste ' + esc(b.fall) + '</title><style>');\nt.push('@page { size: A4; margin: 2cm; }');\nt.push('body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1F2933; }');\nt.push('h1 { font-size: 18pt; color: #22333F; margin-bottom: 2pt; }');\nt.push('table { border-collapse: collapse; width: 100%; font-size: 10pt; margin-top: 10pt; }');\nt.push('th, td { border: 0.5pt solid #B8C2CC; padding: 4pt 6pt; text-align: left; vertical-align: top; }');\nt.push('th { background: #EDF1F5; }');\nt.push('.hinweis { background: #FFF8DB; border: 1pt solid #B8860B; padding: 8pt 10pt; margin: 10pt 0; }');\nt.push('.klein { font-size: 9pt; color: #5A6872; }');\nt.push('</style></head><body>');\nt.push('<h1>Prüfliste zum Gutachtenentwurf</h1>');\nt.push('<p class=\"klein\">Interne Unterlage, nicht für den Auftraggeber. Objekt: ' + esc(objekt) + '. Erzeugt am ' + esc(b.erzeugt_am) + '.</p>');\nt.push('<div class=\"hinweis\"><b>' + esc(zeilen.length) + ' offene Punkte.</b> Das Gutachten kann erst nach Klärung freigegeben werden.</div>');\nt.push('<table border=\"1\" cellspacing=\"0\" cellpadding=\"4\" width=\"100%\"><tr><th>Nr.</th><th>Art</th><th>Betrifft</th><th>Was zu prüfen ist</th><th>Fundstelle</th><th>Status</th></tr>');\nfor (const z of zeilen) {\n  t.push('<tr><td>' + esc(zeilen.indexOf(z) + 1) + '</td><td>' + esc(z.art) + '</td><td>' + esc(z.betrifft) + '</td><td>' + esc(z.pruefen) + '</td><td>' + esc(z.fundstelle) + '</td><td>offen</td></tr>');\n}\nt.push('</table>');\nt.push('<p class=\"klein\">Jeder Wert im Entwurf trägt seine Fundstelle, also Labornummer und Seite. Damit lässt sich jede Angabe bis zur Quelle zurückverfolgen.</p>');\nt.push('</body></html>');\n\nreturn [{ json: {\n  dateiname: 'Pruefliste_' + (b.fall || 'ohne-Fall') + '.doc',\n  html: t.join(String.fromCharCode(10)),\n  offene_punkte: zeilen.length\n} }];\n"
+      },
+      "id": "58dc5c0f-46c9-4fd3-afc7-27d01e28e1d2",
+      "name": "K4 Pruefliste HTML bauen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "html",
+        "binaryPropertyName": "pruefliste",
+        "options": {
+          "encoding": "utf8",
+          "fileName": "={{ $json.dateiname }}"
+        }
+      },
+      "id": "59b259de-e542-49a0-a70c-7871aa3b651c",
+      "name": "K5 Pruefliste als Datei",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        944,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Baustein Gutachtenentwurf\n\nK1 bereitet die Daten auf, K2 und K4 bauen die Dokumente, K3 und K5 geben sie als Datei aus.\n\nDie Dateien liegen nach der Ausfuehrung im Ausgabefenster von K3 und K5 zum Herunterladen bereit. Word oeffnet sie und sie bleiben editierbar.\n\nDer Baustein entscheidet nichts: keine Einstufung, keine Empfehlung, keine Unterschrift.",
+        "height": 192,
+        "width": 608,
+        "color": 4
+      },
+      "id": "cee45564-59fa-4485-a4db-32b71d8b9e0e",
+      "name": "Sticky Note bd7ef4da",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        464,
+        -224
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Hier spaeter WF1 anschliessen\n\nDiesen Knoten loeschen und den Ausgang Plausibel der Pruefung 2 direkt auf K1 legen.\n\nDas Team muss im Item zusaetzlich das Objekt kopf liefern: Objekt, Adresse, Baujahr, Auftraggeber, Begehungsdatum, Labor, Bearbeiter. Fehlt etwas, entsteht im Dokument eine gelbe Luecke.",
+        "height": 192,
+        "width": 368,
+        "color": 3
+      },
+      "id": "9c0afd93-fd4b-4e9a-b21d-fc7f90946f0c",
+      "name": "Sticky Note 02d2b302",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"fall\": \"F00\",\n  \"status\": \"Entwurf zur fachlichen Pruefung\",\n  \"quellen\": {\n    \"laborbericht\": \"laborbericht_F00.txt\",\n    \"probendaten\": \"mobiplan_F00.csv\",\n    \"testregeln\": \"grenzwerte.csv\"\n  },\n  \"kopf\": {\n    \"auftrags_id\": \"123456\",\n    \"objekt\": \"Studentenwohnheim Adlershof\",\n    \"objekt_nr\": \"A-26-1198\",\n    \"adresse\": \"Musterstrasse 1, 12489 Berlin\",\n    \"nutzung\": \"Wohnheim\",\n    \"auftraggeber\": \"Muster Wohnungsbau GmbH\",\n    \"auftraggeber_adresse\": \"Musterallee 2, 10115 Berlin\",\n    \"anlass\": \"Schadstofferkundung vor Rueckbau\",\n    \"begehung_datum\": \"18.11.2026\",\n    \"probenehmer\": \"M. Blanco\",\n    \"labor\": \"terracon GmbH\",\n    \"laborbericht_datum\": \"29.11.2026\",\n    \"bearbeiter\": \"M. Blanco\",\n    \"berichtsdatum\": \"05.12.2026\"\n  },\n  \"anzahl_proben\": 4,\n  \"anzahl_messungen\": 5,\n  \"anzahl_befunde\": 2,\n  \"offene_messungen\": [\n    { \"probe\": \"P-034\", \"parameter\": \"PCB (Summe 6)\", \"ergebnis\": \"86\", \"seite\": 2 }\n  ],\n  \"proben\": [\n    {\n      \"probe\": \"P-02\", \"raum\": \"2.21\", \"bauteil\": \"Fussboden Westteil\", \"material\": \"Parkettkleber schwarz\",\n      \"foto\": \"IMG_0421.jpg\", \"notiz\": \"schwarzer, sproeder Kleber\", \"parallelprobe_zu\": null,\n      \"messungen\": [\n        { \"parameter\": \"PAK (EPA 16)\", \"ergebnis\": \"900\", \"einheit\": \"mg/kg\", \"testgrenzwert\": \"100\", \"bewertung\": \"Befund\", \"labornummer\": \"L-2026-4711\", \"seite\": 3 }\n      ]\n    },\n    {\n      \"probe\": \"P-03\", \"raum\": \"2.21\", \"bauteil\": \"Fussboden Ostteil\", \"material\": \"Parkettkleber gelblich\",\n      \"foto\": \"IMG_0422.jpg\", \"notiz\": \"Parallelprobe Ostteil\", \"parallelprobe_zu\": \"P-02\",\n      \"messungen\": [\n        { \"parameter\": \"PAK (EPA 16)\", \"ergebnis\": \"38\", \"einheit\": \"mg/kg\", \"testgrenzwert\": \"100\", \"bewertung\": \"Kein Befund\", \"labornummer\": \"L-2026-4712\", \"seite\": 3 }\n      ]\n    },\n    {\n      \"probe\": \"P-034\", \"raum\": \"1.04\", \"bauteil\": \"Wand Nord\", \"material\": \"Fugenmasse\",\n      \"foto\": \"IMG_0430.jpg\", \"notiz\": \"\", \"parallelprobe_zu\": null,\n      \"messungen\": [\n        { \"parameter\": \"PCB (Summe 6)\", \"ergebnis\": \"86\", \"einheit\": \"mg/l\", \"testgrenzwert\": \"50\", \"bewertung\": \"Pruefung erforderlich\", \"labornummer\": \"L-2026-4730\", \"seite\": 2 }\n      ]\n    },\n    {\n      \"probe\": \"P-041\", \"raum\": \"0.12\", \"bauteil\": \"Decke\", \"material\": \"Spritzputz\",\n      \"foto\": \"IMG_0441.jpg\", \"notiz\": \"Verdacht schwach gebunden\", \"parallelprobe_zu\": null,\n      \"messungen\": [\n        { \"parameter\": \"Asbest\", \"ergebnis\": \"nachgewiesen\", \"einheit\": \"\", \"testgrenzwert\": \"nachgewiesen = Befund\", \"bewertung\": \"Befund\", \"labornummer\": \"L-2026-4741\", \"seite\": 5 },\n        { \"parameter\": \"KMF\", \"ergebnis\": \"nicht nachgewiesen\", \"einheit\": \"\", \"testgrenzwert\": \"nachgewiesen = Befund\", \"bewertung\": \"Kein Befund\", \"labornummer\": \"L-2026-4742\", \"seite\": 5 }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "60523d49-348e-440f-8ceb-1b08252d6af0",
+      "name": "Rohdaten einsetzen",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "Hier das JSON aus WF1 einfuegen und den Workflow starten. Spaeter faellt dieser Knoten weg."
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {
+          "includeUnpaired": true
+        }
+      },
+      "id": "459c550f-3e7b-4b4f-a55a-f5420a5cb78d",
+      "name": "Beide Dateien sammeln",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1184,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "compress",
+        "binaryPropertyName": "gutachten,pruefliste",
+        "fileName": "=Gutachtenpaket_{{ $('K1 Berichtsdaten aufbereiten').first().json.bericht.fall }}.zip"
+      },
+      "id": "432e498e-7d13-431c-9425-f6d0b00090ee",
+      "name": "Als ZIP herunterladen",
+      "type": "n8n-nodes-base.compression",
+      "typeVersion": 1.2,
+      "position": [
+        1408,
+        96
+      ],
+      "notesInFlow": true,
+      "notes": "Gutachten und Pruefliste in einer Datei. Hier im Ausgabefenster herunterladen."
+    }
+  ],
+  "connections": {
+    "K1 Berichtsdaten aufbereiten": {
+      "main": [
+        [
+          {
+            "node": "K2 Gutachten HTML bauen",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "K4 Pruefliste HTML bauen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "K2 Gutachten HTML bauen": {
+      "main": [
+        [
+          {
+            "node": "K3 Gutachten als Datei",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "K4 Pruefliste HTML bauen": {
+      "main": [
+        [
+          {
+            "node": "K5 Pruefliste als Datei",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow starten": {
+      "main": [
+        [
+          {
+            "node": "Rohdaten einsetzen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rohdaten einsetzen": {
+      "main": [
+        [
+          {
+            "node": "K1 Berichtsdaten aufbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "K3 Gutachten als Datei": {
+      "main": [
+        [
+          {
+            "node": "Beide Dateien sammeln",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "K5 Pruefliste als Datei": {
+      "main": [
+        [
+          {
+            "node": "Beide Dateien sammeln",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Beide Dateien sammeln": {
+      "main": [
+        [
+          {
+            "node": "Als ZIP herunterladen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Europe/Berlin",
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {}
+}
