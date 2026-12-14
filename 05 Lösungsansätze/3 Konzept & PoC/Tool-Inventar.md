@@ -37,6 +37,7 @@ tags: [kosten, tools, poc, automatisch]
 | OneDrive | – | Microsoft 365 | M365-Lizenz | Ole | 1 |
 | Outlook | – | Microsoft 365 | M365-Lizenz | Ole | 2 |
 | Tavily (Websuche) | – | Tavily | API, pro Suche (Gratis-Kontingent möglich) | Jassin | 2 |
+| openpyxl (Excel) | – | Open Source | kostenlos | Elouan | 1 |
 | pytest (Tests) | – | Open Source | kostenlos | Ole | 2 |
 | python-docx (Word erzeugen) | – | Open Source | kostenlos | Ole | 2 |
 
@@ -45,6 +46,9 @@ tags: [kosten, tools, poc, automatisch]
 ### Carlo
 - **n8n**: `07 Arbeitsplätze/Carlo/Schadisnky_S50.json`
 - Mistral (Chat-Modell) · mistral-large-latest · Mistral AI: `07 Arbeitsplätze/Carlo/Schadisnky_S50.json`
+
+### Elouan
+- openpyxl (Excel) · – · Open Source: `07 Arbeitsplätze/Elouan/Konzepte/kostenrechnung_build.py`
 
 ### Flo
 - **n8n**: `07 Arbeitsplätze/Jassin/PoC/n8n/Vorlage – Schadinsky - F00 - erster Durchlauf (Flo).json`; `07 Arbeitsplätze/Ole/Konzepte/n8n/Flo – Eingang Laborwerte (Stub).json`
@@ -81,7 +85,7 @@ Anzahl Erwähnungen in den Notizen der Arbeitsplätze. Hinweis, wo man nachfrage
 | Begriff | Carlo | Elouan | Jassin | Ole |
 |---|---|---|---|---|
 | Azure |  |  |  | 9 |
-| Claude | 2 | 3 |  | 77 |
+| Claude | 2 | 4 |  | 77 |
 | Copilot |  |  |  | 10 |
 | Gemini |  |  | 12 | 2 |
 | Langflow |  |  |  | 30 |
@@ -102,14 +106,21 @@ Zählung je Person: Nutzer / KI
 | Begriff | Elouan |
 |---|---|
 | ChatGPT | 0 / 1 |
-| Claude-Modell / API | 0 / 2 |
-| Gemini | 0 / 1 |
-| Langflow | 0 / 2 |
-| Microsoft 365 | 0 / 1 |
-| Mistral | 0 / 1 |
-| OpenAI / GPT | 0 / 1 |
-| Tavily | 0 / 1 |
-| n8n Tarif/Hosting | 0 / 1 |
+| Claude-Modell / API | 0 / 7 |
+| Copilot | 0 / 1 |
+| Gemini | 1 / 6 |
+| Langflow | 0 / 3 |
+| Microsoft 365 | 0 / 5 |
+| Mistral | 2 / 13 |
+| Ollama | 0 / 1 |
+| OpenAI / GPT | 1 / 3 |
+| Tavily | 1 / 7 |
+| n8n Tarif/Hosting | 0 / 9 |
+
+### Elouan: letzte Aussagen
+
+- 2026-12-14 · claude · Mistral: „prüfe pnukt 2 ob man mistral deckeln kann“
+- 2026-12-14 · claude · Gemini, Mistral, OpenAI / GPT, Tavily: „ich bei n8n eigentlich den workflow teilen @⁨Flo⁩ [12.12.26, 13:35:31] Jassin: hab nur einen ageneten aktuell gemini weils einfach kostenlos ist nur für die veranschaulichung am ende kann man das modell wechseln auf irge“
 
 
 ## 7 Was der Scanner nicht sieht (abfragen)
