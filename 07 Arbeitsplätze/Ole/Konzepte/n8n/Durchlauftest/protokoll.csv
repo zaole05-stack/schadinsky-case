@@ -6,7 +6,7 @@ D1;;;;;;;
 D2;;;;;;;
 E;;;;;;;
 F00;;;;;;;
-G1;;;;;;;
+G1;46;144;ja;hinweis;10 von 10 Werten richtig gelesen, kein Fehlalarm mehr. Lauf nach G2 (falsche Reihenfolge): 6 V1-Zeilen als Klärung „doppelt zu Bericht KUA-2026-1104-V2“, Hinweis-Mail. MP-03 Asbest widerspricht V2, Mail zeigt V1-Wert nicht, KI-Bewertung markiert ihn hoch. Laufzeit enthält G3 (lag noch im Ordner). Merkdatei _abgeschlossen_2026-0412 trotz 6 Klärungen neu geschrieben;4660;2550
 G2;41;50;nein;eingetragen;Korrektur ersetzt G1, Projekt war als abgeschlossen markiert und wurde trotzdem geöffnet;4660;3165
 G3;45;85;nein;eingetragen;7 von 7 Werten eingetragen (Matrix-Layout). Vorher Fehlalarme: Lauf 40 (Matrix nicht erkannt, Einheit 4.120mg/kg), Lauf 43 (KI nannte Proben nach Beschreibung statt MP-01; behoben über Labornummer);4338;3756
 G4;41;50;nein;eingetragen;Seitenumbruch in MP-03 sauber gelesen;6553;4276

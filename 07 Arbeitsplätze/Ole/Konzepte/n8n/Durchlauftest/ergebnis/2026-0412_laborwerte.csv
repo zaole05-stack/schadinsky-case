@@ -5,3 +5,9 @@ projekt_id,pruefbericht_nr,labor_auftragsnummer,probe,parameter_code,wert_roh,as
 2026-0412,KUA-2026-1104-V2,LA-26-8801,MP-03,asbest,"positiv (Chrysotil, ca. 1–5 Ma.-%)",nachgewiesen,G2_KUA-2026-1104_V2.pdf
 2026-0412,KUA-2026-1104-V2,LA-26-8801,MP-03,blei,"18,4",,G2_KUA-2026-1104_V2.pdf
 2026-0412,KUA-2026-1104-V2,LA-26-8801,MP-03,quecksilber,"< 0,1",,G2_KUA-2026-1104_V2.pdf
+2026-0412,KUA-2026-1104,LA-26-8801,MP-01,asbest,"positiv (Chrysotil, ca. 5–20 Ma.-%)",nachgewiesen,G1_KUA-2026-1104_V1.pdf
+2026-0412,KUA-2026-1104,LA-26-8801,MP-01,kmf,nicht nachgewiesen,,G1_KUA-2026-1104_V1.pdf
+2026-0412,KUA-2026-1104,LA-26-8801,MP-02,asbest,"positiv (Amosit, ca. 1–5 Ma.-%)",nachgewiesen,G1_KUA-2026-1104_V1.pdf
+2026-0412,KUA-2026-1104,LA-26-8801,MP-03,asbest,nicht nachgewiesen,nicht_nachgewiesen,G1_KUA-2026-1104_V1.pdf
+2026-0412,KUA-2026-1104,LA-26-8801,MP-03,blei,"18,4",,G1_KUA-2026-1104_V1.pdf
+2026-0412,KUA-2026-1104,LA-26-8801,MP-03,quecksilber,"< 0,1",,G1_KUA-2026-1104_V1.pdf

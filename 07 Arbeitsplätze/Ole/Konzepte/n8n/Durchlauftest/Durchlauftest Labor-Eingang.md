@@ -63,3 +63,9 @@ Ein Durchlauf des echten Workflows *Labor-Eingang (Ole) v2* (n8n, ID `X1GclAl0H6
 - Gibt es zu einem Fall eine Mail, zählt jeder Fehler darin als gemeldet. Ob die Mail den richtigen Wert nennt, prüft der Auswerter nicht. Bei Fehlern in einem gemeldeten Fall in die Mail schauen.
 - Parameternamen gelten als gleich, wenn alle Wörter des einen im anderen stehen (`PAK` = `PAK (EPA 16)`). Zwei Parameter mit fast gleichem Namen an derselben Probe können verwechselt werden. Bei Zweifeln `details.csv` ansehen.
 - Sieben Fälle aus sechs erfundenen Berichten zeigen, ob der Flow durchläuft und wo er Fehler macht. Für eine belastbare Fehlerquote reichen sie nicht.
+
+## Offene Punkte aus den Läufen
+Stand 14.12.2026. Gefunden im Durchlauftest, noch nicht behoben.
+- **Veraltete Fassung erkennen (Lauf 46):** Kommt ein Bericht nach seiner Korrektur an (G1 nach G2), sieht der Flow nicht, dass `KUA-2026-1104` die ältere Fassung von `KUA-2026-1104-V2` ist. Die alten Werte landen als Klärung in der Liste, statt abgewiesen zu werden. Die Hinweis-Mail nennt bei Doppelungen nur den alten Wert aus der Liste, nicht den neuen aus dem Bericht. Ein Widerspruch (MP-03 Asbest) fällt so nur über die KI-Bewertung auf.
+- **Archivierung im Ordnerweg (Lauf 46):** G3 lag nach Lauf 45 noch in `manuell_eingetragene_laborberichte` und wurde in Lauf 46 erneut gelesen. Folgen hatte das keine (gleiche Zeilen ersetzt), es kostet aber bei jedem Lauf einen KI-Aufruf.
+- **Abschluss trotz Klärung:** „Abschluss prüfen“ schreibt `_abgeschlossen_<projekt>.txt`, auch wenn Zeilen mit Status `klaerung` offen sind (0431, 0412 in Lauf 46).

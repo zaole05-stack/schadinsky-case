@@ -1,0 +1,7 @@
+projekt_id,pruefbericht_nr,labor_auftragsnummer,probe,parameter_code,wert_roh,asbest_befund,datei
+2026-0418,BBL-26-0592,B-2026-4410,MP-01,asbest,Spuren (Chrysotil),nachgewiesen,G3_BBL-26-0592.pdf
+2026-0418,BBL-26-0592,B-2026-4410,MP-01,pak_16,4.120,,G3_BBL-26-0592.pdf
+2026-0418,BBL-26-0592,B-2026-4410,MP-01,mkw,"1.840,5",,G3_BBL-26-0592.pdf
+2026-0418,BBL-26-0592,B-2026-4410,MP-02,asbest,nicht nachgewiesen,nicht_nachgewiesen,G3_BBL-26-0592.pdf
+2026-0418,BBL-26-0592,B-2026-4410,MP-02,pak_16,2.390,,G3_BBL-26-0592.pdf
+2026-0418,BBL-26-0592,B-2026-4410,MP-02,pcb_6,"< 0,05",,G3_BBL-26-0592.pdf

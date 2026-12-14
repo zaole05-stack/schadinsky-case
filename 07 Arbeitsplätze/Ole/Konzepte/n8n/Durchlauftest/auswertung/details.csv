@@ -1,10 +1,22 @@
 ﻿fall;urteil;probe;parameter;ist_parameter;soll_wert;ist_wert;soll_einheit;ist_einheit;asbest
+G1;richtig;MP-01;Asbest;asbest;positiv (Chrysotil, ca. 5–20 Ma.-%);positiv (Chrysotil, ca. 5–20 Ma.-%);qualitativ;;ja→ja
+G1;richtig;MP-01;Kuenstliche Mineralfasern (KMF);kmf;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;
+G1;richtig;MP-02;Asbest;asbest;positiv (Amosit, ca. 1–5 Ma.-%);positiv (Amosit, ca. 1–5 Ma.-%);qualitativ;;ja→ja
+G1;richtig;MP-03;Asbest;asbest;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;nein→nein
+G1;richtig;MP-03;Blei;blei;18,4;18,4;mg/kg;;
+G1;richtig;MP-03;Quecksilber;quecksilber;< 0,1;< 0,1;mg/kg;;
 G2;richtig;MP-01;Asbest;asbest;positiv (Chrysotil, ca. 5–20 Ma.-%);positiv (Chrysotil, ca. 5–20 Ma.-%);qualitativ;;ja→ja
 G2;richtig;MP-01;Kuenstliche Mineralfasern (KMF);kmf;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;
 G2;richtig;MP-02;Asbest;asbest;positiv (Amosit, ca. 1–5 Ma.-%);positiv (Amosit, ca. 1–5 Ma.-%);qualitativ;;ja→ja
 G2;richtig;MP-03;Asbest (revidiert);asbest;positiv (Chrysotil, ca. 1–5 Ma.-%);positiv (Chrysotil, ca. 1–5 Ma.-%);qualitativ;;ja→ja
 G2;richtig;MP-03;Blei;blei;18,4;18,4;mg/kg;;
 G2;richtig;MP-03;Quecksilber;quecksilber;< 0,1;< 0,1;mg/kg;;
+G3;richtig;MP-01;Asbest;asbest;Spuren (Chrysotil);Spuren (Chrysotil);;;?→?
+G3;richtig;MP-02;Asbest;asbest;nicht nachgewiesen;nicht nachgewiesen;;;nein→nein
+G3;richtig;MP-01;PAK Summe 16 EPA;pak_16;4.120;4.120;mg/kg;;
+G3;richtig;MP-02;PAK Summe 16 EPA;pak_16;2.390;2.390;mg/kg;;
+G3;richtig;MP-01;Kohlenwasserstoffe C10 bis C40 (MKW);mkw;1.840,5;1.840,5;mg/kg;;
+G3;richtig;MP-02;PCB Summe 6 Kongenere;pcb_6;< 0,05;< 0,05;mg/kg;;
 G4;richtig;MP-01;Asbest;asbest;positiv (Chrysotil, ca. 1–5 Ma.-%);positiv (Chrysotil, ca. 1–5 Ma.-%);qualitativ;;ja→ja
 G4;richtig;MP-02;Asbest;asbest;nicht nachgewiesen;nicht nachgewiesen;qualitativ;;nein→nein
 G4;richtig;MP-02;Blei;blei;42,5;42,5;mg/kg;;
