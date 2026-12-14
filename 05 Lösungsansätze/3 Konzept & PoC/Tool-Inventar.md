@@ -44,8 +44,8 @@ tags: [kosten, tools, poc, automatisch]
 ## 3 Je Person
 
 ### Carlo
-- **n8n**: `07 Arbeitsplätze/Carlo/Schadisnky_S50.json`
-- Mistral (Chat-Modell) · mistral-large-latest · Mistral AI: `07 Arbeitsplätze/Carlo/Schadisnky_S50.json`
+- **n8n**: `07 Arbeitsplätze/Carlo/s50/Schadisnky_S50.json`
+- Mistral (Chat-Modell) · mistral-large-latest · Mistral AI: `07 Arbeitsplätze/Carlo/s50/Schadisnky_S50.json`
 
 ### Elouan
 - openpyxl (Excel) · – · Open Source: `07 Arbeitsplätze/Elouan/Konzepte/kostenrechnung_build.py`
