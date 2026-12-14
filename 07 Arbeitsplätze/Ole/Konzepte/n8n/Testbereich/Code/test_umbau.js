@@ -136,12 +136,13 @@ e = lauf('MP-03 Blei 3.100 mg/kg\nQuecksilber 0,5 mg/kg\nZink 1.4 mg/kg',
   [M('MP-03', 'Blei', '3.100', 'mg/kg'), M('MP-03', 'Quecksilber', '0,5', 'mg/kg')]);
 ok(/nicht eindeutig lesbar/.test(e.zeilen.find(x => x.parameter_code === 'blei')?.klaerung_grund ?? ''), 'Z17 mehrdeutige Zahl -> Klärung je Zeile');
 
-// ---------- Ausgabe-Datei mit 8 Spalten (14.12., Vorgabe Ole) ----------
-// Die Datei im Projektordner hat nur diese Spalten. Die volle Zeile (Status, Grund, Version) bleibt in csv_voll für Mail und Tests.
-const SPALTEN_8 = 'projekt_id,pruefbericht_nr,labor_auftragsnummer,probe,parameter_code,wert_roh,asbest_befund,datei';
+// ---------- Ausgabe-Datei (14.12., Vorgabe Ole: 8 Spalten; 14.12. abends: dazu einheit, status, klaerung_grund) ----------
+// Die ersten 8 Spalten bleiben an ihrem Platz. Hinten hängen Einheit, Status und Klärungsgrund, damit eine Klärung
+// den nächsten Lauf übersteht. Die volle Zeile (mit Version usw.) bleibt in csv_voll für Mail und Tests.
+const SPALTEN_DATEI = 'projekt_id,pruefbericht_nr,labor_auftragsnummer,probe,parameter_code,wert_roh,asbest_befund,datei,einheit,status,klaerung_grund';
 e = lauf(G1_TEXT, G1_KI);
 const projektOut = e.out.find(o => o.json.art === 'projekt').json;
-ok(projektOut.csv.split('\n')[0] === SPALTEN_8, 'A1 Datei hat genau die 8 Spalten: ' + projektOut.csv.split('\n')[0]);
+ok(projektOut.csv.split('\n')[0] === SPALTEN_DATEI, 'A1 Datei hat die 8 Spalten und dahinter einheit, status, klaerung_grund: ' + projektOut.csv.split('\n')[0]);
 const d1 = e.datei.find(x => x.probe === 'MP-01' && x.parameter_code === 'asbest') ?? {};
 ok(d1.wert_roh === 'positiv (Chrysotil, ca. 5–20 Ma.-%)' && d1.asbest_befund === 'nachgewiesen' && d1.datei === 'G1.pdf' && d1.pruefbericht_nr === 'PB-2026-1104',
   'A2 Asbest-Zeile in der Datei: ' + JSON.stringify(d1));
@@ -161,5 +162,60 @@ const alt8 = [{ projekt_id: '2026-0412', pruefbericht_nr: 'PB-ALT', labor_auftra
 const dub = csvLesen(zuordnen({ ...r1, projekt_ordner: '2026-0412' }, alt8).find(o => o.json.art === 'projekt').json.csv_voll)
   .find(x => x.pruefbericht_nr === 'PB-2026-1104' && x.parameter_code === 'blei') ?? {};
 ok(dub.status === 'klaerung' && /doppelt zu Bericht PB-ALT/.test(dub.klaerung_grund), 'A6 Dublette gegen 8-Spalten-Zeile erkannt: ' + dub.klaerung_grund);
+
+// ---------- Status, Klärungsgrund und Einheit stehen in der Datei (14.12. abends) ----------
+// Vorher: Die Datei hatte keinen Status. Beim nächsten Lauf wurde jede Zeile mit Wert „vollstaendig“, die Klärung war weg.
+const ber = (nr, zeilen, ki) => ({ ...werte(`Prüfbericht ${nr} Projekt 2026-0412\n${zeilen}`, ki, { projekt_referenz: '2026-0412', pruefbericht_nr: nr }),
+  projekt_ordner: '2026-0412', datei: nr + '.pdf' });
+const projektVon = out => out.find(o => o.json.art === 'projekt').json;
+// A7 Nicht beauftragter Wert: Status, Grund und Einheit stehen in der gespeicherten Datei
+const B1 = ber('PB-B1', 'MP-03 Blei 18,4 mg/kg\nZink 40 mg/kg', [M('MP-03', 'Blei', '18,4', 'mg/kg'), M('MP-03', 'Zink', '40', 'mg/kg')]);
+const p1 = projektVon(zuordnen(B1));
+const zink1 = csvLesen(p1.csv).find(x => x.parameter_code === 'Zink') ?? {};
+ok(zink1.status === 'klaerung' && zink1.klaerung_grund === 'nicht beauftragt' && zink1.einheit === 'mg/kg', 'A7 Klärung mit Grund und Einheit in der Datei: ' + JSON.stringify(zink1));
+ok(csvLesen(p1.csv).find(x => x.parameter_code === 'blei')?.status === 'vollstaendig'
+  && csvLesen(p1.csv).filter(x => x.wert_roh === '').every(x => x.status === 'ausstehend'), 'A8 Datei nennt auch vollstaendig und ausstehend');
+// A9 Ein weiterer Bericht kommt, die Datei wird wieder eingelesen: Die Klärung bleibt stehen
+const B2 = ber('PB-B2', 'MP-03 Quecksilber < 0,1 mg/kg', [M('MP-03', 'Quecksilber', '< 0,1', 'mg/kg')]);
+const p2 = projektVon(zuordnen(B2, csvLesen(p1.csv)));
+const zink2 = csvLesen(p2.csv).find(x => x.parameter_code === 'Zink') ?? {};
+ok(zink2.status === 'klaerung' && zink2.klaerung_grund === 'nicht beauftragt' && p2.klaerung === 1, `A9 Klärung übersteht den nächsten Lauf: ${zink2.status}/${zink2.klaerung_grund}, Zähler ${p2.klaerung}`);
+// A10 Zwei Berichte widersprechen sich bei Asbest (wie G1 nach G2, Lauf 46): Die zweite Zeile ist Klärung
+// und bleibt es, auch wenn danach ein dritter Bericht kommt und die Datei wieder eingelesen wird.
+const N1 = ber('PB-N1', 'MP-03 Asbest nicht nachgewiesen', [M('MP-03', 'Asbest', 'nicht nachgewiesen')]);
+const N2 = ber('PB-N2', 'MP-03 Asbest positiv', [M('MP-03', 'Asbest', 'positiv')]);
+const N3 = ber('PB-N3', 'MP-03 Blei 18,4 mg/kg', [M('MP-03', 'Blei', '18,4', 'mg/kg')]);
+const q2 = projektVon(zuordnen(N2, csvLesen(projektVon(zuordnen(N1)).csv)));
+const asb = (p, nr) => csvLesen(p.csv).find(x => x.probe === 'MP-03' && x.parameter_code === 'asbest' && x.pruefbericht_nr === nr) ?? {};
+ok(asb(q2, 'PB-N2').status === 'klaerung' && asb(q2, 'PB-N2').klaerung_grund === 'doppelt zu Bericht PB-N1', 'A10 Asbest-Widerspruch steht als Klärung in der Datei: ' + JSON.stringify(asb(q2, 'PB-N2')));
+const q3 = projektVon(zuordnen(N3, csvLesen(q2.csv)));
+ok(asb(q3, 'PB-N2').status === 'klaerung' && asb(q3, 'PB-N2').klaerung_grund === 'doppelt zu Bericht PB-N1' && q3.klaerung === 1,
+  `A11 nach dem dritten Lauf weiter Klärung: ${asb(q3, 'PB-N2').status}, Zähler ${q3.klaerung}`);
+ok(asb(q3, 'PB-N1').status === 'vollstaendig' && asb(q3, 'PB-N1').asbest_befund === 'nicht_nachgewiesen', 'A12 die erste Zeile bleibt unverändert stehen');
+// A13 Einheit übersteht das Wiedereinlesen
+ok(csvLesen(q3.csv).find(x => x.parameter_code === 'blei')?.einheit === 'mg/kg'
+  && csvLesen(projektVon(zuordnen(N1, csvLesen(q3.csv))).csv).find(x => x.parameter_code === 'blei')?.einheit === 'mg/kg', 'A13 Einheit steht nach dem nächsten Lauf noch in der Datei');
+// A14 Zeile mit Wert, aber leerem Status (von Hand geleert): gilt als vollständig, nicht als „kein Status“
+const leer = [{ projekt_id: '2026-0412', pruefbericht_nr: 'PB-ALT', labor_auftragsnummer: 'X', probe: 'MP-03', parameter_code: 'quecksilber', wert_roh: '0,2',
+  asbest_befund: '', datei: 'alt.pdf', einheit: 'mg/kg', status: '', klaerung_grund: '' }];
+ok(csvLesen(projektVon(zuordnen(N3, leer)).csv).find(x => x.pruefbericht_nr === 'PB-ALT')?.status === 'vollstaendig', 'A14 leerer Status mit Wert -> vollstaendig');
+// A15 Kette bis „Abschluss prüfen“ (Fall 0412 nach Lauf 46): Die Klärungen stehen nur noch in der Datei,
+// ein neuer Bericht füllt den letzten offenen Wert. Dann steht nichts mehr aus, aber die Klärungen sind offen -> keine Merkdatei.
+// Mit der alten 8-Spalten-Datei wären die Klärungs-Zeilen hier „vollstaendig“ geworden und die Merkdatei wäre entstanden.
+const aCode = fs.readFileSync(__dirname + '/abschluss.js', 'utf8');
+const abschluss = out => new Function('$input', '$', aCode)({ all: () => [] },
+  n => ({ all: () => n === 'Zuordnen und eintragen' ? out : [] }));
+const ohneQ = G1_TEXT.split('\n').slice(1).filter(l => !/Quecksilber/.test(l)).join('\n');
+const kiOhneQ = G1_KI.filter(m => m.parameter !== 'Quecksilber');
+const V2 = ber('PB-V2', ohneQ, kiOhneQ);
+const V1 = ber('PB-V1', ohneQ, kiOhneQ);
+const V3 = ber('PB-V3', 'MP-03 Quecksilber < 0,1 mg/kg', [M('MP-03', 'Quecksilber', '< 0,1', 'mg/kg')]);
+const s1 = projektVon(zuordnen(V2));
+const s2 = projektVon(zuordnen(V1, csvLesen(s1.csv)));
+const out3 = zuordnen(V3, csvLesen(s2.csv));
+const s3 = projektVon(out3);
+ok(s1.ausstehend === 1 && s2.klaerung > 0, `A15a Vorlauf: 1 ausstehend nach V2 (${s1.ausstehend}), Klärungen nach V1 (${s2.klaerung})`);
+ok(s3.ausstehend === 0 && s3.klaerung === s2.klaerung, `A15b nach V3: nichts aussteht (${s3.ausstehend}), Klärungen aus der Datei bleiben (${s2.klaerung} -> ${s3.klaerung})`);
+ok(abschluss(out3).length === 0, 'A15c keine Merkdatei, solange Klärungen aus der Datei offen sind: ' + JSON.stringify(abschluss(out3).map(x => x.json.projektnummer)));
 console.log('FEHLER:', fehler);
 process.exitCode = fehler ? 1 : 0;

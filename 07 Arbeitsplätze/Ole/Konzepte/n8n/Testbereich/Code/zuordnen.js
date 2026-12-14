@@ -19,9 +19,12 @@ const SPALTEN = ['projekt_id', 'pruefbericht_nr', 'labor', 'labor_auftragsnummer
   'wert_art', 'wert_zahl', 'seite', 'im_laborauftrag', 'quelle', 'datei', 'eingang', 'eingetragen_am', 'ki',
   'status', 'medium_labor', 'bezug', 'bg', 'faserart', 'gehaltsklasse', 'pruefbericht_datum', 'material',
   'version', 'asbest_befund', 'verfahren_labor', 'klaerung_grund'];
-// 14.12. (Vorgabe Ole): Die Datei im Projektordner hat nur diese 8 Spalten. Die volle Zeile mit Status, Klärungsgrund
-// und Version gibt es weiter als csv_voll im Ausgang des Knotens (für Prüfung und Tests), gespeichert wird sie nicht.
-const AUSGABE = ['projekt_id', 'pruefbericht_nr', 'labor_auftragsnummer', 'probe', 'parameter_code', 'wert_roh', 'asbest_befund', 'datei'];
+// 14.12. (Vorgabe Ole): Die Datei im Projektordner hat nur wenige Spalten. Die volle Zeile mit Version usw. gibt es
+// weiter als csv_voll im Ausgang des Knotens (für Prüfung und Tests), gespeichert wird sie nicht.
+// 14.12. abends: Hinter den 8 Spalten stehen einheit, status und klaerung_grund. Ohne sie wurde beim nächsten Lauf
+// jede Zeile mit Wert „vollstaendig“ und eine offene Klärung ging verloren (Durchlauftest, Projekt 2026-0412).
+const AUSGABE = ['projekt_id', 'pruefbericht_nr', 'labor_auftragsnummer', 'probe', 'parameter_code', 'wert_roh', 'asbest_befund', 'datei',
+  'einheit', 'status', 'klaerung_grund'];
 
 // Runde 4 (Si4): Ein Feld, das mit =, +, @, Tab oder CR beginnt, würde Excel als Formel lesen. Davor kommt ein Hochkomma.
 // Ein „-“ am Anfang nur, wenn keine Zahl folgt („-0,5“ bleibt eine Zahl, ein einzelnes „-“ bleibt „keine Einheit“).
@@ -69,8 +72,8 @@ const mediumLabor = s => (/feststoff/i.test(s ?? '') ? 'feststoff' : /eluat/i.te
 const aufVertrag = z => {
   const { medium, ...n } = z;
   if (n.medium_labor === undefined) n.medium_labor = mediumLabor(medium);
-  // 8-Spalten-Datei hat keinen Status: leerer Wert = ausstehend (wird neu berechnet), sonst vollständig.
-  if (n.status === undefined) n.status = n.wert_roh === '' ? 'ausstehend' : 'vollstaendig';
+  // Alte 8-Spalten-Datei oder geleertes Statusfeld: leerer Wert = ausstehend (wird neu berechnet), sonst vollständig.
+  if (!n.status) n.status = n.wert_roh === '' ? 'ausstehend' : 'vollstaendig';
   if (n.status === 'eingetragen') {
     const fremd = n.im_laborauftrag === 'nein';
     n.status = fremd ? 'klaerung' : 'vollstaendig';

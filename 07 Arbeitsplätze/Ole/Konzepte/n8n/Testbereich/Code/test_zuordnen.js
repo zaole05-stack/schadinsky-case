@@ -1,5 +1,5 @@
 // Test für zuordnen.js: node test_zuordnen.js
-// 14.12.: Die Datei im Projektordner hat nur 8 Spalten (test_umbau.js A1–A6). Diese Tests prüfen die volle Zeile in csv_voll.
+// 14.12.: Die Datei im Projektordner hat nur 11 Spalten (test_umbau.js A1–A14). Diese Tests prüfen die volle Zeile in csv_voll.
 const fs = require('fs');
 const code = fs.readFileSync(__dirname + '/zuordnen.js', 'utf8');
 const bauav = `datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am

@@ -48,4 +48,8 @@ o=run('abschluss.js',it([{id:'x'},{id:'y'},{id:'z'}]),n=>({all:()=>n==='Zuordnen
 ok(o.length===1&&o[0].json.datei_name==='_abgeschlossen_2026-0412.txt'&&o[0].json.projektnummer==='2026-0412'&&/löschen/.test(o[0].json.inhalt),'AB5 Merkdatei nur bei 0 ausstehend '+JSON.stringify(o));
 o=run('abschluss.js',it([]),n=>({all:()=>[{json:{art:'projekt',projektnummer:'A/B',zeilen:1,ausstehend:0}}]}));
 ok(o.length===1&&o[0].json.datei_name==='_abgeschlossen_A-B.txt','AB6 Dateiname ohne Sonderzeichen '+JSON.stringify(o));
+// 14.12. abends: Offene Klärung verhindert den Abschluss (Lauf 46: Merkdatei trotz 6 Klärungen).
+o=run('abschluss.js',it([]),n=>({all:()=>[{json:{art:'projekt',projektnummer:'2026-0412',zeilen:12,ausstehend:0,klaerung:6}},{json:{art:'projekt',projektnummer:'2026-0439',zeilen:10,ausstehend:0,klaerung:0}}]}));
+ok(o.length===1&&o[0].json.projektnummer==='2026-0439','AB7 keine Merkdatei, solange eine Klärung offen ist '+JSON.stringify(o.map(x=>x.json.projektnummer)));
+ok(/Klärung/.test(o[0]?.json.inhalt??''),'AB8 Merkdatei nennt auch „keine offene Klärung“');
 console.log('FEHLER:',bad);
