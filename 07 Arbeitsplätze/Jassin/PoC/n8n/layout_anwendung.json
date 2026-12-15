@@ -1,0 +1,296 @@
+{
+ "Abschnitt: Eingang": {
+  "p": [
+   -784,
+   -624
+  ],
+  "w": 544,
+  "h": 2040
+ },
+ "Abschnitt 1": {
+  "p": [
+   -112,
+   -48
+  ],
+  "w": 1060,
+  "h": 400
+ },
+ "Abschnitt 2": {
+  "p": [
+   1008,
+   -800
+  ],
+  "w": 1120,
+  "h": 864
+ },
+ "Abschnitt 3": {
+  "p": [
+   2208,
+   -400
+  ],
+  "w": 732,
+  "h": 720
+ },
+ "Abschnitt 4": {
+  "p": [
+   2208,
+   368
+  ],
+  "w": 1548,
+  "h": 616
+ },
+ "Abschnitt 5": {
+  "p": [
+   -16,
+   848
+  ],
+  "w": 1640,
+  "h": 560
+ },
+ "Aufruf aus Flos Workflow": {
+  "p": [
+   -608,
+   128
+  ]
+ },
+ "Blanco öffnet das Formular": {
+  "p": [
+   -576,
+   1104
+  ]
+ },
+ "Messungen sammeln": {
+  "p": [
+   -48,
+   128
+  ]
+ },
+ "Regeln laden": {
+  "p": [
+   144,
+   128
+  ]
+ },
+ "Fälle laden": {
+  "p": [
+   352,
+   128
+  ]
+ },
+ "Grenzwerte ermitteln und vergleichen": {
+  "p": [
+   544,
+   128
+  ]
+ },
+ "Lücken für den Agenten?": {
+  "p": [
+   784,
+   128
+  ]
+ },
+ "Lücken an den Agenten": {
+  "p": [
+   1056,
+   -416
+  ]
+ },
+ "Je Lücke einzeln": {
+  "p": [
+   1200,
+   -672
+  ]
+ },
+ "Recherche-Agent": {
+  "p": [
+   1392,
+   -448
+  ]
+ },
+ "Google Gemini Chat Model": {
+  "p": [
+   1280,
+   -208
+  ]
+ },
+ "tavily_suche": {
+  "p": [
+   1456,
+   -96
+  ]
+ },
+ "Antwortformat": {
+  "p": [
+   1664,
+   -192
+  ]
+ },
+ "Agent-Wächter": {
+  "p": [
+   1680,
+   -672
+  ]
+ },
+ "Pause (Gemini-Limit)": {
+  "p": [
+   1888,
+   -672
+  ]
+ },
+ "Vorschläge einsetzen": {
+  "p": [
+   1968,
+   -400
+  ]
+ },
+ "Ergebnis": {
+  "p": [
+   2256,
+   144
+  ]
+ },
+ "Lernspeicher: neue Fälle": {
+  "p": [
+   2480,
+   -240
+  ]
+ },
+ "Fälle merken": {
+  "p": [
+   2720,
+   -240
+  ]
+ },
+ "Lernspeicher: Kandidaten": {
+  "p": [
+   2480,
+   -80
+  ]
+ },
+ "Kandidaten merken": {
+  "p": [
+   2720,
+   -80
+  ]
+ },
+ "Ausgabe (JSON)": {
+  "p": [
+   2480,
+   144
+  ]
+ },
+ "PL meldet Korrektur": {
+  "p": [
+   -704,
+   688
+  ]
+ },
+ "Formular in Korrektur umwandeln": {
+  "p": [
+   -448,
+   688
+  ]
+ },
+ "Korrektur prüfen": {
+  "p": [
+   2256,
+   704
+  ]
+ },
+ "Gültig?": {
+  "p": [
+   2544,
+   576
+  ]
+ },
+ "Zeile für gw_kandidaten": {
+  "p": [
+   2768,
+   560
+  ]
+ },
+ "Kandidat speichern": {
+  "p": [
+   3008,
+   560
+  ]
+ },
+ "Antwort an die PL": {
+  "p": [
+   2544,
+   800
+  ]
+ },
+ "Rückmeldung an die PL": {
+  "p": [
+   3104,
+   800
+  ]
+ },
+ "Mail an Blanco vorbereiten": {
+  "p": [
+   3328,
+   560
+  ]
+ },
+ "Mail an Blanco": {
+  "p": [
+   3536,
+   560
+  ]
+ },
+ "Kandidaten laden": {
+  "p": [
+   48,
+   1104
+  ]
+ },
+ "Kandidaten auswählen": {
+  "p": [
+   304,
+   1104
+  ]
+ },
+ "Kandidaten prüfen": {
+  "p": [
+   592,
+   1104
+  ]
+ },
+ "Entscheidungen umsetzen": {
+  "p": [
+   880,
+   1104
+  ]
+ },
+ "Regeln als Zeilen": {
+  "p": [
+   1152,
+   960
+  ]
+ },
+ "Regeln speichern": {
+  "p": [
+   1360,
+   960
+  ]
+ },
+ "Status als Zeilen": {
+  "p": [
+   1152,
+   1104
+  ]
+ },
+ "Status speichern": {
+  "p": [
+   1360,
+   1104
+  ]
+ },
+ "Fertig": {
+  "p": [
+   1152,
+   1248
+  ]
+ }
+}

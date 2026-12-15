@@ -4,8 +4,8 @@
     {
       "parameters": {
         "content": "## Eingang\n**Drei Eingänge:**\n- *Aufruf aus Flos Workflow*: Messungen (je Messung ein Item) → Abschnitt 1–3\n**Die PL** meldet Korrekturen im Formular *PL meldet Korrektur* → Abschnitt 4. **Blanco** prüft im Formular unten → Abschnitt 5. Formulare nur mit Basic Auth aktivieren.\n\n**Anwendung für echte Daten.** Testfälle und Testauswertung stehen im Workflow *… / Test*.\nSchnittstellen: Notiz *JSON-Schnittstelle Grenzwert-Pfad*.",
-        "height": 1560,
-        "width": 480,
+        "height": 2040,
+        "width": 544,
         "color": 7
       },
       "id": "1cec65de-cdce-53ce-a8b2-2e7e08561d3e",
@@ -13,8 +13,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -720,
-        -400
+        -784,
+        -624
       ]
     },
     {
@@ -29,15 +29,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        -160
+        -112,
+        -48
       ]
     },
     {
       "parameters": {
         "content": "## 2 Recherche-Agent (nur bei unbekanntem Parameter)\nGemini + Tavily, nur amtliche Seiten, je Lücke einzeln mit Pause. Der Wächter prüft URL, Zitat, Zahl und Einheit. Vorschläge bleiben *Prüfung erforderlich*.",
-        "height": 720,
-        "width": 1040,
+        "height": 864,
+        "width": 1120,
         "color": 6
       },
       "id": "240db0d4-f314-54ee-aea4-9c79a0bf5b45",
@@ -45,15 +45,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1100,
-        -440
+        1008,
+        -800
       ]
     },
     {
       "parameters": {
         "content": "## 3 Ergebnis, Lernspeicher, Ausgabe\nNeue Fall-Kombinationen → *gw_faelle*. Lücken und Agent-Vorschläge → *gw_kandidaten*.\n**Ausgabe (JSON)** geht zurück an Flo (je Messung ein Item).",
         "height": 720,
-        "width": 700,
+        "width": 732,
         "color": 4
       },
       "id": "ca5deb39-a3c7-5ad1-b946-93a620ef3d1f",
@@ -61,15 +61,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2180,
-        -440
+        2208,
+        -400
       ]
     },
     {
       "parameters": {
         "content": "## 4 Korrektur der Projektleitung\nDie PL meldet eine falsche Bewertung im Formular. Der Workflow prüft die Angaben und legt sie als **offenen Kandidaten** in *gw_kandidaten* ab. Wird nie direkt zur Regel. Die PL sieht das Ergebnis auf der Abschlussseite.\n**Mail an Blanco** bei neuen Kandidaten (auch aus Abschnitt 3). Ausgeschaltet, bis ein Gmail-Konto verbunden und die Adresse eingetragen ist.",
-        "height": 360,
-        "width": 1180,
+        "height": 616,
+        "width": 1548,
         "color": 3
       },
       "id": "5c797842-2362-54ed-b71d-227688986c0d",
@@ -77,14 +77,14 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        300
+        2208,
+        368
       ]
     },
     {
       "parameters": {
         "content": "## 5 Kandidaten bestätigen (Blanco, etwa wöchentlich)\nHöchstens 10 Kandidaten, gleiche Korrekturen zusammengefasst. Bestätigt → Regel in *gw_regeln*: Korrektur = Fallregel H5 (hebt höchstens auf *Prüfung erforderlich*), Agent-Vorschlag = Grenzwert mit Quelle.",
-        "height": 480,
+        "height": 560,
         "width": 1640,
         "color": 2
       },
@@ -93,8 +93,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        700
+        -16,
+        848
       ]
     },
     {
@@ -106,8 +106,8 @@
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
       "position": [
-        -680,
-        140
+        -608,
+        128
       ]
     },
     {
@@ -129,8 +129,8 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.3,
       "position": [
-        -680,
-        900
+        -576,
+        1104
       ],
       "webhookId": "ce9f8428-580d-5a13-9bcd-24b2e89203e5"
     },
@@ -143,8 +143,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        60,
-        60
+        -48,
+        128
       ]
     },
     {
@@ -163,8 +163,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        260,
-        60
+        144,
+        128
       ],
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -186,8 +186,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        460,
-        60
+        352,
+        128
       ],
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -202,8 +202,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        660,
-        60
+        544,
+        128
       ]
     },
     {
@@ -235,8 +235,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        900,
-        60
+        784,
+        128
       ]
     },
     {
@@ -248,8 +248,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1140,
-        -100
+        1056,
+        -416
       ]
     },
     {
@@ -262,8 +262,8 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        1260,
-        -300
+        1200,
+        -672
       ]
     },
     {
@@ -283,8 +283,8 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        1400,
-        -100
+        1392,
+        -448
       ],
       "onError": "continueRegularOutput"
     },
@@ -302,7 +302,7 @@
       "typeVersion": 1,
       "position": [
         1280,
-        140
+        -208
       ]
     },
     {
@@ -322,8 +322,8 @@
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.2,
       "position": [
-        1460,
-        140
+        1456,
+        -96
       ]
     },
     {
@@ -337,8 +337,8 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        1640,
-        140
+        1664,
+        -192
       ]
     },
     {
@@ -350,8 +350,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1740,
-        -100
+        1680,
+        -672
       ]
     },
     {
@@ -364,8 +364,8 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1860,
-        -300
+        1888,
+        -672
       ],
       "webhookId": "cae91876-54aa-5304-9f2b-a3964c9a9e49"
     },
@@ -378,8 +378,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1980,
-        -100
+        1968,
+        -400
       ]
     },
     {
@@ -391,8 +391,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2220,
-        60
+        2256,
+        144
       ]
     },
     {
@@ -404,8 +404,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2440,
-        -280
+        2480,
+        -240
       ]
     },
     {
@@ -432,8 +432,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2680,
-        -280
+        2720,
+        -240
       ],
       "onError": "continueRegularOutput"
     },
@@ -446,8 +446,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2440,
-        -120
+        2480,
+        -80
       ]
     },
     {
@@ -474,8 +474,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        2680,
-        -120
+        2720,
+        -80
       ],
       "onError": "continueRegularOutput"
     },
@@ -488,8 +488,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2440,
-        100
+        2480,
+        144
       ]
     },
     {
@@ -635,8 +635,8 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.3,
       "position": [
-        -680,
-        520
+        -704,
+        688
       ],
       "webhookId": "b1e01ec9-c520-55fa-9c4b-f0ddcb67fd71"
     },
@@ -649,8 +649,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -460,
-        520
+        -448,
+        688
       ]
     },
     {
@@ -662,8 +662,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        60,
-        480
+        2256,
+        704
       ]
     },
     {
@@ -697,8 +697,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        280,
-        420
+        2544,
+        576
       ]
     },
     {
@@ -710,8 +710,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        500,
-        420
+        2768,
+        560
       ]
     },
     {
@@ -738,8 +738,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        720,
-        420
+        3008,
+        560
       ],
       "onError": "continueRegularOutput"
     },
@@ -752,8 +752,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        500,
-        580
+        2544,
+        800
       ]
     },
     {
@@ -768,8 +768,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        940,
-        580
+        3104,
+        800
       ],
       "webhookId": "2d2a6280-5c0f-5d08-85f3-408433d6f0c7",
       "onError": "continueRegularOutput"
@@ -783,8 +783,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        940,
-        420
+        3328,
+        560
       ]
     },
     {
@@ -802,8 +802,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1160,
-        420
+        3536,
+        560
       ],
       "disabled": true,
       "onError": "continueRegularOutput"
@@ -824,8 +824,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        60,
-        920
+        48,
+        1104
       ],
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -840,8 +840,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        280,
-        920
+        304,
+        1104
       ]
     },
     {
@@ -860,8 +860,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        720,
-        840
+        592,
+        1104
       ],
       "webhookId": "71207347-22c7-5bf9-93fe-913cfe099be1"
     },
@@ -874,8 +874,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        940,
-        920
+        880,
+        1104
       ]
     },
     {
@@ -887,8 +887,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1160,
-        820
+        1152,
+        960
       ]
     },
     {
@@ -915,8 +915,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1380,
-        820
+        1360,
+        960
       ],
       "onError": "continueRegularOutput"
     },
@@ -929,8 +929,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1160,
-        960
+        1152,
+        1104
       ]
     },
     {
@@ -967,8 +967,8 @@
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1380,
-        960
+        1360,
+        1104
       ],
       "onError": "continueRegularOutput"
     },
@@ -984,8 +984,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.5,
       "position": [
-        1380,
-        1080
+        1152,
+        1248
       ],
       "webhookId": "90852e5c-d5f1-5736-b821-242f076243a5",
       "onError": "continueRegularOutput"

@@ -417,6 +417,15 @@ for quelle, arten in connections.items():
             for z in ziele:
                 assert z["node"] in namen, z["node"]
 
+# Anwendung: Jassins Layout aus n8n übernehmen (layout_anwendung.json, Export der Positionen), neue Knoten behalten ihre Bauposition
+if ANWENDUNG and (HIER / "layout_anwendung.json").exists():
+    layout = json.loads((HIER / "layout_anwendung.json").read_text(encoding="utf-8"))
+    for n in nodes:
+        if n["name"] in layout:
+            n["position"] = layout[n["name"]]["p"]
+            if "w" in layout[n["name"]]:
+                n["parameters"]["width"], n["parameters"]["height"] = layout[n["name"]]["w"], layout[n["name"]]["h"]
+
 workflow = {"name": NAME, "nodes": nodes, "connections": connections,
             "settings": {"executionOrder": "v1"}, "pinData": {}}
 
