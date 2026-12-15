@@ -17,7 +17,7 @@ tags: [kosten, tools, poc, automatisch]
 | Langflow | Ole | 2 |
 | n8n | Carlo | 2 |
 | n8n | Flo | 2 |
-| n8n | Jassin | 4 |
+| n8n | Jassin | 5 |
 | n8n | Ole | 2 |
 | n8n | Team (außerhalb 07) | 1 |
 
@@ -28,10 +28,10 @@ tags: [kosten, tools, poc, automatisch]
 | Claude (Chat-Modell) | claude-sonnet-5 | Anthropic | API, pro Token | Ole | 1 |
 | Claude (Dokument/PDF) | claude-sonnet-5 | Anthropic | API, pro Token | Ole | 1 |
 | Claude SDK | – | Anthropic | API, pro Token | Ole | 3 |
-| Gemini (Chat-Modell) | models/gemini-3.5-flash-lite | Google | API, pro Token (Gratis-Kontingent möglich) | Jassin | 3 |
+| Gemini (Chat-Modell) | models/gemini-3.5-flash-lite | Google | API, pro Token (Gratis-Kontingent möglich) | Jassin | 4 |
 | GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Flo | 1 |
 | GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Jassin | 1 |
-| Gmail | – | Google | Workspace-Lizenz | Jassin | 3 |
+| Gmail | – | Google | Workspace-Lizenz | Jassin | 4 |
 | Langflow (Komponente) | – | Langflow / DataStax | Open Source; Hosting offen | Ole | 3 |
 | Microsoft Graph | – | Microsoft 365 | M365-Lizenz | Team (außerhalb 07) | 1 |
 | Mistral (Chat-Modell) | magistral-medium-latest | Mistral AI | API, pro Token | Ole | 1 |
@@ -41,7 +41,7 @@ tags: [kosten, tools, poc, automatisch]
 | OneDrive | – | Microsoft 365 | M365-Lizenz | Ole | 1 |
 | OneDrive | – | Microsoft 365 | M365-Lizenz | Team (außerhalb 07) | 1 |
 | Outlook | – | Microsoft 365 | M365-Lizenz | Ole | 2 |
-| Tavily (Websuche) | – | Tavily | API, pro Suche (Gratis-Kontingent möglich) | Jassin | 4 |
+| Tavily (Websuche) | – | Tavily | API, pro Suche (Gratis-Kontingent möglich) | Jassin | 5 |
 | openpyxl (Excel) | – | Open Source | kostenlos | Elouan | 1 |
 | openpyxl (Excel) | – | Open Source | kostenlos | Ole | 2 |
 | pytest (Tests) | – | Open Source | kostenlos | Ole | 2 |
@@ -61,11 +61,11 @@ tags: [kosten, tools, poc, automatisch]
 - GitHub (Dateien laden) · – · GitHub: `07 Arbeitsplätze/Jassin/PoC/n8n/Vorlage – Schadinsky - F00 - erster Durchlauf (Flo).json`
 
 ### Jassin
-- **n8n**: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Schadinsky – F00 – mit Grenzwert-Pfad (Jassin).json`
-- Gemini (Chat-Modell) · models/gemini-3.5-flash-lite · Google: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`
+- **n8n**: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Schadinsky – F00 – mit Grenzwert-Pfad (Jassin).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/export/Jassin – Grenzwerte ermitteln und vergleichen (n8n-Export 15.12.2026).json`
+- Gemini (Chat-Modell) · models/gemini-3.5-flash-lite · Google: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/export/Jassin – Grenzwerte ermitteln und vergleichen (n8n-Export 15.12.2026).json`
 - GitHub (Dateien laden) · – · GitHub: `07 Arbeitsplätze/Jassin/PoC/n8n/Schadinsky – F00 – mit Grenzwert-Pfad (Jassin).json`
-- Gmail · – · Google: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`
-- Tavily (Websuche) · – · Tavily: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/bauen.py`
+- Gmail · – · Google: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/export/Jassin – Grenzwerte ermitteln und vergleichen (n8n-Export 15.12.2026).json`
+- Tavily (Websuche) · – · Tavily: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/bauen.py`; `07 Arbeitsplätze/Jassin/PoC/n8n/export/Jassin – Grenzwerte ermitteln und vergleichen (n8n-Export 15.12.2026).json`
 
 ### Ole
 - **Langflow**: `07 Arbeitsplätze/Ole/PoC-Test/TEST Laborwerte Langflow.json`; `07 Arbeitsplätze/Ole/PoC/langflow/Laborwerte-Workflow.json`
@@ -101,12 +101,12 @@ Anzahl Erwähnungen in den Notizen der Arbeitsplätze. Hinweis, wo man nachfrage
 | Azure |  |  |  | 9 |
 | Claude | 2 | 4 |  | 77 |
 | Copilot |  |  |  | 10 |
-| Gemini |  |  | 15 | 2 |
+| Gemini |  |  | 16 | 2 |
 | Langflow |  |  |  | 30 |
 | Mistral | 22 |  | 1 | 40 |
 | OpenAI / GPT |  |  |  | 10 |
 | Power Automate |  |  |  | 31 |
-| Tavily |  |  | 12 |  |
+| Tavily |  |  | 13 |  |
 | n8n Cloud | 6 |  |  | 8 |
 
 ## 6 Aus Chats (Claude Code / Codex)
