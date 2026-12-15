@@ -18,6 +18,7 @@ const ZUORDNUNG = [
   ['Eingang', ['jsCode'], 'eingang.js'],
   ['Ordner-Datei aufbereiten', ['jsCode'], 'ordner.js'],
   ['Nur manuelle Ablage', ['jsCode'], 'manuell.js'],
+  ['Excel-Blätter finden', ['jsCode'], 'excel.js'],
   ['Text vereinheitlichen', ['jsCode'], 'text.js'],
   ['Claude liest PDF', ['text'], 'prompt_claude_pdf.txt'],
   ['Claude-Antwort lesen', ['jsCode'], 'claude_antwort.js'],

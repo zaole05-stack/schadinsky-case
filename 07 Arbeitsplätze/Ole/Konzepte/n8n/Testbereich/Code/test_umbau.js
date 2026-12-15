@@ -123,6 +123,69 @@ a = e.zeilen.find(x => x.probe === 'MP-01' && x.parameter_code === 'asbest') ?? 
 ok(e.r.status === 'gelesen', 'Z12 undeutbarer Wert sperrt den Bericht nicht');
 ok(a.status === 'klaerung' && /KI schlägt nachgewiesen vor/.test(a.klaerung_grund), 'Z13 Vorschlag der KI in klaerung_grund: ' + a.klaerung_grund);
 
+// 14.12. abends: Ein Fasername hinter einer Verneinung ist kein Nachweis („Chrysotil: negativ“ wurde still „nachgewiesen“).
+// Der Code deutet solche Texte nicht selbst, die Zeile geht in die Klärung, egal was die KI dazu sagt.
+const asbestZeile = (wert, befundKi) => {
+  const r = lauf('MP-01 Asbest ' + wert, [M('MP-01', 'Asbest', wert, '', befundKi ? { befund: befundKi } : {})]);
+  return { ...(r.zeilen.find(x => x.probe === 'MP-01' && x.parameter_code === 'asbest') ?? {}), hinweis: r.hinweis };
+};
+for (const wert of ['Chrysotil: negativ', 'kein Chrysotil', 'Chrysotil nicht nachgewiesen', 'frei von Chrysotil', 'ohne Amosit'])
+  for (const befundKi of [null, 'unklar', 'nachgewiesen', 'nicht_nachgewiesen']) {
+    a = asbestZeile(wert, befundKi);
+    ok(a.status === 'klaerung' && a.asbest_befund === 'unklar' && !!a.hinweis,
+      `Z18 „${wert}“, KI sagt ${befundKi}: Klärung mit Hinweis-Mail, nie still (ist ${a.asbest_befund}/${a.status})`);
+  }
+// Grenze der Änderung: Fasername ohne Verneinung bleibt ein Nachweis, „kein … nachgewiesen“ mit Fasername bleibt Klärung
+a = asbestZeile('Chrysotil');
+ok(a.asbest_befund === 'nachgewiesen' && a.status === 'vollstaendig', 'Z19 Fasername ohne Verneinung bleibt nachgewiesen: ' + a.asbest_befund + '/' + a.status);
+a = asbestZeile('kein Chrysotil nachgewiesen');
+ok(a.status === 'klaerung' && a.asbest_befund === 'unklar', 'Z20 „kein Chrysotil nachgewiesen“ bleibt Klärung (wird nicht still „nicht nachgewiesen“): ' + a.asbest_befund + '/' + a.status);
+// Umgekehrte Richtung: Hauptwert beginnt mit „nicht nachgewiesen“ oder „negativ“, nennt danach aber einen Nachweis
+for (const wert of ['nicht nachgewiesen (Putz); nachgewiesen (Spachtel)', 'negativ (Putz), positiv (Kleber)'])
+  for (const befundKi of [null, 'nicht_nachgewiesen']) {
+    a = asbestZeile(wert, befundKi);
+    ok(a.status === 'klaerung' && a.asbest_befund === 'unklar' && /Widerspruch/.test(a.klaerung_grund ?? ''),
+      `Z21 „${wert}“, KI sagt ${befundKi}: Widerspruch -> Klärung (ist ${a.asbest_befund}/${a.status})`);
+  }
+a = asbestZeile('nicht nachgewiesen (Nachweisgrenze 0,1 Ma.-%)');
+ok(a.asbest_befund === 'nicht_nachgewiesen' && a.status === 'vollstaendig', 'Z22 „nicht nachgewiesen“ mit Zusatz ohne Nachweis bleibt nicht_nachgewiesen: ' + a.asbest_befund + '/' + a.status);
+
+// Text-Weg: „KI liest Bericht“ bricht ab und liefert nur eine Fehlermeldung (Knoten läuft mit „bei Fehler weiter“).
+// Daraus wird ein Problemfall mit klarem Grund, nicht nur „Keine Messwerte erkannt“.
+{
+  const meta = { json: { dateiname: 'G1.csv', text: G1_TEXT }, binary: {} };
+  const $w = n => n === 'KI wählen' ? { first: () => ({ json: { ki: 'claude' } }) } : { itemMatching: () => meta };
+  for (const [fehlerFeld, name] of [['Failed to parse. Text: "{\\"messungen\\": [{\\"probe\\": \\"MP-01\\"" ' + 'x'.repeat(400), 'Text'], [{ message: 'Request timed out' }, 'Objekt']]) {
+    const r = wF({ all: () => [{ json: { error: fehlerFeld } }] }, $w)[0].json;
+    ok(r.status === 'problem' && /^Antwort der KI nicht lesbar/.test(r.probleme[0] ?? ''), `W8 Fehler aus dem KI-Schritt (${name}) -> Problemfall mit Grund: ` + (r.probleme[0] ?? '').slice(0, 80));
+    ok((r.probleme[0] ?? '').length < 220 && r.messungen.length === 0, `W9 Fehlermeldung (${name}) gekürzt, keine Werte verwendet (Länge ${(r.probleme[0] ?? '').length})`);
+  }
+  const r = wF({ all: () => [{ json: { output: { messungen: G1_KI }, error: 'alt' } }] }, $w)[0].json;
+  ok(r.status === 'gelesen', 'W10 mit Antwort der KI zählt die Antwort, nicht das Fehlerfeld');
+}
+
+// Kette: Was „Zuordnen“ zu Asbest und Doppelungen meldet, stuft „Bewertung anhängen“ immer mindestens „hoch“ ein,
+// auch wenn die KI „niedrig“ sagt oder ausfällt. Geprüft mit den echten Texten, damit beide Dateien zusammenpassen.
+{
+  const bF = new Function('$input', '$', fs.readFileSync(__dirname + '/bewertung.js', 'utf8'));
+  const niedrig = { dringlichkeit: 'niedrig', zusammenfassung: '', bewertungen: [] };
+  const stufe = (probleme, ausgabe) => bF({ all: () => [{ json: ausgabe }] }, () => ({ itemMatching: () => ({ json: { probleme }, binary: {} }) }))[0].json.dringlichkeit;
+  const faelle = [
+    ['Widerspruch im Bericht', lauf('MP-01 Asbest nicht nachgewiesen\nAsbest Faserart Chrysotil', [M('MP-01', 'Asbest', 'nicht nachgewiesen'), M('MP-01', 'Asbest Faserart', 'Chrysotil')]).hinweis],
+    ['KI gegen Text', lauf('MP-01 Asbest positiv', [M('MP-01', 'Asbest', 'positiv', '', { befund: 'nicht_nachgewiesen' })]).hinweis],
+    ['Befund unklar', lauf('MP-01 Asbest Chrysotil: negativ', [M('MP-01', 'Asbest', 'Chrysotil: negativ')]).hinweis],
+  ];
+  const erst = zuordnen({ ...werte('Prüfbericht PB-D1 Projekt 2026-0412\nMP-03 Blei 18,4 mg/kg', [M('MP-03', 'Blei', '18,4', 'mg/kg')], { projekt_referenz: '2026-0412', pruefbericht_nr: 'PB-D1' }), projekt_ordner: '2026-0412' });
+  const zweit = zuordnen({ ...werte('Prüfbericht PB-D2 Projekt 2026-0412\nMP-03 Blei 19,9 mg/kg', [M('MP-03', 'Blei', '19,9', 'mg/kg')], { projekt_referenz: '2026-0412', pruefbericht_nr: 'PB-D2' }), projekt_ordner: '2026-0412' },
+    csvLesen(erst.find(o => o.json.art === 'projekt').json.csv_voll));
+  faelle.push(['Doppelung', zweit.find(o => o.json.art === 'problem')]);
+  for (const [name, hinweis] of faelle) {
+    const probleme = hinweis?.json.probleme ?? [];
+    ok(probleme.length > 0 && stufe(probleme, { output: niedrig }) === 'hoch', `B1 ${name}: KI sagt niedrig -> hoch (${probleme.join(' | ').slice(0, 90)})`);
+    ok(probleme.length > 0 && stufe(probleme, { error: 'timeout' }) === 'hoch', `B2 ${name}: KI fällt aus -> hoch statt unklar`);
+  }
+}
+
 // Ein falscher Wert: nur diese Zeile Klärung, die anderen werden eingetragen
 e = lauf('MP-03 Asbest nicht nachgewiesen\nBlei 18,4 mg/kg\nQuecksilber < 0,1 mg/kg',
   [M('MP-03', 'Asbest', 'nicht nachgewiesen'), M('MP-03', 'Blei', '81,4', 'mg/kg'), M('MP-03', 'Quecksilber', '< 0,1', 'mg/kg')]);

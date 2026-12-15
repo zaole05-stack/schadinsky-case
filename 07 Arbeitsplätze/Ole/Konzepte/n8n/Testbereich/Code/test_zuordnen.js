@@ -274,4 +274,29 @@ ok(zz.status === 'klaerung' && zz.klaerung_grund === 'nicht beauftragt', 'DV12 a
 out = lauf([bericht({ messungen: [m('P-030', 'Asbest', 'nicht nachgewiesen'), m('P-031', 'PCB (Summe 6)', '86')] })]);
 ok(out[0].json.klaerung === 1 && out[0].json.ausstehend === 3, 'DV13 Zähler klaerung und ausstehend: ' + out[0].json.klaerung + '/' + out[0].json.ausstehend);
 
+// H1 (Lauf 52, 14.12.): Hinweis aus „Werte prüfen“ (angekündigte Probe). Der Bericht wird eingetragen,
+// die beauftragte Probe bleibt „ausstehend“, der Hinweis steht in der Hinweis-Mail.
+const H1_HINWEIS = 'Probe P-031: laut Bericht folgen die Werte später';
+out = lauf([bericht({ hinweise: [H1_HINWEIS] })]);
+ok(out[0].json.art === 'projekt' && out[0].json.ausstehend === 2, 'H1 Bericht mit Hinweis wird eingetragen, P-031 bleibt ausstehend');
+ok(out[1]?.json.status === 'hinweis' && out[1].json.eingetragen === true && out[1].json.probleme.includes(H1_HINWEIS), 'H1 Hinweis aus „Werte prüfen“ steht in der Hinweis-Mail: ' + JSON.stringify(out[1]?.json.probleme));
+
+// H5 (Lauf 52, 14.12.): Bezug im Bericht gegen den Auftrag. Originalsubstanz statt Trockenmasse -> Klärung.
+const mitBezug = (asbest, pak) => [{ ...m('P-030', 'Asbest', 'nicht nachgewiesen'), bezug: asbest }, { ...m('P-034', 'PAK (EPA 16)', '3,1'), bezug: pak }];
+out = lauf([bericht({ messungen: mitBezug(null, 'OS') })]);
+zz = wert(out[0]).find(z => z.parameter_code === 'pak_16');
+ok(zz.status === 'klaerung' && zz.klaerung_grund === 'Bezug OS statt trockenmasse', 'H5 Bezug OS bei Soll Trockenmasse -> klaerung: ' + zz.status + '/' + zz.klaerung_grund);
+ok(out[1]?.json.status === 'hinweis' && out[1].json.probleme.some(p => /Bezug OS/.test(p) && /P-034/.test(p)), 'H5 Hinweis-Mail nennt Bezug und Probe: ' + JSON.stringify(out[1]?.json.probleme));
+ok(wert(out[0]).find(z => z.parameter_code === 'asbest').status === 'vollstaendig', 'H5 andere Zeile bleibt vollständig');
+// TS im Bericht ist dasselbe wie Trockenmasse im Auftrag. Soll „probe“ (Asbest) wird nicht geprüft.
+out = lauf([bericht({ messungen: mitBezug('OS', 'TS') })]);
+ok(out.length === 1 && wert(out[0]).every(z => z.status === 'vollstaendig'), 'H5 TS passt zu Trockenmasse, Soll „probe“ wird nicht geprüft');
+// Nennt der Bericht keinen Bezug, ist das kein Klärungsgrund.
+out = lauf([bericht({ messungen: mitBezug(null, null) })]);
+ok(out.length === 1 && wert(out[0]).every(z => z.status === 'vollstaendig'), 'H5 kein Bezug im Bericht -> keine Klärung');
+// Einheit und Bezug falsch: beide Gründe stehen da.
+out = lauf([bericht({ messungen: [m('P-030', 'Asbest', 'nicht nachgewiesen'), { ...m('P-034', 'PAK (EPA 16)', '3,1'), einheit: 'µg/kg', bezug: 'OS' }] })]);
+zz = wert(out[0]).find(z => z.parameter_code === 'pak_16');
+ok(zz.klaerung_grund === 'Einheit µg/kg statt mg/kg; Bezug OS statt trockenmasse', 'H5 Einheit und Bezug falsch -> beide Gründe: ' + zz.klaerung_grund);
+
 console.log('FEHLER:', fehler);

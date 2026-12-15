@@ -106,6 +106,59 @@ r = lauf('P-031 PCB 1,2 mg/kg\nP-032 PCB 0,8 mg/kg\nP-033 PCB 4,0 mg/kg', [M('P-
 ok(r.status === 'problem' && r.probleme.some(p => /P-033/.test(p) && /fehlt/.test(p)), 'N6 ausgelassene Probe P-033 fällt auf');
 r = lauf('P-031 PCB 1,2 mg/kg\nHinweis zu P-031: siehe Anlage', [M('P-031', 'PCB', '1,2')]);
 ok(r.status === 'gelesen', 'N6 kein Fehlalarm, wenn alle Proben gelesen sind');
+// H1 (Lauf 52, 14.12.): Teilbericht. Eine Probe, die der Text nur als Nachlieferung ankündigt, sperrt den Bericht nicht.
+// Der Zeilenumbruch mitten im Satz ist wie in der Textebene des PDF.
+const H1_TEXT = 'Sehr geehrte Damen und Herren, nachfolgend erhalten Sie die Analysenergebnisse der bisher abgeschlossenen Prüfungen. '
+  + 'Die Untersuchung der Probe MP-04 (Faseranalytik) befindet sich noch in\nBearbeitung und folgt in einem gesonderten Bericht.\n'
+  + 'MP-01 Asbest nicht nachgewiesen\nMP-02 PAK 48,4 mg/kg\nMP-03 Blei 185 mg/kg';
+const H1_KI = [M('MP-01', 'Asbest', 'nicht nachgewiesen', ''), M('MP-02', 'PAK', '48,4'), M('MP-03', 'Blei', '185')];
+r = lauf(H1_TEXT, H1_KI);
+ok(r.status === 'gelesen' && r.probleme.length === 0, 'H1 angekündigte Probe MP-04 sperrt den Bericht nicht');
+ok(r.hinweise?.length === 1 && /MP-04/.test(r.hinweise[0]) && /folgt in einem gesonderten Bericht/.test(r.hinweise[0]), 'H1 MP-04 steht als Hinweis da, mit dem Satz aus dem Bericht');
+ok(!/fehlt aber in den gelesenen Werten|steht so nicht/.test(r.hinweise?.[0] ?? 'fehlt aber in den gelesenen Werten'), 'H1 Hinweis löst nicht die Stufe „hoch“ aus (Texte aus bewertung.js)');
+// Steht dieselbe Probe zusätzlich mit Werten im Dokument, bleibt es ein Problem: die KI hat sie ausgelassen.
+r = lauf(H1_TEXT + '\nMP-04 Asbest nachgewiesen', H1_KI);
+ok(r.status === 'problem' && r.probleme.some(p => /MP-04/.test(p) && /fehlt/.test(p)), 'H1 MP-04 angekündigt UND mit Werten im Dokument, aber nicht gelesen -> Problem');
+// Ohne Ankündigung bleibt alles wie bisher (N6).
+r = lauf(H1_TEXT.replace('befindet sich noch in\nBearbeitung und folgt in einem gesonderten Bericht', 'wurde am 02.12. entnommen'), H1_KI);
+ok(r.status === 'problem' && r.hinweise?.length === 0, 'H1 Probe nur genannt, ohne Ankündigung -> Problem wie bisher');
+// „nachfolgend“ ist keine Ankündigung.
+r = lauf('Nachfolgend die Werte. Probe MP-04 siehe nachfolgende Tabelle.\nMP-01 PCB 1,2 mg/kg', [M('MP-01', 'PCB', '1,2')]);
+ok(r.status === 'problem', 'H1 „nachfolgend“ zählt nicht als Ankündigung');
+r = lauf('P-031 PCB 1,2 mg/kg', [M('P-031', 'PCB', '1,2')]);
+ok(Array.isArray(r.hinweise) && r.hinweise.length === 0, 'H1 ohne Auffälligkeit ist die Hinweisliste leer');
+// Der Satz endet auch vor einer nummerierten Überschrift („… Bericht.⏎1. Materialuntersuchung“).
+// Sonst macht ein „folgt“ im nächsten Abschnitt aus einer fehlenden Probe einen bloßen Hinweis.
+r = lauf('Probe MP-04 wurde am 02.12. entnommen.\n2. Die Bewertung folgt den Vorgaben der LAGA.\nMP-01 PCB 1,2 mg/kg', [M('MP-01', 'PCB', '1,2')]);
+ok(r.status === 'problem' && r.hinweise.length === 0, 'H1 „folgt“ im nächsten nummerierten Abschnitt zählt nicht als Ankündigung');
+r = lauf(H1_TEXT.replace(/\n(?=MP-01)/, '\n1. Materialuntersuchung auf Fasern\n'), H1_KI);
+ok(r.hinweise.length === 1 && !/Materialuntersuchung/.test(r.hinweise[0]), 'H1 Hinweis zitiert nur den Satz, nicht die folgende Überschrift');
+
+// H4 (Lauf 52, 14.12.): Konnte „Excel-Blätter finden“ die Blattliste nicht lesen (altes .xls, beschädigte Datei),
+// ist nur das erste Blatt gelesen. Das darf nicht still bleiben: der Hinweis des Knotens kommt in die Hinweisliste.
+const XLS_HINWEIS = 'Altes Excel-Format (.xls): nur das erste Tabellenblatt wurde gelesen. Bitte prüfen, ob weitere Blätter Werte enthalten';
+let blattAbfragen = 0;
+function laufExcel(blattKnoten, extra = {}) {
+  const meta = { json: { dateiname: 'a.xls', dateityp: 'excel', datei_id: 'id-a', text: 'P-031 PCB 1,2 mg/kg', ...extra }, binary: {} };
+  const $ = n => n === 'KI wählen' ? { first: () => ({ json: { ki: 'claude' } }) }
+    : n === 'Excel-Blätter finden' ? (blattAbfragen++, { all: blattKnoten })
+    : { itemMatching: () => meta };
+  return f({ all: () => [{ json: { output: { messungen: [M('P-031', 'PCB', '1,2')] } } }] }, $)[0].json;
+}
+const B = (json) => ({ json: { datei_id: 'id-a', dateiname: 'a.xls', blatt: '', blatt_hinweis: null, ...json } });
+r = laufExcel(() => [B({ blatt_hinweis: XLS_HINWEIS })]);
+ok(r.status === 'gelesen' && r.hinweise.length === 1 && r.hinweise[0] === XLS_HINWEIS, 'H4 Blattliste nicht lesbar -> Hinweis, Bericht bleibt gelesen');
+r = laufExcel(() => [B({ datei_id: 'id-b', dateiname: 'b.xls', blatt_hinweis: XLS_HINWEIS }), B({})]);
+ok(r.hinweise.length === 0, 'H4 Hinweis einer anderen Datei zählt nicht');
+r = laufExcel(() => [B({}), B({ blatt: 'Asbest' })]);
+ok(r.hinweise.length === 0, 'H4 alle Blätter gefunden -> kein Hinweis');
+r = laufExcel(() => [B({ datei_id: undefined, blatt_hinweis: XLS_HINWEIS })], { datei_id: undefined });
+ok(r.hinweise.length === 1, 'H4 ohne Datei-ID zählt der Dateiname');
+r = laufExcel(() => { throw new Error("Node 'Excel-Blätter finden' hasn't been executed"); });
+ok(r.status === 'gelesen' && r.hinweise.length === 0, 'H4 Knoten nicht gelaufen -> kein Abbruch');
+blattAbfragen = 0;
+r = laufExcel(() => [B({ dateiname: 'a.pdf', blatt_hinweis: XLS_HINWEIS })], { dateityp: 'pdf', dateiname: 'a.pdf' });
+ok(blattAbfragen === 0 && r.hinweise.length === 0, 'H4 bei PDF wird der Excel-Knoten gar nicht gefragt');
 
 // R4-02: Kopffelder müssen als ganzes Wort im Dokument stehen
 const KT = 'Prüfbericht Nr. PB-77\nProjekt: 2026-0388\nAuftrag L-55\nersetzt Bericht PB-70\nP-031 PCB 1,2 mg/kg';

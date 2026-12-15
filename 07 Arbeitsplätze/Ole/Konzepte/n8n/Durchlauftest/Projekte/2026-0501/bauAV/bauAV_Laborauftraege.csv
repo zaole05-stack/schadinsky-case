@@ -1,0 +1,9 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0501,AUF-501-A,L-26-4410,U-501-01,MP-01,NORDLAB,asbest,qualitativ,probe,2026-05-07
+simuliert,2026-0501,AUF-501-A,L-26-4410,U-501-02,MP-01,NORDLAB,kmf,qualitativ,probe,2026-05-07
+simuliert,2026-0501,AUF-501-A,L-26-4410,U-501-03,MP-02,NORDLAB,pak_16,mg/kg,TM,2026-05-07
+simuliert,2026-0501,AUF-501-A,L-26-4410,U-501-04,MP-03,NORDLAB,pcb_6,mg/kg,TM,2026-05-07
+simuliert,2026-0501,AUF-501-A,L-26-4410,U-501-05,MP-03,NORDLAB,blei,mg/kg,TM,2026-05-07
+simuliert,2026-0501,AUF-501-A,L-26-4410,U-501-06,MP-03,NORDLAB,cadmium,mg/kg,TM,2026-05-07
+simuliert,2026-0501,AUF-501-A,L-26-4410,U-501-07,MP-04,NORDLAB,asbest,qualitativ,probe,2026-05-07
+simuliert,2026-0501,AUF-501-A,L-26-4410,U-501-08,MP-04,NORDLAB,kmf,qualitativ,probe,2026-05-07

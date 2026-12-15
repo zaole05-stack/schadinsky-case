@@ -44,6 +44,22 @@ const verfahrenAus = parameter => (parameter.match(/\(([^)]*\b(?:REM|EDX|TEM|PLM
 const KOPF = [['projekt_referenz', 'Projektnummer'], ['pruefbericht_nr', 'Prüfbericht-Nr.'],
   ['labor_auftragsnummer', 'Labor-Auftragsnummer'], ['ersetzt_bericht', 'Ersetzter Bericht']];
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// H1: Wörter, mit denen ein Labor eine Probe als Nachlieferung ankündigt. „wie folgt“ und „es folgen“ leiten Werte ein
+// und zählen nicht, „nachfolgend“ auch nicht.
+const ANGEKUENDIGT = /(?<!\p{L})(?:(?<!(?:wie|es)\s+)folg(?:t|en)|nachgereicht|nachgeliefert|nachlieferung|in\s+bearbeitung|noch\s+nicht\s+abgeschlossen|steh(?:t|en)\s+noch\s+aus|(?:gesondert|separat)\p{L}*\s+(?:pr[üu]f)?bericht)(?!\p{L})/iu;
+// Der Satz um eine Textstelle im flachen Text. Er endet am Satzzeichen nach einem ausgeschriebenen Wort („Bericht. Die“,
+// „Bericht.⏎1. Materialuntersuchung“, nicht „Nr. 5“), an der nächsten gelesenen Probe (Tabellenzeilen haben kein
+// Satzzeichen) und spätestens nach 150/250 Zeichen.
+function satzUm(text, von, bis, grenzen) {
+  const links = Math.max(von - 150, 0, ...grenzen.filter(g => g[1] <= von).map(g => g[1]));
+  const rechts = Math.min(bis + 250, text.length, ...grenzen.filter(g => g[0] >= bis).map(g => g[0]));
+  const davor = text.slice(links, von), danach = text.slice(bis, rechts);
+  const ende = '(?:\\p{L}{4,}|\\))[.!?](?=\\s+[\\p{Lu}\\d])';
+  let start = 0;
+  for (const t of davor.matchAll(new RegExp(ende, 'gu'))) start = t.index + t[0].length;
+  const n = danach.match(new RegExp(ende, 'u'));
+  return flach(davor.slice(start) + text.slice(von, bis) + (n ? danach.slice(0, n.index + n[0].length) : danach));
+}
 
 // Muster für einen Wert als ganzes Wort: Leerzeichen flexibel, nichts davor oder danach angeklebt.
 // Nach einer Zahl darf direkt eine Einheit folgen („4.120mg/kg“), aber keine weitere Ziffer.
@@ -132,6 +148,12 @@ return $input.all().map((item, i) => {
   const stil = zahlStil(vergleich);
   const probleme = [];
   if (item.json.ki_fehler) probleme.push(item.json.ki_fehler);
+  // 14.12. abends: Läuft „KI liest Bericht“ mit „bei Fehler weiter“, kommt statt der Antwort nur eine Fehlermeldung
+  // (z. B. Antwort an der Längengrenze abgeschnitten). Dann klarer Grund für die Mail, gekürzt.
+  else if (!item.json.output && item.json.error) {
+    const e = item.json.error;
+    probleme.push(`Antwort der KI nicht lesbar (${flach(typeof e === 'string' ? e : e.message ?? JSON.stringify(e)).slice(0, 150)})`);
+  }
 
   const alle = ki.messungen ?? [];
   const alleProben = [...new Set(alle.map(m => flach(m.probe)).filter(Boolean))];
@@ -147,7 +169,10 @@ return $input.all().map((item, i) => {
   // Wert passt zum Parameter, wenn vor dem Wert als nächster Parameter (dieser Probe) genau dieser steht.
   // Steht kein Parameter der Probe im Block (Matrix-Layout, Parameter nur im Kopf), reicht der Wert im Block.
   function passt(block, probe, parameter, wert) {
-    const orte = stellen(block, wert);
+    let orte = stellen(block, wert);
+    // H2 (Lauf 54, 14.12.): Die Zelle „nachgewiesen (KI-Wert < 30)“ bricht hinter dem Bindestrich um („KI-⏎Wert“).
+    // Steht der Wert sonst nicht im Block, zählt der Umbruch nach dem Trennstrich als ein Wort (wie bei den Kopffeldern, R4-02).
+    if (!orte.length) { block = block.replace(/(?<=[\p{L}\p{N}])-\s+/gu, '-'); orte = stellen(block, wert); }
     if (!orte.length) return false;
     const params = [...new Set(alle.filter(m => flach(m.probe) === probe).map(m => flach(m.parameter)))];
     const pStellen = params.map(p => [p, stellen(block, p)]);
@@ -247,13 +272,37 @@ return $input.all().map((item, i) => {
   const formen = [...new Set(alleProben.filter(p => /\p{L}/u.test(p) && /\d/.test(p))
     .map(p => p.split(/(\d+)/).map((teil, k) => (k % 2 ? '\\d+' : esc(teil).replace(/\s+/g, '\\s*'))).join('')))];
   const gelesen = new Set(alleProben.map(p => p.replace(/\s+/g, '').toUpperCase()));
-  const fehlend = new Map();
+  const fehlend = new Map();                                 // Probe -> { name, stellen: [[von, bis], …] }
+  const gelesenStellen = [];                                 // Stellen der gelesenen Proben: sie begrenzen den Satz einer fehlenden
   for (const form of formen)
     for (const t of voll.matchAll(new RegExp(`(?<![\\p{L}\\p{N}.,\\-])${form}(?![\\p{L}\\p{N}]|[.,\\-]\\p{N})`, 'giu'))) {
       const k = t[0].replace(/\s+/g, '').toUpperCase();
-      if (!gelesen.has(k)) fehlend.set(k, t[0]);
+      if (gelesen.has(k)) { gelesenStellen.push([t.index, t.index + t[0].length]); continue; }
+      if (!fehlend.has(k)) fehlend.set(k, { name: t[0], stellen: [] });
+      fehlend.get(k).stellen.push([t.index, t.index + t[0].length]);
     }
-  for (const p of fehlend.values()) probleme.push(`Probe ${p} steht im Dokument, fehlt aber in den gelesenen Werten`);
+  // H1 (Lauf 52, 14.12.): Teilbericht. Kündigt der Text eine Probe als Nachlieferung an („folgt in einem gesonderten
+  // Bericht“), ist das kein Lesefehler: Hinweis statt Sperre. Die beauftragten Parameter bleiben in „Zuordnen und
+  // eintragen“ ausstehend. Das gilt nur, wenn JEDE Stelle der Probe so angekündigt ist. Steht sie auch nur einmal
+  // ohne Ankündigung da (z. B. zusätzlich als Tabellenzeile), hat die KI sie ausgelassen: Problem wie bisher.
+  const hinweise = [];
+  for (const { name, stellen: orte } of fehlend.values()) {
+    const saetze = orte.map(([von, bis]) => satzUm(voll, von, bis, gelesenStellen));
+    if (saetze.every(s => ANGEKUENDIGT.test(s)))
+      hinweise.push(`Probe ${name}: laut Bericht folgen die Werte später („${saetze[0].slice(0, 220)}“). Für diese Probe ist nichts eingetragen`);
+    else probleme.push(`Probe ${name} steht im Dokument, fehlt aber in den gelesenen Werten`);
+  }
+  // H4 (Lauf 52, 14.12.): Konnte „Excel-Blätter finden“ die Blattliste nicht lesen (altes .xls, beschädigte Datei),
+  // ist nur das erste Blatt gelesen. Der Hinweis des Knotens kommt in die Mail, damit ein Mensch die Datei ansieht.
+  if (meta.dateityp === 'excel') {
+    try {
+      const id = meta.datei_id ?? meta.dateiname;
+      for (const b of $('Excel-Blätter finden').all()) {
+        const h = b.json?.blatt_hinweis;
+        if (h && (b.json.datei_id ?? b.json.dateiname) === id && !hinweise.includes(h)) hinweise.push(h);
+      }
+    } catch (e) { /* Knoten in diesem Lauf nicht gelaufen: kein Hinweis */ }
+  }
   // Runde 4 (R4-02): Kopffelder müssen als ganzes Wort im Dokument stehen, sonst hat die KI sie erfunden oder verlesen.
   // Zeilenumbruch nach Trennstrich („Altbau-⏎Sanierung“) zählt als ein Wort.
   const vollOhneTrennung = voll.replace(/-\s+/g, '-');
@@ -266,6 +315,7 @@ return $input.all().map((item, i) => {
     json: {
       status: probleme.length ? 'problem' : 'gelesen',
       probleme,
+      hinweise,                                              // sperren nicht, kommen in die Hinweis-Mail (H1)
       ki: $('KI wählen').first().json.ki,
       labor_auftragsnummer: flach(ki.labor_auftragsnummer),
       projekt_referenz: flach(ki.projekt_referenz) || null,

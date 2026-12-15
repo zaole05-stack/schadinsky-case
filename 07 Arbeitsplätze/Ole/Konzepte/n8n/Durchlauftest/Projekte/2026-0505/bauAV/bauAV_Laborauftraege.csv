@@ -1,0 +1,4 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0505,AUF-505-E,SW-26-309,U-505-01,ASB-01,SUEDWEST,asbest,qualitativ,probe,2026-05-22
+simuliert,2026-0505,AUF-505-E,SW-26-309,U-505-02,ASB-02,SUEDWEST,asbest,qualitativ,probe,2026-05-22
+simuliert,2026-0505,AUF-505-E,SW-26-309,U-505-03,ASB-02,SUEDWEST,kmf,qualitativ,probe,2026-05-22

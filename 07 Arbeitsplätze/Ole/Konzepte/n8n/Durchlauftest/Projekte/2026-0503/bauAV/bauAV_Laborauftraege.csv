@@ -1,0 +1,8 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0503,AUF-503-C,RR-26-500,U-503-01,P-101,RHEINRUHR,pak_16,mg/kg,TM,2026-05-18
+simuliert,2026-0503,AUF-503-C,RR-26-500,U-503-02,P-101,RHEINRUHR,mkw,mg/kg,TM,2026-05-18
+simuliert,2026-0503,AUF-503-C,RR-26-500,U-503-03,P-101,RHEINRUHR,arsen,mg/kg,TM,2026-05-18
+simuliert,2026-0503,AUF-503-C,RR-26-500,U-503-04,P-101,RHEINRUHR,nickel,mg/kg,TM,2026-05-18
+simuliert,2026-0503,AUF-503-C,RR-26-500,U-503-05,P-102,RHEINRUHR,quecksilber,mg/kg,TM,2026-05-18
+simuliert,2026-0503,AUF-503-C,RR-26-500,U-503-06,P-102,RHEINRUHR,blei,mg/kg,TM,2026-05-18
+simuliert,2026-0503,AUF-503-C,RR-26-500,U-503-07,P-103,RHEINRUHR,asbest,qualitativ,probe,2026-05-18

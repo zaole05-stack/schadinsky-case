@@ -116,6 +116,13 @@ const einheitPasst = (ist, soll) => {
   if (!s || ['qualitativ', '-', '–'].includes(s)) return true;
   return flach(ist).replace(/\s/g, '').startsWith(s);
 };
+// H5 (Lauf 52, 14.12.): Bezug aus dem Bericht (OS, TS) gegen den Auftrag. Trockenmasse (TM) ist dasselbe wie
+// Trockensubstanz (TS). Geprüft wird nur, wenn beide Seiten eine der beiden Arten nennen (Soll „probe“ oder leer: nichts).
+const bezugArt = s => {
+  const t = String(s ?? '').trim().toLowerCase();
+  return /^(ts|tm|trockensubstanz|trockenmasse)$/.test(t) ? 'TS' : /^(os|originalsubstanz)$/.test(t) ? 'OS' : null;
+};
+const bezugPasst = (ist, soll) => { const i = bezugArt(ist), s = bezugArt(soll); return !i || !s || i === s; };
 
 // Projekt aus dem Ordnerpfad (nur bei manueller Ablage): „Werte prüfen“ reicht projekt_ordner durch.
 // Runde 4: kein Rückgriff mehr über den Dateinamen. Ein Mail-Anhang mit gleichem Namen wäre sonst im falschen Projekt gelandet.
@@ -163,6 +170,10 @@ function findeProjekt(r) {
 
 // ---------- Befund je beauftragtem Parameter (14.12.) ----------
 const FASERN = /chrysotil|amosit|krokydolith|tremolit|aktinolith?|anthophyllit/gi;
+const FASERN_EIN = new RegExp(FASERN.source, 'i');           // ohne „g“: test() merkt sich sonst die Stelle
+const VERNEINT = /(^|[^\p{L}])(nicht|keine?[nrms]?|negativ|ohne|frei von|n\. ?n\.?|n\. ?b\.?)(?=[^\p{L}]|$)/iu;
+const VERNEINTER_NACHWEIS = /(nicht|keine?[nrms]?(\s+\p{L}+){0,2})\s+nachgewiesen/giu;
+const NACHWEIS = /(^|[^\p{L}])(positiv|nachgewiesen)(?=[^\p{L}]|$)/iu;
 const ohneEinheit = e => !e || /^(qualitativ|[-–])$/i.test(String(e).trim());
 const mitEinheit = t => (ohneEinheit(t.einheit) || String(t.wert_roh).endsWith(t.einheit) ? t.wert_roh : `${t.wert_roh} ${t.einheit}`);
 const woerter = s => String(s ?? '').split(/[^\p{L}\p{N}]+/u).filter(Boolean).length;
@@ -181,9 +192,16 @@ function befund(teile, auftrag) {
   const istAsbest = auftrag ? /^asbest/i.test(auftrag.parameter_code) : /asbest/i.test(haupt.parameter ?? '');
   let asbest_befund = null;
   if (istAsbest) {
-    const positiv = teile.some(t => ['positiv', 'gehaltsklasse'].includes(t.wert_art)) || fasern.length > 0;
+    // 14.12. abends: Ein Fasername allein ist nur dann ein Nachweis, wenn im selben Wert keine Verneinung steht
+    // („Chrysotil: negativ“, „kein Chrysotil“ wurden sonst still „nachgewiesen“). Solche Texte deutet der Code nicht.
+    const faserPositiv = teile.some(t => FASERN_EIN.test(String(t.wert_roh ?? '')) && !VERNEINT.test(String(t.wert_roh ?? '')));
+    const positiv = teile.some(t => ['positiv', 'gehaltsklasse'].includes(t.wert_art)) || faserPositiv;
     const negativ = ['negativ', 'nn'].includes(haupt.wert_art);
-    const text = negativ && positiv ? 'widerspruch' : negativ ? 'nicht_nachgewiesen' : positiv ? 'nachgewiesen' : 'unklar';
+    // Gegenrichtung: Der Hauptwert beginnt mit einer Verneinung, nennt danach aber einen Nachweis
+    // („nicht nachgewiesen (Putz); nachgewiesen (Spachtel)“). Jeder genannte Fasername zählt hier weiter als Widerspruch.
+    const nachweisImRest = NACHWEIS.test(String(haupt.wert_roh ?? '').replace(VERNEINTER_NACHWEIS, ' '));
+    const text = negativ && (positiv || fasern.length > 0 || nachweisImRest) ? 'widerspruch'
+      : negativ ? 'nicht_nachgewiesen' : positiv ? 'nachgewiesen' : 'unklar';
     const ki = teile.map(t => t.befund_ki).find(b => b && b !== 'unklar') ?? null;
     if (text === 'widerspruch') { asbest_befund = 'unklar'; gruende.push('Widerspruch im Bericht: nicht nachgewiesen, aber Faserart oder Gehalt genannt'); }
     else if (text === 'unklar') { asbest_befund = 'unklar'; gruende.push(ki ? `Asbest-Befund unklar, KI schlägt ${ki} vor, bitte bestätigen` : 'Asbest-Befund unklar'); }
@@ -225,7 +243,7 @@ for (const b of $('Werte prüfen').all()) {
     || (r.ersetzt_bericht ? Math.max(1, hoechste(`nr:${r.ersetzt_bericht}`)) + 1 : 1);
   const liste = stand.filter(z => !weg.has(schluessel(z)) && z.status !== 'ausstehend');
   const ap = projekte.get(projekt) ?? [];
-  const hinweise = [];
+  const hinweise = [...(r.hinweise ?? [])];                  // H1: Hinweise aus „Werte prüfen“ (angekündigte Probe)
   // 14.12.: Eine Zeile je Probe und beauftragtem Parameter. Zusatzzeilen des Labors („Asbest Faserart“,
   // „Asbest Gehaltsklasse“) gehören zum selben Auftrag und werden mit dem Hauptwert zu einem Befund zusammengefasst.
   const gruppen = [];
@@ -248,6 +266,10 @@ for (const b of $('Werte prüfen').all()) {
     } else if (!einheitPasst(m.einheit, auftrag.einheit_soll)) {
       gruende.push(`Einheit ${m.einheit} statt ${auftrag.einheit_soll}`);
       hinweise.push(`Einheit ${m.einheit} zu ${wo} passt nicht zum Auftrag (${auftrag.einheit_soll})`);
+    }
+    if (auftrag && !bezugPasst(m.bezug, auftrag.bezugsbasis_soll)) {
+      gruende.push(`Bezug ${m.bezug} statt ${auftrag.bezugsbasis_soll}`);
+      hinweise.push(`Bezug ${m.bezug} zu ${wo} passt nicht zum Auftrag (${auftrag.bezugsbasis_soll})`);
     }
     // Zeilen aus der 8-Spalten-Datei haben keinen Parameternamen: dann über den Code vergleichen.
     const gleicherParameter = z => (z.parameter ? flach(z.parameter) === flach(m.parameter)

@@ -1,0 +1,6 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0504,AUF-504-D,ES-26-772,U-504-01,S-10,ELBESPREE,pak_16,mg/kg,TM,2026-05-20
+simuliert,2026-0504,AUF-504-D,ES-26-772,U-504-02,S-10,ELBESPREE,pcb_6,mg/kg,TM,2026-05-20
+simuliert,2026-0504,AUF-504-D,ES-26-772,U-504-03,S-10,ELBESPREE,blei,mg/kg,TM,2026-05-20
+simuliert,2026-0504,AUF-504-D,ES-26-772,U-504-04,S-11,ELBESPREE,mkw,mg/kg,TM,2026-05-20
+simuliert,2026-0504,AUF-504-D,ES-26-772,U-504-05,S-11,ELBESPREE,zink,mg/kg,TM,2026-05-20

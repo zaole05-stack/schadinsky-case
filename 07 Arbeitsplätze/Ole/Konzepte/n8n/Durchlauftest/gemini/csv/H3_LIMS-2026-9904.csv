@@ -1,0 +1,15 @@
+Labor;GeoAnalytik Süd GmbH, Am Industriepark 9, 80939 München
+Berichtsnummer;LIMS-2026-9904
+Projektnummer_Kunde;2026-0502
+Auftragsnummer_Labor;GA-26-1180
+Erstelldatum;22.05.2026
+
+Probenbezeichnung;Labornummer;Parameter;Methode;Messwert;Einheit;Bezugsbasis;Bemerkung
+B-01;GA26-1180-1;MKW (C10-C40);DIN EN 14039;4.120,5;mg/kg;TM;Mineralölkohlenwasserstoffe
+B-01;GA26-1180-1;BTEX (Summe);DIN 38407-9;< 0,05;mg/kg;TM;unter Bestimmungsgrenze
+B-01;GA26-1180-1;PAK (Summe 16 nach EPA);DIN ISO 18287;14,8;mg/kg;TM;
+B-02;GA26-1180-2;PCB (Summe 6);DIN EN 15308;< 0,05;mg/kg;TM;unter Bestimmungsgrenze
+B-02;GA26-1180-2;Zink;DIN EN ISO 11885;1.250,0;mg/kg;TM;
+B-02;GA26-1180-2;Kupfer;DIN EN ISO 11885;340,2;mg/kg;TM;
+B-02;GA26-1180-2;Chrom gesamt;DIN EN ISO 11885;n. b.;mg/kg;TM;Probenmenge nicht ausreichend
+B-03;GA26-1180-3;Asbest;VDI 3866 Blatt 5;n. n.;qualitativ;Probe;keine Asbestfasern nachgewiesen

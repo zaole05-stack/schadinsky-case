@@ -32,4 +32,18 @@ r=f_({all:()=>[{json:{output:niedrig}}]},mit(['Einheit fehlt zu P-1/PCB']))[0];
 ok(r.json.dringlichkeit==='niedrig','K7 andere Probleme: Einstufung der KI bleibt');
 r=f_({all:()=>[{json:{error:'timeout'}}]},mit(['Einheit fehlt zu P-1/PCB']))[0];
 ok(r.json.dringlichkeit==='unklar','K7 andere Probleme, KI fällt aus -> weiter unklar');
+// 14.12. abends (K8): Asbest-Befund und Doppelung sind immer mindestens „hoch“. Die KI sieht das Dokument nicht
+// und darf einen Asbest-Widerspruch nicht kleinstufen. Texte wie in zuordnen.js (Kette dazu: test_umbau.js B1/B2).
+for(const [p,name] of [
+ ['MP-03/Asbest: Widerspruch im Bericht: nicht nachgewiesen, aber Faserart oder Gehalt genannt','Asbest-Widerspruch im Bericht'],
+ ['MP-03/Asbest: KI deutet nicht_nachgewiesen, der Text ergibt nachgewiesen','Asbest: KI gegen Text'],
+ ['MP-01/Asbest: Asbest-Befund unklar, KI schlägt nachgewiesen vor, bitte bestätigen','Asbest-Befund unklar'],
+ ['MP-01/Asbest steht schon aus Bericht KUA-2026-1104-V2 (positiv) – Korrektur? Beide Zeilen bleiben stehen','Doppelung']]){
+  r=f_({all:()=>[{json:{output:niedrig}}]},mit(['Bericht wurde eingetragen. Bitte nur diese Hinweise prüfen:',p]))[0];
+  ok(r.json.dringlichkeit==='hoch'&&/mindestens hoch/.test(r.json.ki_bewertung),'K8 '+name+': KI sagt niedrig -> hoch');
+  r=f_({all:()=>[{json:{error:'timeout'}}]},mit([p]))[0];
+  ok(r.json.dringlichkeit==='hoch','K8 '+name+': KI fällt aus -> hoch statt unklar');
+}
+r=f_({all:()=>[{json:{output:niedrig}}]},mit(['Nicht beauftragt: MP-03/Zink = 12 (Parameter nicht im bauAV-Laborauftrag)']))[0];
+ok(r.json.dringlichkeit==='niedrig','K8 nicht beauftragter Wert: Einstufung der KI bleibt');
 console.log('FEHLER:',f);

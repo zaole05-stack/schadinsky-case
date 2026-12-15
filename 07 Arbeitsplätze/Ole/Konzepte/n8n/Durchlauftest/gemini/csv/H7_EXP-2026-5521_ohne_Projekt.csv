@@ -1,0 +1,10 @@
+Laborname;Mitteldeutsche Umweltanalytik GmbH
+Pruefbericht;EXP-2026-5521
+Laborzeichen;ML-26-904
+Bauvorhaben;Abbruch Lagerhalle, Kastanienallee 18, 04105 Leipzig
+Eingangsdatum;28.05.2026
+
+Probe;Parameter;Verfahren;Messwert;Einheit;Bezug
+LH-01;PAK (Summe 16);DIN ISO 18287;31,4;mg/kg;TM
+LH-01;MKW (C10-C40);DIN EN 14039;410,0;mg/kg;TM
+LH-02;Asbest;VDI 3866 Blatt 5;nicht nachgewiesen;qualitativ;Probe

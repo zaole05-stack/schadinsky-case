@@ -13,3 +13,11 @@ G4;41;50;nein;eingetragen;Seitenumbruch in MP-03 sauber gelesen;6553;4276
 G5;41;50;ja;hinweis;eingetragen, Hinweis nicht beauftragt MP-02/Blei, MP-03/asbest ausstehend;4348;3684
 G6;42;57;ja;problem;Projekt nicht zugeordnet, nicht geraten. 0431 war als abgeschlossen übersprungen, daher kein Kandidat genannt;4215;375
 G7;41;50;ja;hinweis;eingetragen, Asbest-Befund unklar LP-01, LP-02 (Klärung);4238;1092
+H1;53;568;ja;hinweis;7 Werte eingetragen, MP-04 asbest/kmf ausstehend als Hinweis („folgt in gesondertem Bericht“), MP-02 EOX Klärung nicht beauftragt. Vorher Lauf 52: Nachlieferungs-Satz als Problem gewertet, nichts eingetragen. parameter_code „EOX“ groß geschrieben;4542;2955
+H2;55;107;nein;eingetragen;MP-04 asbest Chrysotil und kmf „nachgewiesen (KI-Wert < 30)“ vollständig, EOX-Klärung bleibt, 0501 nicht abgeschlossen, zweites Eintragen ohne Doppel (9 Zeilen). Vorher Lauf 54: kmf falsch als Klärung, weil PDF-Text „KI- Wert“ umbricht; behoben in Version 3c314a3c;;
+H3;53;568;ja;hinweis;B-02 chrom Klärung Wert fehlt, übrige Werte eingetragen (gleich Lauf 52);;
+H4;53;568;nein;eingetragen;beide Excel-Blätter gelesen, P-103 asbest nachgewiesen (Chrysotil), 0503 abgeschlossen. Vorher Lauf 52: nur erstes Blatt gelesen, P-103 still ausstehend, keine Mail;;
+H5;53;568;ja;hinweis;S-10 pcb_6 Klärung Einheit µg/kg statt mg/kg, S-11 mkw Klärung Bezug OS statt TM. Vorher Lauf 52: Bezug nicht geprüft;;
+H6V1;53;568;nein;eingetragen;3 Werte vollständig, 0505 abgeschlossen (gleich Lauf 52);3961;610
+H6V2;54;131;nein;eingetragen;Korrektur ersetzt V1 vollständig (nur noch 3 Zeilen version 2, ASB-01 Amosit), abgeschlossenes Projekt trotzdem geöffnet, 0505 wieder abgeschlossen;4086;605
+H8;53;568;ja;hinweis;K-01 asbest Klärung richtig. FEHLER: K-02 pak_16 als 42,0 eingetragen, Widerspruch zu 142,0 im Text nicht erkannt (Text-Tabelle-Abgleich fehlt, auch Lauf 52);4132;4103

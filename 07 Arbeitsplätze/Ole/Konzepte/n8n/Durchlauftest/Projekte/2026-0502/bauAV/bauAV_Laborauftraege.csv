@@ -1,0 +1,9 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0502,AUF-502-B,GA-26-1180,U-502-01,B-01,GEOANALYTIK,mkw,mg/kg,TM,2026-05-15
+simuliert,2026-0502,AUF-502-B,GA-26-1180,U-502-02,B-01,GEOANALYTIK,btex,mg/kg,TM,2026-05-15
+simuliert,2026-0502,AUF-502-B,GA-26-1180,U-502-03,B-01,GEOANALYTIK,pak_16,mg/kg,TM,2026-05-15
+simuliert,2026-0502,AUF-502-B,GA-26-1180,U-502-04,B-02,GEOANALYTIK,pcb_6,mg/kg,TM,2026-05-15
+simuliert,2026-0502,AUF-502-B,GA-26-1180,U-502-05,B-02,GEOANALYTIK,zink,mg/kg,TM,2026-05-15
+simuliert,2026-0502,AUF-502-B,GA-26-1180,U-502-06,B-02,GEOANALYTIK,kupfer,mg/kg,TM,2026-05-15
+simuliert,2026-0502,AUF-502-B,GA-26-1180,U-502-07,B-02,GEOANALYTIK,chrom,mg/kg,TM,2026-05-15
+simuliert,2026-0502,AUF-502-B,GA-26-1180,U-502-08,B-03,GEOANALYTIK,asbest,qualitativ,probe,2026-05-15

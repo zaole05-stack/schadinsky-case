@@ -7,6 +7,9 @@ const MINDESTENS_HOCH = [
   [/steht so nicht\b.*\bim Dokument/, 'ein gelesener Wert steht so nicht im Dokument'],
   [/fehlt aber in den gelesenen Werten/, 'eine Probe aus dem Dokument fehlt in den gelesenen Werten'],
   [/^Antwort .*(abgeschnitten|nicht lesbar)/, 'die Antwort der KI war abgeschnitten oder nicht lesbar'],
+  // 14.12. abends (K8): Texte aus „Zuordnen und eintragen“. Die KI sieht das Dokument nicht und stuft das nicht herunter.
+  [/Widerspruch im Bericht|KI deutet \S+, der Text ergibt|Asbest-Befund unklar/, 'ein Asbest-Befund widersprüchlich oder unklar ist'],
+  [/steht schon aus Bericht/, 'ein Wert schon aus einem anderen Bericht in der Liste steht'],
 ];
 return $input.all().map((item, i) => {
   const fall = $('Problemfall aufbereiten').itemMatching(i);

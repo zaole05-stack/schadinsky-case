@@ -1,8 +1,8 @@
 # Auswertung Durchlauftest Labor-Eingang
 
-Erzeugt: 2026-12-14T19:42:11.854Z · Ist-Zeilen gelesen: 36 · gewertet: 7 von 14 Fällen
+Erzeugt: 2026-12-14T20:49:39.018Z · Ist-Zeilen gelesen: 36 · gewertet: 7 von 23 Fällen
 
-> [!warning] Nicht gelaufen, nicht gewertet (kein Protokoll-Eintrag, keine Zeile): A, B, C, D1, D2, E, F00
+> [!warning] Nicht gelaufen, nicht gewertet (kein Protokoll-Eintrag, keine Zeile): A, B, C, D1, D2, E, F00, H1, H2, H3, H4, H5, H6V1, H6V2, H7, H8
 
 
 
@@ -46,6 +46,15 @@ Quoten beziehen sich nur auf die 7 gelaufenen Fälle.
 | G5 | eingetragen → eingetragen | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1/1 | ja | – |
 | G6 | problem → problem | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – | – |
 | G7 | eingetragen → eingetragen | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – | 2/2 |
+| H1 | eingetragen → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
+| H2 | eingetragen → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
+| H3 | eingetragen → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
+| H4 | eingetragen → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
+| H5 | eingetragen → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
+| H6V1 | eingetragen → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
+| H6V2 | eingetragen → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
+| H7 | problem → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
+| H8 | eingetragen → nicht gelaufen | – | – | – | – | – | – | – | – | – | – | – |
 
 ## Endzustand der Projektdateien
 

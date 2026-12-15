@@ -1,0 +1,6 @@
+datenstatus,projekt_id,auftrag_id,laborauftrag_id,untersuchung_id,probe_id,labor_id,parameter_code,einheit_soll,bezugsbasis_soll,beauftragt_am
+simuliert,2026-0506,AUF-506-F,FB-26-190,U-506-01,K-01,FALKENBERG,asbest,qualitativ,probe,2026-05-24
+simuliert,2026-0506,AUF-506-F,FB-26-190,U-506-02,K-02,FALKENBERG,pak_16,mg/kg,TM,2026-05-24
+simuliert,2026-0506,AUF-506-F,FB-26-190,U-506-03,K-02,FALKENBERG,pcb_6,mg/kg,TM,2026-05-24
+simuliert,2026-0506,AUF-506-F,FB-26-190,U-506-04,K-02,FALKENBERG,blei,mg/kg,TM,2026-05-24
+simuliert,2026-0506,AUF-506-F,FB-26-190,U-506-05,K-02,FALKENBERG,cadmium,mg/kg,TM,2026-05-24

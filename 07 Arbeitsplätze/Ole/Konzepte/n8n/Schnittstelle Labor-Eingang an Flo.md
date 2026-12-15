@@ -74,7 +74,9 @@ Jedes Projekt hat einen Ordner `Projekte/<projekt>/`, zum Beispiel `F00-SIM`. Da
 
 - Trenner ist das Komma. Felder mit Komma stehen in Anführungszeichen (`"3,1"`).
 - Ein Feld, das mit `=`, `+`, `@` oder `-` (ohne Zahl danach) beginnt, bekommt ein Hochkomma davor. So liest Excel es nicht als Formel. Beim Wiedereinlesen nimmt der Workflow das Hochkomma wieder ab.
-- Es gibt 33 Spalten. Die ersten 21 sind seit dem 09.12. gleich, Spalte 22 ist `status`. Spalte 23 hieß bis zum 13.12. `medium` und heißt jetzt `medium_labor`. Die vier Spalten ab `version` sind neu und stehen hinten, damit nichts verrutscht.
+- **In der Datei stehen 11 Spalten** (Stand 14.12. abends, `Testbereich/Code/zuordnen.js`, in n8n eingespielt als Version `3bb1e5a9`, noch kein Lauf damit; Dateien aus älteren Läufen haben 8 Spalten): `projekt_id, pruefbericht_nr, labor_auftragsnummer, probe, parameter_code, wert_roh, asbest_befund, datei, einheit, status, klaerung_grund`. Die ersten 8 gelten seit dem 14.12. (Vorgabe Ole). `einheit`, `status` und `klaerung_grund` stehen dahinter, damit nichts verrutscht. Ohne sie wurde beim nächsten Lauf jede Zeile mit Wert wieder `vollstaendig`, und eine offene Klärung ging verloren.
+- Die volle Zeile mit 33 Spalten (Kopfzeile und Feldtabelle unten) gibt es nur noch als `csv_voll` im Ausgang des Knotens *Zuordnen und eintragen*. Sie wird nicht gespeichert. **`version` steht nicht in der Datei:** Nach dem Wiedereinlesen weiß der Workflow nicht mehr, welche Fassung eines Berichts eine Zeile trägt.
+- In der vollen Zeile sind die ersten 21 Spalten seit dem 09.12. gleich, Spalte 22 ist `status`. Spalte 23 hieß bis zum 13.12. `medium` und heißt jetzt `medium_labor`. Die vier Spalten ab `version` stehen hinten.
 - **Wer die CSV liest, muss drei Dinge umstellen:** Spaltenname `medium_labor` statt `medium`, Statuswert `vollstaendig` statt `eingetragen`, neuer Statuswert `klaerung`.
 - Tokenzahl und Modell der KI stehen **nicht** in der CSV. Sie laufen nur im Workflow mit, für die Kostenmessung im Durchlauftest.
 

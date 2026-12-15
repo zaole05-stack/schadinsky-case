@@ -4,7 +4,9 @@ const fs = require('fs'), path = require('path');
 const f = new Function('$input', '$', fs.readFileSync(path.join(__dirname, 'werte.js'), 'utf8'));
 let fehler = 0;
 const ok = (b, m) => { console.log((b ? 'ok   ' : 'FEHL ') + m); if (!b) fehler++; };
-const text = n => fs.readFileSync(path.join(__dirname, '..', 'fixtures', n + '.txt'), 'utf8');
+// Texte aus echten Läufen stehen hier im Test, nicht in fixtures/ (dort prüft test_prompts.js die Prompt-Beispiele gegen die Berichte).
+const LAUFTEXT = {};
+const text = n => LAUFTEXT[n] ?? fs.readFileSync(path.join(__dirname, '..', 'fixtures', n + '.txt'), 'utf8');
 // kopf: Kopffelder, wie die KI sie aus dem Bericht liest (Standard: die echten Werte aus KOPF unten).
 function lauf(datei, messungen, kopf = KOPF[datei] ?? {}) {
   const meta = { json: { dateiname: datei, text: text(datei) }, binary: {} };
@@ -168,5 +170,39 @@ const G3B = G3.map(m => m.probe === 'MP-01'
 g3pruefe('G3 Proben mit Beschreibung benannt (Lauf 43) gibt keinen Fehlalarm', G3B, 'gelesen');
 g3pruefe('G3 Proben mit Beschreibung benannt, PAK vertauscht',
   G3B.map(m => m.parameter.startsWith('PAK') ? { ...m, wert_roh: m.labornummer === 'B4410-1' ? '2.390' : '4.120' } : m), 'problem');
+
+// H1 (Lauf 52, 14.12.): Teilbericht. Text und die 7 Werte genau so, wie sie im Lauf standen (Text aus „Text vereinheitlichen“).
+// Der Fließtext kündigt MP-04 für einen späteren Bericht an. Das darf die 7 richtig gelesenen Werte nicht sperren.
+LAUFTEXT['H1_PB-2026-8841'] = "NORDLAB UMWELTANALYTIK GMBH\nAkkreditiertes Prüflaboratorium nach DIN EN ISO/IEC 17025 | Industriestraße 44, 28199 Bremen\nPrüfbericht Nr.: PB-2026-8841\nDatum: 14.05.2026\nSeite 1 von 1 (Teilbericht)\nAuftraggeber: Ingenieurbüro BauAV GmbH, Hafenweg 12, 20457\nHamburg\nProjekt-Nr. AG: 2026-\n0501\nBauvorhaben: Rückbau Ehemaliges Postamt, Altona Auftrags-Nr. AG: AUF-501-\nA\nProbeneingang: 08.05.2026 (durch AG) Laborauftrag: L-26-\n4410\nSehr geehrte Damen und Herren, nachfolgend erhalten Sie die Analysenergebnisse der bisher abgeschlossenen\nPrüfungen. Die Untersuchung der Probe MP-04 (Faseranalytik) befindet sich noch in Bearbeitung und folgt in einem\ngesonderten Bericht.\n1. Materialuntersuchung auf Fasern (REM/EDX)\nProben-\nID\nLabor-\nNr. \nMaterialbeschreibung Parameter Verfahren Befund Bezug\nMP-01 \n26-4410-\n01\nFliesenkleber, grau, EG\nFlur \nAsbest \nVDI 3866\nBlatt 5\nnicht\nnachgewiesen \nProbe\nMP-01 \n26-4410-\n01\nFliesenkleber, grau, EG\nFlur\nKMF (Künstliche\nMineralfasern)\nVDI 3866\nBlatt 5\nnicht\nnachgewiesen \nProbe\n2. Feststoffanalytik (Organik und Schwermetalle)\nProben-ID Labor-Nr. Parameter Verfahren Messwert Einheit Bezug\nMP-02 26-4410-02 PAK (Summe 16 nach EPA) DIN ISO 18287 48,4 mg/kg TM\nMP-02 26-4410-02 EOX DIN 38414-17 3,2 mg/kg TM\nMP-03 26-4410-03 PCB (Summe 6 Kongenere) DIN EN 15308 0,42 mg/kg TM\nMP-03 26-4410-03 Blei (Pb) DIN EN ISO 11885 185 mg/kg TM\nMP-03 26-4410-03 Cadmium (Cd) DIN EN ISO 11885 1,8 mg/kg TM\nErläuterungen: TM = Trockenmasse. Nachweisgrenze VDI 3866 Blatt 5: ca. 0,008 Massen-%. Die Ergebnisse beziehen sich ausschließlich auf die\ngeprüften Prüfgegenstände.\nDr. rer. nat. H. Lindemann\nPrüfleitung Faseranalytik\nDipl.-Chem. S. Kowalski\nPrüfleitung Instrumentelle Analytik";
+KOPF['H1_PB-2026-8841'] = { pruefbericht_nr: 'PB-2026-8841', projekt_referenz: '2026-0501', labor_auftragsnummer: 'L-26-4410' };
+const H1 = [
+  M('MP-01', 'Asbest', 'nicht nachgewiesen', '–'), M('MP-01', 'KMF (Künstliche Mineralfasern)', 'nicht nachgewiesen', '–'),
+  M('MP-02', 'PAK (Summe 16 nach EPA)', '48,4', 'mg/kg'), M('MP-02', 'EOX', '3,2', 'mg/kg'),
+  M('MP-03', 'PCB (Summe 6 Kongenere)', '0,42', 'mg/kg'), M('MP-03', 'Blei (Pb)', '185', 'mg/kg'), M('MP-03', 'Cadmium (Cd)', '1,8', 'mg/kg'),
+];
+let h1 = pruefe('H1 Teilbericht (Lauf 52): angekündigte Probe MP-04 sperrt nicht', 'H1_PB-2026-8841', H1, 'gelesen');
+ok(h1.hinweise.length === 1 && /^Probe MP-04: laut Bericht folgen die Werte später/.test(h1.hinweise[0]), `H1 MP-04 steht als Hinweis da: ${h1.hinweise.join(' | ')}`);
+// Gegenprobe: Lässt die KI eine Probe MIT Werten aus, bleibt das ein Problem.
+h1 = pruefe('H1 KI lässt MP-03 aus (drei Werte stehen im Bericht)', 'H1_PB-2026-8841', H1.filter(m => m.probe !== 'MP-03'), 'problem');
+ok(h1.probleme.some(p => /Probe MP-03 steht im Dokument, fehlt/.test(p)) && h1.hinweise.length === 1, 'H1 MP-03 als Problem, MP-04 weiter nur als Hinweis');
+
+// H2 (Lauf 54, 14.12. nachts): Nachlieferung MP-04. Text und Werte genau so, wie sie im Lauf standen.
+// Die Zelle „nachgewiesen (KI-Wert < 30)“ bricht im PDF hinter dem Bindestrich um („KI-⏎Wert“). Claude las den Wert richtig,
+// „Werte prüfen“ meldete trotzdem „steht so nicht bei dieser Probe im Dokument“: KMF ging fälschlich in die Klärung.
+LAUFTEXT['H2_PB-2026-8912'] = "NORDLAB UMWELTANALYTIK GMBH\nAkkreditiertes Prüflaboratorium nach DIN EN ISO/IEC 17025 | Industriestraße 44, 28199\nBremen\nPrüfbericht Nr.: PB-2026-8912\nDatum: 19.05.2026\nSeite 1 von 1 (Abschlussbericht zu L-26-\n4410)\nAuftraggeber: Ingenieurbüro BauAV GmbH,\nHafenweg 12, 20457 Hamburg\nProjekt-Nr. AG: 2026-0501\nBauvorhaben: Rückbau Ehemaliges Postamt, Altona Auftrags-Nr. AG: AUF-501-A\nProbeneingang: 08.05.2026 (durch AG) Laborauftrag: L-26-4410 (Bezug:\nPB-2026-8841)\nSehr geehrte Damen und Herren, hiermit übermitteln wir Ihnen die ausstehenden Analysenergebnisse der Probe MP-04\nzum oben genannten Auftrag.\nMaterialuntersuchung auf Fasern (REM/EDX)\nProben-\nID\nLabor-\nNr. \nMaterialbeschreibung Parameter Verfahren Befund Bezug\nMP-04 \n26-\n4410-04\nRohrisolierung,\nHeizungskeller \nAsbest \nVDI 3866\nBlatt 5\nnachgewiesen\n(Chrysotil) \nProbe\nMP-04 \n26-\n4410-04\nRohrisolierung,\nHeizungskeller\nKMF (Künstliche\nMineralfasern)\nVDI 3866\nBlatt 5\nnachgewiesen (KI-\nWert < 30) \nProbe\nHinweis: Mit diesem Prüfbericht sind alle beauftragten Untersuchungen des Laborauftrags L-26-4410 abgeschlossen.\nDr. rer. nat. H. Lindemann\nPrüfleitung Faseranalytik";
+KOPF['H2_PB-2026-8912'] = { pruefbericht_nr: 'PB-2026-8912', projekt_referenz: '2026-0501', labor_auftragsnummer: 'L-26-4410' };
+const H2 = [
+  M('MP-04', 'Asbest', 'nachgewiesen (Chrysotil)', ''),
+  M('MP-04', 'KMF (Künstliche Mineralfasern)', 'nachgewiesen (KI-Wert < 30)', ''),
+];
+const h2 = pruefe('H2 (Lauf 54): Wert mit Zeilenumbruch hinter dem Bindestrich („KI-⏎Wert“) gibt keinen Fehlalarm', 'H2_PB-2026-8912', H2, 'gelesen');
+ok(h2.messungen[1].wert_art === 'positiv' && h2.messungen[1].probleme.length === 0, 'H2 KMF bei MP-04 ist positiv und ohne Zeilenproblem');
+// Gegenproben: Der Umbruch darf keinen falschen Wert durchlassen.
+pruefe('H2 erfundener KI-Wert (< 40 statt < 30) fällt weiter auf', 'H2_PB-2026-8912',
+  H2.map(m => m.parameter.startsWith('KMF') ? { ...m, wert_roh: 'nachgewiesen (KI-Wert < 40)' } : m), 'problem');
+pruefe('H2 Asbest als nicht nachgewiesen gelesen fällt weiter auf', 'H2_PB-2026-8912',
+  H2.map(m => m.parameter === 'Asbest' ? { ...m, wert_roh: 'nicht nachgewiesen' } : m), 'problem');
+pruefe('H2 KMF-Wert beim Asbest eingetragen fällt weiter auf', 'H2_PB-2026-8912',
+  H2.map(m => m.parameter === 'Asbest' ? { ...m, wert_roh: 'nachgewiesen (KI-Wert < 30)' } : m), 'problem');
 
 console.log(`FEHLER: ${fehler}`);
