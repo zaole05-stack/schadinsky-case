@@ -73,3 +73,29 @@ Elouan macht nur die Kostenrechnung, es gibt keine UI von ihm (Rückfrage 15.12.
 | #71 | Testlauf der Test-Version | 66 von 66 bestanden ✔ |
 
 Die Läufe #65–#67 stehen in n8n auf „gestoppt“: Im Testlauf wartet die Abschlussseite auf einen Browser. Ich habe sie danach von Hand gestoppt. Im echten Betrieb sieht die PL die Seite sofort. Alle Testeinträge sind danach wieder gelöscht.
+
+## Gesamttest nach dem Aufräumen (15.12., abends)
+
+Getestet wurde der aufgeräumte Workflow `cSA4mgegNFkJXqjX` (Layout von Jassin, Abschnitt 4 mit PL-Formular), jeder Block einzeln. Alle Läufe ohne Fehler.
+
+| Block | Fall | Lauf | Ergebnis |
+|---|---|---|---|
+| 1, 3 | A01 Flos Original (Kataster) | #73 | 6× Prüfung erforderlich ✔ |
+| 1, 3 | A02 Deklaration vollständig | #74 | 2 Befund, 4 Kein Befund ✔ |
+| 1, 3 | A03 ohne Merkmale | #75 | 2 Befund, 4 Prüfung erforderlich mit Klärungsfragen ✔ |
+| 1, 3 | A04 Parallelprobe | #76 | P-034/P-035 Prüfung erforderlich, Warnung PARALLELPROBE ✔ |
+| 1, 3 | A05 Zahlenwerte PAK/PCB | #77 | 3 Befund, 2 Kein Befund, 1 Prüfung (unlesbar), Warnung KNAPP_AN_SCHWELLE ✔ |
+| 1, 3 | A06 Brandenburg | #78 | Land BB, „Spuren“ → Kein Befund (F02) ✔ |
+| 1, 3 | A07 Fallregeln, Warnsignale | #79 | F06, STICHWORT, ANALYSE_ALT ✔ |
+| 2 | A08 Recherche-Agent | #72 | 2 Agent-Läufe. PCP: Vorschlag 2.500 mg/kg. Xylomethan-Q: nichts gefunden. 2 Kandidaten, Mail an Blanco vorbereitet ✔ |
+| 4 | A14 PL-Formular gültig | #80 | Kandidat gespeichert, Abschlussseite „Korrektur gespeichert“, Mail vorbereitet ✔ |
+| 4 | A15 PL-Formular unvollständig | #81 | nichts gespeichert, Abschlussseite nennt die Fehler ✔ |
+| 5 | Blanco bestätigt beide „nur für dieses Projekt“ | #82–#84 | 3 Regeln (Fallregel H5, Parameter PCP, Grenzwert H2), Status „projekt“ ✔ |
+| Lernen | Korrektur im Projekt ANW-C01 | #85 | P-030 jetzt Prüfung erforderlich durch die gelernte Regel ✔ |
+| Lernen | Korrektur in anderem Projekt | #86 | P-030 bleibt Kein Befund ✔ |
+| Lernen | PCP im Projekt ANW-A08 | #87 | Kein Befund mit gelerntem Grenzwert 2.500 mg/kg, ohne Agent ✔ |
+| Lernen | PCP in anderem Projekt | #88 | wieder eine Lücke für den Agenten ✔ |
+
+Danach wurden alle Testeinträge gelöscht. Übrig sind nur die 3 Steckbriefe aus Flos Projekt 2026-0043. Export: Ordner `../export/`.
+
+**Schnittstelle zu Carlo (15.12., abends):** Carlos K1 + K2 liefen mit unserer Ausgabe von A02, A03 und A08 ohne Fehler, das Gutachten-HTML entsteht. Dabei fiel auf: Projektnummer, Auftrags-ID, Datum der Beauftragung und Projektleiter (bei Carlo der Bearbeiter) kamen nicht in Carlos Kopf, obwohl Flo sie liefert. Das ist behoben (`datenvertrag_aus.js`) und in beiden Workflows in n8n aktiv. Nachtest #89: die vier Felder sind gefüllt.

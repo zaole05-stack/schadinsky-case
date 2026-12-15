@@ -112,7 +112,10 @@ const gutachten = (h, ms) => {
     status: 'Entwurf zur fachlichen Prüfung',
     quellen: nur({ laborbericht: eins(ms.map(m => m.datei)) ?? h.quellen?.labor?.name, probendaten: h.quellen?.proben?.name,
       testregeln: `${TABELLE}, Stand ${stand ?? '?'}` }),
-    kopf: nur({ objekt: a.objekt_name ?? ms[0]?.objekt_name, adresse: a.objekt_adresse ?? ms[0]?.objekt_adresse,
+    // Projektleiter: Carlo nimmt ihn als Bearbeiter, wenn kein Bearbeiter angegeben ist.
+    kopf: nur({ projektnummer: h.projekt_id ?? a.projekt_id ?? ms[0]?.projekt_id, auftrags_id: h.auftrag_id ?? a.auftrag_id ?? ms[0]?.auftrag_id,
+      beauftragung_datum: a.auftragsdatum ?? ms[0]?.auftragsdatum, projektleiter: a.projektleiter ?? ms[0]?.projektleiter,
+      objekt: a.objekt_name ?? ms[0]?.objekt_name, adresse: a.objekt_adresse ?? ms[0]?.objekt_adresse,
       auftraggeber: a.auftraggeber ?? ms[0]?.auftraggeber, begehung_datum: h.status?.begehung_datum ?? ms[0]?.begehung_datum,
       labor: eins(ms.map(m => m.labor)), laborbericht_datum: eins(ms.map(m => m.pruefbericht_datum)), grenzwert_stand: stand }),
     labore: [...labore.values()].map(l => nur({ name: l.name, parameter: eins([...l.parameter]), proben: eins([...l.proben]),
