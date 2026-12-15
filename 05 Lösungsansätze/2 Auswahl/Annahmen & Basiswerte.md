@@ -705,12 +705,16 @@ Welche Lesart gilt, ist nicht belegt. Das bleibt eine Lücke und muss vor dem Pi
 
 ### 8.4 Kostenseite: Aufbau, Pilot, laufend
 
+> [!warning] Zahlen überholt (Hinweis 15.12.2026)
+> Kosten, Einführung und Payback in diesem Abschnitt sind älter als die [[Kostenrechnung Team-Workflow]] vom 15.12. Dort gilt: Einführung rund 14.000 € (200 Pilotstunden + bekannte externe Posten), Werkzeuge 25–33 €/Monat, Payback im mittleren Fall 31 Monate mit CFO-Obergrenzen. Für die Abgabe gilt die neue Rechnung; dieser Abschnitt ist noch nicht angeglichen.
+
+
 > [!note] Neu 14.12.: Tool-Kosten des Team-Workflows (Entwurf, nach Prüfung 14.12. nachgebessert)
-> [[Kostenrechnung Team-Workflow]] rechnet den Workflow, den das Team in n8n baut, nur mit EU-Varianten (Log #30): **rund 25–49 €/Monat, 300–590 €/Jahr** (E aus A). Für diesen Workflow ersetzt das die Zeile „Lizenzen/API“ (Stack A–C). L sinkt auf 10.591 / 17.068 / 12.068 €.
+> [[Kostenrechnung Team-Workflow]] rechnet den Workflow, den das Team in n8n baut, mit EU-Hosting (Log #30), Modelle je Schritt wie im Teststand (Claude / Gemini / Mistral, jeweils EU): **rund 26–63 €/Monat, 306–759 €/Jahr** (E aus A). Für diesen Workflow ersetzt das die Zeile „Lizenzen/API“ (Stack A–C). L sinkt auf 10.596 / 17.242 / 12.242 €.
 > **Urteile, die sich ändern:**
 > - Kostendeckung ab Monat 1 im ungünstigen Fall: ab k ≥ 0,55 statt 0,71, also jetzt in der Spanne.
-> - 18 Monate im ungünstigen Fall: k = 0,5 / 70 % und k = 0,7 / 50 % kommen auf 14,0 Monate.
-> - 12 Monate: k = 0,6 / 70 % kommt auf 10,2 Monate.
+> - 18 Monate im ungünstigen Fall: k = 0,5 / 70 % und k = 0,7 / 50 % kommen auf 14,2 Monate.
+> - 12 Monate: k = 0,6 / 70 % kommt auf 10,3 Monate.
 >
 > Bei Z_A = 30 % bleibt das Payback-Urteil gleich. Die Tabellen in diesem Abschnitt sind noch nicht umgestellt.
 

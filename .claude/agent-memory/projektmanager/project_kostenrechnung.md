@@ -1,11 +1,13 @@
 ---
 name: project-kostenrechnung
-description: Stand Kostenrechnung Team-Workflow (Elouans Aufgabe seit 12.12.): Excel + Notiz in 05/3, geprüft 14.12., offene Teamfragen
+description: Stand Kostenrechnung Team-Workflow und Empfehlungsschreiben (15.12. abends): CFO-Werte vs. eigene Schätzung, Payback mittel 31/16/8 Monate, Go-Schwellen
 metadata:
   type: project
 ---
 
-14.12.2026: Kostenrechnung Team-Workflow gebaut (`05 Lösungsansätze/3 Konzept & PoC/Kostenrechnung Team-Workflow.xlsx` + `.md`), nur EU (Log #30). Ergebnis: 25–49 €/Monat; Kernaussage „Tools sind nicht der Hebel, k und Z_A entscheiden“. Prüfer-Mängel S1, M1–M5, L1–L5 eingearbeitet; L6–L11 teils nur als offene Punkte. Build-Skript lag im Scratchpad (flüchtig), daher Excel künftig direkt mit openpyxl anpassen.
+15.12.2026 abends: Kostenrechnung neu gebaut (`05 Lösungsansätze/3 Konzept & PoC/Kostenrechnung Team-Workflow.md` + `.xlsx`, Bauskript `07 Arbeitsplätze/Elouan/Konzepte/kostenrechnung_build.py`, nachrechnen mit Python-Paket `formulas`, kein LibreOffice). Zwei Sichten nebeneinander: CFO-Werte (200 Pilot-h, Betreuung 3.000 €, Schulung und Weiterentwicklung 5.000 €) und eigene Schätzung. Ersparnis 0,7 / 1,5 / 2,2 h je Bericht → 224 / 480 / 704 h. Payback mittel: 31 Monate (CFO), 16 ohne Schulung, 8 eigen; günstig 8; vorsichtig nie. Go-Schwellen mittel/CFO: 1,8 h für 18 Monate, 2,1 h für 12; 1,5 h nur bei Schulung ≤ ~1.100 €. Pilot 3 Monate.
 
-**Why:** Elouan macht seit 12.12. die Kostenrechnung statt UI ([[team-besetzung]]); Abgabe 16.12.
-**How to apply:** Offen bleiben Teamentscheidungen: Websuche Jassin (Tavily EU / Ausnahme / weglassen), Mistral-Kostendach hart deckelbar?, Carlos Word-Schritt ohne Flow, §8.4-Tabellen nicht umgestellt. Kein LibreOffice installiert; Formeln mit Python-Paket `formulas` nachrechnen.
+Empfehlungsschreiben `06 Abgabe/Bericht/Empfehlungsschreiben an Schadinsky – Entwurf 1.md` (rund 9.700 Zeichen): Pilot ja, Dauerbetrieb erst nach Messung; im Pilot Workflow ohne Agent (Agent erst beim Ausbau). Geprüft von Prüfer, CFO-Persona und Codex (alle Hauptzahlen bestätigt), Mängel eingearbeitet.
+
+**Why:** Elouan macht seit 12.12. die Kostenrechnung; Abgabe 16.12. Regel mit Elouan vereinbart: Hauptrechnung mit CFO-Obergrenzen, eigene Schätzung daneben.
+**How to apply:** Offen: UR45 (Agent/Workflow) im Log schließen; Richtlinien-PDF nicht im Vault („1 Seite“ vs. 10.000 Zeichen klären); Anhänge Kapitel Dauerbetrieb und Annahmen §8.4 nur mit Hinweis „Zahlen überholt“; EU-Anbieter für den Pilot nicht entschieden. Codex-CLI liegt unter `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex` (nicht im PATH).
