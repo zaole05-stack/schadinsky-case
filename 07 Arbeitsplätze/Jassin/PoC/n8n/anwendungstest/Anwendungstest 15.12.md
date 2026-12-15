@@ -96,6 +96,6 @@ Getestet wurde der aufgeräumte Workflow `cSA4mgegNFkJXqjX` (Layout von Jassin, 
 | Lernen | PCP im Projekt ANW-A08 | #87 | Kein Befund mit gelerntem Grenzwert 2.500 mg/kg, ohne Agent ✔ |
 | Lernen | PCP in anderem Projekt | #88 | wieder eine Lücke für den Agenten ✔ |
 
-Danach wurden alle Testeinträge gelöscht. Übrig sind nur die 3 Steckbriefe aus Flos Projekt 2026-0043. Export: Ordner `../export/`.
+Danach wurden alle Testeinträge gelöscht. Übrig sind nur die 3 Steckbriefe aus Flos Projekt 2026-0043. Der Export (Workflow-JSON mit Import-Anleitung) liegt nicht im Repo, Jassin verschickt ihn direkt an das Team.
 
 **Schnittstelle zu Carlo (15.12., abends):** Carlos K1 + K2 liefen mit unserer Ausgabe von A02, A03 und A08 ohne Fehler, das Gutachten-HTML entsteht. Dabei fiel auf: Projektnummer, Auftrags-ID, Datum der Beauftragung und Projektleiter (bei Carlo der Bearbeiter) kamen nicht in Carlos Kopf, obwohl Flo sie liefert. Das ist behoben (`datenvertrag_aus.js`) und in beiden Workflows in n8n aktiv. Nachtest #89: die vier Felder sind gefüllt.
