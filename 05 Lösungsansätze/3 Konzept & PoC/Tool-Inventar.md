@@ -19,6 +19,7 @@ tags: [kosten, tools, poc, automatisch]
 | n8n | Flo | 2 |
 | n8n | Jassin | 2 |
 | n8n | Ole | 2 |
+| n8n | Team (außerhalb 07) | 1 |
 
 ## 2 Tools und Modelle (nachgewiesen)
 
@@ -31,11 +32,13 @@ tags: [kosten, tools, poc, automatisch]
 | GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Flo | 1 |
 | GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Jassin | 1 |
 | Langflow (Komponente) | – | Langflow / DataStax | Open Source; Hosting offen | Ole | 3 |
+| Microsoft Graph | – | Microsoft 365 | M365-Lizenz | Team (außerhalb 07) | 1 |
 | Mistral (Chat-Modell) | magistral-medium-latest | Mistral AI | API, pro Token | Ole | 1 |
 | Mistral (Chat-Modell) | mistral-large-latest | Mistral AI | API, pro Token | Carlo | 1 |
 | Mistral (Chat-Modell) | mistral-large-latest | Mistral AI | API, pro Token | Ole | 1 |
 | Mistral OCR (Dokument lesen) | – | Mistral AI | API, pro Seite | Ole | 1 |
 | OneDrive | – | Microsoft 365 | M365-Lizenz | Ole | 1 |
+| OneDrive | – | Microsoft 365 | M365-Lizenz | Team (außerhalb 07) | 1 |
 | Outlook | – | Microsoft 365 | M365-Lizenz | Ole | 2 |
 | Tavily (Websuche) | – | Tavily | API, pro Suche (Gratis-Kontingent möglich) | Jassin | 2 |
 | openpyxl (Excel) | – | Open Source | kostenlos | Elouan | 1 |
@@ -77,6 +80,11 @@ tags: [kosten, tools, poc, automatisch]
 - openpyxl (Excel) · – · Open Source: `07 Arbeitsplätze/Ole/Konzepte/n8n/Durchlauftest/gemini/py/H4_XL-2026-3015.py`; `07 Arbeitsplätze/Ole/Konzepte/n8n/Durchlauftest/gemini/py/H5_XL-2026-4190.py`
 - pytest (Tests) · – · Open Source: `07 Arbeitsplätze/Ole/PoC/tests/test_lesen_ausgabe_lauf.py`; `07 Arbeitsplätze/Ole/PoC/tests/test_werte_einlesen.py`
 - python-docx (Word erzeugen) · – · Open Source: `07 Arbeitsplätze/Ole/PoC/laborwerte/ausgabe.py`; `07 Arbeitsplätze/Ole/PoC/tests/test_lesen_ausgabe_lauf.py`
+
+### Team (außerhalb 07)
+- **n8n**: `05 Lösungsansätze/3 Konzept & PoC/Gesamtworkflow/Schadinsky_Gesamtworkflow_PoC_v1.0.json`
+- Microsoft Graph · – · Microsoft 365: `05 Lösungsansätze/3 Konzept & PoC/Gesamtworkflow/Schadinsky_Gesamtworkflow_PoC_v1.0.json`
+- OneDrive · – · Microsoft 365: `05 Lösungsansätze/3 Konzept & PoC/Gesamtworkflow/Schadinsky_Gesamtworkflow_PoC_v1.0.json`
 
 ## 4 Unbekannte Knoten (Katalog ergänzen)
 
