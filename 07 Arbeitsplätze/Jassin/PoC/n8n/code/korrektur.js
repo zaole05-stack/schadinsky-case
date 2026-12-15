@@ -1,18 +1,18 @@
-// Knoten "Korrektur prüfen": Korrektur der PL (JSON) prüfen und als Kandidat für gw_kandidaten vorbereiten.
-// Eine Korrektur wird nie direkt zur Regel. Erst Blanco bestätigt (Workflow "Grenzwert-Kandidaten bestätigen").
+// Knoten "Korrektur prüfen": Korrektur der PL (aus dem Formular "PL meldet Korrektur") prüfen und als Kandidat für gw_kandidaten vorbereiten.
+// Eine Korrektur wird nie direkt zur Regel. Erst Blanco bestätigt (Abschnitt 5).
 const BEWERTUNGEN = ['Befund', 'Kein Befund', 'Prüfung erforderlich'];
 const heute = new Date().toISOString();
 return $input.all().map((item, i) => {
   const k = item.json;
   const m = k.messung ?? {};
   const fehler = [];
-  if (!k.person) fehler.push('person fehlt');
-  if (!m.parameter) fehler.push('messung.parameter fehlt');
-  if (!BEWERTUNGEN.includes(k.bewertung_neu)) fehler.push(`bewertung_neu muss ${BEWERTUNGEN.join(' / ')} sein`);
-  if (!k.grund || String(k.grund).trim().length < 10) fehler.push('grund fehlt oder ist zu kurz (mind. 10 Zeichen)');
-  if (!['projekt', 'allgemein'].includes(k.geltung)) fehler.push('geltung muss "projekt" oder "allgemein" sein');
-  if (k.grenzwert_neu != null && !(Number(k.grenzwert_neu) > 0)) fehler.push('grenzwert_neu muss eine Zahl > 0 sein');
-  if (k.grenzwert_neu != null && (!k.quelle || k.quelle === 'Erfahrung')) fehler.push('Ein neuer Grenzwert braucht eine Fundstelle (quelle)');
+  if (!k.person) fehler.push('Ihr Name fehlt');
+  if (!m.parameter) fehler.push('Parameter fehlt');
+  if (!BEWERTUNGEN.includes(k.bewertung_neu)) fehler.push(`Richtige Bewertung muss ${BEWERTUNGEN.join(' / ')} sein`);
+  if (!k.grund || String(k.grund).trim().length < 10) fehler.push('Begründung fehlt oder ist zu kurz (mindestens 10 Zeichen)');
+  if (!['projekt', 'allgemein'].includes(k.geltung)) fehler.push('Angabe fehlt, ob die Korrektur nur für dieses Projekt oder allgemein gilt');
+  if (k.grenzwert_neu != null && !(Number(k.grenzwert_neu) > 0)) fehler.push('Neuer Grenzwert muss eine Zahl größer 0 sein');
+  if (k.grenzwert_neu != null && (!k.quelle || k.quelle === 'Erfahrung')) fehler.push('Ein neuer Grenzwert braucht eine Fundstelle');
   if (fehler.length) return { json: { ok: false, fehler, eingang: k } };
   const fall = m.grenzwert_fall ?? {};
   const merkmale = {};

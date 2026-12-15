@@ -11,5 +11,7 @@
   "A10_korrektur_ungueltig": "ok: false mit 4 Fehlern, nichts gespeichert",
   "A11_lernen_korrektur": "Wie A02, aber P-030 jetzt Prüfung erforderlich durch die gelernte Fallregel E-<Kandidat> (H5). Kein FALL_NEU mehr",
   "A12_lernen_agentwert": "PCP jetzt mit gelerntem Grenzwert 2.500 mg/kg: Kein Befund, ohne Agent-Aufruf",
-  "A13_anderes_projekt": "Wie A02: Die Korrektur galt nur für ANW-A02, hier bleibt P-030 Kein Befund"
+  "A13_anderes_projekt": "Wie A02: Die Korrektur galt nur für ANW-A02, hier bleibt P-030 Kein Befund",
+  "A14_pl_formular_gueltig": "Kandidat gespeichert, Abschlussseite „Korrektur gespeichert“, Mail an Blanco vorbereitet",
+  "A15_pl_formular_unvollstaendig": "Nicht gespeichert, Abschlussseite nennt: Begründung zu kurz, Grenzwert ohne Fundstelle"
 }

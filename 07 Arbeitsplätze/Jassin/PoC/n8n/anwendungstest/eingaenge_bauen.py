@@ -117,6 +117,16 @@ faelle["A12_lernen_agentwert"] = (h, "PCP jetzt mit gelerntem Grenzwert 2.500 mg
 faelle["A13_anderes_projekt"] = (huelle("A13", merkmale=NORMAL),
     "Wie A02: Die Korrektur galt nur für ANW-A02, hier bleibt P-030 Kein Befund")
 
+# A14/A15: Korrektur über das Formular "PL meldet Korrektur" (Startknoten "PL meldet Korrektur"), seit 15.12. ohne Elouan
+pl = {"Ihr Name": "PL (Anwendungstest)", "Projektnummer": "ANW-C01", "Probe": "P-030", "Parameter": "Asbest", "Material": "Kalkzementputz",
+      "Messwert laut Labor": "nicht nachgewiesen", "Einheit": "-", "Bundesland": "Berlin", "Materialklasse": "mineralisch",
+      "Bewertung im Entwurf": "Kein Befund", "Richtige Bewertung": "Befund",
+      "Begründung": "Putz lag direkt an asbesthaltiger Spachtelmasse, Kontaktschicht nicht untersucht.", "Gilt für": "Nur dieses Projekt",
+      "Neuer Grenzwert in mg/kg (optional)": "", "Fundstelle (Pflicht bei neuem Grenzwert)": ""}
+faelle["A14_pl_formular_gueltig"] = ([pl], "Kandidat gespeichert, Abschlussseite „Korrektur gespeichert“, Mail an Blanco vorbereitet")
+faelle["A15_pl_formular_unvollstaendig"] = ([{**pl, "Projektnummer": "ANW-C02", "Begründung": "falsch", "Neuer Grenzwert in mg/kg (optional)": 50}],
+    "Nicht gespeichert, Abschlussseite nennt: Begründung zu kurz, Grenzwert ohne Fundstelle")
+
 AUS.mkdir(exist_ok=True)
 for alt in AUS.glob("*.json"):
     alt.unlink()

@@ -24,7 +24,7 @@ Getestet wurde der Workflow **„Jassin – Grenzwerte ermitteln und vergleichen
 | A07 Fallregeln und Warnsignale | Tankstelle, Brandspuren, alte Analyse, POP | #53 | PAK Prüfung erforderlich (F06). Warnung STICHWORT. HBCD Kein Befund + POP-Hinweis. Warnung ANALYSE_ALT ✔ |
 | A08 Recherche-Agent | Unbekannte Stoffe PCP und Xylomethan-Q | #54 | 2 Agent-Läufe mit je 60 s Pause. PCP: Vorschlag 2.500 mg/kg mit Quelle, bleibt Prüfung erforderlich. Xylomethan-Q: nichts gefunden. 2 Kandidaten (agent, luecke) ✔ |
 | A09 Korrektur gültig | PL korrigiert P-030 aus A02 | #55 | ok: true, Kandidat K-20261215-psdz1l offen ✔ |
-| A10 Korrektur ungültig | Pflichtangaben fehlen | #55 | ok: false, 4 Fehler zurück an Elouan, nichts gespeichert ✔ |
+| A10 Korrektur ungültig | Pflichtangaben fehlen | #55 | ok: false, 4 Fehler zurück, nichts gespeichert ✔ |
 | Blanco bestätigt | Beide Kandidaten „nur für dieses Projekt“ | #57, #58 | 3 Regeln in gw_regeln (Fallregel H5, Parameter PCP, Grenzwert H2). Status beider Kandidaten „projekt“ ✔ |
 | A11 Lernen Korrektur | A02 noch einmal | #59 | P-030 jetzt Prüfung erforderlich durch gelernte Fallregel. Kein FALL_NEU mehr ✔ |
 | A12 Lernen Agent-Wert | PCP noch einmal | #60 | PCP Kein Befund mit gelerntem Grenzwert 2.500 mg/kg, **ohne** Agent-Aufruf ✔ |
@@ -55,3 +55,21 @@ Test mit vier Test-Regeln für PCP: eine alte vom 01.08.2026 und eine neue vom 1
 |---|---|---|
 | #63 | ANW-B01 | Alte Regel als abgelaufen übersprungen (2 Zeilen). Neue Regel greift: PCP Kein Befund, 2.500 mg/kg ✔ |
 | #64 | ANW-B02 | Alte Regel abgelaufen, neue gilt hier nicht: PCP ist eine Lücke und geht an den Agenten ✔ |
+
+## Nachtrag: Abschnitt 4 ohne Elouan (15.12., abends)
+
+Elouan macht nur die Kostenrechnung, es gibt keine UI von ihm (Rückfrage 15.12.). Abschnitt 4 ist deshalb umgebaut:
+- **Formular „PL meldet Korrektur“**: Die PL trägt die Korrektur selbst ein. Danach sieht sie auf der Abschlussseite, ob sie gespeichert wurde oder was fehlt.
+- **Mail an Blanco**: Bei neuen Kandidaten (Korrektur der PL, Agent-Vorschlag, kein Grenzwert gefunden) wird eine Mail mit Link zu Blancos Formular vorbereitet. Der Gmail-Knoten ist **ausgeschaltet**, bis ein Konto verbunden und Blancos Adresse eingetragen ist.
+- **Anwendung**: Die Weiche „Was soll passieren?“ fällt weg. Flos Aufruf geht direkt in die Bewertung. In der Test-Version bleibt sie für die Testfälle.
+
+| Lauf | Was | Ergebnis |
+|---|---|---|
+| #65 | A14 PL-Formular gültig (ANW-C01) | Kandidat gespeichert, Abschlussseite „Korrektur gespeichert“, Mail vorbereitet ✔ |
+| #66, #67 | A15 PL-Formular unvollständig (Begründung zu kurz, Grenzwert ohne Fundstelle) | nichts gespeichert, Abschlussseite nennt beide Fehler in Klartext ✔ |
+| #68 | A02 über Flos Eingang ohne Weiche | wie vorher: 2 Befund, 4 Kein Befund, keine Mail ✔ |
+| #69 | Blanco öffnet sein Formular | sieht die Korrektur der PL aus #65 ✔ |
+| #70 | Xylomethan-Q über Flos Eingang | Agent findet nichts → Kandidat „luecke“, Mail an Blanco vorbereitet ✔ |
+| #71 | Testlauf der Test-Version | 66 von 66 bestanden ✔ |
+
+Die Läufe #65–#67 stehen in n8n auf „gestoppt“: Im Testlauf wartet die Abschlussseite auf einen Browser. Ich habe sie danach von Hand gestoppt. Im echten Betrieb sieht die PL die Seite sofort. Alle Testeinträge sind danach wieder gelöscht.

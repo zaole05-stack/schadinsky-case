@@ -1,0 +1,19 @@
+[
+  {
+    "Ihr Name": "PL (Anwendungstest)",
+    "Projektnummer": "ANW-C01",
+    "Probe": "P-030",
+    "Parameter": "Asbest",
+    "Material": "Kalkzementputz",
+    "Messwert laut Labor": "nicht nachgewiesen",
+    "Einheit": "-",
+    "Bundesland": "Berlin",
+    "Materialklasse": "mineralisch",
+    "Bewertung im Entwurf": "Kein Befund",
+    "Richtige Bewertung": "Befund",
+    "Begründung": "Putz lag direkt an asbesthaltiger Spachtelmasse, Kontaktschicht nicht untersucht.",
+    "Gilt für": "Nur dieses Projekt",
+    "Neuer Grenzwert in mg/kg (optional)": "",
+    "Fundstelle (Pflicht bei neuem Grenzwert)": ""
+  }
+]

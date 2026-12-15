@@ -5,19 +5,23 @@ stand: 2026-12-10
 bezug: "[[Bauplan Grenzwert-Pfad]] · [[Regelwerke und Szenarien Grenzwerte]]"
 ---
 
-# JSON-Schnittstelle Grenzwert-Pfad (für Flo, Elouan, Carlo)
+# JSON-Schnittstelle Grenzwert-Pfad (für Flo, Carlo)
 
 **Wozu:** Damit beim Zusammenbauen der Workflows nichts kollidiert. Alles geht als JSON hinein und als JSON heraus. Ein Item ist eine Messung, wie heute in Flos Workflow. Die bisherigen Felder bleiben unverändert, es kommen nur Felder dazu.
 
-Stand in n8n (10.12.2026): **ein Workflow** „Jassin – Grenzwerte ermitteln und vergleichen“ und drei Datentabellen. Der Workflow ist in fünf beschriftete Abschnitte gegliedert. Flo und Elouan rufen dieselbe Workflow-ID auf, das Feld `aktion` im JSON entscheidet:
+Stand in n8n (10.12.2026): **ein Workflow** „Jassin – Grenzwerte ermitteln und vergleichen“ und drei Datentabellen. Der Workflow ist in fünf beschriftete Abschnitte gegliedert. Er hat drei Eingänge:
 
-| `aktion` | Wer | Abschnitt | Zweck |
+| Eingang | Wer | Abschnitt | Zweck |
 |---|---|---|---|
-| fehlt oder `"bewerten"` | Flo (Execute Workflow) | 1–3 | Grenzwerte, Fallregeln, Klärungsfragen, Warnsignale, POP, bei Bedarf Recherche-Agent |
-| `"korrektur"` | Elouans UI (Execute Workflow) | 4 | Korrektur der PL als Kandidat speichern |
-| – (eigenes Formular) | Blanco | 5 | Kandidaten bestätigen → gelernte Regeln |
+| *Aufruf aus Flos Workflow* (Execute Workflow) | Flo | 1–3 | Grenzwerte, Fallregeln, Klärungsfragen, Warnsignale, POP, bei Bedarf Recherche-Agent |
+| Formular *PL meldet Korrektur* | Projektleitung | 4 | Korrektur der PL als Kandidat speichern |
+| Formular *Blanco öffnet das Formular* | Blanco | 5 | Kandidaten bestätigen → gelernte Regeln |
 
-Flo muss nichts ändern: Messungen ohne `aktion` werden bewertet. Nicht mischen: In einem Aufruf entweder Messungen oder Korrekturen schicken.
+> [!note] Änderung 15.12.2026: Korrekturen kommen nicht mehr von Elouan
+> Elouan macht seit 12.12. die Kostenrechnung, eine UI für Korrekturen gibt es nicht (Rückfrage bei Elouan, 15.12.). Deshalb meldet die PL ihre Korrektur jetzt selbst in einem n8n-Formular und sieht die Antwort auf der Abschlussseite. Neue Kandidaten (Korrektur, Agent-Vorschlag, kein Grenzwert) meldet der Workflow **per Mail an Blanco** mit Link zu seinem Formular. Der Mail-Knoten ist ausgeschaltet, bis ein Gmail-Konto verbunden und Blancos Adresse eingetragen ist.
+> Nur in der Test-Version gibt es noch das Feld `aktion: "korrektur"` am Eingang, damit die Testfälle laufen.
+
+Flo muss nichts ändern: Messungen werden bewertet.
 
 | Datentabelle | Inhalt |
 |---|---|
@@ -87,7 +91,9 @@ Alle Eingangsfelder bleiben, dazu kommen:
 
 **Regel für alle:** `Prüfung erforderlich` mit `grenzwert_klaerung` heißt: Mit der Antwort entscheidet sich das Ergebnis. Nie als „Kein Befund“ ins Gutachten übernehmen.
 
-## 3 Korrektur (von Elouans UI, gleicher Workflow, je Korrektur ein Item)
+## 3 Korrektur (Formular „PL meldet Korrektur“)
+
+Die PL füllt im Formular aus: Name, Projektnummer, Probe, Parameter, Material, Messwert, Einheit, Bundesland, Materialklasse, Bewertung im Entwurf, richtige Bewertung, Begründung, „Gilt für“ (nur dieses Projekt / allgemein), optional neuer Grenzwert mit Fundstelle. Der Knoten *Formular in Korrektur umwandeln* macht daraus dieses JSON:
 
 | Feld | Pflicht | Inhalt |
 |---|---|---|
@@ -102,7 +108,7 @@ Alle Eingangsfelder bleiben, dazu kommen:
 | `grenzwert_neu`, `einheit_neu`, `bezug_neu` | optional | nur mit Fundstelle |
 | `merkmale_relevant` | optional | Merkmale, die für die Regel zählen, z. B. `["vornutzung"]` |
 
-**Antwort:** `{ "ok": true, "kandidat_id": "K-20261210-…", "status": "offen" }` oder `{ "ok": false, "fehler": ["grund fehlt …"] }`.
+**Antwort an die PL** (Abschlussseite im Formular): „Korrektur gespeichert … liegt jetzt bei Herrn Blanco“ oder „Nicht gespeichert“ mit der Liste, was fehlt.
 
 ## 4 Was aus einer Korrektur wird
 
@@ -117,6 +123,6 @@ Alle Eingangsfelder bleiben, dazu kommen:
 
 - Testlauf Grenzwert-Pfad: 38 von 38 bestanden (25 alte, 12 neue für Merkmale, Fallregeln, Klärung, Warnsignale, POP, 1 Lernschleife).
 - Zusammengelegter Workflow (5 Abschnitte): 37 von 37 ohne gelernte Regel, 38 von 38 mit gelernter Regel.
-- Lernschleife durchgängig über den Eingang (wie Elouan): Korrektur → Kandidat → Bestätigung (Testlauf) → Regel `E-…` → nächster Lauf setzt „Prüfung erforderlich“ mit Hinweis `ERFAHRUNG`. Testdaten danach gelöscht.
+- Lernschleife durchgängig über den Eingang: Korrektur → Kandidat → Bestätigung (Testlauf) → Regel `E-…` → nächster Lauf setzt „Prüfung erforderlich“ mit Hinweis `ERFAHRUNG`. Testdaten danach gelöscht.
 - Echter Aufruf (wie aus Flos Workflow) mit 3 Messungen ohne Merkmale: Klärungsfragen, POP-Zusatz und Warnsignale stehen im JSON, Fall-Signaturen werden gespeichert.
 - **Nicht getestet:** Formular in der Blanco-Ansicht (nur der Testweg), Einbau in Flos F00-Kopie (GitHub-Zugang fehlt).

@@ -30,7 +30,7 @@ Stattdessen gibt es: `Objektdaten F00 laden` → `Objektdaten einlesen` → `Obj
 ## Aufbau des Workflows „Jassin – Grenzwerte ermitteln und vergleichen“
 
 > [!note] Stand 10.12.2026: ein Workflow, fünf Abschnitte
-> Eingang (verteilt nach dem JSON-Feld `aktion`) · 1 Grenzwerte ermitteln · 2 Recherche-Agent · 3 Ergebnis, Lernspeicher, Ausgabe · 4 Korrektur speichern (Elouan) · 5 Kandidaten bestätigen (Blanco, Formular). Jeder Abschnitt hat einen farbigen Rahmen mit Kommentar. Die Tabelle unten beschreibt Abschnitt 1–3. Schnittstellen: [[JSON-Schnittstelle Grenzwert-Pfad]].
+> Eingang (verteilt nach dem JSON-Feld `aktion`) · 1 Grenzwerte ermitteln · 2 Recherche-Agent · 3 Ergebnis, Lernspeicher, Ausgabe · 4 Korrektur der PL (eigenes Formular, seit 15.12.) · 5 Kandidaten bestätigen (Blanco, Formular). Jeder Abschnitt hat einen farbigen Rahmen mit Kommentar. Die Tabelle unten beschreibt Abschnitt 1–3. Schnittstellen: [[JSON-Schnittstelle Grenzwert-Pfad]].
 
 | Nr. | Knoten | Art | Aufgabe |
 |---|---|---|---|

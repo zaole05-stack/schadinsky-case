@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Eingang – Variante Berlin Schule\n**Nur Berlin, nur Schulgebäude.** Feste Merkmale: nutzung = Schule, Gebäude, Entsorgung in Berlin. Eingang nach **Datenvertrag Team-PoC** (wert_roh, material, zweck, probenart …), alte Feldnamen gehen auch.\n\n## Eingang\n**Ein Workflow für alles.** Das JSON-Feld *aktion* entscheidet:\n- fehlt / `bewerten`: Messungen von **Flo** (je Messung ein Item) → Abschnitt 1–3\n- `korrektur`: Korrektur der PL aus **Elouans** UI → Abschnitt 4\n\n**Blanco** öffnet das Formular (unten) → Abschnitt 5. Formular nur mit Basic Auth aktivieren.\n\n**Testlauf:** in *Testfälle* `TEST` wählen (grenzwerte / korrektur / bestaetigen), `MIT_AGENT` für Agent-Tests.\nSchnittstellen: Notiz *JSON-Schnittstelle Grenzwert-Pfad*.",
+        "content": "## Eingang – Variante Berlin Schule\n**Nur Berlin, nur Schulgebäude.** Feste Merkmale: nutzung = Schule, Gebäude, Entsorgung in Berlin. Eingang nach **Datenvertrag Team-PoC** (wert_roh, material, zweck, probenart …), alte Feldnamen gehen auch.\n\n## Eingang\n**Ein Workflow für alles.** Das JSON-Feld *aktion* entscheidet:\n- fehlt / `bewerten`: Messungen von **Flo** (je Messung ein Item) → Abschnitt 1–3\n- `korrektur`: nur für Testfälle → Abschnitt 4\n\n**Die PL** meldet Korrekturen im Formular *PL meldet Korrektur* → Abschnitt 4. **Blanco** prüft im Formular unten → Abschnitt 5. Formulare nur mit Basic Auth aktivieren.\n\n**Testlauf:** in *Testfälle* `TEST` wählen (grenzwerte / korrektur / bestaetigen), `MIT_AGENT` für Agent-Tests.\nSchnittstellen: Notiz *JSON-Schnittstelle Grenzwert-Pfad*.",
         "height": 1560,
         "width": 480,
         "color": 7
@@ -67,7 +67,7 @@
     },
     {
       "parameters": {
-        "content": "## 4 Korrektur speichern (Elouan / PL)\nPrüft die Korrektur und legt sie als **offenen Kandidaten** in *gw_kandidaten* ab. Wird nie direkt zur Regel. Antwort an Elouan: `{ok, kandidat_id}` oder `{ok:false, fehler}`.",
+        "content": "## 4 Korrektur der Projektleitung\nDie PL meldet eine falsche Bewertung im Formular. Der Workflow prüft die Angaben und legt sie als **offenen Kandidaten** in *gw_kandidaten* ab. Wird nie direkt zur Regel. Die PL sieht das Ergebnis auf der Abschlussseite.\n**Mail an Blanco** bei neuen Kandidaten (auch aus Abschnitt 3). Ausgeschaltet, bis ein Gmail-Konto verbunden und die Adresse eingetragen ist.",
         "height": 360,
         "width": 1180,
         "color": 3
@@ -599,7 +599,168 @@
     },
     {
       "parameters": {
-        "jsCode": "// Knoten \"Korrektur prüfen\": Korrektur der PL (JSON) prüfen und als Kandidat für gw_kandidaten vorbereiten.\n// Eine Korrektur wird nie direkt zur Regel. Erst Blanco bestätigt (Workflow \"Grenzwert-Kandidaten bestätigen\").\nconst BEWERTUNGEN = ['Befund', 'Kein Befund', 'Prüfung erforderlich'];\nconst heute = new Date().toISOString();\nreturn $input.all().map((item, i) => {\n  const k = item.json;\n  const m = k.messung ?? {};\n  const fehler = [];\n  if (!k.person) fehler.push('person fehlt');\n  if (!m.parameter) fehler.push('messung.parameter fehlt');\n  if (!BEWERTUNGEN.includes(k.bewertung_neu)) fehler.push(`bewertung_neu muss ${BEWERTUNGEN.join(' / ')} sein`);\n  if (!k.grund || String(k.grund).trim().length < 10) fehler.push('grund fehlt oder ist zu kurz (mind. 10 Zeichen)');\n  if (!['projekt', 'allgemein'].includes(k.geltung)) fehler.push('geltung muss \"projekt\" oder \"allgemein\" sein');\n  if (k.grenzwert_neu != null && !(Number(k.grenzwert_neu) > 0)) fehler.push('grenzwert_neu muss eine Zahl > 0 sein');\n  if (k.grenzwert_neu != null && (!k.quelle || k.quelle === 'Erfahrung')) fehler.push('Ein neuer Grenzwert braucht eine Fundstelle (quelle)');\n  if (fehler.length) return { json: { ok: false, fehler, eingang: k } };\n  const fall = m.grenzwert_fall ?? {};\n  const merkmale = {};\n  for (const id of [].concat(k.merkmale_relevant ?? [])) if (m.merkmale?.[id] !== undefined) merkmale[id] = m.merkmale[id];\n  return { json: { ok: true, zeile: {\n    kandidat_id: `K-${heute.slice(0, 10).replace(/-/g, '')}-${Math.random().toString(36).slice(2, 8)}`,\n    quelle: 'korrektur', status: 'offen', projekt_id: String(k.projekt_id ?? m.projekt_id ?? ''),\n    parameter: String(m.parameter), materialklasse: fall.materialklasse ?? '', bundesland: fall.bundesland ?? '',\n    bewertung_alt: m.bewertung ?? '', bewertung_neu: k.bewertung_neu, grund: String(k.grund), geltung: k.geltung, person: String(k.person),\n    daten: JSON.stringify({ material: m.Material ?? m.material ?? '', bauteil: m.Bauteil ?? '', ergebnis_roh: m.ergebnis_roh ?? '', einheit: m.einheit ?? '',\n      merkmale, grenzwert_neu: k.grenzwert_neu ?? null, einheit_neu: k.einheit_neu ?? null, bezug_neu: k.bezug_neu ?? null, quelle: k.quelle ?? 'Erfahrung' }),\n    entschieden_von: '', entschieden_am: '' } } };\n});\n"
+        "formTitle": "Bewertung korrigieren",
+        "formDescription": "Für die Projektleitung: Eine Bewertung im Gutachtenentwurf ist falsch. Die Angaben stehen im Entwurf. Ihre Korrektur gilt erst, wenn Herr Blanco sie bestätigt.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Ihr Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Projektnummer",
+              "placeholder": "2026-0043",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Probe",
+              "placeholder": "P-030"
+            },
+            {
+              "fieldLabel": "Parameter",
+              "placeholder": "Asbest",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Material",
+              "placeholder": "Kalkzementputz"
+            },
+            {
+              "fieldLabel": "Messwert laut Labor",
+              "placeholder": "nicht nachgewiesen"
+            },
+            {
+              "fieldLabel": "Einheit",
+              "placeholder": "mg/kg"
+            },
+            {
+              "fieldLabel": "Bundesland",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Berlin"
+                  },
+                  {
+                    "option": "Brandenburg"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Materialklasse",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "mineralisch"
+                  },
+                  {
+                    "option": "nicht mineralisch"
+                  },
+                  {
+                    "option": "unklar"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Bewertung im Entwurf",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Befund"
+                  },
+                  {
+                    "option": "Kein Befund"
+                  },
+                  {
+                    "option": "Prüfung erforderlich"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Richtige Bewertung",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Befund"
+                  },
+                  {
+                    "option": "Kein Befund"
+                  },
+                  {
+                    "option": "Prüfung erforderlich"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Begründung",
+              "fieldType": "textarea",
+              "placeholder": "Warum ist die Bewertung falsch? Mindestens ein Satz.",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Gilt für",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Nur dieses Projekt"
+                  },
+                  {
+                    "option": "Ähnliche Fälle allgemein"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Neuer Grenzwert in mg/kg (optional)",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Fundstelle (Pflicht bei neuem Grenzwert)",
+              "placeholder": "z. B. Verordnung, Paragraf, Anhang"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "27af9511-0920-50c9-9794-8c4b30430dfd",
+      "name": "PL meldet Korrektur",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -680,
+        520
+      ],
+      "webhookId": "ea068380-6017-587f-ba27-5848bfc1b494"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Knoten \"Formular in Korrektur umwandeln\": Eingaben aus dem Formular \"PL meldet Korrektur\" in das Korrektur-JSON übersetzen,\n// das \"Korrektur prüfen\" erwartet. Die PL trägt die Angaben aus dem Gutachtenentwurf ab.\nconst KLASSE = { 'mineralisch': 'mineralisch', 'nicht mineralisch': 'nicht_mineralisch', 'unklar': 'unklar' };\nconst LAND = { 'Berlin': 'BE', 'Brandenburg': 'BB' };\nconst leer = v => v === undefined || v === null || String(v).trim() === '';\nreturn $input.all().map(item => {\n  const f = item.json;\n  const projekt = String(f['Projektnummer'] ?? '').trim();\n  const grenzwert = leer(f['Neuer Grenzwert in mg/kg (optional)']) ? null : Number(String(f['Neuer Grenzwert in mg/kg (optional)']).replace(',', '.'));\n  return { json: {\n    aktion: 'korrektur', person: String(f['Ihr Name'] ?? '').trim(), projekt_id: projekt,\n    messung: {\n      probe: f['Probe'] ?? '', parameter: String(f['Parameter'] ?? '').trim(), Material: f['Material'] ?? '',\n      ergebnis_roh: f['Messwert laut Labor'] ?? '', einheit: f['Einheit'] ?? '', bewertung: f['Bewertung im Entwurf'] ?? '',\n      projekt_id: projekt,\n      grenzwert_fall: { bundesland: LAND[f['Bundesland']] ?? '', materialklasse: KLASSE[f['Materialklasse']] ?? 'unklar' },\n    },\n    bewertung_neu: f['Richtige Bewertung'], grund: f['Begründung'] ?? '',\n    geltung: f['Gilt für'] === 'Nur dieses Projekt' ? 'projekt' : 'allgemein',\n    grenzwert_neu: grenzwert, einheit_neu: grenzwert ? 'mg/kg' : null,\n    quelle: leer(f['Fundstelle (Pflicht bei neuem Grenzwert)']) ? 'Erfahrung' : f['Fundstelle (Pflicht bei neuem Grenzwert)'],\n    merkmale_relevant: [],\n  } };\n});\n"
+      },
+      "id": "21c0f88b-3b4f-546e-8b69-963ba180d27f",
+      "name": "Formular in Korrektur umwandeln",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -460,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Knoten \"Korrektur prüfen\": Korrektur der PL (aus dem Formular \"PL meldet Korrektur\") prüfen und als Kandidat für gw_kandidaten vorbereiten.\n// Eine Korrektur wird nie direkt zur Regel. Erst Blanco bestätigt (Abschnitt 5).\nconst BEWERTUNGEN = ['Befund', 'Kein Befund', 'Prüfung erforderlich'];\nconst heute = new Date().toISOString();\nreturn $input.all().map((item, i) => {\n  const k = item.json;\n  const m = k.messung ?? {};\n  const fehler = [];\n  if (!k.person) fehler.push('Ihr Name fehlt');\n  if (!m.parameter) fehler.push('Parameter fehlt');\n  if (!BEWERTUNGEN.includes(k.bewertung_neu)) fehler.push(`Richtige Bewertung muss ${BEWERTUNGEN.join(' / ')} sein`);\n  if (!k.grund || String(k.grund).trim().length < 10) fehler.push('Begründung fehlt oder ist zu kurz (mindestens 10 Zeichen)');\n  if (!['projekt', 'allgemein'].includes(k.geltung)) fehler.push('Angabe fehlt, ob die Korrektur nur für dieses Projekt oder allgemein gilt');\n  if (k.grenzwert_neu != null && !(Number(k.grenzwert_neu) > 0)) fehler.push('Neuer Grenzwert muss eine Zahl größer 0 sein');\n  if (k.grenzwert_neu != null && (!k.quelle || k.quelle === 'Erfahrung')) fehler.push('Ein neuer Grenzwert braucht eine Fundstelle');\n  if (fehler.length) return { json: { ok: false, fehler, eingang: k } };\n  const fall = m.grenzwert_fall ?? {};\n  const merkmale = {};\n  for (const id of [].concat(k.merkmale_relevant ?? [])) if (m.merkmale?.[id] !== undefined) merkmale[id] = m.merkmale[id];\n  return { json: { ok: true, zeile: {\n    kandidat_id: `K-${heute.slice(0, 10).replace(/-/g, '')}-${Math.random().toString(36).slice(2, 8)}`,\n    quelle: 'korrektur', status: 'offen', projekt_id: String(k.projekt_id ?? m.projekt_id ?? ''),\n    parameter: String(m.parameter), materialklasse: fall.materialklasse ?? '', bundesland: fall.bundesland ?? '',\n    bewertung_alt: m.bewertung ?? '', bewertung_neu: k.bewertung_neu, grund: String(k.grund), geltung: k.geltung, person: String(k.person),\n    daten: JSON.stringify({ material: m.Material ?? m.material ?? '', bauteil: m.Bauteil ?? '', ergebnis_roh: m.ergebnis_roh ?? '', einheit: m.einheit ?? '',\n      merkmale, grenzwert_neu: k.grenzwert_neu ?? null, einheit_neu: k.einheit_neu ?? null, bezug_neu: k.bezug_neu ?? null, quelle: k.quelle ?? 'Erfahrung' }),\n    entschieden_von: '', entschieden_am: '' } } };\n});\n"
       },
       "id": "0a2d658e-5781-53e2-94ac-4b536c57b8be",
       "name": "Korrektur prüfen",
@@ -689,16 +850,103 @@
     },
     {
       "parameters": {
-        "jsCode": "// Knoten \"Antwort (JSON)\": Rückmeldung an den Aufrufer (Elouans UI), je Korrektur ein Item.\nreturn $('Korrektur prüfen').all().map(i => ({ json: i.json.ok\n  ? { ok: true, kandidat_id: i.json.zeile.kandidat_id, status: 'offen', hinweis: 'Gespeichert. Wird Blanco zur Bestätigung vorgelegt.' }\n  : { ok: false, fehler: i.json.fehler } }));\n"
+        "jsCode": "// Knoten \"Antwort an die PL\": Rückmeldung auf die Korrektur, je Korrektur ein Item.\n// Titel und Text erscheinen als Abschlussseite im Formular \"PL meldet Korrektur\".\nreturn $('Korrektur prüfen').all().map(i => ({ json: i.json.ok\n  ? { ok: true, kandidat_id: i.json.zeile.kandidat_id, status: 'offen', titel: 'Korrektur gespeichert',\n      text: `Danke. Ihre Korrektur (${i.json.zeile.kandidat_id}) liegt jetzt bei Herrn Blanco. Sie gilt erst, wenn er sie bestätigt.` }\n  : { ok: false, fehler: i.json.fehler, titel: 'Nicht gespeichert',\n      text: `Bitte das Formular noch einmal ausfüllen. ${i.json.fehler.join('. ')}.` } }));\n"
       },
-      "id": "62fba5c2-d590-5689-ab4c-1c66bfe7318a",
-      "name": "Antwort an Elouan (JSON)",
+      "id": "a02d491d-656b-5e8e-a2f7-82a1ce8eee4b",
+      "name": "Antwort an die PL",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        960,
-        520
+        500,
+        580
       ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Aus dem PL-Formular?",
+              "leftValue": "={{ $('PL meldet Korrektur').isExecuted }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "d23aa7f4-15a3-52d3-a1bd-b3c27c22814a",
+      "name": "Aus dem PL-Formular?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "={{ $json.titel }}",
+        "completionMessage": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "1b78690b-2eee-5d18-a95f-1007820442c3",
+      "name": "Rückmeldung an die PL",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        940,
+        580
+      ],
+      "webhookId": "d03784b1-9e41-5d4a-82cc-4ed4d5b27ad3",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Knoten \"Mail an Blanco vorbereiten\": eine Mail für alle neuen Kandidaten dieses Laufs.\n// Kandidaten kommen aus der Korrektur der PL (Abschnitt 4) oder aus dem Grenzwert-Pfad (Agent-Vorschlag, kein Grenzwert gefunden).\nlet zeilen = [];\nfor (const quelle of ['Zeile für gw_kandidaten', 'Lernspeicher: Kandidaten']) {\n  try { if ($(quelle).isExecuted) zeilen = zeilen.concat($(quelle).all().map(i => i.json)); } catch (e) { /* Knoten gibt es in dieser Version nicht */ }\n}\nif (!zeilen.length) return [];\nconst ART = { korrektur: 'Korrektur der PL', agent: 'Vorschlag des Recherche-Agenten', luecke: 'Kein Grenzwert gefunden' };\nconst liste = zeilen.map(z => `- ${ART[z.quelle] ?? z.quelle}: ${z.parameter}, Projekt ${z.projekt_id || '–'}`\n  + (z.quelle === 'korrektur' ? ` (${z.bewertung_alt || '?'} → ${z.bewertung_neu}, von ${z.person})` : ''));\nreturn [{ json: {\n  an: 'blanco@schadinsky.example',\n  betreff: `Grenzwerte: ${zeilen.length} neue${zeilen.length === 1 ? 'r Kandidat' : ' Kandidaten'} zur Prüfung`,\n  text: ['Guten Tag Herr Blanco,', '', 'im Grenzwert-Pfad liegen neue Einträge zur Prüfung:', ...liste, '',\n    'Nichts davon gilt, bevor Sie es bestätigen. Prüfen im Formular „Grenzwert-Kandidaten prüfen“:', 'https://jumikage.app.n8n.cloud/form/349ef307-7b19-502a-b374-0c51638a705d', '',\n    'Automatische Nachricht aus dem Workflow „Grenzwerte ermitteln und vergleichen“.'].join('\\n'),\n} }];\n"
+      },
+      "id": "0a113652-6106-5eda-91b8-b14bc4269dee",
+      "name": "Mail an Blanco vorbereiten",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.an }}",
+        "subject": "={{ $json.betreff }}",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "674b55b2-029d-5c45-950e-fab5d9048f05",
+      "name": "Mail an Blanco",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1160,
+        420
+      ],
+      "disabled": true,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -1276,6 +1524,28 @@
         ]
       ]
     },
+    "PL meldet Korrektur": {
+      "main": [
+        [
+          {
+            "node": "Formular in Korrektur umwandeln",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formular in Korrektur umwandeln": {
+      "main": [
+        [
+          {
+            "node": "Korrektur prüfen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Korrektur prüfen": {
       "main": [
         [
@@ -1285,7 +1555,7 @@
             "index": 0
           },
           {
-            "node": "Antwort an Elouan (JSON)",
+            "node": "Antwort an die PL",
             "type": "main",
             "index": 0
           }
@@ -1313,6 +1583,62 @@
             "index": 0
           }
         ]
+      ]
+    },
+    "Kandidat speichern": {
+      "main": [
+        [
+          {
+            "node": "Mail an Blanco vorbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kandidaten merken": {
+      "main": [
+        [
+          {
+            "node": "Mail an Blanco vorbereiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mail an Blanco vorbereiten": {
+      "main": [
+        [
+          {
+            "node": "Mail an Blanco",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Antwort an die PL": {
+      "main": [
+        [
+          {
+            "node": "Aus dem PL-Formular?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aus dem PL-Formular?": {
+      "main": [
+        [
+          {
+            "node": "Rückmeldung an die PL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
       ]
     },
     "Kandidaten laden": {

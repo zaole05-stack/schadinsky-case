@@ -1,7 +1,7 @@
 """Baut den n8n-Workflow "Jassin – Grenzwerte ermitteln und vergleichen" aus Regeltabelle und Code-Dateien.
 
 Ein Workflow mit fünf Abschnitten (farbige Rahmen): 1 Grenzwerte ermitteln, 2 Recherche-Agent, 3 Ergebnis und Lernspeicher,
-4 Korrektur speichern (Elouan), 5 Kandidaten bestätigen (Blanco). Der Eingang verteilt nach dem JSON-Feld "aktion".
+4 Korrektur der PL (eigenes Formular), 5 Kandidaten bestätigen (Blanco). Der Eingang verteilt nach dem JSON-Feld "aktion".
 
 Aufruf (aus dem Ordner PoC/n8n):  python bauen.py
 Ergebnis: "Jassin – Grenzwerte ermitteln und vergleichen.json" zum Import in n8n.
@@ -159,6 +159,27 @@ def regel(wert, ausgang, vergleich="equals"):
             "renameOutput": True, "outputKey": ausgang}
 
 
+N8N_URL = "https://jumikage.app.n8n.cloud"
+BLANCO_MAIL = "blanco@schadinsky.example"  # Platzhalter: echte Adresse in n8n im Knoten "Mail an Blanco" eintragen
+AUSWAHL = lambda *o: {"fieldType": "dropdown", "fieldOptions": {"values": [{"option": x} for x in o]}}
+BEWERTUNG = ("Befund", "Kein Befund", "Prüfung erforderlich")
+PL_FELDER = [
+    {"fieldLabel": "Ihr Name", "requiredField": True},
+    {"fieldLabel": "Projektnummer", "placeholder": "2026-0043", "requiredField": True},
+    {"fieldLabel": "Probe", "placeholder": "P-030"},
+    {"fieldLabel": "Parameter", "placeholder": "Asbest", "requiredField": True},
+    {"fieldLabel": "Material", "placeholder": "Kalkzementputz"},
+    {"fieldLabel": "Messwert laut Labor", "placeholder": "nicht nachgewiesen"},
+    {"fieldLabel": "Einheit", "placeholder": "mg/kg"},
+    {"fieldLabel": "Bundesland", **AUSWAHL("Berlin", "Brandenburg"), "requiredField": True},
+    {"fieldLabel": "Materialklasse", **AUSWAHL("mineralisch", "nicht mineralisch", "unklar"), "requiredField": True},
+    {"fieldLabel": "Bewertung im Entwurf", **AUSWAHL(*BEWERTUNG), "requiredField": True},
+    {"fieldLabel": "Richtige Bewertung", **AUSWAHL(*BEWERTUNG), "requiredField": True},
+    {"fieldLabel": "Begründung", "fieldType": "textarea", "placeholder": "Warum ist die Bewertung falsch? Mindestens ein Satz.", "requiredField": True},
+    {"fieldLabel": "Gilt für", **AUSWAHL("Nur dieses Projekt", "Ähnliche Fälle allgemein"), "requiredField": True},
+    {"fieldLabel": "Neuer Grenzwert in mg/kg (optional)", "fieldType": "number"},
+    {"fieldLabel": "Fundstelle (Pflicht bei neuem Grenzwert)", "placeholder": "z. B. Verordnung, Paragraf, Anhang"},
+]
 split = lambda was, feld: lies("entscheidungen_split.js").replace("__WAS__", was).replace("__FELD__", feld)
 FORM_ID = lambda s: str(uuid.uuid5(uuid.NAMESPACE_URL, "jassin/" + ("anwendung/" if ANWENDUNG else "")
                                     + (VARIANTE["kurz"] + "/" if VARIANTE else "") + s))
@@ -170,8 +191,9 @@ nodes = [
            "Eingang nach **Datenvertrag Team-PoC** (wert_roh, material, zweck, probenart …), alte Feldnamen gehen auch.\n\n" if VARIANTE else "") +
           "## Eingang\n**Ein Workflow für alles.** Das JSON-Feld *aktion* entscheidet:\n"
           "- fehlt / `bewerten`: Messungen von **Flo** (je Messung ein Item) → Abschnitt 1–3\n"
-          "- `korrektur`: Korrektur der PL aus **Elouans** UI → Abschnitt 4\n\n"
-          "**Blanco** öffnet das Formular (unten) → Abschnitt 5. Formular nur mit Basic Auth aktivieren.\n\n"
+          "- `korrektur`: nur für Testfälle → Abschnitt 4\n\n"
+          "**Die PL** meldet Korrekturen im Formular *PL meldet Korrektur* → Abschnitt 4. "
+          "**Blanco** prüft im Formular unten → Abschnitt 5. Formulare nur mit Basic Auth aktivieren.\n\n"
           "**Testlauf:** in *Testfälle* `TEST` wählen (grenzwerte / korrektur / bestaetigen), `MIT_AGENT` für Agent-Tests.\n"
           "Schnittstellen: Notiz *JSON-Schnittstelle Grenzwert-Pfad*."),
     notiz("Abschnitt 1", [0, -160], 1060, 400, 5,
@@ -184,8 +206,9 @@ nodes = [
           "## 3 Ergebnis, Lernspeicher, Ausgabe\nNeue Fall-Kombinationen → *gw_faelle*. Lücken und Agent-Vorschläge → *gw_kandidaten*.\n"
           "**Ausgabe (JSON)** geht zurück an Flo (je Messung ein Item)."),
     notiz("Abschnitt 4", [0, 300], 1180, 360, 3,
-          "## 4 Korrektur speichern (Elouan / PL)\nPrüft die Korrektur und legt sie als **offenen Kandidaten** in *gw_kandidaten* ab. "
-          "Wird nie direkt zur Regel. Antwort an Elouan: `{ok, kandidat_id}` oder `{ok:false, fehler}`."),
+          "## 4 Korrektur der Projektleitung\nDie PL meldet eine falsche Bewertung im Formular. Der Workflow prüft die Angaben und legt sie als "
+          "**offenen Kandidaten** in *gw_kandidaten* ab. Wird nie direkt zur Regel. Die PL sieht das Ergebnis auf der Abschlussseite.\n"
+          "**Mail an Blanco** bei neuen Kandidaten (auch aus Abschnitt 3). Ausgeschaltet, bis ein Gmail-Konto verbunden und die Adresse eingetragen ist."),
     notiz("Abschnitt 5", [0, 700], 1640, 480, 2,
           "## 5 Kandidaten bestätigen (Blanco, etwa wöchentlich)\nHöchstens 10 Kandidaten, gleiche Korrekturen zusammengefasst. "
           "Bestätigt → Regel in *gw_regeln*: Korrektur = Fallregel H5 (hebt höchstens auf *Prüfung erforderlich*), Agent-Vorschlag = Grenzwert mit Quelle."),
@@ -247,12 +270,28 @@ nodes = [
     code("Ausgabe (JSON)", [2440, 100], lies("datenvertrag_aus.js").replace("__VARIANTE__", VARIANTE["name"] if VARIANTE else "").replace("__TABELLE__", "Regeltabelle Grenzwerte Berlin (Jassin, PoC)" + (" – " + VARIANTE["name"] if VARIANTE else ""))),
     code("Testauswertung", [2680, 100], lies("testauswertung.js")),
 
-    # ---------- 4 Korrektur speichern ----------
+    # ---------- 4 Korrektur der PL ----------
+    knoten("PL meldet Korrektur", "n8n-nodes-base.formTrigger", 2.3, [-680, 520], {
+        "formTitle": "Bewertung korrigieren",
+        "formDescription": "Für die Projektleitung: Eine Bewertung im Gutachtenentwurf ist falsch. Die Angaben stehen im Entwurf. "
+                           "Ihre Korrektur gilt erst, wenn Herr Blanco sie bestätigt.",
+        "formFields": {"values": PL_FELDER}, "options": {}},
+        webhookId=FORM_ID("4-korrektur-pl")),
+    code("Formular in Korrektur umwandeln", [-460, 520], lies("pl_formular.js")),
     code("Korrektur prüfen", [60, 480], lies("korrektur.js")),
     wenn_wahr("Gültig?", [280, 420], "={{ $json.ok }}"),
     code("Zeile für gw_kandidaten", [500, 420], "return $input.all().map(i => ({ json: i.json.zeile }));"),
     tabelle("Kandidat speichern", [720, 420], "gw_kandidaten", "insert"),
-    code("Antwort an Elouan (JSON)", [960, 520], lies("korrektur_antwort.js")),
+    code("Antwort an die PL", [500, 580], lies("korrektur_antwort.js")),
+    wenn_wahr("Aus dem PL-Formular?", [720, 580], "={{ $('PL meldet Korrektur').isExecuted }}"),
+    knoten("Rückmeldung an die PL", "n8n-nodes-base.form", 2.5, [940, 580], {
+        "operation": "completion", "completionTitle": "={{ $json.titel }}", "completionMessage": "={{ $json.text }}", "options": {}},
+        webhookId=FORM_ID("4-korrektur-pl-ende"), onError="continueRegularOutput"),
+    code("Mail an Blanco vorbereiten", [940, 420], lies("mail_blanco.js").replace("__AN__", BLANCO_MAIL)
+         .replace("__LINK__", N8N_URL + "/form/" + FORM_ID("1-grenzwert-ok"))),
+    knoten("Mail an Blanco", "n8n-nodes-base.gmail", 2.1, [1160, 420], {
+        "sendTo": "={{ $json.an }}", "subject": "={{ $json.betreff }}", "emailType": "text", "message": "={{ $json.text }}",
+        "options": {"appendAttribution": False}}, disabled=True, onError="continueRegularOutput"),
 
     # ---------- 5 Kandidaten bestätigen ----------
     tabelle("Kandidaten laden", [60, 920], "gw_kandidaten", "get"),
@@ -311,10 +350,17 @@ connections = {
     "Lernspeicher: neue Fälle": {"main": [[c("Fälle merken")]]},
     "Lernspeicher: Kandidaten": {"main": [[c("Kandidaten merken")]]},
     "Ausgabe (JSON)": {"main": [[c("Testauswertung")]]},
-    # 4 (Antwort zuletzt, damit sie an den Aufrufer zurückgeht)
-    "Korrektur prüfen": {"main": [[c("Gültig?"), c("Antwort an Elouan (JSON)")]]},
+    # 4 (Antwort zuletzt, damit die PL das Ergebnis sieht)
+    "PL meldet Korrektur": {"main": [[c("Formular in Korrektur umwandeln")]]},
+    "Formular in Korrektur umwandeln": {"main": [[c("Korrektur prüfen")]]},
+    "Korrektur prüfen": {"main": [[c("Gültig?"), c("Antwort an die PL")]]},
     "Gültig?": {"main": [[c("Zeile für gw_kandidaten")], []]},
     "Zeile für gw_kandidaten": {"main": [[c("Kandidat speichern")]]},
+    "Kandidat speichern": {"main": [[c("Mail an Blanco vorbereiten")]]},
+    "Kandidaten merken": {"main": [[c("Mail an Blanco vorbereiten")]]},
+    "Mail an Blanco vorbereiten": {"main": [[c("Mail an Blanco")]]},
+    "Antwort an die PL": {"main": [[c("Aus dem PL-Formular?")]]},
+    "Aus dem PL-Formular?": {"main": [[c("Rückmeldung an die PL")], []]},
     # 5
     "Kandidaten laden": {"main": [[c("Kandidaten auswählen")]]},
     "Kandidaten auswählen": {"main": [[c("Formular?")]]},
@@ -335,21 +381,23 @@ if VARIANTE:
 
 if ANWENDUNG:
     # Testknoten raus. Blancos Formular ist dann der einzige Weg in Abschnitt 5, die Weichen "Formular?" entfallen.
-    weg = {"Testlauf starten", "Testfälle", "Testauswertung", "Test-Antworten", "Formular?", "Antwort ans Formular?"}
+    weg = {"Testlauf starten", "Testfälle", "Testauswertung", "Test-Antworten", "Formular?", "Antwort ans Formular?",
+           "Was soll passieren?", "Aus dem PL-Formular?"}
     nodes = [n for n in nodes if n["name"] not in weg]
     for n in nodes:
-        if n["name"] == "Was soll passieren?":
-            # Messungen zuerst (oberer Ausgang), Korrektur darunter. Kein Rest-Ausgang nötig: alles außer "korrektur" wird bewertet.
-            n["parameters"] = {"rules": {"values": [regel("korrektur", "Messungen bewerten", "notEquals"),
-                                                    regel("korrektur", "Korrektur")]}, "options": {}}
         if n["name"] == "Abschnitt: Eingang":
             n["parameters"]["content"] = n["parameters"]["content"].replace(
                 "**Testlauf:** in *Testfälle* `TEST` wählen (grenzwerte / korrektur / bestaetigen), `MIT_AGENT` für Agent-Tests.\n",
-                "**Anwendung für echte Daten.** Testfälle und Testauswertung stehen im Workflow *… / Test*.\n")
+                "**Anwendung für echte Daten.** Testfälle und Testauswertung stehen im Workflow *… / Test*.\n").replace(
+                "**Ein Workflow für alles.** Das JSON-Feld *aktion* entscheidet:\n"
+                "- fehlt / `bewerten`: Messungen von **Flo** (je Messung ein Item) → Abschnitt 1–3\n"
+                "- `korrektur`: nur für Testfälle → Abschnitt 4\n\n",
+                "**Drei Eingänge:**\n- *Aufruf aus Flos Workflow*: Messungen (je Messung ein Item) → Abschnitt 1–3\n")
     for name in weg:
         connections.pop(name, None)
-    weiche = connections["Was soll passieren?"]["main"]
-    connections["Was soll passieren?"]["main"] = [weiche[2], weiche[0]]  # Messungen bewerten, Korrektur
+    erste = "Flos JSON übersetzen (Datenvertrag)" if VARIANTE else "Messungen sammeln"
+    connections["Aufruf aus Flos Workflow"] = {"main": [[c(erste)]]}
+    connections["Antwort an die PL"] = {"main": [[c("Rückmeldung an die PL")]]}
     connections.pop("Ausgabe (JSON)")  # letzter Knoten: seine Ausgabe geht an den Aufrufer zurück
     connections["Kandidaten auswählen"] = {"main": [[c("Kandidaten prüfen")]]}
     connections["Entscheidungen umsetzen"] = {"main": [[c("Regeln als Zeilen"), c("Status als Zeilen"), c("Fertig")]]}

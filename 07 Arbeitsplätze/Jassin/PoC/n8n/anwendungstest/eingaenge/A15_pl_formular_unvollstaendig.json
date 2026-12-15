@@ -1,0 +1,19 @@
+[
+  {
+    "Ihr Name": "PL (Anwendungstest)",
+    "Projektnummer": "ANW-C02",
+    "Probe": "P-030",
+    "Parameter": "Asbest",
+    "Material": "Kalkzementputz",
+    "Messwert laut Labor": "nicht nachgewiesen",
+    "Einheit": "-",
+    "Bundesland": "Berlin",
+    "Materialklasse": "mineralisch",
+    "Bewertung im Entwurf": "Kein Befund",
+    "Richtige Bewertung": "Befund",
+    "Begründung": "falsch",
+    "Gilt für": "Nur dieses Projekt",
+    "Neuer Grenzwert in mg/kg (optional)": 50,
+    "Fundstelle (Pflicht bei neuem Grenzwert)": ""
+  }
+]
