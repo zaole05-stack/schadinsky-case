@@ -7,6 +7,101 @@ tags: [qualität, prüfung]
 
 Prüfungen von Team-Ergebnissen gegen die Interview-Volltexte. Neueste Prüfung zuerst. Stufen: **belegt** (Person sagt es so oder fast so) · **abgeleitet** (Schluss aus mehreren Aussagen) · **unbelegt** (kein Beleg oder Code zeigt woandershin) · **falsch** (Volltext sagt anderes / andere Person).
 
+## Prüfung 15.12.2026 – Empfehlungsschreiben Entwurf 1 ([[Empfehlungsschreiben an Schadinsky – Entwurf 1]])
+
+**Prüfgegenstand:** Text bis zum Kommentar „Ende des Schreibens“ (Z. 14–106). Die Arbeitsnotiz darunter diente nur als Hilfe. **Geprüft gegen:** Volltexte Iteration 1 (GF, CFO, BL) und Iteration 3 (GF, CFO, BL); Iteration 2 hat keine Antworten (Fragen verworfen, Ordner `Volltext` leer). Dazu [[Kostenrechnung Team-Workflow]] und `kostenrechnung_build.py` (alle Formeln in Python nachgebaut, die Ergebnisse stimmen mit der Notiz überein), [[Problemkosten]] (Rang 1, W1, A3, B5, M1), [[Gesamtworkflow – Überblick]], [[Kapitel Dauerbetrieb – Textbausteine]], [[Entscheidungslog]] #6, #10, #19, #29–#31, [[Feedback Prof 10.12.md|Feedback Prof 10.12.]], [[Widersprüche & Datenlücken]] (#2, #8, #9, UA24, UA25, UP8, UR45), [[KI-Agent vs. Chatbot vs. Workflow]], [[Analyse Team-PoC (10.12.)]], Jassins `Bauplan Grenzwert-Pfad` und `Anwendungstest 15.12.`, Oles `auswertung.md` (Durchlauftest). Z. = Zeile der Datei am 15.12.2026.
+
+**Urteil: Zahlen sauber, Codes tragen, Empfehlung nicht ganz schlüssig.** Alle 27 Code-Aussagen sind belegt oder zulässig abgeleitet, keine ist falsch. Alle Zahlen stimmen mit Kostenrechnung, Bauskript und Problemkosten überein (Abweichungen nur durch Rundung). Schätzungen sind fast überall als solche erkennbar. Schwach sind drei Stellen: (1) Abschnitt 4 beschreibt einen Agenten, der im empfohlenen Pilot nicht wirkt. (2) Die Go-Schwelle im Fazit (1,5 h) hält die Payback-Vorgabe der CFO nicht. (3) Das Fazit hat kein Qualitätskriterium, obwohl der GF Zuverlässigkeit als K.-o.-Kriterium setzt. Umfang: rund 8.500–8.700 Zeichen mit Leerzeichen, also unter 10.000. Sprache: einfach, kurze Sätze, für den GF geeignet.
+
+Stichprobe: 27 von 27 Code-Aussagen (Vollprüfung) und alle Zahlen des Schreibens (Liste unter der Tabelle).
+**Ergebnis Codes:** 21 belegt · 6 abgeleitet · 0 unbelegt · 0 falsch. **Mängel:** 3 schwer · 8 mittel · 12 leicht.
+
+| # | Datei | Aussage (kurz) | Code | Stufe | Befund | Vorschlag |
+|---|---|---|---|---|---|---|
+| 1 | Z. 26 | rund 80 Anfragen abgesagt oder Abwehrangebot | CFO 1B 3.5a | belegt | „Rund 80 im Jahr 2025“, 30 abgesagt, 50 Abwehrangebot | – |
+| 2 | Z. 26 | Auslastung 73 %, Ziel 80 % | CFO 1B 3.5b | belegt | wörtlich | – |
+| 3 | Z. 28 | 320 Standardberichte | CFO 1B 3.1 | belegt | „Für Ihre Hochrechnung nehmen Sie bitte diese Zahl“ | – |
+| 4 | Z. 28 | 7,5–8 h je Bericht | BL 1B 3.2c | belegt | inklusive 0,5–1 h Korrektur, Prüfung kommt obendrauf | – |
+| 5 | Z. 32 | GF setzt den Bericht an die erste Stelle | GF 2B 1.1 | belegt | „1. Schadstoffberichte“ | – |
+| 6 | Z. 32 | es gibt Testdaten | BL 2B 1.5 | abgeleitet | Blanco **schlägt** 15–20 Berichte vor. Der PoC lief mit erfundenen Daten (Bauplan Grenzwert-Pfad Z. 12) | „Herr Blanco hat Testfälle angeboten“ (L3) |
+| 7 | Z. 34 | rund 70 % Regelarbeit | BL 1A 1.2 | belegt | „Daumenwert … vielleicht 70 %“. Die Beispiele (abtippen, Tabellen, Grenzwerte) stammen aus BL 1A 1.1 und 1.2 | – |
+| 8 | Z. 34 | 3 von 10 Berichten mit Korrekturen zurück | BL 1B 3.2b | belegt | wörtlich | – |
+| 9 | Z. 34 | „oft wegen vertauschter Probennummern“ | BL 1A 1.4 | abgeleitet | Probennummern sind einer von sechs „Klassikern“. Eine Häufigkeit nennt BL nicht | „etwa wegen“ (L2) |
+| 10 | Z. 34 | Korrekturen 160–320 h/Jahr | BL 1B 3.2c | abgeleitet | 320 × 0,5–1 h, richtig gerechnet; steckt in den 2.400–2.560 h | – |
+| 11 | Z. 36 | Hälfte der Proben ans Labor für Asbest und KMF | BL 1B 3.4a | belegt | „Labor A, Asbest und KMF: rund 50 %“ | siehe M4 |
+| 12 | Z. 48 | 60–70 % verkauft, 72 € je Stunde | CFO 1B 3.4b | belegt | wörtlich | – |
+| 13 | Z. 50 | 200 Pilotstunden, 12.500 € | CFO 1B 3.4d | abgeleitet | CFO: „gut 12.000 Euro“, je Hälfte Blanco und PL. 100 × 65 + 100 × 60 = 12.500. „einem Projektleiter“ ist Annahme UA1 (Widerspruch #9) | – |
+| 14 | Z. 50 | Datenschutzberater | GF 1B 3.5 | belegt | 600–900 €. Die 700–1.100 € extern sind 675–1.100 € aus dem Bauskript (gerundet) | – |
+| 15 | Z. 52 | Obergrenzen der CFO voll angesetzt | CFO 2B 1.4 | belegt | 3.000 / 5.000 / rund 5.000 € | – |
+| 16 | Z. 59 | 12 Monate, höchstens 18 | CFO 1B 3.4b | belegt | „in 12 Monaten …, spätestens in 18“ | Beginn ab Dauerbetrieb nennen (CFO 1B 3.4a, L9) |
+| 17 | Z. 59 | Hürde 400 h; 30 % | CFO 2B 1.5 | belegt | „Mindestens 30 % weniger Bearbeitungszeit im Pilotprozess“, „mindestens 400“ | – |
+| 18 | Z. 79 | jeder Bericht wird von einem Ingenieur geprüft und freigegeben | GF 1A 1.2 | abgeleitet | GF 1A 1.2 nennt den Grundsatz (Mensch gibt frei, haftet). Der Satz selbst steht in GF 1B 3.1b | Code GF 1B 3.1b ergänzen (L4) |
+| 19 | Z. 80 | AVV, EU, kein Training | GF 1B 3.4a | belegt | „Fehlt eins davon, ist das Thema durch“ | – |
+| 20 | Z. 81 | Datenschutzberater vor dem Pilot | GF 1B 3.5 | belegt | „drei Wochen vor dem Pilotbetrieb“ | – |
+| 21 | Z. 81 | schriftliche Antwort des Versicherers | GF 1B 3.1b | belegt | „Ohne diese Antwort starten wir nicht“ | – |
+| 22 | Z. 81 | Zustimmung der Auftraggeber | CFO 1B 3.3 | belegt | „Für den Piloten holen wir die Zustimmungen vorher ein“ | – |
+| 23 | Z. 82 | festes Kostendach | CFO 1C 1.1 | belegt | „ohne Obergrenze unterschreibe ich nicht“ | – |
+| 24 | Z. 83 | vier Wochen Zeitaufschreibung als Baseline | CFO 2B 1.2 | belegt | wörtlich | – |
+| 25 | Z. 84 | Projektordner auf dem Dateiserver | CFO 1B 3.2a | belegt | „Wir sind mitten im Umzug“ | M6 |
+| 26 | Z. 85 | Pilot 3 Monate, nur Berlin, parallel, schriftliche Abbruchkriterien | GF 1B 3.1a | abgeleitet | Der Code deckt nur die Abbruchkriterien. 3 Monate: GF 2B 1.4a, CFO 1B 3.5b (Widerspruch #2, Annahme UA1); parallel: CFO 1B 3.4a; nur Berlin: Prof 10.12. | Codes ergänzen (L5) |
+| 27 | Z. 96 | externer Rahmen 10.000 € | CFO 1A 1.1 | belegt | „10.000 ist die Obergrenze, nicht der Startwert“ | – |
+
+**Zahlen ohne Code (alle nachgerechnet):** 26–76 T€ (Problemkosten W1, mit Annahme Ann.6, als Schätzung markiert) ✓ · 2.400–2.560 h ✓ · anderthalb Vollzeitstellen (1,45–1,55 bei 1.650 h, Lesart UA2) ✓ · 150–165 T€ (151–164 T€) ✓ · 2.500–2.700 / 380–770 / 360–750 h (2.507–2.720 / 383–767 / 360–750) ✓ · 2,6 h = 1,4 + 1,2 (Bauskript `t_dat`, `t_urt`, mit 8 h gerechnet) ✓ · „knapp die Hälfte“ (48–50 %) ✓ · 0,7 / 1,5 / 2,2 h; 224 / 480 / 704 h; 9.677 / 22.464 / 35.482 € ✓ · rund 14.000 € (13.825–14.575) ✓ · 25–33 €/Monat (25,04–33,41) ✓ · 15.700–20.700 € (15.697–20.723) ✓ · Payback 8,4 / 30,6 / 16,1 / 8,1 / nie ✓ · 39 % / 19 % / 28 % ✓ · 720–768 h, 31–39 T€ (Problemkosten M1) ✓ · 35/35 und 28/28 (stimmen mit der Quelle, aber ohne Rahmen und veraltet, M2).
+
+### Mängel
+
+**Schwer**
+- **S1 – Agent im Pilot nicht wirksam (Abschnitt 4, Z. 66 „Fehlt ein Grenzwert, sucht ein KI-Agent …“; Z. 72 „Warum meist feste Regeln und nur ein Agent“).** (a) Der verbundene Team-Workflow vom 15.12. „enthält keinen KI-Knoten und keinen Agenten“; Oles Lese-Schritt liefert getrennt über OneDrive ([[Gesamtworkflow – Überblick]] Z. 20). (b) Der Agent startet nur bei einem **unbekannten Parameter** (Bauplan Grenzwert-Pfad Z. 40, 61). Im Pilot wird nur Asbest bewertet (Log #29; Schreiben Z. 91), und Asbest steht immer in der Regeltabelle. Im Pilotumfang hat der Agent also keinen Auslöser **[abgeleitet]**. (c) Jassins Anwendung mit Agent bewertet PAK, PCB und HBCD mit (Anwendungstest 15.12., Fälle A05, A07, A08). Das widerspricht Z. 91 „bewertet aber nur Asbest“. (d) UR45 steht auf „Entscheidung steht aus“, und die [[Analyse Team-PoC (10.12.)]] stuft den Suchschritt als „Workflow mit begrenztem KI-Suchschritt“ ein. **Vorschlag:** Offen schreiben: Der Pilot ist ein Workflow mit KI beim Lesen. Der Recherche-Agent ist als eigener Baustein gebaut und getestet und wird erst mit dem Ausbau auf weitere Parameter gebraucht (Abschnitt 6). Verweis auf Log #19. Oder belegen, dass der Pilot den Agenten auslöst. UR45 im Entscheidungslog schließen.
+- **S2 – Go-Schwelle hält die Payback-Vorgabe nicht (Abschnitt 7, Z. 97 „mindestens 1,5 Stunden … Schulungsaufwand deutlich unter 5.000 €“; Z. 98).** Nachgerechnet mit den Formeln des Bauskripts, mittlerer Fall, CFO-Werte: Bei 1,5 h liegt der Payback bei 30,6 Monaten. 18 Monate hält er nur, wenn die Schulung höchstens **rund 1.100 €** im Jahr kostet. 12 Monate erreicht er bei 1,5 h nie, auch ohne Schulung nicht (16,1). Mit voller Schulungsgrenze braucht es rund **1,8 h** für 18 Monate und rund **2,1 h** für 12 Monate. „Deutlich unter 5.000 €“ und „nur ohne hohe Schulungskosten“ (Z. 98) untertreiben das. Alle drei Go-Bedingungen können erfüllt sein, obwohl die Vorgabe aus Z. 59 verfehlt wird. **Vorschlag:** Go an den gemessenen Payback nach den Regeln der CFO koppeln („mit den Pilotwerten höchstens 12, spätestens 18 Monate“) oder belastbare Wertepaare nennen (1,8 h bei voller Schulungsgrenze; 1,5 h nur bei Schulung bis rund 1.100 €).
+- **S3 – Kein Qualitätskriterium im Go/No-Go (Abschnitt 7, Z. 97).** Der GF nennt Zuverlässigkeit als K.-o.-Kriterium (GF 1A 1.4). Er bricht ab, wenn ein falscher Wert oder eine falsche Zuordnung unmarkiert durchrutscht, ein Grenzwert erfunden wird, die Korrekturschleifen zunehmen oder die PL das Werkzeug nicht nutzen (GF 1B 3.1a). Die CFO verlangt „keine höhere Fehlerquote“ (CFO 2B 1.5). Das Fazit nennt nur wirtschaftliche Bedingungen, Z. 85 nur das Stichwort „Abbruchkriterien“. **Vorschlag:** zwei Bedingungen ergänzen: kein unmarkiert falscher Wert bis zur Freigabe; Rücklauf mit Korrekturen nicht über heute rund 3 von 10 (BL 1B 3.2b).
+
+**Mittel**
+- **M1 – Die 22.000 € der CFO fehlen (Z. 50 „Die Einführung kostet rund 14.000 €“; Z. 59 „Sicher hält sie nur der günstige Fall“).** Die CFO nennt selbst „rund 22.000 Euro Einführung“ (CFO 1B 3.4b, neueste Aussage). Damit liegt der Payback günstig bei 13,3 Monaten (die 12 hält dann kein Fall) und mittel bei 47,5 (Kostenrechnung §5). Die Abweichung ist begründbar (10.000 € extern sind Obergrenze, CFO 1A 1.1), aber das Schreiben nennt sie nicht. **Vorschlag:** ein Satz mit Begründung und den Vergleichswerten.
+- **M2 – Testzahlen ohne Rahmen und veraltet (Z. 74).** 35 von 35 Werten stammen aus 7 von 23 Fällen, mit erfundenen Daten. Dabei waren 4 von 7 Problemfälle, und ein Widerspruch blieb ohne Klärung (`auswertung.md`). Die 28 von 28 sind 25 Regel- und 3 Agent-Tests vom 08.12., also vor dem Umfang Asbest-Berlin (#29), mit Brandenburg. Laut Analyse 10.12. sind sie „zirkulär“ und der Wächter lässt erfundene Werte durch; eine Behebung ist nicht dokumentiert. Das berührt das Abbruchkriterium „Agent erfindet einen Grenzwert“ (GF 1B 3.1a). Neuer sind der Anwendungstest 15.12. (13/13) und die Testversion (66/66). **Vorschlag:** „Mit erfundenen Testdaten: …, in 7 ausgewerteten Fällen …; echte Laborberichte fehlen noch.“
+- **M3 – Berlin und Asbest-Anteil nicht genannt (Z. 44–46, Z. 59, Z. 85).** Hochgerechnet wird auf alle 320 Berichte, Pilot und Regeltabelle gelten nur für Berlin. Der Brandenburg-Anteil (UA25) und der Anteil der Berichte mit Asbest (UA24) sind offen. Eigene Nachrechnung: Bei 17 % außerhalb Berlins fällt der mittlere Fall unter 400 h. Bei 10 % steigt der Payback mit CFO-Werten von 31 auf rund 52 Monate. **Vorschlag:** die Annahme „alle 320 betreffen Berlin und enthalten Asbest“ in einem Satz nennen und den Umfang des Dauerbetriebs festlegen.
+- **M4 – Asbest-Anteil aus dem Probenanteil von Asbest und KMF (Z. 36).** Der Probenanteil (inklusive KMF) wird als Zeitanteil für Asbest verwendet. Das überzeichnet eher und trägt die 1,5 h. Schon am 11.12. als schwach begründet markiert (UP8). **Vorschlag:** als Obergrenze kennzeichnen und in der Baseline messen (UP8).
+- **M5 – EU-Umstellung unvollständig (Z. 80 „Die EU-Preise sind eingerechnet“; Z. 82).** Die Websuche des Agenten (Tavily, New York) hat keine allgemein verfügbare EU-Variante ([[Recherche Preise je Modell (EU-Hosting)]] §2.3). Das Bauskript rechnet sie als US-Posten (Z. 286). [[Gesamtworkflow – Überblick]] Z. 58 behauptet dagegen „ohne Websuche gerechnet“. Das Kostendach ist nur für Mistral belegt, gerechnet wird aber mit Claude und Gemini. Oles Mistral-Modell ist abgeschaltet. Der GF erfährt nicht, mit welchem Anbieter der Pilot startet. **Vorschlag:** den Anbieter für den Pilot nennen oder als Entscheidung vor dem Start ausweisen. Die Websuche ohne Kundendaten (Bauplan Z. 41) als begründete Ausnahme nennen oder ersetzen.
+- **M6 – Unbezifferte Voraussetzungen (Z. 84, Z. 96).** Der Umzug der Projektordner nach SharePoint, die Zustimmung der Auftraggeber und der Ausbau sind nicht beziffert (Kostenrechnung „Offene Punkte“). Das Schreiben sagt nicht, dass sie in „rund 1.000 € extern“ fehlen. **Vorschlag:** „noch nicht eingerechnet: …“.
+- **M7 – Ausblick vergleicht ungleich (Z. 89 „deutlich mehr als der Asbest-Teil“; Z. 100 „Erst dort liegt der große Nutzen“).** 31–39 T€ sind brutto bei gesetzten 30 %, ohne Störungen (Problemkosten M1). Die 22,5 T€ sind netto nach Störungen. Die Ausbaukosten fehlen (Z. 91 sagt das selbst). **Vorschlag:** „vor Abzug von Störungen und Ausbaukosten“; Z. 100 als Erwartung formulieren.
+- **M8 – Anhänge widersprechen dem Schreiben (Z. 106).** [[Kapitel Dauerbetrieb – Textbausteine]] (Stand 12.12.) sagt: „Asbest allein trägt sich nicht“, 12 Monate „nie“, Einführung 22.000–22.500 €. [[Annahmen & Basiswerte]] §8.4 ist ebenfalls alt. [[Gesamtworkflow – Überblick]] Z. 70 nennt 26–63 €/Monat. **Vorschlag:** Die Eigentümer gleichen die Anhänge an die Kostenrechnung vom 15.12. an.
+
+**Leicht**
+- L1 Z. 28 „Prüfung durch Herrn Blanco“: Er prüft 6 von 10, den Rest zwei Kollegen (BL 1B 3.2a). Besser „Vier-Augen-Prüfung“.
+- L2 Z. 34 „oft“ ist nicht belegt (Zeile 9).
+- L3 Z. 32 „es gibt Testdaten“ (Zeile 6).
+- L4 Z. 79: Code GF 1B 3.1b ergänzen (Zeile 18).
+- L5 Z. 85: Codes für 3 Monate, parallel und Berlin ergänzen, Laufzeit als Annahme UA1 (Zeile 26).
+- L6 Z. 52 „größte Posten … externe Betreuung“: Gilt nur im mittleren Fall. Im vorsichtigen Fall sind Assistenz (3.840 €) und Pflege (3.120 €) größer.
+- L7 Z. 99 „Dienste in den USA“: Für den GF ist das Herkunftsland zweitrangig, entscheidend ist der Ort der Verarbeitung (GF 1B 3.4a). Besser „mit Verarbeitung in den USA“.
+- L8 Z. 64/72: KI auch bei Problemfällen (Claude stuft ein und schreibt einen Prüfvorschlag, Gesamtworkflow Z. 35; Bauskript „KI bewertet Problem“). Das Schreiben nennt nur das Lesen.
+- L9 Z. 59: Die 12 Monate zählen ab Dauerbetrieb, der Pilotnutzen zählt nicht (CFO 1B 3.4a).
+- L10 Z. 26: Der Bezug zur Hauptgröße der CFO fehlt. 312 verkaufte h im mittleren Fall sind rund 2 der 7 Punkte zwischen 73 und 80 % (13.200–14.850 PL-h, Problemkosten W1). Laut CFO zeigt sich das erst nach 6–12 Monaten Dauerbetrieb (CFO 1B 3.5b).
+- L11 Z. 24 Überschrift „schreiben, statt Aufträge anzunehmen“: Das ist kausal stärker als belegt. Der GF nennt auch Privataufträge, Region und Fristen als Absagegründe (GF 1C 1.3).
+- L12 Z. 63: „n8n“ für den GF in drei Wörtern erklären.
+
+### Typ-Prüfung
+- **Lesen (KI) → Workflow mit KI-Schritt:** richtig. Der Weg steht fest, die Gegenprobe ist deterministisch. Das entspricht dem Maßstab seit 25.11. (Schwachstellen S01).
+- **Zuordnen und Bewerten (Regeln) → Workflow:** richtig. „Asbest ja/nein“ ist eine Tabellenregel (UR45).
+- **Grenzwertsuche → Agent:** Die Einstufung ist vertretbar. Der Agent bekommt ein Ziel, wählt seine Suchen, bewertet Treffer und bricht nach höchstens 6 Schritten ab. Der Weg hängt vom Suchergebnis ab. Ein Workflow, der als Agent verkauft wird, ist das **nicht**. Das Problem ist der umgekehrte Fall: Der einzige Agent hat im empfohlenen Pilot keinen Auslöser und steckt nicht im verbundenen Workflow (S1). Abweichende Stimmen im Vault: die Methodik-Notiz („Welcher Grenzwert gilt?“ = Chatbot/RAG) und die Analyse 10.12.
+- **Lücke:** Die Problemfall-Einstufung durch Claude ist ein einzelner KI-Aufruf ohne Werkzeuge, also kein Agent. Sie fehlt aber in der Beschreibung (L8).
+
+### Konsistenz
+- Problem-IDs: Das Schreiben nennt keine. Die Zahlen von Rang 1, A3, B5, W1 und M1 stimmen mit [[Problemkosten]] überein.
+- Widersprüche: #2 (Laufzeit) wird als Tatsache „drei Monate“ gesetzt. Gestützt ist das durch die neueste CFO-Aussage, im Vault steht es aber als Annahme UA1 (L5). #8 (Pflege und Kontrolle getrennt, mögliche Doppelzählung) ist im Schreiben nicht berührt. Die Doppelzählung liegt auf der vorsichtigen Seite. #9 (200 h) ist richtig übernommen.
+- „Neueste Information gilt“: Bei der Einführung weicht das Schreiben von der neuesten CFO-Zahl (22.000 €) ab, ohne es zu sagen (M1). Bei den Tests nutzt es den älteren Stand (M2).
+- Quellen untereinander: Kapitel Dauerbetrieb, Annahmen §8.4 und Gesamtworkflow Z. 58/70 widersprechen der Kostenrechnung vom 15.12. (M5, M8).
+
+### Gegenpositionen
+| Befund | Stärkster Einwand | Wie entkräften |
+|---|---|---|
+| „Ja zum Pilot“ (Z. 96) | „Sie empfehlen einen Pilot für einen Teil, der sich nach Ihrer eigenen Rechnung mit unseren Werten erst nach 31 Monaten trägt, mit unseren 22.000 € erst nach 48. Warum nicht gleich den ganzen Kurzbericht pilotieren?“ | Offen sagen: Der Pilot ist billig (rund 1.000 € extern) und liefert die fehlenden Messwerte (Zeit je Berichtsteil, Problemquote). Begründen, warum der Asbest-Teil der sichere Einstieg ist (Prof 10.12.: Teilgutachten reicht). Die 22.000 €-Rechnung zeigen (M1) |
+| „Nur die Grenzwertsuche ist ein Agent“ (Z. 72) | „Ihr Auftrag waren KI-Agenten. Im Pilot läuft keiner, im verbundenen Workflow steckt keiner.“ | S1 umsetzen, Log #19 nennen, UR45 schließen. Den Agenten-Baustein mit dem Anwendungstest 15.12. als gebaut zeigen und seinen Platz im Ausbau benennen |
+| Go bei 1,5 h (Z. 97) | „Mit 1,5 h erfüllen Sie alle drei Bedingungen und verfehlen trotzdem meine 12 Monate.“ | S2: Go-Kriterium an den Payback koppeln oder Wertepaare nennen |
+| 480 h, 400-h-Hürde geschafft (Z. 59) | „Ihr Workflow kennt nur Berliner Grenzwerte. Wie viele der 320 Berichte liegen in Berlin und haben überhaupt Asbest?“ | M3: Annahme nennen. Beides in der Baseline zählen (UA24, UA25). Den Schwellenwert (83 % für 400 h) offenlegen |
+| „Erst dort liegt der große Nutzen“ (Z. 100) | „30 % auf den ganzen Bericht ist eine Setzung, kein Ergebnis, und den Ausbau haben Sie nicht beziffert.“ | M7: als Erwartung formulieren und netto rechnen. Den Ausbau als eigene Entscheidung nach dem Pilot ausweisen (steht schon in Z. 91) |
+
+**Wer nachbessert:** Verfasser des Schreibens (S1–S3, M1–M4, M6, M7, alle L). Eigentümer von [[Kapitel Dauerbetrieb – Textbausteine]], [[Annahmen & Basiswerte]] §8.4 und [[Gesamtworkflow – Überblick]] (M5, M8). Team und PM: UR45 entscheiden und loggen (S1).
+
 ## Prüfung 14.12.2026 – Kostenrechnung Team-Workflow ([[Kostenrechnung Team-Workflow]] + `.xlsx`, Hinweiskasten [[Annahmen & Basiswerte]] §8.4)
 
 **Prüfgegenstand:** Notiz (85 Zeilen, `status: Entwurf, ungeprüft`), Rechenblatt `Kostenrechnung Team-Workflow.xlsx` (6 Blätter, alle Formeln mit openpyxl gelesen und mit dem Paket `formulas` sowie unabhängig in Python nachgerechnet), Hinweiskasten „Neu 14.12.“ in [[Annahmen & Basiswerte]] Z. 708. **Geprüft gegen:** [[Recherche Preise je Modell (EU-Hosting)]]; [[Annahmen & Basiswerte]] §7.1, §7.2, §8.3, §8.4 (Z. 757), §8.7 (Z. 800); [[Recherche Lizenz- und Nutzungskosten K1]] §4–§5; Volltexte CFO 1B 3.1, 3.4; CFO 1C 1.1, CFO 2B 1.4; GF 1B 3.4a/b; BL 1B 3.4a/b; [[Entscheidungslog]] #29, #30; [[Leitplanken für KI-Agenten]] §1; [[Analyse Team-PoC (10.12.)]]; [[Datenvertrag Team-PoC]]; Carlo `Bauplan Agent V1.md`, `Bauplan n8n Bericht-Workflow.md`; Flows `Labor-Eingang (Ole) v2.json`, `Jassin – Grenzwerte Berlin Schule1.json` (beide Downloads, 14.12.), `07 Arbeitsplätze/Carlo/Schadisnky_S50.json` (Dateidatum 08.12.). Z. = Zeile der Notiz am 14.12.2026.

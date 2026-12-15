@@ -1,7 +1,13 @@
+"""Baut 'Kostenrechnung Team-Workflow.xlsx' (Stand 15.12.2026).
+
+Aufruf: python3 kostenrechnung_build.py <ziel.xlsx>
+Alle Ergebnisse sind Formeln. Blaue Zahlen sind Eingaben, gelb = Annahme mit großer Wirkung.
+Fälle: vorsichtig / mittel / günstig. Kostenblöcke zweimal: mit CFO-Werten (Obergrenzen und
+Richtwert) und mit unserer eigenen Schätzung.
+"""
 import sys
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-from openpyxl.comments import Comment
 
 OUT = sys.argv[1]
 wb = Workbook()
@@ -11,451 +17,428 @@ BLK = Font(name=F)
 GRN = Font(name=F, color="008000")
 BOLD = Font(name=F, bold=True)
 H1 = Font(name=F, bold=True, size=14)
+H2 = Font(name=F, bold=True, size=12)
 HDR = Font(name=F, bold=True, color="FFFFFF")
 HFILL = PatternFill("solid", fgColor="1F3864")
+SEC = PatternFill("solid", fgColor="D9E1F2")
 YEL = PatternFill("solid", fgColor="FFFF00")
 SUM = PatternFill("solid", fgColor="DDEBF7")
-thin = Side(style="thin", color="BFBFBF")
-BOX = Border(top=thin, bottom=thin, left=thin, right=thin)
-EUR = '#,##0.00 "€";-#,##0.00 "€";"-"'
-EUR0 = '#,##0 "€";-#,##0 "€";"-"'
-NUM = '#,##0;-#,##0;"-"'
-NUM2 = '#,##0.00;-#,##0.00;"-"'
-PCT = '0.0%;-0.0%;"-"'
-MON = '0.0" Mon.";-0.0;"-"'
+EUR0 = '#,##0 "€";-#,##0 "€";"–"'
+EUR2 = '#,##0.00 "€";-#,##0.00 "€";"–"'
+EUR4 = '#,##0.0000 "€";-#,##0.0000 "€";"–"'
+USD = '#,##0.00 "$";-#,##0.00 "$";"–"'
+USD3 = '#,##0.000 "$";-#,##0.000 "$";"–"'
+NUM0 = '#,##0;-#,##0;"–"'
+NUM1 = '#,##0.0;-#,##0.0;"–"'
+NUM2 = '#,##0.00;-#,##0.00;"–"'
+PCT = '0.0%;-0.0%;"–"'
+HRS = '#,##0.00" h";-#,##0.00" h";"–"'
+HRS0 = '#,##0" h";-#,##0" h";"–"'
+MON = '0.0" Mon.";-0.0" Mon.";"–"'
+CASES = ["vorsichtig", "mittel", "günstig"]
+CC = ["C", "D", "E"]
 
 
-def header(ws, row, labels, widths=None):
+def header(ws, row, labels, widths):
     for i, l in enumerate(labels, 1):
         c = ws.cell(row=row, column=i, value=l)
         c.font, c.fill = HDR, HFILL
-        c.alignment = Alignment(wrap_text=True, vertical="center")
-    if widths:
-        for i, w in enumerate(widths, 1):
-            ws.column_dimensions[chr(64 + i)].width = w
+    for i, w in enumerate(widths, 1):
+        ws.column_dimensions[chr(64 + i)].width = w
 
 
-def style_all(ws):
-    for row in ws.iter_rows():
-        for c in row:
-            if c.font is None or c.font.name != F:
-                c.font = Font(name=F, bold=c.font.bold if c.font else False,
-                              color=c.font.color if c.font else None,
-                              size=c.font.size if c.font else 11)
-            if c.alignment is None or not c.alignment.wrap_text:
-                c.alignment = Alignment(wrap_text=True, vertical="top")
+def section(ws, row, text, ncol):
+    for i in range(1, ncol + 1):
+        ws.cell(row=row, column=i).fill = SEC
+    ws.cell(row=row, column=1, value=text).font = BOLD
 
-# ---------------------------------------------------------------- Legende
+
+# ------------------------------------------------------------------ Legende
 lg = wb.active
 lg.title = "Legende"
-lg["A1"] = "Kostenrechnung Team-Workflow (PoC Asbest Berlin) – nur EU-Hosting"
+lg["A1"] = "Kostenrechnung Team-Workflow (PoC Teilgutachten Asbest, Berlin) – Stand 15.12.2026"
 lg["A1"].font = H1
 rows = [
-    ("Stand", "14.12.2026, Entwurf für die Abgabe 16.12. Noch nicht vom Prüfer geprüft."),
-    ("Zweck", "Laufende Tool-Kosten des Workflows, den das Team in n8n baut (Ole Labor-Eingang, Flo bauAV/mobiplan, Jassin Grenzwerte, Carlo Gutachtenentwurf), je Gutachten, Monat und Jahr. Danach: Wirkung auf L und Payback aus 'Annahmen & Basiswerte' §7–8."),
-    ("Regel", "Entscheidungslog #30: gerechnet wird nur mit EU-gehosteten Varianten. US-Varianten (Claude direkt, Gemini AI Studio, Tavily, GitHub) stehen nur im Block 'Ausblick'."),
-    ("Blaue Zahl", "Eingabe/Annahme. Hier ändern. Gelb hinterlegt = Annahme mit großer Wirkung oder ohne Beleg."),
+    ("Zweck", "Was der Team-Workflow (Ole Labor-Eingang → Flo/Jassin/Carlo Gutachtenentwurf, n8n) einbringt und kostet, gegen die Vorgaben der CFO. Auftragsschritt 3: PoC betriebswirtschaftlich prüfen."),
+    ("Rechenweg", "Freie PL-Stunden (Blatt Ersparnis) → davon verkauft (60–70 %, höchstens Deckel) → × 72 € Deckungsbeitrag = Nutzen → minus laufende Kosten L = Überschuss → Einführung I ÷ Überschuss je Monat = Payback (Blatt Ergebnis)."),
+    ("Fälle", "vorsichtig / mittel / günstig. Jeder Fall nimmt die Annahmen am jeweiligen Ende der Spanne. 'mittel' ist unsere Schätzung."),
+    ("Zwei Kostensichten", "CFO-Werte = wo die CFO nur eine Obergrenze oder einen Richtwert nennt, rechnen wir mit dieser Zahl: 200 Pilotstunden (CFO 1B 3.4d), externe Betreuung 3.000 € (CFO 2B 1.4), Schulung 5.000 € (CFO 2B 1.4). Eigene Schätzung = was unser Workflow nach unserer Annahme wirklich braucht (Blatt Eingaben, Kennung A)."),
+    ("Was nicht drin ist", "Der volle externe Pilotrahmen von 10.000 € (CFO 1A 1.1) ist eine Obergrenze, kein Preis. Gerechnet sind nur bekannte externe Posten (Datenschutz, Werkzeuge). Die 'rund 22.000 € Einführung' der CFO (CFO 1B 3.4b) stehen nur als Vergleichszeile. Nicht beziffert: Umzug der Projektordner nach SharePoint, Zustimmung der Auftraggeber, Ausbau auf weitere Parameter."),
+    ("Blaue Zahl", "Eingabe. Nur hier ändern. Gelb hinterlegt = Annahme mit großer Wirkung, im Pilot zu messen."),
     ("Schwarze Zahl", "Formel. Nicht überschreiben."),
     ("Grüne Zahl", "Verweis auf ein anderes Blatt."),
-    ("Kennung", "G = genannt (Interview-Code), E = errechnet, A = Annahme, C = Herstellerangabe (Listenpreis)."),
-    ("Fälle", "niedrig / mittel / hoch: Mengen und Token. 'hoch' ist bewusst großzügig."),
-    ("Quellen", "Preise: 05 Lösungsansätze/3 Konzept & PoC/Recherche Preise je Modell (EU-Hosting).md (Abruf 12.12.2026, Stufe C). Token-Annahmen: Recherche Lizenz- und Nutzungskosten K1 §2. Flows: Labor-Eingang (Ole) v2 und Jassin – Grenzwerte Berlin Schule1 (Stand 14.12.); Carlo Schadisnky_S50 = Klärfall-Agent für widersprüchliche Parallelproben (Stand 08.12.). Für Carlos Word-Entwurf und Flos Teil (bauAV/mobiplan, Prüfung 1) gibt es keinen Flow mit KI-Aufruf: Word-Entwurf als Annahme gerechnet, Flos Teil ohne KI (0 €)."),
-    ("Nicht gemessen", "Token je Lauf, Seiten je Laborbericht, Lücken je Gutachten, n8n-Ausführungen je Gutachten. Alles Annahmen. Messen im Pilot."),
+    ("Kennung", "G = genannt (Interview-Code) · E = errechnet · A = Annahme des Teams (interpretiert, nicht belegt) · C = Herstellerangabe (Listenpreis)."),
+    ("Pilotnutzen", "Zählt nicht. Der Payback beginnt mit dem Dauerbetrieb (CFO 1B 3.4a)."),
+    ("Quellen", "Interviews: 03 Interviews/Iteration 1 und 3/Volltext. Preise: Recherche Preise je Modell (EU-Hosting), Abruf 12.12.2026; Mistral Large 4 und n8n nachgeprüft 15.12.2026. Tokenmenge: Oles Durchlauftest (07 Arbeitsplätze/Ole/…/Durchlauftest/auswertung). Herleitung: Notiz 'Kostenrechnung Team-Workflow'."),
+    ("Neu berechnen", "Die Datei wird beim Öffnen in Excel berechnet."),
 ]
 for i, (a, b) in enumerate(rows, 3):
     lg.cell(row=i, column=1, value=a).font = BOLD
     lg.cell(row=i, column=2, value=b)
-lg.column_dimensions["A"].width = 18
-lg.column_dimensions["B"].width = 110
+lg.column_dimensions["A"].width = 20
+lg.column_dimensions["B"].width = 120
 
-# ---------------------------------------------------------------- Annahmen
-an = wb.create_sheet("Annahmen")
-an["A1"] = "Annahmen und Mengen"
-an["A1"].font = H1
-header(an, 3, ["Größe", "Einheit", "niedrig", "mittel", "hoch", "Kennung", "Quelle / Begründung"],
-       [46, 18, 12, 12, 12, 9, 80])
-A = {}  # name -> row
-arows = [
-    ("berichte", "Gutachten (Standardberichte) pro Jahr", "Stück/Jahr", 320, 320, 320, "G",
-     "CFO 1B 3.1. Laborberichte anderer Projekte: Faktor unten", False),
-    ("lb", "Laborberichte je Gutachten", "Stück", 1, 2, 3, "A",
-     "Labor A (Asbest/KMF) hat rund 50 % der Proben (BL 1B 3.4a); weitere Labore möglich. Kein Wert im Vault", True),
-    ("seiten", "Seiten je Laborbericht", "Seiten", 3, 4, 5, "A",
-     "Ergibt 3 / 8 / 15 Seiten je Gutachten, wie K1-Recherche §2 (5 / 8 / 15 inkl. Auftrag)", True),
-    ("tps", "Token je Seite nach Text-Auslesen", "Token", 1500, 2000, 3000, "A", "K1-Recherche §2", False),
-    ("pdf", "Anteil Laborberichte als PDF (laufen durch OCR)", "Anteil", 0.7, 0.9, 1, "A",
-     "Oles Flow 'Wie lesen?': mit ki = mistral geht jedes PDF mit Textschicht durch Mistral OCR; CSV/Excel nicht. Scans ohne Text gehen an den Problemfall", True),
-    ("lbf", "Faktor Laborberichte aller Projekte je Standardbericht", "Faktor", 1, 1.5, 3, "A",
-     "Oles Flow startet bei jeder Labormail, nicht nur für die 320 Standardberichte (rund 3.500 Proben/Jahr, BL 1B 3.4a). Umgelegt auf Oles Schritte", True),
-    ("prompt", "Grundlast je KI-Aufruf (Anweisung + Schema)", "Token", 1500, 2000, 3000, "A", "Größe der Systemtexte in den Flows, geschätzt", False),
-    ("ole_out", "Ole 'KI liest Bericht': Ausgabe je Laborbericht", "Token", 1000, 2000, 4000, "A", "JSON mit Messwerten", False),
-    ("prob_q", "Ole: Anteil Laborberichte mit Problemfall", "Anteil", 0.1, 0.2, 0.4, "A", "'KI bewertet Problem' läuft nur dann", False),
-    ("prob_in", "Ole 'KI bewertet Problem': Eingabe je Fall", "Token", 5000, 10000, 20000, "A", "", False),
-    ("prob_out", "Ole 'KI bewertet Problem': Ausgabe je Fall", "Token", 500, 1000, 2000, "A", "", False),
-    ("err_q", "Ole: Anteil Läufe mit Fehler ('KI erklärt Fehler')", "Anteil", 0.02, 0.05, 0.1, "A", "", False),
-    ("err_in", "Ole 'KI erklärt Fehler': Eingabe", "Token", 2000, 3000, 5000, "A", "", False),
-    ("err_out", "Ole 'KI erklärt Fehler': Ausgabe", "Token", 300, 500, 1000, "A", "", False),
-    ("luecken", "Jassin: fehlende Grenzwerte (Lücken) je Gutachten", "Stück", 0, 1, 3, "A",
-     "Agent läuft nur bei Stoffen ohne Tabellenwert (Jassin im Team-Chat 14.12.). Im Asbest-PoC eher selten", True),
-    ("j_in", "Jassin Recherche-Agent: Eingabe je Lücke", "Token", 8000, 20000, 40000, "A",
-     "mit Websuche: bis 6 Durchgänge, 3 Suchen à 5 Treffer × 3 Ausschnitte. Im EU-Ergebnis ohne Websuche nur ein Modellaufruf (dann eher weniger Token; Wert bewusst nicht gesenkt)", False),
-    ("j_out", "Jassin Recherche-Agent: Ausgabe je Lücke", "Token", 1000, 2000, 4000, "A", "", False),
-    ("j_such", "Jassin: Websuchen je Lücke", "Suchen", 1, 2, 3, "A", "höchstens 3 laut Systemtext", False),
-    ("j_cred", "Tavily: Credits je Suche (advanced)", "Credits", 2, 2, 2, "C", "search_depth advanced = 2 Credits (Preis-Recherche Q13)", False),
-    ("kl_q", "Carlo Klärfall-Agent (S50): Anteil Gutachten mit Widerspruch bei Parallelproben", "Anteil", 0.1, 0.3, 0.5, "A",
-     "Agent startet nur bei widersprüchlichen Parallelproben (Systemtext S50)", True),
-    ("c_in", "Carlo Klärfall-Agent: Eingabe je Lauf", "Token", 10000, 25000, 60000, "A",
-     "bis 6 Werkzeugaufrufe (Notizen, Plan, Altgutachten, Probenvergleich); Verlauf wird je Schritt neu gesendet", False),
-    ("c_out", "Carlo Klärfall-Agent: Ausgabe je Lauf", "Token", 1500, 4000, 9000, "A", "höchstens rund 6 × 1.500 (maxTokens 1.500, maxIterations 6)", False),
-    ("w_in", "Carlo Word-Entwurf: Eingabe je Gutachten", "Token", 20000, 40000, 80000, "A",
-     "Kein Flow vorhanden (Stand 14.12.). Angenommen: ein Modellaufruf mit Befunden, Bewertung und Vorlage", True),
-    ("w_out", "Carlo Word-Entwurf: Ausgabe je Gutachten", "Token", 5000, 10000, 20000, "A", "Gutachtentext Asbest-Teil", False),
-    ("wdh", "Wiederholfaktor Jassin + Carlo (Klärschleifen, Korrekturen)", "Faktor", 1, 1.3, 2, "A",
-     "Nach 'Klärungsliste bearbeiten' läuft der Teil erneut (Gesamtworkflow-Diagramm)", False),
-    ("exec", "n8n-Ausführungen je Gutachten", "Ausführungen", 6, 12, 25, "A",
-     "Je Flow und Laborbericht eine; dazu Korrekturen und Zwischenstand-Abrufe der PL. Leere Abfragen der Auslöser zählen nicht (A)", True),
-    ("fx", "Wechselkurs", "$ je €", 1.082, 1.082, 1.082, "G",
-     "EZB-Referenzkurs 11.12.2026, Preis-Recherche Q33", False),
-    ("pilot", "Pilotlaufzeit", "Monate", 3, 6, 6, "G/A",
-     "3 oder 6 Monate, Widerspruch #2 / UA1 (Annahmen & Basiswerte §8.4)", False),
-]
+# ------------------------------------------------------------------ Eingaben
+en = wb.create_sheet("Eingaben")
+en["A1"] = "Eingaben: offizielle Werte von Schadinsky (G) und interpretierte Werte (A)"
+en["A1"].font = H1
+header(en, 3, ["Größe", "Einheit", "vorsichtig", "mittel", "günstig", "Kennung", "Quelle / Begründung"],
+       [52, 16, 13, 13, 13, 10, 90])
+E = {}
 r = 4
-for key, label, unit, lo, mi, hi, ken, src, key_ass in arows:
-    A[key] = r
-    an.cell(row=r, column=1, value=label)
-    an.cell(row=r, column=2, value=unit)
-    for col, v in zip((3, 4, 5), (lo, mi, hi)):
-        c = an.cell(row=r, column=col, value=v)
+
+
+def inp(key, label, unit, vals, ken, src, key_ass=False, fmt=None):
+    global r
+    E[key] = r
+    en.cell(row=r, column=1, value=label)
+    en.cell(row=r, column=2, value=unit)
+    for col, v in zip(CC, vals):
+        c = en[f"{col}{r}"]
+        c.value = v
         c.font = BLUE
-        c.number_format = PCT if unit == "Anteil" else (NUM2 if isinstance(v, float) else NUM)
+        c.number_format = fmt or (PCT if unit == "Anteil" else (NUM2 if isinstance(v, float) else NUM0))
         if key_ass:
             c.fill = YEL
-    an.cell(row=r, column=6, value=ken)
-    an.cell(row=r, column=7, value=src)
+    en.cell(row=r, column=6, value=ken)
+    en.cell(row=r, column=7, value=src)
     r += 1
-an.cell(row=r, column=1, value="Gutachten pro Monat").font = BOLD
-A["proMonat"] = r
-for col in "CDE":
-    c = an[f"{col}{r}"]
-    c.value = f"={col}{A['berichte']}/12"
-    c.number_format = NUM2
-an.cell(row=r, column=6, value="E")
-an.freeze_panes = "C4"
 
 
-def a(key, col):
-    return f"Annahmen!{col}${A[key]}"
+def sec(text):
+    global r
+    r += 1
+    section(en, r, text, 7)
+    r += 1
 
-# ---------------------------------------------------------------- Preise
-pr = wb.create_sheet("Preise")
-pr["A1"] = "Preise (Listenpreise, Stufe C, Abruf 12.12.2026)"
-pr["A1"].font = H1
-header(pr, 3, ["Baustein", "Einheit", "Preis $", "Preis €", "EU-Hosting?", "Im EU-Ergebnis?", "Quelle"],
-       [44, 26, 11, 11, 30, 14, 60])
-P = {}
-prow = [
-    ("mis_in", "Mistral Large 4 über api.eu.mistral.ai – Eingabe", "je 1 Mio. Token", 0.77, None, "ja (EU/EFTA)", "ja", "Q20, Q23 (+10 % regional)"),
-    ("mis_out", "Mistral Large 4 über api.eu.mistral.ai – Ausgabe", "je 1 Mio. Token", 2.31, None, "ja (EU/EFTA)", "ja", "Q20, Q23"),
-    ("ocr", "Mistral OCR über api.eu.mistral.ai (höherer Wert, OCR 4.1)", "je 1.000 Seiten", 4.40, None, "ja, Verfügbarkeit auf EU-Endpunkt ungeprüft", "ja", "Q20, Q22–Q24"),
-    ("n8n_s", "n8n Cloud Starter (Frankfurt), 2.500 Ausführungen", "je Monat", None, 24, "ja", "ja", "Q26, monatliche Zahlung"),
-    ("n8n_p", "n8n Cloud Pro (Frankfurt), 10.000 Ausführungen", "je Monat", None, 60, "ja", "ja", "Q26"),
-    ("n8n_p50", "n8n Cloud Pro, 50.000 Ausführungen", "je Monat", None, 145, "ja", "ja", "Q26"),
-    ("m365", "M365 Outlook/OneDrive (vorhanden)", "je Monat", None, 0, "vermutlich ja (Tenant-Geografie)", "ja", "Q32; CFO 1B 3.2c–e"),
-    ("cl_in", "Claude Sonnet 5 über Vertex AI EU – Eingabe", "je 1 Mio. Token", 2.20, None, "ja", "Ausblick", "Q5, Q6"),
-    ("cl_out", "Claude Sonnet 5 über Vertex AI EU – Ausgabe", "je 1 Mio. Token", 11.00, None, "ja", "Ausblick", "Q5"),
-    ("tav", "Tavily Websuche (Standard-Endpunkt)", "je Credit", 0.008, None, "nein (US)", "nein", "Q12–Q16. EU-Endpunkt nur in Evaluierung"),
-    ("gem_in", "Gemini 3.5 Flash Lite, AI Studio (Jassins Test) – Eingabe", "je 1 Mio. Token", 0.30, None, "nein (US)", "nein", "Q8, Q9"),
-    ("gem_out", "Gemini 3.5 Flash Lite, AI Studio – Ausgabe", "je 1 Mio. Token", 2.50, None, "nein (US)", "nein", "Q8"),
-    ("cld_in", "Claude Sonnet 5 direkt (Oles Test) – Eingabe", "je 1 Mio. Token", 2.00, None, "nein (US)", "nein", "Q1"),
-    ("cld_out", "Claude Sonnet 5 direkt – Ausgabe", "je 1 Mio. Token", 10.00, None, "nein (US)", "nein", "Q1"),
-]
+
+sec("1  Offizielle Werte von Schadinsky (G)")
+inp("N", "Standardberichte pro Jahr", "Stück", [320, 320, 320], "G", "CFO 1B 3.1: rund 320, ± 10 %; 'Für Ihre Hochrechnung nehmen Sie bitte diese Zahl'")
+inp("h", "PL-Stunden je Standardbericht, inkl. Korrektur", "h", [7.5, 7.75, 8], "G", "BL 1B 3.2c: 7,5–8 h, darin 0,5–1 h Korrektur; Blancos Prüfung 20–30 min kommt obendrauf")
+inp("q", "Anteil verkaufter freier Stunden", "Anteil", [0.6, 0.65, 0.7], "G", "CFO 1B 3.4b: '60 bis 70 % sind realistisch'")
+inp("vs", "Verrechnungssatz PL", "€/h", [90, 90, 90], "G", "CFO 1B 3.4b (Spanne 85–95 €, GF 1B 1.8a, CFO 1A 1.4)", fmt=EUR0)
+inp("dbq", "Deckungsbeitrag nach Fremdkosten (vor allem Labore)", "Anteil", [0.8, 0.8, 0.8], "G", "CFO 1B 3.4b, CFO 1C 1.1")
+inp("deckel", "Höchstens verkaufbare Stunden pro Jahr (Nachfrage)", "h", [290, 840, 840], "E aus A", "Aus rund 80 Absagen 2025 (CFO 1B 3.5a, G); geschätzt, wie viele davon nur aus Zeitmangel verloren gingen", key_ass=True)
+inp("s_pl", "Interner Kostensatz PL", "€/h", [60, 60, 60], "G", "CFO 1A 1.4", fmt=EUR0)
+inp("s_bl", "Interner Kostensatz Blanco", "€/h", [65, 65, 65], "G", "CFO 1B 3.4d", fmt=EUR0)
+inp("s_as", "Interner Kostensatz Assistenz", "€/h", [40, 40, 40], "G", "CFO 1A 1.4", fmt=EUR0)
+inp("pil_cfo", "Pilotstunden laut CFO (Richtwert)", "h", [200, 200, 200], "G", "CFO 1B 3.4d: 200 interne Pilotstunden, 'gut 12.000 Euro'")
+inp("pil_bl", "davon Anteil Blanco", "Anteil", [0.5, 0.5, 0.5], "G", "CFO 1B 3.4d: 'die Hälfte Herr Blanco, die Hälfte Projektleiter'")
+inp("ds", "Prüfung durch den Datenschutzberater (extern)", "€", [900, 750, 600], "G", "GF 1B 3.5: 4–6 h × 150 € = 600–900 €, aus dem Pilotbudget extern", fmt=EUR0)
+inp("kontr", "Interne Kontrolle pro Jahr", "€", [5362.5, 5000, 4950], "G / E", "CFO 1B 3.4c: Stichproben durch Blanco, Fehlerliste, Freigabe von Regeländerungen; 5 % von 1.650 h ≈ 82,5 h ≈ 5.000 €. Kann sich mit der Pflege überschneiden (eher zu hoch)", fmt=EUR0)
+inp("pflege_h", "Pflege durch Blanco", "h/Monat", [4, 3.5, 3], "G", "GF 1B 3.2a: 3–4 h im Monat")
+inp("betr_cfo", "Externe Betreuung und Wartung: Obergrenze CFO", "€/Jahr", [3000, 3000, 3000], "G (Grenze)", "CFO 2B 1.4: 'maximal 3.000 Euro'", fmt=EUR0)
+inp("schul_cfo", "Schulung und Weiterentwicklung: Obergrenze CFO", "€/Jahr", [5000, 5000, 5000], "G (Grenze)", "CFO 2B 1.4: 'max 5.000 Euro'", fmt=EUR0)
+inp("pl_anz", "Zahl der Projektleiter", "Personen", [9, 9, 9], "G", "Personal & Kapazität: rund 9 PL")
+inp("budget", "Einführung laut CFO (nur Vergleich)", "€", [22000, 22000, 22000], "G", "CFO 1B 3.4b: 'rund 22.000 Euro Einführung' = 10.000 € extern (Obergrenze) + gut 12.000 € intern", fmt=EUR0)
+
+sec("2  Ersparnis je Bericht (A, interpretiert; Herleitung in der Notiz)")
+inp("t_dat", "Asbest-Daten: Probenübersicht, Laborwerte, Grenzwertvergleich", "h je Bericht", [1.4, 1.4, 1.4], "A", "8 h × 70 % Regelarbeit (BL 1A 1.2) × ½ Daten (A) × ½ Asbest (Probenanteil Labor A 50 %, BL 1B 3.4b → 3.4a)")
+inp("q_dat", "davon gespart (Workflow füllt, PL prüft)", "Anteil", [0.7, 0.775, 0.85], "A", "Workflow füllt die Tabellen mit Fundstelle; PL prüft nur", key_ass=True)
+inp("t_allg", "Allgemeine Teile, die der Workflow füllt", "h je Bericht", [1.0, 1.2, 1.4], "A", "2,8 h allgemeine Teile (8 h × 70 % × ½); Testentwurf T1 füllt ⅓ bis ½ (Deckblatt, Kap. 1, 3, 7 teilweise; 56 gelbe Felder)", key_ass=True)
+inp("q_allg", "davon gespart", "Anteil", [0.5, 0.6, 0.7], "A", "PL prüft und ergänzt die gelben Felder", key_ass=True)
+inp("t_urt", "Asbest-Urteil (Kap. 5 und 6)", "h je Bericht", [1.2, 1.2, 1.2], "A", "8 h × 30 % Kopfarbeit (BL 1A 1.2) × ½ Asbest")
+inp("q_urt", "davon gespart", "Anteil", [0.1, 0.15, 0.2], "A", "Workflow liefert nur Gerüst und Messwert je Probe; Urteil bleibt beim PL")
+inp("bed", "Bedienung je Bericht (Projekt wählen, Status, Entwurf laden)", "min", [6, 4, 2], "A", "nicht gemessen")
+inp("mix_q", "Berichte mit weiteren Schadstoffen (PL fügt zusammen)", "Anteil", [0.8, 0.65, 0.5], "A", "Workflow erstellt nur das Teilgutachten Asbest; Muster KB 25-0815 hat Asbest und PAK", key_ass=True)
+inp("mix_min", "Zusammenfügen je solchem Bericht", "min", [15, 12, 9], "A", "nicht gemessen")
+inp("fa", "Fehlalarme ('Prüfung erforderlich' ohne Grund)", "h je Bericht", [0.03, 0.02, 0.01], "A", "Test T3: Gehaltsklassen 'Spuren' / '1–5 %' gemeldet, laut BL 1B 3.5a nicht unbedingt widersprüchlich")
+inp("lb", "Laborberichte je Standardbericht", "Stück", [3, 2, 1], "A", "Mehrere Labore je Projekt (BL 1B 3.4a; Muster: 2 Labore)")
+inp("prob_q", "Problemfälle in Oles Teil (Anteil der Laborberichte)", "Anteil", [0.4, 0.2, 0.1], "A", "z. B. Labor C ohne Projektnummer (BL 1B 3.4b), Auslesen scheitert. Oles Test 4 von 7 ist absichtlich schwer, nicht repräsentativ", key_ass=True)
+inp("prob_min", "Nacharbeit je Problemfall", "min", [30, 20, 10], "A", "nicht gemessen")
+inp("prob_pl", "davon macht der PL", "Anteil", [0.5, 0.5, 0.5], "A", "Festlegung im Team 15.12.: 50/50 PL und Assistenz")
+inp("hand_q", "Berichte, die der PL trotz Workflow von Hand schreibt", "Anteil", [0.15, 0.1, 0.05], "A", "Termindruck, Technik fällt aus, Workflow wartet auf Laborwerte")
+
+sec("3  Werkzeuge: Preise (C) und Mengen (A)")
+inp("fx", "Wechselkurs", "$ je €", [1.082, 1.082, 1.082], "G", "EZB 11.12.2026 (Recherche Preise, Q33)", fmt='0.000')
+inp("n8n", "n8n Cloud Starter, Frankfurt (unbegrenzte Nutzer, 2.500 Läufe)", "€/Monat", [24, 24, 24], "C", "n8n.io/pricing, abgerufen 15.12.2026; Entscheidungslog #31", fmt=EUR0)
+inp("cl_in", "Claude Sonnet 5 EU (Vertex/Bedrock) Eingabe", "$ je 1 Mio.", [2.2, 2.2, 2.2], "C", "Recherche Preise Q3, Q5 (+10 % EU)", fmt=USD)
+inp("cl_out", "Claude Sonnet 5 EU Ausgabe", "$ je 1 Mio.", [11, 11, 11], "C", "dto.", fmt=USD)
+inp("ge_in", "Gemini 3.5 Flash Lite, Vertex AI EU Eingabe", "$ je 1 Mio.", [0.33, 0.33, 0.33], "C", "Recherche Preise Q7", fmt=USD)
+inp("ge_out", "Gemini 3.5 Flash Lite, Vertex AI EU Ausgabe", "$ je 1 Mio.", [2.75, 2.75, 2.75], "C", "dto.", fmt=USD)
+inp("mi_in", "Mistral Large 4, api.eu.mistral.ai Eingabe", "$ je 1 Mio.", [0.77, 0.77, 0.77], "C", "docs.mistral.ai 0,70 $ (abgerufen 15.12.) + 10 % EU", fmt=USD)
+inp("mi_out", "Mistral Large 4, EU Ausgabe", "$ je 1 Mio.", [2.31, 2.31, 2.31], "C", "2,10 $ + 10 % EU", fmt=USD)
+inp("ocr", "Mistral OCR 4.1, EU", "$ je 1.000 S.", [4.4, 4.4, 4.4], "C", "Recherche Preise Q20 (höherer Wert)", fmt=USD)
+inp("tav", "Tavily Websuche (US, nur Vergleich)", "$ je Credit", [0.008, 0.008, 0.008], "C", "Recherche Preise; 1.000 Credits/Monat gratis, hier nicht abgezogen", fmt=USD3)
+inp("o_in", "Ole mit Claude: Eingabe je Laborbericht", "Token", [18000, 10000, 4100], "A", "gemessen 4.100 im Durchlauftest (7 kleine Fälle); echte Berichte größer (A)")
+inp("o_out", "Ole mit Claude: Ausgabe je Laborbericht (inkl. Denken)", "Token", [5000, 3000, 2800], "A", "gemessen 2.800 im Durchlauftest")
+inp("om_s", "Ole mit Mistral: Seiten je Laborbericht (OCR)", "Seiten", [5, 4, 3], "A", "")
+inp("om_in", "Ole mit Mistral: Eingabe je Laborbericht", "Token", [10500, 6000, 3900], "A", "OCR-Text + Anweisung")
+inp("om_out", "Ole mit Mistral: Ausgabe je Laborbericht", "Token", [4000, 2000, 1000], "A", "")
+inp("p_in", "Ole 'KI bewertet Problem': Eingabe je Problemfall", "Token", [20000, 10000, 5000], "A", "")
+inp("p_out", "Ole 'KI bewertet Problem': Ausgabe", "Token", [2000, 1000, 500], "A", "")
+inp("e_q", "Ole 'KI erklärt Fehler': Anteil der Läufe", "Anteil", [0.1, 0.05, 0.02], "A", "")
+inp("e_in", "Ole 'KI erklärt Fehler': Eingabe", "Token", [5000, 3000, 2000], "A", "")
+inp("e_out", "Ole 'KI erklärt Fehler': Ausgabe", "Token", [1000, 500, 300], "A", "")
+inp("lue", "Jassin: Lücken pro Jahr (unbekannter Stoff → Agent)", "Stück", [60, 30, 10], "A", "Agent läuft nur bei Lücken; bestätigte Werte gelten 90 Tage (Anwendungstest 15.12.)")
+inp("j_req", "Jassin: Modellanfragen je Lücke", "Stück", [5, 4, 3], "A", "Bauplan Grenzwert-Pfad: 3–5")
+inp("j_in", "Jassin: Eingabe je Anfrage", "Token", [8000, 5000, 3000], "A", "inkl. Suchtreffer")
+inp("j_out", "Jassin: Ausgabe je Anfrage", "Token", [1500, 1000, 500], "A", "maxTokens 1.500")
+inp("j_su", "Jassin: Websuchen je Lücke (2 Credits je Suche)", "Stück", [2, 2, 1], "A", "")
+
+sec("4  Einführung und laufende Kosten: eigene Schätzung (A)")
+inp("pb", "Berichte im Pilot (3 Monate, nur Berlin)", "Stück", [80, 65, 50], "A", "320 ÷ 4 = 80; Berliner Anteil unbekannt")
+inp("pv_min", "PL vergleicht Entwurf mit eigenem Bericht", "min je Bericht", [30, 22.5, 15], "A", "Pilot läuft parallel (CFO 1B 3.4a)")
+inp("pb_min", "Blanco prüft Abweichungen", "min je Bericht", [15, 12.5, 10], "A", "")
+inp("p_base", "Zeitaufschreibung Baseline, Mehraufwand", "h", [10, 7.5, 5], "A", "4 Wochen Zeitaufschreibung (CFO 2B 1.2)")
+inp("p_einw", "Einweisung je PL", "h", [2, 1.5, 1], "A", "")
+inp("p_einw_bl", "Einweisung vorbereiten (Blanco)", "h", [2, 2, 2], "A", "")
+inp("p_rw", "Wochenrunde Blanco + 1 PL: Wochen", "Wochen", [13, 13, 13], "A", "3 Monate Pilot")
+inp("p_rh", "Wochenrunde: Dauer", "h", [1, 0.75, 0.5], "A", "")
+inp("p_tf", "Testfälle vorbereiten (Blanco)", "h", [10, 7.5, 5], "A", "")
+inp("p_ab", "Fehleranalyse, Abschluss, Go/No-Go-Vorlage", "h", [15, 12.5, 10], "A", "Erfolgs- und Abbruchkriterien vorher schriftlich (GF 1B 3.1a)")
+inp("inst_h", "Installation bei Schadinsky (durch Blanco gerechnet)", "h", [15, 12.5, 10], "A", "Schätzung Elouan 15.12.: 10–15 h; macht es ein Systemhaus, ist es ein externer Posten")
+inp("pil_mon", "Pilotlaufzeit für Werkzeugkosten", "Monate", [3, 3, 3], "G", "zuletzt 3 Monate (CFO 1B 3.5b, GF 2B 1.4a); früher 6 Monate (CFO 1A 1.1), es gilt die neuere Aussage")
+inp("betr_h", "Externe Betreuung: Stunden pro Jahr", "h", [12, 8, 4], "A", "Zugänge erneuern, großes n8n-Update prüfen (Migrationsbericht), Fehlersuche; Server betreibt n8n", key_ass=True)
+inp("betr_s", "Externe Betreuung: Stundensatz", "€/h", [100, 100, 100], "A", "keine Quelle; Annahme", key_ass=True, fmt=EUR0)
+inp("sch_auf", "Schulung: Auffrischung je PL und Jahr", "h", [1.5, 1, 0.5], "A", "")
+inp("sch_neu", "Schulung: neue PL pro Jahr", "Personen", [2, 1, 1], "A", "")
+inp("sch_neu_h", "Schulung: Einarbeitung je neuem PL", "h", [3, 2, 1], "A", "")
+inp("sch_bl", "Schulung: Vorbereitung Blanco", "h", [6, 4, 2], "A", "")
+en.freeze_panes = "C4"
+
+
+def e(key, col):
+    return f"Eingaben!${col}${E[key]}"
+
+
+# ------------------------------------------------------------------ Ersparnis
+er = wb.create_sheet("Ersparnis")
+er["A1"] = "Ersparnis der Projektleiter je Bericht und Jahr (interpretiert, nicht gemessen)"
+er["A1"].font = H1
+header(er, 3, ["Größe", "Einheit", "vorsichtig", "mittel", "günstig", "Rechenweg"], [50, 14, 13, 13, 13, 80])
+S = {}
 r = 4
-for key, label, unit, usd, eur, eu, inres, src in prow:
-    P[key] = r
-    pr.cell(row=r, column=1, value=label)
-    pr.cell(row=r, column=2, value=unit)
-    if usd is not None:
-        c = pr.cell(row=r, column=3, value=usd); c.font = BLUE; c.number_format = '#,##0.000 "$"'
-        d = pr.cell(row=r, column=4, value=f"=C{r}/Annahmen!$D${A['fx']}"); d.number_format = '#,##0.0000 "€"'
-    else:
-        d = pr.cell(row=r, column=4, value=eur); d.font = BLUE; d.number_format = EUR
-    pr.cell(row=r, column=5, value=eu)
-    pr.cell(row=r, column=6, value=inres)
-    pr.cell(row=r, column=7, value="Recherche Preise je Modell (EU-Hosting), " + src)
+
+
+def srow(key, label, unit, fn, how, fmt, bold=False):
+    global r
+    S[key] = r
+    er.cell(row=r, column=1, value=label).font = BOLD if bold else BLK
+    er.cell(row=r, column=2, value=unit)
+    for c in CC:
+        cell = er[f"{c}{r}"]
+        cell.value = fn(c)
+        cell.number_format = fmt
+        if bold:
+            cell.font = BOLD
+            cell.fill = SUM
+    er.cell(row=r, column=6, value=how)
     r += 1
-pr.cell(row=r + 1, column=1, value="Quellen-Nummern Q1–Q32 siehe Notiz 'Recherche Preise je Modell (EU-Hosting)', Abschnitt Quellen.")
 
 
-def p(key):
-    return f"Preise!$D${P[key]}"
+srow("g_dat", "gespart bei Asbest-Daten", "h", lambda c: f"={e('t_dat', c)}*{e('q_dat', c)}", "Zeit × Anteil gespart", HRS)
+srow("g_allg", "gespart bei allgemeinen Teilen", "h", lambda c: f"={e('t_allg', c)}*{e('q_allg', c)}", "", HRS)
+srow("g_urt", "gespart beim Asbest-Urteil", "h", lambda c: f"={e('t_urt', c)}*{e('q_urt', c)}", "", HRS)
+srow("g_bed", "minus Bedienung", "h", lambda c: f"=-{e('bed', c)}/60", "", HRS)
+srow("brutto", "Ersparnis bei einem glatten Bericht", "h", lambda c: f"=SUM({c}{S['g_dat']}:{c}{S['g_bed']})", "Summe", HRS, bold=True)
+r += 1
+srow("a_mix", "minus Zusammenfügen mit anderen Schadstoffen", "h", lambda c: f"=-{e('mix_q', c)}*{e('mix_min', c)}/60", "Anteil Berichte × Minuten", HRS)
+srow("a_fa", "minus Fehlalarme", "h", lambda c: f"=-{e('fa', c)}", "", HRS)
+srow("pf", "Problemfälle in Oles Teil pro Jahr", "Stück", lambda c: f"={e('N', c)}*{e('lb', c)}*{e('prob_q', c)}", "Berichte × Laborberichte × Problemquote", NUM0)
+srow("a_pf", "minus PL-Anteil der Problemfälle", "h", lambda c: f"=-{c}{S['pf']}*{e('prob_min', c)}/60*{e('prob_pl', c)}/{e('N', c)}", "Problemfälle × Minuten × PL-Anteil ÷ Berichte", HRS)
+srow("a_hand", "minus Berichte, die von Hand geschrieben werden", "h", lambda c: f"=-{e('hand_q', c)}*{c}{S['brutto']}", "Anteil × Ersparnis des glatten Berichts", HRS)
+srow("netto", "Ersparnis je Bericht, bereinigt", "h", lambda c: f"={c}{S['brutto']}+{c}{S['a_mix']}+{c}{S['a_fa']}+{c}{S['a_pf']}+{c}{S['a_hand']}", "", HRS, bold=True)
+srow("netto_r", "gerundet auf 0,1 h", "h", lambda c: f"=ROUND({c}{S['netto']},1)", "genauer ist die Schätzung nicht", HRS, bold=True)
+r += 1
+srow("F", "Freie PL-Stunden pro Jahr", "h", lambda c: f"={e('N', c)}*{c}{S['netto_r']}", "320 × Ersparnis je Bericht", HRS0, bold=True)
+srow("ber", "vom Workflow berührter Teil des Berichts", "h", lambda c: f"={e('t_dat', c)}+{e('t_allg', c)}+{e('t_urt', c)}", "", HRS)
+srow("za", "Ersparnis bezogen auf den berührten Teil (Z_A)", "Anteil", lambda c: f"={c}{S['netto_r']}/{c}{S['ber']}", "Bezug für die 30-%-Hürde offen, siehe Ergebnis", PCT)
+srow("zg", "Ersparnis bezogen auf den ganzen Bericht", "Anteil", lambda c: f"={c}{S['netto_r']}/{e('h', c)}", "", PCT)
+srow("k", "berührter Anteil des Berichts (k)", "Anteil", lambda c: f"={c}{S['ber']}/{e('h', c)}", "", PCT)
+srow("as_h", "Assistenzstunden für Problemfälle pro Jahr", "h", lambda c: f"={c}{S['pf']}*{e('prob_min', c)}/60*(1-{e('prob_pl', c)})", "geht als Kosten in L", HRS0)
+er.freeze_panes = "C4"
 
-# ---------------------------------------------------------------- Je Gutachten
-jg = wb.create_sheet("Je Gutachten")
-jg["A1"] = "Token und Kosten je Gutachten (EU-Varianten)"
-jg["A1"].font = H1
-header(jg, 3, ["Schritt", "Größe", "niedrig", "mittel", "hoch", "Rechenweg"], [36, 22, 14, 14, 14, 70])
-G = {}
-grows = [
-    ("ole_in", "Ole: KI liest Laborbericht", "Eingabe-Token",
-     lambda c: f"={a('lb',c)}*{a('lbf',c)}*({a('seiten',c)}*{a('tps',c)}+{a('prompt',c)})",
-     "Laborberichte × Faktor alle Projekte × (Seiten × Token/Seite + Grundlast)", NUM),
-    ("ole_o", "", "Ausgabe-Token", lambda c: f"={a('lb',c)}*{a('lbf',c)}*{a('ole_out',c)}", "Laborberichte × Faktor × Ausgabe", NUM),
-    ("prob_i", "Ole: KI bewertet Problem", "Eingabe-Token",
-     lambda c: f"={a('lb',c)}*{a('lbf',c)}*{a('prob_q',c)}*{a('prob_in',c)}", "Laborberichte × Faktor × Problemquote × Eingabe", NUM),
-    ("prob_o", "", "Ausgabe-Token", lambda c: f"={a('lb',c)}*{a('lbf',c)}*{a('prob_q',c)}*{a('prob_out',c)}", "", NUM),
-    ("err_i", "Ole: KI erklärt Fehler", "Eingabe-Token",
-     lambda c: f"={a('lb',c)}*{a('lbf',c)}*{a('err_q',c)}*{a('err_in',c)}", "Laborberichte × Faktor × Fehlerquote × Eingabe", NUM),
-    ("err_o", "", "Ausgabe-Token", lambda c: f"={a('lb',c)}*{a('lbf',c)}*{a('err_q',c)}*{a('err_out',c)}", "", NUM),
-    ("j_i", "Jassin: Recherche-Agent", "Eingabe-Token",
-     lambda c: f"={a('luecken',c)}*{a('j_in',c)}*{a('wdh',c)}", "Lücken × Eingabe × Wiederholfaktor. Modell im EU-Ergebnis: Mistral statt Gemini", NUM),
-    ("j_o", "", "Ausgabe-Token", lambda c: f"={a('luecken',c)}*{a('j_out',c)}*{a('wdh',c)}", "", NUM),
-    ("c_i", "Carlo: Klärfall-Agent (S50)", "Eingabe-Token", lambda c: f"={a('kl_q',c)}*{a('c_in',c)}*{a('wdh',c)}", "Widerspruchsquote × Eingabe × Wiederholfaktor", NUM),
-    ("c_o", "", "Ausgabe-Token", lambda c: f"={a('kl_q',c)}*{a('c_out',c)}*{a('wdh',c)}", "", NUM),
-    ("w_i", "Carlo: Word-Entwurf (ohne Flow, Annahme)", "Eingabe-Token", lambda c: f"={a('w_in',c)}*{a('wdh',c)}", "Eingabe × Wiederholfaktor", NUM),
-    ("w_o", "", "Ausgabe-Token", lambda c: f"={a('w_out',c)}*{a('wdh',c)}", "", NUM),
-]
+# ------------------------------------------------------------------ Werkzeuge
+wz = wb.create_sheet("Werkzeuge")
+wz["A1"] = "Werkzeuge: n8n und KI (Ole, Jassin) pro Jahr, EU-Hosting"
+wz["A1"].font = H1
+header(wz, 3, ["Größe", "Einheit", "vorsichtig", "mittel", "günstig", "Rechenweg"], [50, 14, 13, 13, 13, 80])
+W = {}
 r = 4
-for key, step, size, fn, how, fmt in grows:
-    G[key] = r
-    jg.cell(row=r, column=1, value=step).font = BOLD if step else BLK
-    jg.cell(row=r, column=2, value=size)
-    for c in "CDE":
-        cell = jg[f"{c}{r}"]; cell.value = fn(c); cell.number_format = fmt
-    jg.cell(row=r, column=6, value=how)
+
+
+def wrow(key, label, unit, fn, how, fmt, bold=False):
+    global r
+    W[key] = r
+    wz.cell(row=r, column=1, value=label).font = BOLD if bold else BLK
+    wz.cell(row=r, column=2, value=unit)
+    for c in CC:
+        cell = wz[f"{c}{r}"]
+        cell.value = fn(c)
+        cell.number_format = fmt
+        if bold:
+            cell.font = BOLD
+            cell.fill = SUM
+    wz.cell(row=r, column=6, value=how)
     r += 1
-ins = [G[k] for k in ("ole_in", "prob_i", "err_i", "j_i", "c_i", "w_i")]
-outs = [G[k] for k in ("ole_o", "prob_o", "err_o", "j_o", "c_o", "w_o")]
-r += 1
-G["sum_in"] = r
-jg.cell(row=r, column=1, value="Summe Token").font = BOLD
-jg.cell(row=r, column=2, value="Eingabe")
-for c in "CDE":
-    jg[f"{c}{r}"] = "=" + "+".join(f"{c}{x}" for x in ins); jg[f"{c}{r}"].number_format = NUM
-r += 1
-G["sum_out"] = r
-jg.cell(row=r, column=2, value="Ausgabe")
-for c in "CDE":
-    jg[f"{c}{r}"] = "=" + "+".join(f"{c}{x}" for x in outs); jg[f"{c}{r}"].number_format = NUM
-r += 2
-jg.cell(row=r, column=1, value="Kosten je Gutachten (EU-Ergebnis)").font = BOLD
-r += 1
-G["k_mod"] = r
-jg.cell(row=r, column=1, value="Modell: Mistral Large 4 EU")
-jg.cell(row=r, column=2, value="€")
-for c in "CDE":
-    jg[f"{c}{r}"] = f"=({c}{G['sum_in']}*{p('mis_in')}+{c}{G['sum_out']}*{p('mis_out')})/1000000"
-    jg[f"{c}{r}"].number_format = '#,##0.000 "€"'
-jg.cell(row=r, column=6, value="alle Token × Mistral-EU-Preis")
-r += 1
-G["ocr_s"] = r
-jg.cell(row=r, column=1, value="OCR-Seiten")
-jg.cell(row=r, column=2, value="Seiten")
-for c in "CDE":
-    jg[f"{c}{r}"] = f"={a('lb',c)}*{a('lbf',c)}*{a('seiten',c)}*{a('pdf',c)}"; jg[f"{c}{r}"].number_format = NUM2
-jg.cell(row=r, column=6, value="Laborberichte × Faktor × Seiten × PDF-Anteil")
-r += 1
-G["k_ocr"] = r
-jg.cell(row=r, column=1, value="OCR: Mistral OCR EU")
-jg.cell(row=r, column=2, value="€")
-for c in "CDE":
-    jg[f"{c}{r}"] = f"={c}{G['ocr_s']}*{p('ocr')}/1000"; jg[f"{c}{r}"].number_format = '#,##0.000 "€"'
-r += 1
-G["k_var"] = r
-jg.cell(row=r, column=1, value="Variable Kosten je Gutachten").font = BOLD
-jg.cell(row=r, column=2, value="€")
-for c in "CDE":
-    cell = jg[f"{c}{r}"]; cell.value = f"={c}{G['k_mod']}+{c}{G['k_ocr']}"
-    cell.number_format = '#,##0.000 "€"'; cell.fill = SUM; cell.font = BOLD
-jg.cell(row=r, column=6, value="ohne n8n-Grundgebühr (fix, siehe Blatt 'Monat & Jahr')")
-r += 2
-jg.cell(row=r, column=1, value="Ausblick (nicht im EU-Ergebnis)").font = BOLD
-r += 1
-G["k_cl"] = r
-jg.cell(row=r, column=1, value="Alle Token mit Claude Sonnet 5 EU (Vertex)")
-jg.cell(row=r, column=2, value="€")
-for c in "CDE":
-    jg[f"{c}{r}"] = f"=({c}{G['sum_in']}*{p('cl_in')}+{c}{G['sum_out']}*{p('cl_out')})/1000000"
-    jg[f"{c}{r}"].number_format = '#,##0.000 "€"'
-jg.cell(row=r, column=6, value="Falls Mistral fachlich nicht reicht: EU-konforme Qualitätsvariante")
-r += 1
-G["k_tav"] = r
-jg.cell(row=r, column=1, value="Tavily-Suchen (US)")
-jg.cell(row=r, column=2, value="€")
-for c in "CDE":
-    jg[f"{c}{r}"] = f"={a('luecken',c)}*{a('wdh',c)}*{a('j_such',c)}*{a('j_cred',c)}*{p('tav')}"
-    jg[f"{c}{r}"].number_format = '#,##0.000 "€"'
-jg.cell(row=r, column=6, value="Lücken × Wiederholung × Suchen × Credits × Preis. Ohne Gratis-Kontingent. EU-Alternative fehlt: im EU-Ergebnis Websuche weggelassen, Grenzwert-Lücke geht an die PL")
-r += 1
-G["k_us"] = r
-jg.cell(row=r, column=1, value="Teststand heute (US): Claude direkt für Ole + Carlo, Gemini für Jassin, Tavily")
-jg.cell(row=r, column=2, value="€")
-for c in "CDE":
-    ole_carlo_in = f"({c}{G['ole_in']}+{c}{G['prob_i']}+{c}{G['err_i']}+{c}{G['c_i']}+{c}{G['w_i']})"
-    ole_carlo_out = f"({c}{G['ole_o']}+{c}{G['prob_o']}+{c}{G['err_o']}+{c}{G['c_o']}+{c}{G['w_o']})"
-    jg[f"{c}{r}"] = (f"=({ole_carlo_in}*{p('cld_in')}+{ole_carlo_out}*{p('cld_out')}"
-                     f"+{c}{G['j_i']}*{p('gem_in')}+{c}{G['j_o']}*{p('gem_out')})/1000000+{c}{G['k_tav']}")
-    jg[f"{c}{r}"].number_format = '#,##0.000 "€"'
-jg.cell(row=r, column=6, value="Carlo nutzt heute Mistral; hier zum Vergleich mit Claude gerechnet. Claude-PDF-Lesen (Bild-Token) nicht abgebildet, als Text-Token gerechnet. Ohne Gratis-Kontingente")
-jg.freeze_panes = "C4"
-
-# ---------------------------------------------------------------- Monat & Jahr
-mj = wb.create_sheet("Monat & Jahr")
-mj["A1"] = "Laufende Tool-Kosten je Monat und Jahr (EU-Ergebnis)"
-mj["A1"].font = H1
-header(mj, 3, ["Posten", "Einheit", "niedrig", "mittel", "hoch", "Rechenweg"], [44, 14, 14, 14, 14, 70])
-M = {}
 
 
-def mrow(key, label, unit, fn, how, fmt, bold=False, fill=None, font=None):
-    r = mrow.r
-    M[key] = r
-    mj.cell(row=r, column=1, value=label).font = BOLD if bold else BLK
-    mj.cell(row=r, column=2, value=unit)
-    for c in "CDE":
-        cell = mj[f"{c}{r}"]; cell.value = fn(c); cell.number_format = fmt
-        if fill: cell.fill = fill
-        if bold: cell.font = BOLD
-        if font: cell.font = font
-    mj.cell(row=r, column=6, value=how)
-    mrow.r += 1
-mrow.r = 4
+def tok(i, o, pi, po, c):
+    return f"({e(i, c)}*{e(pi, c)}+{e(o, c)}*{e(po, c)})/1000000"
 
-mrow("gm", "Gutachten pro Monat", "Stück", lambda c: f"=Annahmen!{c}{A['proMonat']}", "Blatt Annahmen", NUM2, font=GRN)
-mrow("var", "Modell + OCR", "€/Monat", lambda c: f"={c}{M['gm']}*'Je Gutachten'!{c}{G['k_var']}", "Gutachten × variable Kosten je Gutachten", EUR)
-mrow("ex", "n8n-Ausführungen", "Stück/Monat", lambda c: f"={c}{M['gm']}*{a('exec',c)}", "Gutachten × Ausführungen je Gutachten", NUM)
-mrow("n8n", "n8n Cloud (kleinster passender Tarif)", "€/Monat",
-     lambda c: f"=IF({c}{M['ex']}<=2500,{p('n8n_s')},IF({c}{M['ex']}<=10000,{p('n8n_p')},{p('n8n_p50')}))",
-     "Starter bis 2.500, Pro bis 10.000, sonst Pro 50.000 (gedeckelt, keine Mehrkosten)", EUR)
-mrow("m365", "M365 Outlook/OneDrive", "€/Monat", lambda c: f"={p('m365')}", "vorhanden, keine Zusatzkosten", EUR)
-mrow("web", "Websuche für Jassins Agent", "€/Monat", lambda c: "=0", "im EU-Ergebnis weggelassen (keine EU-Variante allgemein verfügbar)", EUR)
-mrow("sum", "Summe Tool-Kosten", "€/Monat",
-     lambda c: f"={c}{M['var']}+{c}{M['n8n']}+{c}{M['m365']}+{c}{M['web']}", "", EUR, bold=True, fill=SUM)
-mrow("jahr", "Summe Tool-Kosten", "€/Jahr", lambda c: f"={c}{M['sum']}*12", "× 12", EUR0, bold=True, fill=SUM)
-mrow("fix", "davon fix (n8n)", "Anteil", lambda c: f"=IF({c}{M['sum']}=0,0,{c}{M['n8n']}/{c}{M['sum']})", "", PCT)
-mrow.r += 1
-mj.cell(row=mrow.r, column=1, value="Abgleich mit den Leitplanken").font = BOLD
-mrow.r += 1
-mrow("lim", "Kostendach Lizenzen", "€/Monat", lambda c: "=1000", "CFO 1C 1.1; Leitplanken für KI-Agenten", EUR0, font=BLUE)
-mrow("ok", "Kostendach eingehalten?", "", lambda c: f'=IF({c}{M["sum"]}<={c}{M["lim"]},"ja","nein")', "", "@")
-mrow("aus", "Ausschöpfung Kostendach", "Anteil", lambda c: f"={c}{M['sum']}/{c}{M['lim']}", "", PCT)
-mrow("pil", "Tool-Kosten im Pilot", "€", lambda c: f"={c}{M['sum']}*{a('pilot',c)}",
-     "€/Monat × Pilotlaufzeit (niedrig 3, sonst 6 Monate). Steckt im externen Budget ≤ 10.000 € (CFO 1A 1.1)", EUR0)
-mrow("pil_alt", "bisher angesetzt (Lizenzen Stack A im Pilot)", "€", lambda c: {"C": "=255", "D": "=720", "E": "=720"}[c],
-     "Annahmen & Basiswerte §8.4: 3 Monate 255–360 €, 6 Monate 510–720 €", EUR0, font=BLUE)
-mrow.r += 1
-mj.cell(row=mrow.r, column=1, value="Ausblick: gleiche Mengen mit anderen Modellen (€/Monat, inkl. n8n)").font = BOLD
-mrow.r += 1
-mrow("x_cl", "Claude Sonnet 5 EU (Vertex) statt Mistral", "€/Monat",
-     lambda c: f"={c}{M['gm']}*('Je Gutachten'!{c}{G['k_cl']}+'Je Gutachten'!{c}{G['k_ocr']})+{c}{M['n8n']}", "EU-konform, teurer", EUR)
-mrow("db", "Datenbank für die Ablage, falls nötig (z. B. Supabase)", "€/Monat", lambda c: "=25",
-     "Annahme: Rest aus n8n + Supabase 83 €/Monat (K1-Recherche §4) minus n8n Pro 60 €. Nicht im EU-Ergebnis", EUR, font=BLUE)
-mrow("x_worst", "Ungünstigstes Ende: Claude EU + Datenbank", "€/Monat", lambda c: f"={c}{M['x_cl']}+{c}{M['db']}", "EU-konform; Grenzfall für die Payback-Spalte 'Ausblick'", EUR)
-mrow("x_us", "Teststand heute (Claude direkt, Gemini, Tavily – US)", "€/Monat",
-     lambda c: f"={c}{M['gm']}*('Je Gutachten'!{c}{G['k_us']}+'Je Gutachten'!{c}{G['k_ocr']})+{c}{M['n8n']}",
-     "nicht zulässig für echte Daten (GF 1B 3.4b; Log #30)", EUR)
-mj.freeze_panes = "C4"
 
-# ---------------------------------------------------------------- Payback
-pb = wb.create_sheet("Payback")
-pb["A1"] = "Wirkung auf L und Payback (Regeln aus Annahmen & Basiswerte §7.1, §8.3)"
-pb["A1"].font = H1
-CASES = "BCDE"
-header(pb, 3, ["Größe", "günstig", "ungünstig", "ungünstig o. Schulung", "ungünstig Ausblick (Claude EU + DB)", "Kennung", "Quelle"],
-       [46, 15, 15, 17, 19, 10, 60])
-B = {}
-brows = [
-    ("h", "Schreibzeit je Bericht h", (8, 7.5, 7.5, 7.5), "G", "BL 1B 3.2c", NUM2),
-    ("q", "Verkaufsquote q", (0.7, 0.6, 0.6, 0.6), "G", "CFO 1B 3.4b", PCT),
-    ("db", "Deckungsbeitrag je verkaufter Stunde", (72, 72, 72, 72), "G", "90 € × 80 %, CFO 1B 3.4b", EUR),
-    ("cap", "Nachfragedeckel verkaufte Stunden", (840, 840, 840, 840), "E", "§7.1, Problemkosten Blatt W1", NUM),
-    ("I", "Einführung I", (22000, 22500, 22500, 22500), "G/E", "§8.4", EUR0),
-    ("kontr", "Interne Kontrolle", (4950, 5362.5, 5362.5, 5362.5), "E/G", "§7.2, CFO 1B 3.4c", EUR0),
-    ("pflege", "Pflege Blanco", (2340, 3120, 3120, 3120), "E aus G", "§7.2, GF 1B 3.2a, CFO 1B 3.4d", EUR0),
-    ("betr", "Externe Betreuung (Dienstleister)", (3000, 3000, 3000, 3000), "G", "CFO 2B 1.4", EUR0),
-    ("schul", "Schulung", (0, 5000, 0, 5000), "G (Obergrenze)", "CFO 2B 1.4", EUR0),
-    ("lz_alt", "Lizenzen bisher (§7.2)", (1020, 5580, 1440, 5580), "E", "Stack A / Stack C / Stack A / Stack C", EUR0),
-]
+wrow("lbj", "Laborberichte pro Jahr", "Stück", lambda c: f"={e('N', c)}*{e('lb', c)}", "Oles Flow läuft je Laborbericht", NUM0)
+section(wz, r, "Variante A: Modelle wie im Workflow (Claude für Ole, Gemini für Jassin), auf EU umgestellt", 6); r += 1
+wrow("o_cl", "Ole: Kosten je Laborbericht", "$", lambda c: f"={tok('o_in', 'o_out', 'cl_in', 'cl_out', c)}+{e('prob_q', c)}*{tok('p_in', 'p_out', 'cl_in', 'cl_out', c)}+{e('e_q', c)}*{tok('e_in', 'e_out', 'cl_in', 'cl_out', c)}", "Lesen + Problembewertung + Fehlererklärung", USD3)
+wrow("ole_a", "Ole pro Jahr", "€", lambda c: f"={c}{W['lbj']}*{c}{W['o_cl']}/{e('fx', c)}", "", EUR2)
+wrow("jas_a", "Jassin Modell pro Jahr (Gemini EU)", "€", lambda c: f"={e('lue', c)}*{e('j_req', c)}*{tok('j_in', 'j_out', 'ge_in', 'ge_out', c)}/{e('fx', c)}", "Lücken × Anfragen × Tokenpreis", EUR2)
+wrow("tav", "Jassin Websuche (Tavily, US) pro Jahr", "€", lambda c: f"={e('lue', c)}*{e('j_su', c)}*2*{e('tav', c)}/{e('fx', c)}", "ohne Gratis-Kontingent; keine buchbare EU-Variante", EUR2)
+wrow("ki_a", "KI zusammen, Variante A", "€/Jahr", lambda c: f"={c}{W['ole_a']}+{c}{W['jas_a']}+{c}{W['tav']}", "", EUR2, bold=True)
+section(wz, r, "Variante B: alles mit Mistral (OCR 4.1 + Large 4), EU", 6); r += 1
+wrow("o_mi", "Ole: Kosten je Laborbericht", "$", lambda c: f"={e('om_s', c)}*{e('ocr', c)}/1000+{tok('om_in', 'om_out', 'mi_in', 'mi_out', c)}+{e('prob_q', c)}*{tok('p_in', 'p_out', 'mi_in', 'mi_out', c)}+{e('e_q', c)}*{tok('e_in', 'e_out', 'mi_in', 'mi_out', c)}", "OCR + Lesen + Problem + Fehler. Achtung: magistral-medium im Flow ist abgeschaltet (31.07.2026)", USD3)
+wrow("ole_b", "Ole pro Jahr", "€", lambda c: f"={c}{W['lbj']}*{c}{W['o_mi']}/{e('fx', c)}", "", EUR2)
+wrow("jas_b", "Jassin Modell pro Jahr (Mistral Large 4)", "€", lambda c: f"={e('lue', c)}*{e('j_req', c)}*{tok('j_in', 'j_out', 'mi_in', 'mi_out', c)}/{e('fx', c)}", "", EUR2)
+wrow("ki_b", "KI zusammen, Variante B", "€/Jahr", lambda c: f"={c}{W['ole_b']}+{c}{W['jas_b']}+{c}{W['tav']}", "Websuche wie Variante A", EUR2, bold=True)
+section(wz, r, "Summe (gerechnet wird mit Variante A)", 6); r += 1
+wrow("n8n_j", "n8n Cloud Starter pro Jahr", "€", lambda c: f"={e('n8n', c)}*12", "Preis unabhängig von der Zahl der PL", EUR0)
+wrow("sum", "Werkzeuge pro Jahr (n8n + KI Variante A)", "€/Jahr", lambda c: f"={c}{W['n8n_j']}+{c}{W['ki_a']}", "geht in L", EUR0, bold=True)
+wrow("mon", "Werkzeuge pro Monat", "€/Monat", lambda c: f"={c}{W['sum']}/12", "", EUR2)
+wrow("dach", "Kostendach eingehalten (≤ 1.000 €/Monat, CFO 1C 1.1)?", "", lambda c: f'=IF({c}{W["mon"]}<=1000,"ja","nein")', "", "@")
+wrow("diff", "Unterschied Variante A − B", "€/Jahr", lambda c: f"={c}{W['ki_a']}-{c}{W['ki_b']}", "für den Payback ohne Bedeutung", EUR2)
+wz.freeze_panes = "C4"
+
+# ------------------------------------------------------------------ Kosten
+ko = wb.create_sheet("Kosten")
+ko["A1"] = "Einführung I und laufende Kosten L: CFO-Werte und eigene Schätzung"
+ko["A1"].font = H1
+header(ko, 3, ["Posten", "Einheit", "CFO vorsichtig", "CFO mittel", "CFO günstig",
+               "eigen vorsichtig", "eigen mittel", "eigen günstig", "Rechenweg"],
+       [48, 10, 13, 13, 13, 13, 13, 13, 70])
+COLS = ["C", "D", "E", "F", "G", "H"]
+SRC = {"C": "C", "D": "D", "E": "E", "F": "C", "G": "D", "H": "E"}
+K = {}
 r = 4
-for key, label, vals, ken, src, fmt in brows:
-    B[key] = r
-    pb.cell(row=r, column=1, value=label)
-    for col, v in zip(CASES, vals):
-        cell = pb[f"{col}{r}"]; cell.value = v; cell.font = BLUE; cell.number_format = fmt
-    pb.cell(row=r, column=6, value=ken)
-    pb.cell(row=r, column=7, value=src)
-    r += 1
-B["lz_neu"] = r
-pb.cell(row=r, column=1, value="Lizenzen neu (Team-Workflow EU)")
-for col, ref in zip(CASES, (f"C{M['jahr']}", f"E{M['jahr']}", f"E{M['jahr']}", f"E{M['x_worst']}*12")):
-    cell = pb[f"{col}{r}"]; cell.value = f"='Monat & Jahr'!{ref}"; cell.font = GRN; cell.number_format = EUR0
-pb.cell(row=r, column=6, value="E")
-pb.cell(row=r, column=7, value="günstig = Fall niedrig, ungünstig = Fall hoch; Ausblick = Claude EU + Datenbank, Fall hoch")
-r += 1
-B["L_alt"] = r
-pb.cell(row=r, column=1, value="L bisher").font = BOLD
-for col in CASES:
-    pb[f"{col}{r}"] = f"=SUM({col}{B['kontr']}:{col}{B['schul']})+{col}{B['lz_alt']}"; pb[f"{col}{r}"].number_format = EUR0
-pb.cell(row=r, column=7, value="Probe: 11.310 / 22.062,50 / 12.922,50 € wie §7.2")
-r += 1
-B["L_neu"] = r
-pb.cell(row=r, column=1, value="L neu").font = BOLD
-for col in CASES:
-    cell = pb[f"{col}{r}"]; cell.value = f"=SUM({col}{B['kontr']}:{col}{B['schul']})+{col}{B['lz_neu']}"
-    cell.number_format = EUR0; cell.fill = SUM; cell.font = BOLD
-r += 1
-B["Ld"] = r
-pb.cell(row=r, column=1, value="Unterschied L neu − L bisher")
-for col in CASES:
-    pb[f"{col}{r}"] = f"={col}{B['L_neu']}-{col}{B['L_alt']}"; pb[f"{col}{r}"].number_format = EUR0
-r += 1
-B["Lsh"] = r
-pb.cell(row=r, column=1, value="Anteil Tool-Kosten an L neu")
-for col in CASES:
-    pb[f"{col}{r}"] = f"={col}{B['lz_neu']}/{col}{B['L_neu']}"; pb[f"{col}{r}"].number_format = PCT
-r += 1
-pb.cell(row=r, column=1, value="Z_A für die Schwellen unten")
-B["zs"] = r
-c = pb[f"B{r}"]; c.value = 0.3; c.font = BLUE; c.number_format = PCT; c.fill = YEL
-pb.cell(row=r, column=7, value="CFO-Hürde 30 % (CFO 2B 1.5)")
-r += 1
-for key, label, which in (("kd_alt", "k für Kostendeckung ab Monat 1, L bisher", "L_alt"), ("kd_neu", "k für Kostendeckung ab Monat 1, L neu", "L_neu")):
-    B[key] = r
-    pb.cell(row=r, column=1, value=label).font = BOLD if which == "L_neu" else BLK
-    for col in CASES:
-        cell = pb[f"{col}{r}"]
-        cell.value = f"={col}{B[which]}/(320*{col}{B['h']}*$B${B['zs']}*{col}{B['q']}*{col}{B['db']})"
-        cell.number_format = NUM2
-        if which == "L_neu": cell.fill = SUM
-    pb.cell(row=r, column=7, value="k ≥ L ÷ (320 × h × Z_A × q × 72 €): Nettonutzen ≥ 0 (CFO 2B 1.4). Gilt, solange der Nachfragedeckel nicht greift. Spanne k = 0,125–0,7 (§8.2)")
+
+
+def krow(key, label, unit, fn, how, fmt, bold=False, font=None):
+    global r
+    K[key] = r
+    ko.cell(row=r, column=1, value=label).font = BOLD if bold else BLK
+    ko.cell(row=r, column=2, value=unit)
+    for c in COLS:
+        cell = ko[f"{c}{r}"]
+        cell.value = fn(c, SRC[c], c in "CDE")
+        cell.number_format = fmt
+        if bold:
+            cell.font = BOLD
+            cell.fill = SUM
+        elif font:
+            cell.font = font
+    ko.cell(row=r, column=9, value=how)
     r += 1
 
+
+section(ko, r, "Einführung I (einmalig)", 9); r += 1
+krow("ph_own", "Pilotstunden, eigene Schätzung", "h",
+     lambda c, s, cfo: (f"={e('pb', s)}*({e('pv_min', s)}+{e('pb_min', s)})/60+{e('p_base', s)}+{e('pl_anz', s)}*{e('p_einw', s)}+{e('p_einw_bl', s)}"
+                        f"+2*{e('p_rw', s)}*{e('p_rh', s)}+{e('p_tf', s)}+{e('p_ab', s)}"),
+     "Vergleich + Prüfung je Bericht, Baseline, Einweisung, Wochenrunde (2 Personen), Testfälle, Abschluss", HRS0)
+krow("ph", "Pilotstunden im Ansatz", "h", lambda c, s, cfo: f"={e('pil_cfo', s)}" if cfo else f"={c}{K['ph_own']}",
+     "CFO: Richtwert 200 h · eigen: Schätzung", HRS0)
+krow("ps", "Kostensatz im Mittel", "€/h", lambda c, s, cfo: f"={e('pil_bl', s)}*{e('s_bl', s)}+(1-{e('pil_bl', s)})*{e('s_pl', s)}", "½ Blanco 65 €, ½ PL 60 €", EUR2)
+krow("i_pil", "Pilotzeit Blanco und PL", "€", lambda c, s, cfo: f"={c}{K['ph']}*{c}{K['ps']}", "Personal", EUR0)
+krow("i_inst", "Installation (intern, Blanco)", "€", lambda c, s, cfo: f"={e('inst_h', s)}*{e('s_bl', s)}", "Personal", EUR0)
+krow("i_ds", "Datenschutzprüfung (extern)", "€", lambda c, s, cfo: f"={e('ds', s)}", "GF 1B 3.5", EUR0, font=GRN)
+krow("i_wz", "Werkzeuge im Pilot", "€", lambda c, s, cfo: f"=Werkzeuge!{s}{W['mon']}*{e('pil_mon', s)}", "€/Monat × Pilotmonate", EUR0)
+krow("I", "Einführung I", "€", lambda c, s, cfo: f"=SUM({c}{K['i_pil']}:{c}{K['i_wz']})", "", EUR0, bold=True)
+krow("i_ext", "davon extern", "€", lambda c, s, cfo: f"={c}{K['i_ds']}+{c}{K['i_wz']}", "Grenze 10.000 € (CFO 1A 1.1)", EUR0)
+krow("i_pers", "Anteil Personal an I", "Anteil", lambda c, s, cfo: f"=({c}{K['i_pil']}+{c}{K['i_inst']})/{c}{K['I']}", "", PCT)
 r += 1
-pb.cell(row=r, column=1, value="Payback in Monaten: I ÷ ((min(320 × k × h × Z_A × q; 840) × 72 € − L) ÷ 12); 'kein' = Nettonutzen ≤ 0").font = BOLD
-r += 1
-hdr = ["k", "Z_A", "günstig bisher", "günstig neu", "ungünstig bisher", "ungünstig neu", "ungünst. o. S. bisher", "ungünst. o. S. neu", "Ausblick (Claude EU + DB)"]
-for i, l in enumerate(hdr, 1):
-    c = pb.cell(row=r, column=i, value=l); c.font, c.fill = HDR, HFILL
-for col in "HI":
-    pb.column_dimensions[col].width = 18
-r += 1
-ks = [0.25, 0.5, 0.6, 0.7, 1.0]
-zs = [0.3, 0.5, 0.7]
-combos = [("B", "L_alt"), ("B", "L_neu"), ("C", "L_alt"), ("C", "L_neu"), ("D", "L_alt"), ("D", "L_neu"), ("E", "L_neu")]
-for k in ks:
-    for z in zs:
-        kc = pb.cell(row=r, column=1, value=k); kc.font = BLUE; kc.number_format = NUM2
-        zc = pb.cell(row=r, column=2, value=z); zc.font = BLUE; zc.number_format = PCT
-        for i, (case, which) in enumerate(combos):
-            col = chr(ord("C") + i)
-            sold = f"MIN(320*$A{r}*${case}${B['h']}*$B{r}*${case}${B['q']},${case}${B['cap']})"
-            net = f"({sold}*${case}${B['db']}-${case}${B[which]})"
-            cell = pb[f"{col}{r}"]
-            cell.value = f'=IF({net}<=0,"kein",${case}${B["I"]}/({net}/12))'
-            cell.number_format = MON
-        r += 1
-pb.cell(row=r + 1, column=1, value="Probe gegen §8.3 (bisher): k = 0,5 / Z_A = 50 % → 12,6 / 70,0 / 20,8 Monate; k = 1 / 30 % → 9,6 / 29,9 / 14,9 Monate.")
-pb.cell(row=r + 2, column=1, value="Lesart: 'neu' unterscheidet sich von 'bisher' nur durch die Tool-Kosten. Der Payback hängt an k und Z_A, nicht an den Modellpreisen.")
-pb.freeze_panes = "A4"
+section(ko, r, "Laufende Kosten L (pro Jahr, ab Dauerbetrieb)", 9); r += 1
+krow("l_wz", "Werkzeuge (n8n + KI)", "€", lambda c, s, cfo: f"=Werkzeuge!{s}{W['sum']}", "Blatt Werkzeuge", EUR0, font=GRN)
+krow("l_betr", "Externe Betreuung", "€", lambda c, s, cfo: f"={e('betr_cfo', s)}" if cfo else f"={e('betr_h', s)}*{e('betr_s', s)}",
+     "CFO: Obergrenze 3.000 € · eigen: Stunden × Satz", EUR0)
+krow("l_kontr", "Interne Kontrolle", "€", lambda c, s, cfo: f"={e('kontr', s)}", "Stichproben durch Blanco u. a. (CFO 1B 3.4c)", EUR0, font=GRN)
+krow("l_pfl", "Pflege durch Blanco", "€", lambda c, s, cfo: f"={e('pflege_h', s)}*12*{e('s_bl', s)}", "h/Monat × 12 × 65 €", EUR0)
+krow("l_sch", "Schulung und Weiterentwicklung", "€", lambda c, s, cfo: f"={e('schul_cfo', s)}" if cfo else
+     f"={e('pl_anz', s)}*{e('sch_auf', s)}*{e('s_pl', s)}+{e('sch_neu', s)}*{e('sch_neu_h', s)}*{e('s_pl', s)}+{e('sch_bl', s)}*{e('s_bl', s)}",
+     "CFO: Obergrenze 5.000 € · eigen: nur Schulung (Auffrischung, neue PL, Vorbereitung); Weiterentwicklung nicht geschätzt", EUR0)
+krow("l_as", "Assistenz für Problemfälle", "€", lambda c, s, cfo: f"=Ersparnis!{s}{S['as_h']}*{e('s_as', s)}", "Stunden × 40 €", EUR0)
+krow("L", "Laufende Kosten L", "€", lambda c, s, cfo: f"=SUM({c}{K['l_wz']}:{c}{K['l_as']})", "", EUR0, bold=True)
+krow("l_pers", "Anteil interne Arbeitszeit an L", "Anteil", lambda c, s, cfo: f"=({c}{K['l_kontr']}+{c}{K['l_pfl']}+{c}{K['l_as']})/{c}{K['L']}" if cfo else f"=({c}{K['l_kontr']}+{c}{K['l_pfl']}+{c}{K['l_sch']}+{c}{K['l_as']})/{c}{K['L']}",
+     "Kontrolle, Pflege, Assistenz; eigen auch Schulung (interne Stunden). CFO-Schulung nicht mitgezählt, weil offen ist, ob sie intern oder extern anfällt", PCT)
+krow("l_wzq", "Anteil Werkzeuge an L", "Anteil", lambda c, s, cfo: f"={c}{K['l_wz']}/{c}{K['L']}", "", PCT)
+ko.freeze_panes = "C4"
+
+# ------------------------------------------------------------------ Ergebnis
+rs = wb.create_sheet("Ergebnis")
+rs["A1"] = "Ergebnis: Nutzen, Überschuss, Payback und Kriterien der CFO"
+rs["A1"].font = H1
+header(rs, 3, ["Größe", "Einheit", "CFO vorsichtig", "CFO mittel", "CFO günstig",
+               "eigen vorsichtig", "eigen mittel", "eigen günstig", "Rechenweg / Quelle"],
+       [48, 10, 13, 13, 13, 13, 13, 13, 70])
+R = {}
+r = 4
+
+
+def rrow(key, label, unit, fn, how, fmt, bold=False, font=None):
+    global r
+    R[key] = r
+    rs.cell(row=r, column=1, value=label).font = BOLD if bold else BLK
+    rs.cell(row=r, column=2, value=unit)
+    for c in COLS:
+        cell = rs[f"{c}{r}"]
+        cell.value = fn(c, SRC[c])
+        cell.number_format = fmt
+        if bold:
+            cell.font = BOLD
+            cell.fill = SUM
+        elif font:
+            cell.font = font
+    rs.cell(row=r, column=9, value=how)
+    r += 1
+
+
+section(rs, r, "Nutzen", 9); r += 1
+rrow("F", "Freie PL-Stunden pro Jahr", "h", lambda c, s: f"=Ersparnis!{s}{S['F']}", "Blatt Ersparnis", HRS0, font=GRN)
+rrow("v", "davon verkauft", "h", lambda c, s: f"=MIN({c}{R['F']}*{e('q', s)},{e('deckel', s)})", "× 60–70 % (CFO 1B 3.4b), höchstens Deckel", HRS0)
+rrow("db", "Deckungsbeitrag je verkaufter Stunde", "€", lambda c, s: f"={e('vs', s)}*{e('dbq', s)}", "90 € × 80 % = 72 €", EUR2)
+rrow("N", "Nutzen pro Jahr", "€", lambda c, s: f"={c}{R['v']}*{c}{R['db']}", "", EUR0, bold=True)
+section(rs, r, "Kosten und Überschuss", 9); r += 1
+rrow("L", "Laufende Kosten L", "€", lambda c, s: f"=Kosten!{c}{K['L']}", "Blatt Kosten", EUR0, font=GRN)
+rrow("U", "Überschuss pro Jahr", "€", lambda c, s: f"={c}{R['N']}-{c}{R['L']}", "Nutzen − L", EUR0, bold=True)
+rrow("Um", "Überschuss pro Monat", "€", lambda c, s: f"={c}{R['U']}/12", "", EUR0)
+rrow("I", "Einführung I", "€", lambda c, s: f"=Kosten!{c}{K['I']}", "Blatt Kosten", EUR0, font=GRN)
+rrow("pb", "Payback ab Dauerbetrieb", "Monate", lambda c, s: f'=IF({c}{R["U"]}<=0,"nie",{c}{R["I"]}/{c}{R["Um"]})', "I ÷ Überschuss je Monat (CFO 1B 3.4a/b)", MON, bold=True)
+rrow("U0", "Überschuss pro Jahr ohne Schulung", "€", lambda c, s: f"={c}{R['U']}+Kosten!{c}{K['l_sch']}", "zeigt, wie stark die Schulung wirkt", EUR0)
+rrow("pb0", "Payback, falls keine Schulung anfällt", "Monate", lambda c, s: f'=IF({c}{R["U0"]}<=0,"nie",{c}{R["I"]}/({c}{R["U0"]}/12))', "Schulung ist die größte Obergrenze der CFO, die wir nicht belegen können", MON)
+rrow("pb22", "Vergleich: Payback mit 'rund 22.000 €' der CFO", "Monate", lambda c, s: f'=IF({c}{R["U"]}<=0,"nie",{e("budget", s)}/{c}{R["Um"]})', "nur Vergleich: setzt das externe Budget voll an", MON)
+rrow("hmax", "Höchstens Pilotstunden für Payback ≤ 12 Monate", "h",
+     lambda c, s: f'=IF({c}{R["U"]}<=0,"–",MAX(0,({c}{R["U"]}-({c}{R["I"]}-Kosten!{c}{K["i_pil"]}))/Kosten!{c}{K["ps"]}))',
+     "(Überschuss/Jahr − übrige Einführungskosten) ÷ Kostensatz", HRS0)
+rrow("hmax0", "Höchstens Pilotstunden für Payback ≤ 12 Monate, ohne Schulung", "h",
+     lambda c, s: f'=IF({c}{R["U0"]}<=0,"–",MAX(0,({c}{R["U0"]}-({c}{R["I"]}-Kosten!{c}{K["i_pil"]}))/Kosten!{c}{K["ps"]}))',
+     "wie oben, Schulung = 0", HRS0)
+section(rs, r, "Schwellen für das Go nach dem Pilot", 9); r += 1
+rrow("z18", "Mindest-Ersparnis je Bericht für Payback ≤ 18 Monate", "h",
+     lambda c, s: f"=({c}{R['I']}*12/18+{c}{R['L']})/{c}{R['db']}/{e('q', s)}/{e('N', s)}",
+     "(I × 12/18 + L) ÷ 72 € ÷ Verkaufsquote ÷ 320; gilt, solange der Nachfragedeckel nicht greift; L sonst unverändert", HRS)
+rrow("z12", "Mindest-Ersparnis je Bericht für Payback ≤ 12 Monate", "h",
+     lambda c, s: f"=({c}{R['I']}+{c}{R['L']})/{c}{R['db']}/{e('q', s)}/{e('N', s)}", "(I + L) ÷ 72 € ÷ Verkaufsquote ÷ 320", HRS)
+rrow("s18", "Höchstens Schulung und Weiterentwicklung für ≤ 18 Monate", "€",
+     lambda c, s: f"={c}{R['N']}-({c}{R['L']}-Kosten!{c}{K['l_sch']})-{c}{R['I']}*12/18",
+     "Nutzen − übrige laufende Kosten − I × 12/18; negativ = unerreichbar", EUR0)
+rrow("pbd", "Payback, falls nur 290 h im Jahr verkaufbar sind", "Monate",
+     lambda c, s: f'=IF(MIN({c}{R["F"]}*{e("q", s)},290)*{c}{R["db"]}-{c}{R["L"]}<=0,"nie",{c}{R["I"]}/((MIN({c}{R["F"]}*{e("q", s)},290)*{c}{R["db"]}-{c}{R["L"]})/12))',
+     "Test: untere Grenze der Nachfrage (Annahme, CFO 1B 3.5a)", MON)
+section(rs, r, "Kriterien der CFO", 9); r += 1
+rrow("k400", "≥ 400 freie PL-Stunden pro Jahr", "", lambda c, s: f'=IF({c}{R["F"]}>=400,"ja","nein")', "CFO 2B 1.5", "@")
+rrow("k30a", "≥ 30 % Ersparnis, bezogen auf den berührten Teil", "", lambda c, s: f'=IF(Ersparnis!{s}{S["za"]}>=0.3,"ja","nein")', "CFO 2B 1.5; Bezug nicht festgelegt", "@")
+rrow("k30b", "≥ 30 % Ersparnis, bezogen auf den ganzen Bericht", "", lambda c, s: f'=IF(Ersparnis!{s}{S["zg"]}>=0.3,"ja","nein")', "strengere Lesart", "@")
+rrow("k12", "Payback ≤ 12 Monate", "", lambda c, s: f'=IF(ISNUMBER({c}{R["pb"]}),IF({c}{R["pb"]}<=12,"ja","nein"),"nein")', "CFO 1A 1.1, CFO 1B 3.4b", "@")
+rrow("k18", "Payback ≤ 18 Monate (absolute Grenze)", "", lambda c, s: f'=IF(ISNUMBER({c}{R["pb"]}),IF({c}{R["pb"]}<=18,"ja","nein"),"nein")', "dto.", "@")
+rrow("km1", "Laufende Kosten ab Monat 1 gedeckt (im Jahresmittel)", "", lambda c, s: f'=IF({c}{R["U"]}>=0,"ja","nein")', "CFO 2B 1.4; geprüft wird der Jahresüberschuss, nicht jeder Monat", "@")
+rrow("kwz", "Werkzeuge ≤ 1.000 €/Monat", "", lambda c, s: f"=Werkzeuge!{s}{W['dach']}", "CFO 1C 1.1", "@")
+rrow("kext", "Pilot extern ≤ 10.000 €", "", lambda c, s: f'=IF(Kosten!{c}{K["i_ext"]}<=10000,"ja","nein")', "CFO 1A 1.1", "@")
+section(rs, r, "Wo das Geld hingeht", 9); r += 1
+rrow("pI", "Anteil Personal an der Einführung", "Anteil", lambda c, s: f"=Kosten!{c}{K['i_pers']}", "", PCT, font=GRN)
+rrow("pL", "Anteil Personal an den laufenden Kosten", "Anteil", lambda c, s: f"=Kosten!{c}{K['l_pers']}", "", PCT, font=GRN)
+rrow("wL", "Anteil Werkzeuge an den laufenden Kosten", "Anteil", lambda c, s: f"=Kosten!{c}{K['l_wzq']}", "", PCT, font=GRN)
+rs.freeze_panes = "C4"
+
+# Ergebnis nach vorn
+wb.move_sheet("Ergebnis", offset=-(len(wb.sheetnames) - 2))
 
 for ws in wb.worksheets:
     for row in ws.iter_rows():
@@ -466,4 +449,4 @@ for ws in wb.worksheets:
     ws.sheet_view.zoomScale = 110
 
 wb.save(OUT)
-print("ok", OUT)
+print("ok", OUT, wb.sheetnames)
