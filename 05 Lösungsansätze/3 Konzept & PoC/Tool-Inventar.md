@@ -31,6 +31,7 @@ tags: [kosten, tools, poc, automatisch]
 | Gemini (Chat-Modell) | models/gemini-3.5-flash-lite | Google | API, pro Token (Gratis-Kontingent möglich) | Jassin | 3 |
 | GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Flo | 1 |
 | GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Jassin | 1 |
+| Gmail | – | Google | Workspace-Lizenz | Jassin | 3 |
 | Langflow (Komponente) | – | Langflow / DataStax | Open Source; Hosting offen | Ole | 3 |
 | Microsoft Graph | – | Microsoft 365 | M365-Lizenz | Team (außerhalb 07) | 1 |
 | Mistral (Chat-Modell) | magistral-medium-latest | Mistral AI | API, pro Token | Ole | 1 |
@@ -63,6 +64,7 @@ tags: [kosten, tools, poc, automatisch]
 - **n8n**: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Schadinsky – F00 – mit Grenzwert-Pfad (Jassin).json`
 - Gemini (Chat-Modell) · models/gemini-3.5-flash-lite · Google: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`
 - GitHub (Dateien laden) · – · GitHub: `07 Arbeitsplätze/Jassin/PoC/n8n/Schadinsky – F00 – mit Grenzwert-Pfad (Jassin).json`
+- Gmail · – · Google: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`
 - Tavily (Websuche) · – · Tavily: `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte Berlin Schule.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen (Anwendung).json`; `07 Arbeitsplätze/Jassin/PoC/n8n/Jassin – Grenzwerte ermitteln und vergleichen.json`; `07 Arbeitsplätze/Jassin/PoC/n8n/bauen.py`
 
 ### Ole
