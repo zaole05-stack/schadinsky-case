@@ -1,0 +1,11 @@
+[
+  {
+    "aktion": "korrektur",
+    "messung": {
+      "parameter": "Asbest",
+      "ergebnis_roh": "nicht nachgewiesen"
+    },
+    "bewertung_neu": "befund",
+    "grund": "falsch"
+  }
+]

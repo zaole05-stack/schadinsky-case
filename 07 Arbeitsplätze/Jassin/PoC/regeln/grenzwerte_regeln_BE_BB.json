@@ -1,6 +1,6 @@
 {
   "titel": "Regeltabelle Grenzwerte Berlin/Brandenburg (Jassin, PoC)",
-  "stand": "2026-12-05",
+  "stand": "2026-12-10",
   "herkunft": "02 Wissensbasis/Extern/Grenzwerte Berlin Brandenburg – Entscheidungslogik.md (Tabellen 1a und 1e)",
   "hinweis": "Entwurf, ungeprüft. Werte aus amtlichen Quellen, abgerufen am 05.12.2026. Neue Werte nur nach Bestätigung durch die Projektleitung eintragen.",
   "annahmen": {
@@ -8,88 +8,1657 @@
     "text_wassergehalt": "Gibt das Labor keine Bezugsbasis an (OS oder TS), wird ein Wassergehalt von höchstens 20 % angenommen. Dann gilt TS zwischen 1,0 und 1,25 × Messwert bzw. OS zwischen 0,8 und 1,0 × Messwert. Liegt der Grenzwert in diesem Band, ist das Ergebnis offen."
   },
   "quellen": {
-    "Q1": {"titel": "Vollzugshinweise zur Zuordnung von Abfällen zu den Abfallarten eines Spiegeleintrages (VH 2022), Berlin, inhaltsgleich Brandenburg", "stand": "18.11.2022, geändert 06.10.2023", "url": "https://www.berlin.de/sen/uvk/_assets/umwelt/kreislaufwirtschaft/service/gewerbetreibende/bauabfall/vollzugshinweise2022.pdf"},
-    "Q3": {"titel": "Abfallverzeichnis-Verordnung (AVV) § 3, Anlage Einleitung Nr. 2.2.3", "stand": "zuletzt geändert 30.06.2020", "url": "https://www.gesetze-im-internet.de/avv/BJNR337910001.html"},
-    "Q6": {"titel": "MLUK Brandenburg: Erlass zur Neufassung der Vollzugshinweise Spiegeleinträge, ABl. 13/2023 S. 243", "stand": "01.03.2023", "url": "https://bravors.brandenburg.de/verwaltungsvorschriften/vollzugshinweise_abfaelle_2023"},
-    "Q7": {"titel": "VO (EU) 2022/2400 zur Änderung der Anhänge IV und V der POP-VO (EU) 2019/1021", "stand": "23.11.2022", "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2400"},
-    "Q8": {"titel": "TRGS 519 Asbest, Nr. 18", "stand": "Ausgabe 01/2014, geändert 28.02.2025", "url": "https://www.baua.de/DE/Angebote/Regelwerk/TRGS/pdf/TRGS-519.pdf?__blob=publicationFile"},
-    "Q21": {"titel": "BBodSchV Anlage 2 Tab. 4 (Pfad Boden–Mensch)", "stand": "gilt seit 01.08.2023", "url": "https://www.gesetze-im-internet.de/bbodschv_2023/anlage_2.html"}
+    "Q1": {
+      "titel": "Vollzugshinweise zur Zuordnung von Abfällen zu den Abfallarten eines Spiegeleintrages (VH 2022), Berlin, inhaltsgleich Brandenburg",
+      "stand": "18.11.2022, geändert 06.10.2023",
+      "url": "https://www.berlin.de/sen/uvk/_assets/umwelt/kreislaufwirtschaft/service/gewerbetreibende/bauabfall/vollzugshinweise2022.pdf"
+    },
+    "Q3": {
+      "titel": "Abfallverzeichnis-Verordnung (AVV) § 3, Anlage Einleitung Nr. 2.2.3",
+      "stand": "zuletzt geändert 30.06.2020",
+      "url": "https://www.gesetze-im-internet.de/avv/BJNR337910001.html"
+    },
+    "Q6": {
+      "titel": "MLUK Brandenburg: Erlass zur Neufassung der Vollzugshinweise Spiegeleinträge, ABl. 13/2023 S. 243",
+      "stand": "01.03.2023",
+      "url": "https://bravors.brandenburg.de/verwaltungsvorschriften/vollzugshinweise_abfaelle_2023"
+    },
+    "Q7": {
+      "titel": "VO (EU) 2022/2400 zur Änderung der Anhänge IV und V der POP-VO (EU) 2019/1021",
+      "stand": "23.11.2022",
+      "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32022R2400"
+    },
+    "Q8": {
+      "titel": "TRGS 519 Asbest, Nr. 18",
+      "stand": "Ausgabe 01/2014, geändert 28.02.2025",
+      "url": "https://www.baua.de/DE/Angebote/Regelwerk/TRGS/pdf/TRGS-519.pdf?__blob=publicationFile"
+    },
+    "Q21": {
+      "titel": "BBodSchV Anlage 2 Tab. 4 (Pfad Boden–Mensch)",
+      "stand": "gilt seit 01.08.2023",
+      "url": "https://www.gesetze-im-internet.de/bbodschv_2023/anlage_2.html"
+    },
+    "Q25": {
+      "titel": "MLUK Brandenburg: Anwendung des LAGA-Merkblattes 23 (Asbest), Erlass vom 26.11.2024",
+      "stand": "26.11.2024",
+      "url": "https://mluk.brandenburg.de/sixcms/media.php/9/Erlass-Einfuehrung-LAGA-Mitteilung23.pdf"
+    },
+    "Q28": {
+      "titel": "POP-VO (EU) 2019/1021 Anh. IV, konsolidiert (SBB-Fassung, OCR, vor Übernahme gegen EUR-Lex prüfen)",
+      "stand": "28.08.2023",
+      "url": "https://www.sbb-mbh.de/fileadmin/media/recht/recht-eu/POP-VO_konsolidiert-komprimiert_fin_.pdf"
+    },
+    "Q33": {
+      "titel": "LAGA M 23 Vollzugshilfe zur Entsorgung asbesthaltiger Abfälle, Anh. 2 Fallkonstellationen",
+      "stand": "29.11.2022",
+      "url": "https://laga-online.de/documents/m23-ueberarbeitung-konsolidiert-2022-11-29-v3-endfassung-redakt-bereinigt-4_2_1690372365.pdf"
+    },
+    "Q35": {
+      "titel": "ErsatzbaustoffV § 19, § 22 / BBodSchV § 8",
+      "stand": "gelesen 10.12.2026",
+      "url": "https://www.gesetze-im-internet.de/ersatzbaustoffv/__19.html"
+    },
+    "Q26": {
+      "titel": "ARGEBAU PAK-Hinweise (Parkett mit Teerklebstoff)",
+      "stand": "April 2000",
+      "url": "https://www.bauministerium.bayern.de/assets/stmi/buw/baurechtundtechnik/2019-10-16_29_pak_hinweise.pdf"
+    }
   },
   "parameter": {
-    "PAK16": {"name": "PAK (EPA 16)", "synonyme": ["PAK (EPA 16)", "PAK EPA 16", "PAK16", "PAK 16", "Summe PAK", "PAK (16 EPA)", "PAK (Summe EPA)", "EPA-PAK", "PAK"]},
-    "BaP": {"name": "Benzo(a)pyren", "synonyme": ["Benzo(a)pyren", "Benzo[a]pyren", "BaP", "B(a)P"]},
-    "PCB6": {"name": "PCB (Summe 6)", "synonyme": ["PCB (Summe 6)", "PCB6", "PCB 6", "Summe PCB6", "PCB (6 Kongenere)", "Summe 6 PCB"]},
-    "PCB7": {"name": "PCB (Summe 7)", "synonyme": ["PCB (Summe 7)", "PCB7", "PCB 7", "Summe PCB7", "PCB (7 Kongenere)"]},
-    "PCB_gesamt": {"name": "PCB gesamt", "synonyme": ["PCB gesamt", "PCB (gesamt)", "Gesamt-PCB"]},
-    "Asbest": {"name": "Asbest", "synonyme": ["Asbest", "Asbestfasern"]},
-    "KMF": {"name": "biopersistente KMF", "synonyme": ["KMF", "biopersistente KMF", "künstliche Mineralfasern", "Mineralfasern"]},
-    "HBCD": {"name": "HBCD", "synonyme": ["HBCD", "HBCDD", "Hexabromcyclododecan"]},
-    "Blei": {"name": "Blei", "synonyme": ["Blei", "Pb"]},
-    "Kupfer": {"name": "Kupfer", "synonyme": ["Kupfer", "Cu"]},
-    "Zink": {"name": "Zink", "synonyme": ["Zink", "Zn"]},
-    "Arsen": {"name": "Arsen", "synonyme": ["Arsen", "As"]},
-    "Cadmium": {"name": "Cadmium", "synonyme": ["Cadmium", "Cd"]},
-    "Nickel": {"name": "Nickel", "synonyme": ["Nickel", "Ni"]},
-    "ChromVI": {"name": "Chrom(VI)", "synonyme": ["Chrom(VI)", "Chrom VI", "Cr(VI)", "Chromat"]},
-    "Quecksilber": {"name": "Quecksilber", "synonyme": ["Quecksilber", "Hg"]}
+    "PAK16": {
+      "name": "PAK (EPA 16)",
+      "synonyme": [
+        "PAK (EPA 16)",
+        "PAK EPA 16",
+        "PAK16",
+        "PAK 16",
+        "Summe PAK",
+        "PAK (16 EPA)",
+        "PAK (Summe EPA)",
+        "EPA-PAK",
+        "PAK"
+      ]
+    },
+    "BaP": {
+      "name": "Benzo(a)pyren",
+      "synonyme": [
+        "Benzo(a)pyren",
+        "Benzo[a]pyren",
+        "BaP",
+        "B(a)P"
+      ]
+    },
+    "PCB6": {
+      "name": "PCB (Summe 6)",
+      "synonyme": [
+        "PCB (Summe 6)",
+        "PCB6",
+        "PCB 6",
+        "Summe PCB6",
+        "PCB (6 Kongenere)",
+        "Summe 6 PCB"
+      ]
+    },
+    "PCB7": {
+      "name": "PCB (Summe 7)",
+      "synonyme": [
+        "PCB (Summe 7)",
+        "PCB7",
+        "PCB 7",
+        "Summe PCB7",
+        "PCB (7 Kongenere)"
+      ]
+    },
+    "PCB_gesamt": {
+      "name": "PCB gesamt",
+      "synonyme": [
+        "PCB gesamt",
+        "PCB (gesamt)",
+        "Gesamt-PCB"
+      ]
+    },
+    "Asbest": {
+      "name": "Asbest",
+      "synonyme": [
+        "Asbest",
+        "Asbestfasern"
+      ]
+    },
+    "KMF": {
+      "name": "biopersistente KMF",
+      "synonyme": [
+        "KMF",
+        "biopersistente KMF",
+        "künstliche Mineralfasern",
+        "Mineralfasern"
+      ]
+    },
+    "HBCD": {
+      "name": "HBCD",
+      "synonyme": [
+        "HBCD",
+        "HBCDD",
+        "Hexabromcyclododecan"
+      ]
+    },
+    "Blei": {
+      "name": "Blei",
+      "synonyme": [
+        "Blei",
+        "Pb"
+      ]
+    },
+    "Kupfer": {
+      "name": "Kupfer",
+      "synonyme": [
+        "Kupfer",
+        "Cu"
+      ]
+    },
+    "Zink": {
+      "name": "Zink",
+      "synonyme": [
+        "Zink",
+        "Zn"
+      ]
+    },
+    "Arsen": {
+      "name": "Arsen",
+      "synonyme": [
+        "Arsen",
+        "As"
+      ]
+    },
+    "Cadmium": {
+      "name": "Cadmium",
+      "synonyme": [
+        "Cadmium",
+        "Cd"
+      ]
+    },
+    "Nickel": {
+      "name": "Nickel",
+      "synonyme": [
+        "Nickel",
+        "Ni"
+      ]
+    },
+    "ChromVI": {
+      "name": "Chrom(VI)",
+      "synonyme": [
+        "Chrom(VI)",
+        "Chrom VI",
+        "Cr(VI)",
+        "Chromat"
+      ]
+    },
+    "Quecksilber": {
+      "name": "Quecksilber",
+      "synonyme": [
+        "Quecksilber",
+        "Hg"
+      ]
+    },
+    "PCP": {
+      "name": "Pentachlorphenol",
+      "synonyme": [
+        "Pentachlorphenol",
+        "Pentachlorphenol (PCP)",
+        "PCP"
+      ]
+    },
+    "SCCP": {
+      "name": "Kurzkettige Chlorparaffine",
+      "synonyme": [
+        "Kurzkettige Chlorparaffine (SCCP)",
+        "Kurzkettige Chlorparaffine",
+        "SCCP",
+        "Chlorparaffine C10-C13",
+        "Alkane C10-C13, Chlor"
+      ]
+    },
+    "PBDE": {
+      "name": "Polybromierte Diphenylether",
+      "synonyme": [
+        "PBDE",
+        "Summe PBDE",
+        "Polybromierte Diphenylether",
+        "Polybromierte Diphenylether (PBDE)"
+      ]
+    }
   },
   "material": {
     "reihenfolge": "Das längste passende Stichwort aus allen drei Listen gewinnt (Parkettkleber vor Kleber, Bodenbelag vor Boden). Kein Treffer = 'unklar'.",
-    "unklar": ["Fliesenkleber", "Spachtel", "Deckenplatte", "Kleber"],
-    "nicht_mineralisch": ["Parkettkleber", "Bodenbelag", "Belag", "Dachabdichtung", "Dachpappe", "Bitumen", "Teer", "Fugenmasse", "Dichtstoff", "Kitt", "Kork", "EPS", "XPS", "Styropor", "KMF", "Mineralwolle", "Glaswolle", "Steinwolle", "Holz", "Anstrich", "Farbe", "Lack", "PVC", "Linoleum", "Teppich", "Kunststoff", "Folie"],
-    "mineralisch": ["Putz", "Mörtel", "Beton", "Estrich", "Mauerwerk", "Ziegel", "Kalksandstein", "Bauschutt", "Naturstein", "Fliese", "Gips", "Bodenaushub", "Erdaushub", "Boden", "Baggergut", "Gleisschotter", "Schotter"],
+    "unklar": [
+      "Fliesenkleber",
+      "Spachtel",
+      "Deckenplatte",
+      "Kleber"
+    ],
+    "nicht_mineralisch": [
+      "Parkettkleber",
+      "Bodenbelag",
+      "Belag",
+      "Dachabdichtung",
+      "Dachpappe",
+      "Bitumen",
+      "Teer",
+      "Fugenmasse",
+      "Dichtstoff",
+      "Kitt",
+      "Kork",
+      "EPS",
+      "XPS",
+      "Styropor",
+      "KMF",
+      "Mineralwolle",
+      "Glaswolle",
+      "Steinwolle",
+      "Holz",
+      "Anstrich",
+      "Farbe",
+      "Lack",
+      "PVC",
+      "Linoleum",
+      "Teppich",
+      "Kunststoff",
+      "Folie"
+    ],
+    "mineralisch": [
+      "Putz",
+      "Mörtel",
+      "Beton",
+      "Estrich",
+      "Mauerwerk",
+      "Ziegel",
+      "Kalksandstein",
+      "Bauschutt",
+      "Naturstein",
+      "Fliese",
+      "Gips",
+      "Bodenaushub",
+      "Erdaushub",
+      "Boden",
+      "Baggergut",
+      "Gleisschotter",
+      "Schotter"
+    ],
     "abfallart_mineralisch": {
-      "Boden": ["Boden", "Bodenaushub", "Erdaushub"],
-      "Baggergut": ["Baggergut"],
-      "Gleisschotter": ["Gleisschotter"],
+      "Boden": [
+        "Boden",
+        "Bodenaushub",
+        "Erdaushub"
+      ],
+      "Baggergut": [
+        "Baggergut"
+      ],
+      "Gleisschotter": [
+        "Gleisschotter"
+      ],
       "standard": "Bauschutt"
     },
     "quelle": "Frage 2 und 3 der Entscheidungslogik (nicht mineralisch: Kleber, Dachpappe, Teerkork, EPS, KMF, Holz). Fliesenkleber, Spachtelmasse und Deckenplatten können beides sein [Annahme]."
   },
   "regeln": [
-    {"id": "A01", "zweck": "abfall", "parameter": "PAK16", "material": "alle", "grenzwert": 100, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 7, HP 11)", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1"},
-    {"id": "A02", "zweck": "abfall", "parameter": "BaP", "material": "alle", "grenzwert": 50, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1"},
-    {"id": "A03", "zweck": "abfall", "parameter": "Asbest", "material": "alle", "grenzwert": 1000, "einheit": "mg/kg", "bezug": "OS", "befund_bei_nachweis": true, "wirkung": "gefährlich ab 0,1 Masse-%", "fundstelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2", "quelle": "Q1", "hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen)."},
-    {"id": "A04", "zweck": "abfall", "parameter": "KMF", "material": "alle", "grenzwert": 10000, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1"},
-    {"id": "A05", "zweck": "abfall", "parameter": "Blei", "material": "alle", "grenzwert": 2500, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 14)", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1", "hinweis": "Summenregel 2.500 mg/kg für mit X markierte Stoffe über 1.000 mg/kg nicht automatisch geprüft."},
-    {"id": "A06", "zweck": "abfall", "parameter": "Kupfer", "material": "alle", "grenzwert": 2500, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 14)", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1", "hinweis": "Summenregel nicht automatisch geprüft."},
-    {"id": "A07", "zweck": "abfall", "parameter": "Zink", "material": "alle", "grenzwert": 2500, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 14)", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1", "hinweis": "Summenregel nicht automatisch geprüft."},
-    {"id": "A08", "zweck": "abfall", "parameter": "Arsen", "material": "alle", "grenzwert": 1000, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 7)", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1"},
-    {"id": "A09", "zweck": "abfall", "parameter": "Cadmium", "material": "alle", "grenzwert": 1000, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 7)", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1"},
-    {"id": "A10", "zweck": "abfall", "parameter": "Nickel", "material": "alle", "grenzwert": 1000, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 7)", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1"},
-    {"id": "A11", "zweck": "abfall", "parameter": "ChromVI", "material": "alle", "grenzwert": 1000, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 7)", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1"},
-    {"id": "A12", "zweck": "abfall", "parameter": "Quecksilber", "material": "alle", "grenzwert": 5, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich", "fundstelle": "VH 2022 Anl. IV Tab. 1", "quelle": "Q1"},
-    {"id": "A13", "zweck": "abfall", "parameter": "PCB_gesamt", "material": "alle", "grenzwert": 50, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (alte POP)", "fundstelle": "VH 2022 Anl. IV Tab. 3.1; AVV Einl. Nr. 2.2.3", "quelle": "Q1"},
-    {"id": "A14", "zweck": "abfall", "parameter": "PCB6", "material": "alle", "grenzwert": 10, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (alte POP)", "fundstelle": "VH 2022 Anl. IV Tab. 3.1: PCB gesamt 50 mg/kg entspricht PCB6 10 mg/kg", "quelle": "Q1"},
-    {"id": "A15", "zweck": "abfall", "parameter": "HBCD", "material": "alle", "grenzwert": 30000, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 10)", "fundstelle": "VH 2022 Anl. IV Tab. 3.2", "quelle": "Q1", "hinweis": "Ab 500 mg/kg Pflicht zur Zerstörung (POP-VO Anh. IV, Q7), auch wenn nicht gefährlich."},
-    {"id": "M01", "zweck": "abfall", "parameter": "PAK16", "material": "mineralisch", "abfallarten": ["Bauschutt"], "grenzwert": 20, "einheit": "mg/kg", "bezug": "TS", "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1", "fundstelle": "VH 2022 Anl. IV Tab. 4", "quelle": "Q1"},
-    {"id": "M02", "zweck": "abfall", "parameter": "PAK16", "material": "mineralisch", "abfallarten": ["Boden", "Baggergut", "Gleisschotter"], "grenzwert": 30, "einheit": "mg/kg", "bezug": "TS", "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1", "fundstelle": "VH 2022 Anl. IV Tab. 4", "quelle": "Q1"},
-    {"id": "M03", "zweck": "abfall", "parameter": "PCB7", "material": "mineralisch", "abfallarten": ["Bauschutt", "Boden", "Baggergut", "Gleisschotter"], "grenzwert": 0.5, "einheit": "mg/kg", "bezug": "TS", "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1", "fundstelle": "VH 2022 Anl. IV Tab. 4", "quelle": "Q1"},
-    {"id": "M04", "zweck": "abfall", "parameter": "PCB6", "material": "mineralisch", "abfallarten": ["Bauschutt", "Boden", "Baggergut", "Gleisschotter"], "grenzwert": 0.5, "einheit": "mg/kg", "bezug": "TS", "vergleich": "messwert_ist_untergrenze", "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1", "fundstelle": "VH 2022 Anl. IV Tab. 4 (PCB7)", "quelle": "Q1", "hinweis": "Tab. 4 nennt PCB7 (PCB6 + PCB 118). PCB6 ist nur eine Untergrenze: Über 0,5 mg/kg ist der Befund sicher, darunter bleibt er offen. PCB 118 beim Labor nachfragen."},
-    {"id": "M05", "zweck": "abfall", "parameter": "Blei", "material": "mineralisch", "abfallarten": ["Bauschutt", "Boden", "Baggergut", "Gleisschotter"], "grenzwert": 700, "einheit": "mg/kg", "bezug": "TS", "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1", "fundstelle": "VH 2022 Anl. IV Tab. 4", "quelle": "Q1", "hinweis": "Eluatwerte aus Tab. 4 nicht abgebildet."},
-    {"id": "M06", "zweck": "abfall", "parameter": "Arsen", "material": "mineralisch", "abfallarten": ["Bauschutt", "Boden", "Baggergut", "Gleisschotter"], "grenzwert": 150, "einheit": "mg/kg", "bezug": "TS", "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1", "fundstelle": "VH 2022 Anl. IV Tab. 4", "quelle": "Q1", "hinweis": "Eluatwerte aus Tab. 4 nicht abgebildet."},
-    {"id": "M07", "zweck": "abfall", "parameter": "Cadmium", "material": "mineralisch", "abfallarten": ["Bauschutt", "Boden", "Baggergut", "Gleisschotter"], "grenzwert": 10, "einheit": "mg/kg", "bezug": "TS", "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1", "fundstelle": "VH 2022 Anl. IV Tab. 4", "quelle": "Q1", "hinweis": "Eluatwerte aus Tab. 4 nicht abgebildet."},
-    {"id": "M08", "zweck": "abfall", "parameter": "Zink", "material": "mineralisch", "abfallarten": ["Bauschutt", "Boden", "Baggergut", "Gleisschotter"], "grenzwert": 1200, "einheit": "mg/kg", "bezug": "TS", "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1", "fundstelle": "VH 2022 Anl. IV Tab. 4", "quelle": "Q1", "hinweis": "Eluatwerte aus Tab. 4 nicht abgebildet."},
-    {"id": "B01", "zweck": "boden", "parameter": "BaP", "nutzung": "Kinderspielfläche", "material": "alle", "grenzwert": 0.5, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B02", "zweck": "boden", "parameter": "BaP", "nutzung": "Wohngebiet", "material": "alle", "grenzwert": 1, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B03", "zweck": "boden", "parameter": "BaP", "nutzung": "Park/Freizeit", "material": "alle", "grenzwert": 1, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B04", "zweck": "boden", "parameter": "BaP", "nutzung": "Industrie/Gewerbe", "material": "alle", "grenzwert": 5, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B05", "zweck": "boden", "parameter": "PCB6", "nutzung": "Kinderspielfläche", "material": "alle", "grenzwert": 0.4, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B06", "zweck": "boden", "parameter": "PCB6", "nutzung": "Wohngebiet", "material": "alle", "grenzwert": 0.8, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B07", "zweck": "boden", "parameter": "PCB6", "nutzung": "Park/Freizeit", "material": "alle", "grenzwert": 2, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B08", "zweck": "boden", "parameter": "PCB6", "nutzung": "Industrie/Gewerbe", "material": "alle", "grenzwert": 40, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B09", "zweck": "boden", "parameter": "Blei", "nutzung": "Kinderspielfläche", "material": "alle", "grenzwert": 200, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B10", "zweck": "boden", "parameter": "Blei", "nutzung": "Wohngebiet", "material": "alle", "grenzwert": 400, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B11", "zweck": "boden", "parameter": "Blei", "nutzung": "Park/Freizeit", "material": "alle", "grenzwert": 1000, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B12", "zweck": "boden", "parameter": "Blei", "nutzung": "Industrie/Gewerbe", "material": "alle", "grenzwert": 2000, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B13", "zweck": "boden", "parameter": "Arsen", "nutzung": "Kinderspielfläche", "material": "alle", "grenzwert": 25, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B14", "zweck": "boden", "parameter": "Arsen", "nutzung": "Wohngebiet", "material": "alle", "grenzwert": 50, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B15", "zweck": "boden", "parameter": "Arsen", "nutzung": "Park/Freizeit", "material": "alle", "grenzwert": 125, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"},
-    {"id": "B16", "zweck": "boden", "parameter": "Arsen", "nutzung": "Industrie/Gewerbe", "material": "alle", "grenzwert": 140, "einheit": "mg/kg", "bezug": "TS", "wirkung": "Prüfwert Boden–Mensch", "fundstelle": "BBodSchV Anl. 2 Tab. 4", "quelle": "Q21"}
+    {
+      "id": "A01",
+      "zweck": "abfall",
+      "parameter": "PAK16",
+      "material": "alle",
+      "grenzwert": 100,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 7, HP 11)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A02",
+      "zweck": "abfall",
+      "parameter": "BaP",
+      "material": "alle",
+      "grenzwert": 50,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A03",
+      "zweck": "abfall",
+      "parameter": "Asbest",
+      "material": "alle",
+      "grenzwert": 1000,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "befund_bei_nachweis": true,
+      "wirkung": "gefährlich ab 0,1 Masse-%",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2",
+      "quelle": "Q1",
+      "hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+      "haerte": "H2"
+    },
+    {
+      "id": "A04",
+      "zweck": "abfall",
+      "parameter": "KMF",
+      "material": "alle",
+      "grenzwert": 10000,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A05",
+      "zweck": "abfall",
+      "parameter": "Blei",
+      "material": "alle",
+      "grenzwert": 2500,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 14)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "hinweis": "Summenregel 2.500 mg/kg für mit X markierte Stoffe über 1.000 mg/kg nicht automatisch geprüft.",
+      "haerte": "H2"
+    },
+    {
+      "id": "A06",
+      "zweck": "abfall",
+      "parameter": "Kupfer",
+      "material": "alle",
+      "grenzwert": 2500,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 14)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "hinweis": "Summenregel nicht automatisch geprüft.",
+      "haerte": "H2"
+    },
+    {
+      "id": "A07",
+      "zweck": "abfall",
+      "parameter": "Zink",
+      "material": "alle",
+      "grenzwert": 2500,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 14)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "hinweis": "Summenregel nicht automatisch geprüft.",
+      "haerte": "H2"
+    },
+    {
+      "id": "A08",
+      "zweck": "abfall",
+      "parameter": "Arsen",
+      "material": "alle",
+      "grenzwert": 1000,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 7)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A09",
+      "zweck": "abfall",
+      "parameter": "Cadmium",
+      "material": "alle",
+      "grenzwert": 1000,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 7)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A10",
+      "zweck": "abfall",
+      "parameter": "Nickel",
+      "material": "alle",
+      "grenzwert": 1000,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 7)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A11",
+      "zweck": "abfall",
+      "parameter": "ChromVI",
+      "material": "alle",
+      "grenzwert": 1000,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 7)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A12",
+      "zweck": "abfall",
+      "parameter": "Quecksilber",
+      "material": "alle",
+      "grenzwert": 5,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich",
+      "fundstelle": "VH 2022 Anl. IV Tab. 1",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A13",
+      "zweck": "abfall",
+      "parameter": "PCB_gesamt",
+      "material": "alle",
+      "grenzwert": 50,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (alte POP)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 3.1; AVV Einl. Nr. 2.2.3",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A14",
+      "zweck": "abfall",
+      "parameter": "PCB6",
+      "material": "alle",
+      "grenzwert": 10,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (alte POP)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 3.1: PCB gesamt 50 mg/kg entspricht PCB6 10 mg/kg",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "A15",
+      "zweck": "abfall",
+      "parameter": "HBCD",
+      "material": "alle",
+      "grenzwert": 30000,
+      "einheit": "mg/kg",
+      "bezug": "OS",
+      "wirkung": "gefährlich (HP 10)",
+      "fundstelle": "VH 2022 Anl. IV Tab. 3.2",
+      "quelle": "Q1",
+      "hinweis": "Ab 500 mg/kg Pflicht zur Zerstörung (POP-VO Anh. IV, Q7), auch wenn nicht gefährlich.",
+      "haerte": "H2"
+    },
+    {
+      "id": "M01",
+      "zweck": "abfall",
+      "parameter": "PAK16",
+      "material": "mineralisch",
+      "abfallarten": [
+        "Bauschutt"
+      ],
+      "grenzwert": 20,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1",
+      "fundstelle": "VH 2022 Anl. IV Tab. 4",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "M02",
+      "zweck": "abfall",
+      "parameter": "PAK16",
+      "material": "mineralisch",
+      "abfallarten": [
+        "Boden",
+        "Baggergut",
+        "Gleisschotter"
+      ],
+      "grenzwert": 30,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1",
+      "fundstelle": "VH 2022 Anl. IV Tab. 4",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "M03",
+      "zweck": "abfall",
+      "parameter": "PCB7",
+      "material": "mineralisch",
+      "abfallarten": [
+        "Bauschutt",
+        "Boden",
+        "Baggergut",
+        "Gleisschotter"
+      ],
+      "grenzwert": 0.5,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1",
+      "fundstelle": "VH 2022 Anl. IV Tab. 4",
+      "quelle": "Q1",
+      "haerte": "H2"
+    },
+    {
+      "id": "M04",
+      "zweck": "abfall",
+      "parameter": "PCB6",
+      "material": "mineralisch",
+      "abfallarten": [
+        "Bauschutt",
+        "Boden",
+        "Baggergut",
+        "Gleisschotter"
+      ],
+      "grenzwert": 0.5,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "vergleich": "messwert_ist_untergrenze",
+      "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1",
+      "fundstelle": "VH 2022 Anl. IV Tab. 4 (PCB7)",
+      "quelle": "Q1",
+      "hinweis": "Tab. 4 nennt PCB7 (PCB6 + PCB 118). PCB6 ist nur eine Untergrenze: Über 0,5 mg/kg ist der Befund sicher, darunter bleibt er offen. PCB 118 beim Labor nachfragen.",
+      "haerte": "H2"
+    },
+    {
+      "id": "M05",
+      "zweck": "abfall",
+      "parameter": "Blei",
+      "material": "mineralisch",
+      "abfallarten": [
+        "Bauschutt",
+        "Boden",
+        "Baggergut",
+        "Gleisschotter"
+      ],
+      "grenzwert": 700,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1",
+      "fundstelle": "VH 2022 Anl. IV Tab. 4",
+      "quelle": "Q1",
+      "hinweis": "Eluatwerte aus Tab. 4 nicht abgebildet.",
+      "haerte": "H2"
+    },
+    {
+      "id": "M06",
+      "zweck": "abfall",
+      "parameter": "Arsen",
+      "material": "mineralisch",
+      "abfallarten": [
+        "Bauschutt",
+        "Boden",
+        "Baggergut",
+        "Gleisschotter"
+      ],
+      "grenzwert": 150,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1",
+      "fundstelle": "VH 2022 Anl. IV Tab. 4",
+      "quelle": "Q1",
+      "hinweis": "Eluatwerte aus Tab. 4 nicht abgebildet.",
+      "haerte": "H2"
+    },
+    {
+      "id": "M07",
+      "zweck": "abfall",
+      "parameter": "Cadmium",
+      "material": "mineralisch",
+      "abfallarten": [
+        "Bauschutt",
+        "Boden",
+        "Baggergut",
+        "Gleisschotter"
+      ],
+      "grenzwert": 10,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1",
+      "fundstelle": "VH 2022 Anl. IV Tab. 4",
+      "quelle": "Q1",
+      "hinweis": "Eluatwerte aus Tab. 4 nicht abgebildet.",
+      "haerte": "H2"
+    },
+    {
+      "id": "M08",
+      "zweck": "abfall",
+      "parameter": "Zink",
+      "material": "mineralisch",
+      "abfallarten": [
+        "Bauschutt",
+        "Boden",
+        "Baggergut",
+        "Gleisschotter"
+      ],
+      "grenzwert": 1200,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "gefährlich (HP 14), zusätzlich zu Tab. 1",
+      "fundstelle": "VH 2022 Anl. IV Tab. 4",
+      "quelle": "Q1",
+      "hinweis": "Eluatwerte aus Tab. 4 nicht abgebildet.",
+      "haerte": "H2"
+    },
+    {
+      "id": "B01",
+      "zweck": "boden",
+      "parameter": "BaP",
+      "nutzung": "Kinderspielfläche",
+      "material": "alle",
+      "grenzwert": 0.5,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B02",
+      "zweck": "boden",
+      "parameter": "BaP",
+      "nutzung": "Wohngebiet",
+      "material": "alle",
+      "grenzwert": 1,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B03",
+      "zweck": "boden",
+      "parameter": "BaP",
+      "nutzung": "Park/Freizeit",
+      "material": "alle",
+      "grenzwert": 1,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B04",
+      "zweck": "boden",
+      "parameter": "BaP",
+      "nutzung": "Industrie/Gewerbe",
+      "material": "alle",
+      "grenzwert": 5,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B05",
+      "zweck": "boden",
+      "parameter": "PCB6",
+      "nutzung": "Kinderspielfläche",
+      "material": "alle",
+      "grenzwert": 0.4,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B06",
+      "zweck": "boden",
+      "parameter": "PCB6",
+      "nutzung": "Wohngebiet",
+      "material": "alle",
+      "grenzwert": 0.8,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B07",
+      "zweck": "boden",
+      "parameter": "PCB6",
+      "nutzung": "Park/Freizeit",
+      "material": "alle",
+      "grenzwert": 2,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B08",
+      "zweck": "boden",
+      "parameter": "PCB6",
+      "nutzung": "Industrie/Gewerbe",
+      "material": "alle",
+      "grenzwert": 40,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B09",
+      "zweck": "boden",
+      "parameter": "Blei",
+      "nutzung": "Kinderspielfläche",
+      "material": "alle",
+      "grenzwert": 200,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B10",
+      "zweck": "boden",
+      "parameter": "Blei",
+      "nutzung": "Wohngebiet",
+      "material": "alle",
+      "grenzwert": 400,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B11",
+      "zweck": "boden",
+      "parameter": "Blei",
+      "nutzung": "Park/Freizeit",
+      "material": "alle",
+      "grenzwert": 1000,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B12",
+      "zweck": "boden",
+      "parameter": "Blei",
+      "nutzung": "Industrie/Gewerbe",
+      "material": "alle",
+      "grenzwert": 2000,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B13",
+      "zweck": "boden",
+      "parameter": "Arsen",
+      "nutzung": "Kinderspielfläche",
+      "material": "alle",
+      "grenzwert": 25,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B14",
+      "zweck": "boden",
+      "parameter": "Arsen",
+      "nutzung": "Wohngebiet",
+      "material": "alle",
+      "grenzwert": 50,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B15",
+      "zweck": "boden",
+      "parameter": "Arsen",
+      "nutzung": "Park/Freizeit",
+      "material": "alle",
+      "grenzwert": 125,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "B16",
+      "zweck": "boden",
+      "parameter": "Arsen",
+      "nutzung": "Industrie/Gewerbe",
+      "material": "alle",
+      "grenzwert": 140,
+      "einheit": "mg/kg",
+      "bezug": "TS",
+      "wirkung": "Prüfwert Boden–Mensch",
+      "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "quelle": "Q21",
+      "haerte": "H1"
+    },
+    {
+      "id": "P01",
+      "zweck": "pop",
+      "parameter": "HBCD",
+      "material": "alle",
+      "grenzwert": 500,
+      "einheit": "mg/kg",
+      "bezug": null,
+      "wirkung": "POP-Abfall: Zerstörung oder unumkehrbare Umwandlung (Art. 7)",
+      "fundstelle": "POP-VO Anh. IV",
+      "quelle": "Q28",
+      "haerte": "H1"
+    },
+    {
+      "id": "P02",
+      "zweck": "pop",
+      "parameter": "PCP",
+      "material": "alle",
+      "grenzwert": 100,
+      "einheit": "mg/kg",
+      "bezug": null,
+      "wirkung": "POP-Abfall: Zerstörung oder unumkehrbare Umwandlung (Art. 7)",
+      "fundstelle": "POP-VO Anh. IV",
+      "quelle": "Q28",
+      "haerte": "H1"
+    },
+    {
+      "id": "P03",
+      "zweck": "pop",
+      "parameter": "SCCP",
+      "material": "alle",
+      "grenzwert": 1500,
+      "einheit": "mg/kg",
+      "bezug": null,
+      "wirkung": "POP-Abfall: Zerstörung oder unumkehrbare Umwandlung (Art. 7)",
+      "fundstelle": "POP-VO Anh. IV",
+      "quelle": "Q28",
+      "haerte": "H1"
+    },
+    {
+      "id": "P04",
+      "zweck": "pop",
+      "parameter": "PBDE",
+      "material": "alle",
+      "grenzwert": 500,
+      "einheit": "mg/kg",
+      "bezug": null,
+      "wirkung": "POP-Abfall: Zerstörung oder unumkehrbare Umwandlung (Art. 7)",
+      "fundstelle": "POP-VO Anh. IV",
+      "quelle": "Q28",
+      "haerte": "H1",
+      "gueltig_bis": "2025-12-29"
+    },
+    {
+      "id": "P05",
+      "zweck": "pop",
+      "parameter": "PBDE",
+      "material": "alle",
+      "grenzwert": 350,
+      "einheit": "mg/kg",
+      "bezug": null,
+      "wirkung": "POP-Abfall: Zerstörung oder unumkehrbare Umwandlung (Art. 7)",
+      "fundstelle": "POP-VO Anh. IV",
+      "quelle": "Q28",
+      "haerte": "H1",
+      "gueltig_ab": "2025-12-30",
+      "gueltig_bis": "2027-12-29"
+    },
+    {
+      "id": "P06",
+      "zweck": "pop",
+      "parameter": "PBDE",
+      "material": "alle",
+      "grenzwert": 200,
+      "einheit": "mg/kg",
+      "bezug": null,
+      "wirkung": "POP-Abfall: Zerstörung oder unumkehrbare Umwandlung (Art. 7)",
+      "fundstelle": "POP-VO Anh. IV",
+      "quelle": "Q28",
+      "haerte": "H1",
+      "gueltig_ab": "2027-12-30"
+    },
+    {
+      "id": "P07",
+      "zweck": "pop",
+      "parameter": "PCB_gesamt",
+      "material": "alle",
+      "grenzwert": 50,
+      "einheit": "mg/kg",
+      "bezug": null,
+      "wirkung": "POP-Abfall: Zerstörung oder unumkehrbare Umwandlung (Art. 7)",
+      "fundstelle": "POP-VO Anh. IV",
+      "quelle": "Q28",
+      "haerte": "H1"
+    }
   ],
   "laender": {
-    "BE": {"name": "Berlin", "erkennung": ["Berlin"]},
-    "BB": {"name": "Brandenburg", "erkennung": ["Brandenburg", "Potsdam", "Cottbus", "Frankfurt (Oder)", "Oranienburg", "Bernau", "Falkensee", "Eberswalde", "Königs Wusterhausen", "Fürstenwalde", "Schwedt", "Neuruppin", "Ludwigsfelde", "Teltow", "Kleinmachnow", "Strausberg", "Hennigsdorf", "Blankenfelde", "Rathenow", "Senftenberg", "Prenzlau", "Wildau", "Zossen", "Werder (Havel)", "Hohen Neuendorf", "Luckenwalde"]},
+    "BE": {
+      "name": "Berlin",
+      "erkennung": [
+        "Berlin"
+      ]
+    },
+    "BB": {
+      "name": "Brandenburg",
+      "erkennung": [
+        "Brandenburg",
+        "Potsdam",
+        "Cottbus",
+        "Frankfurt (Oder)",
+        "Oranienburg",
+        "Bernau",
+        "Falkensee",
+        "Eberswalde",
+        "Königs Wusterhausen",
+        "Fürstenwalde",
+        "Schwedt",
+        "Neuruppin",
+        "Ludwigsfelde",
+        "Teltow",
+        "Kleinmachnow",
+        "Strausberg",
+        "Hennigsdorf",
+        "Blankenfelde",
+        "Rathenow",
+        "Senftenberg",
+        "Prenzlau",
+        "Wildau",
+        "Zossen",
+        "Werder (Havel)",
+        "Hohen Neuendorf",
+        "Luckenwalde"
+      ]
+    },
     "hinweis": "Für die Abfall-Einstufung gelten in BE und BB dieselben Vollzugshinweise (Q1, Q6). Offen: ob BB die Berliner Änderung vom 06.10.2023 (Eluat Hg/Tl) übernommen hat."
+  },
+  "zusatz_zwecke": {
+    "pop": "Wird immer zusätzlich geprüft und als grenzwert_zusatz ausgegeben. Ändert die Bewertung nicht."
+  },
+  "merkmale": {
+    "hinweis": "Kommen je Projekt im JSON-Feld \"merkmale\" (Flo: bauAV/mobiplan, sonst Klärungsliste). Leer = unbekannt. Fehlt ein Merkmal, das das Ergebnis ändern würde, entsteht eine Klärungsfrage.",
+    "liste": {
+      "baubeginn_vor_1993": {
+        "frage": "Wurde mit dem Bau des Gebäudes oder Bauwerks vor dem 31.10.1993 begonnen?",
+        "typ": "ja_nein",
+        "faelle": [
+          "S9",
+          "S11",
+          "U2"
+        ]
+      },
+      "massnahme": {
+        "frage": "Welche Art von Maßnahme ist es?",
+        "typ": "auswahl",
+        "optionen": [
+          "abbruch",
+          "sanierung",
+          "umbau",
+          "neubau"
+        ],
+        "faelle": [
+          "M5",
+          "M6"
+        ]
+      },
+      "vornutzung": {
+        "frage": "Gab es auf dem Grundstück oder im Gebäude eine dieser Vornutzungen? (mehrere möglich)",
+        "typ": "mehrfach",
+        "optionen": [
+          "keine",
+          "tankstelle",
+          "kfz_werkstatt",
+          "industrie_gewerbe_wgk2",
+          "militaer",
+          "bahn",
+          "landwirtschaft",
+          "brand",
+          "havarie",
+          "altlast"
+        ],
+        "faelle": [
+          "H1",
+          "H2",
+          "H3"
+        ]
+      },
+      "asbest_erkundung": {
+        "frage": "Wurde vor dem Rückbau auf Asbest erkundet und selektiv zurückgebaut?",
+        "typ": "auswahl",
+        "optionen": [
+          "ja_geordnet",
+          "nein",
+          "asbestsaniert"
+        ],
+        "faelle": [
+          "S3",
+          "S4",
+          "S13",
+          "S14"
+        ]
+      },
+      "sichtbare_asbestteile": {
+        "frage": "Sind im Material oder Haufwerk Teile asbesthaltiger Baustoffe sichtbar?",
+        "typ": "ja_nein",
+        "faelle": [
+          "S2",
+          "S20"
+        ]
+      },
+      "zielanlage_land": {
+        "frage": "In welchem Land liegt die Anlage, in die das Material geht?",
+        "typ": "auswahl",
+        "optionen": [
+          "BE",
+          "BB",
+          "anderes",
+          "unbekannt"
+        ],
+        "faelle": [
+          "Landesgrenze"
+        ]
+      },
+      "entsorgungsweg": {
+        "frage": "Wohin geht das Material?",
+        "typ": "auswahl",
+        "optionen": [
+          "deponie",
+          "recycling",
+          "einbau",
+          "verfuellung",
+          "verbrennung",
+          "unbekannt"
+        ],
+        "faelle": [
+          "Z1",
+          "Z3",
+          "AN3"
+        ]
+      },
+      "einbauort_wasserschutzgebiet": {
+        "frage": "Liegt der Einbau- oder Verfüllort in einem Wasserschutzgebiet?",
+        "typ": "ja_nein",
+        "faelle": [
+          "AN12"
+        ]
+      },
+      "menge_m3": {
+        "frage": "Wie viel Material fällt an (m³)?",
+        "typ": "zahl",
+        "faelle": [
+          "U1",
+          "U2"
+        ]
+      },
+      "bauwerksart": {
+        "frage": "Welche Art Bauwerk?",
+        "typ": "auswahl",
+        "optionen": [
+          "gebaeude",
+          "strasse",
+          "bruecke_ingenieurbau",
+          "gleis"
+        ],
+        "faelle": [
+          "S16",
+          "S17",
+          "S18"
+        ]
+      },
+      "strasse_hohe_last": {
+        "frage": "Stammt der Straßenaufbruch aus stark beanspruchten Flächen (Kreuzung, Landebahn), gebaut vor 1993?",
+        "typ": "ja_nein",
+        "faelle": [
+          "S17"
+        ]
+      },
+      "nutzung": {
+        "frage": "Wie wird das Gebäude genutzt?",
+        "typ": "auswahl",
+        "optionen": [
+          "wohnen",
+          "kita_schule",
+          "buero_gewerbe",
+          "industrie",
+          "sonstiges"
+        ],
+        "faelle": [
+          "I1",
+          "I2"
+        ]
+      },
+      "entsorgung_datum": {
+        "frage": "Wann wird voraussichtlich entsorgt (Datum)?",
+        "typ": "datum",
+        "faelle": [
+          "T1",
+          "GZ7"
+        ]
+      }
+    }
+  },
+  "fallregeln": [
+    {
+      "id": "F01",
+      "fall": "S2",
+      "titel": "Sichtbare Asbestteile",
+      "haerte": "H2",
+      "nur_bb_verbindlich": true,
+      "quelle": "Q25",
+      "fundstelle": "BB-Erlass Nr. 5.2; LAGA M 23 Kap. 5.1.4",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "merkmale": {
+          "sichtbare_asbestteile": "ja"
+        }
+      },
+      "dann": {
+        "bewertung": "Befund",
+        "hinweis": "SICHTBARE_ASBESTTEILE: immer asbesthaltig, in der Regel gefährlich. Kein rechnerisches Verdünnen unter 0,1 %."
+      }
+    },
+    {
+      "id": "F02",
+      "fall": "S4",
+      "titel": "Asbest-Spuren nach geordnetem Rückbau",
+      "haerte": "H2",
+      "nur_bb_verbindlich": true,
+      "quelle": "Q25",
+      "fundstelle": "BB-Erlass Nr. 5.2, 5.3",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "wertart": [
+          "gehaltsklasse_offen"
+        ],
+        "materialklasse": [
+          "mineralisch",
+          "unklar"
+        ],
+        "merkmale": {
+          "asbest_erkundung": "ja_geordnet",
+          "sichtbare_asbestteile": "nein"
+        }
+      },
+      "dann": {
+        "bewertung": "Kein Befund",
+        "hinweis": "GERINGFUEGIG_ASBESTHALTIG: unter 0,1 % nach Erkundung und geordnetem Rückbau, nicht gefährlich. Nur für mineralische Abfälle."
+      }
+    },
+    {
+      "id": "F03",
+      "fall": "S14",
+      "titel": "Ungeordneter Rückbau vor 1993",
+      "haerte": "H2",
+      "nur_bb_verbindlich": true,
+      "quelle": "Q33",
+      "fundstelle": "LAGA M 23 Kap. 6.2, Anh. 2 Nr. 2.3b",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "materialklasse": [
+          "mineralisch",
+          "unklar"
+        ],
+        "ergebnis": [
+          "Kein Befund",
+          "Prüfung erforderlich"
+        ],
+        "merkmale": {
+          "baubeginn_vor_1993": "ja",
+          "asbest_erkundung": "nein"
+        }
+      },
+      "dann": {
+        "bewertung": "Prüfung erforderlich",
+        "hinweis": "UNGEORDNETER_RUECKBAU: Regelvermutung asbesthaltig, AVV 17 01 06*. Abweichung nur in begründeten Einzelfällen."
+      }
+    },
+    {
+      "id": "F04",
+      "fall": "S11",
+      "titel": "Bau nach 1993",
+      "haerte": "H2",
+      "nur_hinweis": true,
+      "quelle": "Q33",
+      "fundstelle": "LAGA M 23 Anh. 2 Nr. 1a",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "merkmale": {
+          "baubeginn_vor_1993": "nein"
+        }
+      },
+      "dann": {
+        "hinweis": "BAU_NACH_1993: nicht asbestverdächtig, Dokumentation der Asbestfreiheit genügt."
+      }
+    },
+    {
+      "id": "F05",
+      "fall": "S13",
+      "titel": "Asbestsaniertes Gebäude",
+      "haerte": "H2",
+      "nur_hinweis": true,
+      "quelle": "Q33",
+      "fundstelle": "LAGA M 23 Anh. 2 Nr. 2.1",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "merkmale": {
+          "asbest_erkundung": "asbestsaniert"
+        }
+      },
+      "dann": {
+        "hinweis": "ASBESTSANIERT: Bauschutt gilt mit Sachverständigen-Bescheinigung als asbestfrei."
+      }
+    },
+    {
+      "id": "F06",
+      "fall": "H1",
+      "titel": "Vornutzung mit wassergefährdenden Stoffen",
+      "haerte": "H2",
+      "quelle": "Q1",
+      "fundstelle": "VH 2022 Anl. III Tab. 2 Nr. 149, 163",
+      "wenn": {
+        "materialklasse": [
+          "mineralisch"
+        ],
+        "ergebnis": [
+          "Kein Befund"
+        ],
+        "merkmale": {
+          "vornutzung": [
+            "tankstelle",
+            "kfz_werkstatt",
+            "industrie_gewerbe_wgk2",
+            "militaer",
+            "bahn",
+            "landwirtschaft",
+            "havarie",
+            "altlast"
+          ]
+        }
+      },
+      "dann": {
+        "bewertung": "Prüfung erforderlich",
+        "hinweis": "VORNUTZUNG: Regelvermutung gefährlich (Bauschutt/Boden von Flächen mit Umgang mit WGK ≥ 2). Widerlegbar nur mit vollständiger Analyse nach Anl. IV."
+      }
+    },
+    {
+      "id": "F07",
+      "fall": "H3",
+      "titel": "Brand",
+      "haerte": "H2",
+      "quelle": "Q1",
+      "fundstelle": "VH 2022 Anl. III Tab. 2 Nr. 149, 150, 152, 171",
+      "wenn": {
+        "ergebnis": [
+          "Kein Befund"
+        ],
+        "merkmale": {
+          "vornutzung": [
+            "brand"
+          ]
+        }
+      },
+      "dann": {
+        "bewertung": "Prüfung erforderlich",
+        "hinweis": "BRAND: Abfälle aus einem Brand gelten in der Regel als gefährlich."
+      }
+    },
+    {
+      "id": "F08",
+      "fall": "M3",
+      "titel": "Holz aus Fenstern, Außentüren, tragenden Bauteilen",
+      "haerte": "H2",
+      "quelle": "Q1",
+      "fundstelle": "VH 2022 Anl. III Tab. 2 Nr. 150",
+      "wenn": {
+        "material_wort": [
+          "Holz"
+        ],
+        "bauteil_wort": [
+          "Fenster",
+          "Außentür",
+          "Aussentür",
+          "Haustür",
+          "Dachsparren",
+          "Sparren",
+          "Fachwerk",
+          "Dachstuhl",
+          "Balken",
+          "tragend"
+        ],
+        "ergebnis": [
+          "Kein Befund"
+        ]
+      },
+      "dann": {
+        "bewertung": "Prüfung erforderlich",
+        "hinweis": "ALTHOLZ_VERMUTUNG: Holz aus Fenstern, Außentüren oder tragenden Bauteilen gilt in der Regel als gefährlich (A IV)."
+      }
+    },
+    {
+      "id": "F09",
+      "fall": "M5",
+      "titel": "Dachpappe aus Abriss",
+      "haerte": "H2",
+      "quelle": "Q1",
+      "fundstelle": "VH 2022 Anl. III Tab. 2 Nr. 154",
+      "wenn": {
+        "material_wort": [
+          "Dachpappe",
+          "Teerpappe",
+          "Bitumenbahn",
+          "Dachbahn"
+        ],
+        "ergebnis": [
+          "Kein Befund"
+        ],
+        "merkmale": {
+          "massnahme": [
+            "abbruch",
+            "sanierung",
+            "umbau"
+          ]
+        }
+      },
+      "dann": {
+        "bewertung": "Prüfung erforderlich",
+        "hinweis": "DACHPAPPE_ABRISS: Dachpappe aus Abriss gilt in der Regel als gefährlich (17 03 01*)."
+      }
+    },
+    {
+      "id": "F10",
+      "fall": "M6",
+      "titel": "KMF aus Abriss",
+      "haerte": "H2",
+      "quelle": "Q1",
+      "fundstelle": "VH 2022 Anl. III Tab. 2 Nr. 167",
+      "wenn": {
+        "material_wort": [
+          "Mineralwolle",
+          "Glaswolle",
+          "Steinwolle",
+          "KMF"
+        ],
+        "ergebnis": [
+          "Kein Befund"
+        ],
+        "merkmale": {
+          "massnahme": [
+            "abbruch",
+            "sanierung",
+            "umbau"
+          ]
+        }
+      },
+      "dann": {
+        "bewertung": "Prüfung erforderlich",
+        "hinweis": "KMF_ABRISS: Mineralwolle aus Abriss gilt in der Regel als gefährlich (17 06 03*)."
+      }
+    },
+    {
+      "id": "F11",
+      "fall": "S17",
+      "titel": "Asbest im Straßenaufbruch an Kreuzungen",
+      "haerte": "H2",
+      "nur_hinweis": true,
+      "quelle": "Q33",
+      "fundstelle": "LAGA M 23 Anh. 2 Nr. 3.2b",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "ergebnis": [
+          "Befund"
+        ],
+        "merkmale": {
+          "bauwerksart": "strasse",
+          "strasse_hohe_last": "ja"
+        }
+      },
+      "dann": {
+        "hinweis": "ASBEST_STRASSE: 17 06 05*, Deponie. Geht der Teer-Einstufung 17 03 01* vor."
+      }
+    },
+    {
+      "id": "F12",
+      "fall": "S19",
+      "titel": "Geogener Asbest",
+      "haerte": "H1",
+      "nur_hinweis": true,
+      "quelle": "Q33",
+      "fundstelle": "LAGA M 23 Kap. 6.3.3 (REACH Anh. XVII Nr. 6)",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "material_wort": [
+          "Naturstein",
+          "Schotter",
+          "Gleisschotter",
+          "Splitt"
+        ]
+      },
+      "dann": {
+        "hinweis": "GEOGENER_ASBEST_MOEGLICH: Ist Asbest nicht absichtlich zugesetzt (geogen) und höchstens 0,1 %, ist Verwertung erlaubt. Herkunft klären."
+      }
+    },
+    {
+      "id": "F13",
+      "fall": "U2",
+      "titel": "Kleinmenge unter 10 m³",
+      "haerte": "H2",
+      "nur_hinweis": true,
+      "nur_bb_verbindlich": true,
+      "quelle": "Q25",
+      "fundstelle": "BB-Erlass Nr. 3.1; LAGA M 23 Anh. 2 Nr. 2.3a",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "materialklasse": [
+          "mineralisch",
+          "unklar"
+        ],
+        "merkmale": {
+          "baubeginn_vor_1993": "ja",
+          "menge_m3": {
+            "lt": 10
+          }
+        }
+      },
+      "dann": {
+        "hinweis": "KLEINMENGE: unter 10 m³ ohne Erkundung als „geringfügig asbesthaltig“ entsorgbar, wenn keine Asbestteile sichtbar sind."
+      }
+    },
+    {
+      "id": "F14",
+      "fall": "Landesgrenze",
+      "titel": "Berlin → Anlage in Brandenburg",
+      "haerte": "H2",
+      "nur_hinweis": true,
+      "quelle": "Q25",
+      "fundstelle": "BB-Erlass Nr. 6.2, 7.2",
+      "wenn": {
+        "parameter": [
+          "Asbest"
+        ],
+        "land": [
+          "BE"
+        ],
+        "merkmale": {
+          "zielanlage_land": "BB"
+        }
+      },
+      "dann": {
+        "hinweis": "LANDESGRENZE: Die Anlage in Brandenburg prüft nach BB-Erlass (sichtbare Asbestteile = gefährlich, RC verlangt Nachweis der Asbestfreiheit)."
+      }
+    },
+    {
+      "id": "F15",
+      "fall": "AN12",
+      "titel": "Einbau im Wasserschutzgebiet",
+      "haerte": "H1",
+      "nur_hinweis": true,
+      "quelle": "Q35",
+      "fundstelle": "ErsatzbaustoffV § 19 Abs. 6, § 22 Abs. 2; BBodSchV § 8 Abs. 5",
+      "wenn": {
+        "merkmale": {
+          "entsorgungsweg": [
+            "einbau",
+            "verfuellung"
+          ],
+          "einbauort_wasserschutzgebiet": "ja"
+        }
+      },
+      "dann": {
+        "hinweis": "WASSERSCHUTZGEBIET: Einbau stark eingeschränkt (Zone I verboten, Zone II nur Klasse 0), Anzeige 4 Wochen vorher."
+      }
+    },
+    {
+      "id": "F16",
+      "fall": "I1",
+      "titel": "Teer-Parkettkleber in Wohnung, Kita, Schule",
+      "haerte": "H4",
+      "nur_hinweis": true,
+      "quelle": "Q26",
+      "fundstelle": "PAK-Hinweise 2000",
+      "wenn": {
+        "parameter": [
+          "BaP",
+          "PAK16"
+        ],
+        "material_wort": [
+          "Parkettkleber"
+        ],
+        "merkmale": {
+          "nutzung": [
+            "wohnen",
+            "kita_schule"
+          ]
+        }
+      },
+      "dann": {
+        "hinweis": "INNENRAUM_PAK: Empfehlung (nicht bindend): BaP im Kleber über 10 mg/kg → Hausstaub prüfen, Richtwert 10 mg BaP/kg in Wohnungen und Kitas."
+      }
+    }
+  ],
+  "warnsignale": {
+    "hinweis": "Feste Warnsignale ohne KI. Sie ändern die Bewertung nicht, sondern gehen als grenzwert_warnungen an Prüfung 2.",
+    "knapp_an_schwelle": 0.1,
+    "analyse_max_tage": 365,
+    "stichworte": [
+      {
+        "wort": "sichtbar",
+        "fall": "S2",
+        "text": "„sichtbar“ im Text: sichtbare Schadstoffteile? Merkmal sichtbare_asbestteile prüfen."
+      },
+      {
+        "wort": "faser",
+        "fall": "S2",
+        "text": "Fasern erwähnt: Asbest oder KMF?"
+      },
+      {
+        "wort": "brand",
+        "fall": "H3",
+        "text": "Brand erwähnt: Abfälle aus Brand gelten in der Regel als gefährlich."
+      },
+      {
+        "wort": "ruß",
+        "fall": "H3",
+        "text": "Ruß erwähnt: Brand?"
+      },
+      {
+        "wort": "geogen",
+        "fall": "S19",
+        "text": "geogen erwähnt: Sonderregeln für natürlichen Asbest und Hintergrundwerte."
+      },
+      {
+        "wort": "altlast",
+        "fall": "H1",
+        "text": "Altlast erwähnt: Vornutzung prüfen."
+      },
+      {
+        "wort": "tankstelle",
+        "fall": "H1",
+        "text": "Tankstelle erwähnt: Vornutzung prüfen."
+      },
+      {
+        "wort": "öl",
+        "fall": "H1",
+        "text": "Öl erwähnt: MKW und Vornutzung prüfen."
+      },
+      {
+        "wort": "geruch",
+        "fall": "H1",
+        "text": "Geruch erwähnt: unbekannte Kontamination?"
+      },
+      {
+        "wort": "teer",
+        "fall": "R1",
+        "text": "Teer erwähnt: PAK und Teer-Sonderregeln prüfen."
+      },
+      {
+        "wort": "kreuzung",
+        "fall": "S17",
+        "text": "Kreuzung erwähnt: Asbest im Asphalt möglich."
+      },
+      {
+        "wort": "imprägn",
+        "fall": "M3",
+        "text": "Imprägniert erwähnt: Holzschutzmittel (PCP, Lindan)?"
+      }
+    ]
   }
 }

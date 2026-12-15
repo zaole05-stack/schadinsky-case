@@ -1,0 +1,69 @@
+{
+  "name": "Jassin – Grenzwerte Berlin Schule",
+  "kurz": "berlin_schule",
+  "stand": "2026-12-10",
+  "beschreibung": "Variante des Grenzwert-Pfads nur für Berlin und Schulgebäude (Exkurs). Grundlage: Regeltabelle BE/BB ohne Brandenburg-Regeln, dazu die Schulfälle S01–S14 und Innenraumwerte (Raumluft, Hausstaub). Eingang nach Datenvertrag Team-PoC.",
+  "laender": ["BE"],
+  "merkmale_fest": {
+    "nutzung": "kita_schule",
+    "bauwerksart": "gebaeude",
+    "zielanlage_land": "BE"
+  },
+  "merkmale_fest_grund": "Variante: Objekt ist eine Schule in Berlin, Grenzwerte nur Berlin (Prof 10.12.). Entsorgung in Berlin angenommen; Brandenburger Anlagen sind nicht abgebildet.",
+  "fallregeln_weg": ["F02", "F03", "F13", "F14", "F16"],
+  "fallregeln_weg_grund": "F02, F03, F13, F14 gelten nur für Brandenburg (Erlass LAGA M 23). F16 wird durch S06 ersetzt (Schule und Kita getrennt).",
+  "quellen": {
+    "Q2": { "titel": "SenMVKU Berlin, Ref. I B 2: Merkblatt 2 und Merkblatt 4 Bauabfall", "stand": "03/2026", "url": "www.berlin.de/bauabfall" },
+    "Q16": { "titel": "VV TB Bln, Lesefassung (Anlage A 3.2/1 PCB, A 3.2.8 PCP, Anhang 16 Asbest-Richtlinie)", "stand": "29.04.2026", "url": "https://www.berlin.de/sen/stadt/_assets/service/rechtsvorschriften/bereich-bauen/vvtbblnlesefassung.pdf" },
+    "Q18": { "titel": "PCB-Richtlinie (Wortlaut, NRW-Fassung, Abschn. 3.1, 3.2, 5.3)", "stand": "06/1996", "url": "https://recht.nrw.de/system/files/BA/2571-2014-smbl_23239_19960703_a_anlage01.htm" },
+    "Q19": { "titel": "DGUV/IFA Report Innenraumarbeitsplätze, Kap. 12.4.9 PCP (nach PCP-Richtlinie)", "stand": "2013", "url": "https://www.dguv.de/medien/ifa/de/pub/rep/pdf/reports2013/innenraumarbeitsplaetze/kapitel_12_4_9.pdf" }
+  },
+  "parameter": {
+    "PCB118": { "name": "PCB 118", "synonyme": ["PCB 118", "PCB-118", "PCB118", "PCB Nr. 118"] }
+  },
+  "regeln": [
+    { "id": "SA01", "zweck": "abfall", "parameter": "PCP", "material": "alle", "grenzwert": 2500, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich (HP 14)", "fundstelle": "VH 2022 Anl. IV Tab. 1 (vom Recherche-Agenten am 08.12.2026 mit Zitat gefunden, von Hand nachgelesen noch offen)", "quelle": "Q1", "haerte": "H2" },
+    { "id": "SI01", "zweck": "innenraum", "parameter": "BaP", "material": "alle", "grenzwert": 100, "einheit": "mg/kg", "bezug": "kein", "wirkung": "Hausstaub: Maßnahmen empfohlen (sonstige Aufenthaltsräume, z. B. Schule ohne Kleinkinder), Empfehlung H4", "fundstelle": "PAK-Hinweise Abschn. 3a, 4", "quelle": "Q26", "haerte": "H4", "hinweis": "HAUSSTAUB: Wert bezieht sich auf Frischstaub. Empfehlung der ARGEBAU, nicht bindend." },
+    { "id": "SI02", "zweck": "innenraum", "parameter": "BaP", "material": "alle", "grenzwert": 10, "einheit": "mg/kg", "bezug": "kein", "wenn_merkmale": { "kleinkinder_regelmaessig": "ja" }, "wirkung": "Hausstaub: Maßnahmen empfohlen (Räume mit Säuglingen oder Kleinkindern), Empfehlung H4", "fundstelle": "PAK-Hinweise Abschn. 3b, 4", "quelle": "Q26", "haerte": "H4" },
+    { "id": "SI03", "zweck": "innenraum", "parameter": "PCB_gesamt", "material": "alle", "grenzwert": 300, "einheit": "ng/m³", "bezug": "kein", "wirkung": "Raumluft: Vorsorgewert überschritten, mittelfristig sanieren", "fundstelle": "PCB-Richtlinie Nr. 5.3, in Berlin eingeführt (VV TB Bln Anl. A 3.2/1)", "quelle": "Q16", "haerte": "H2" },
+    { "id": "SI04", "zweck": "innenraum", "parameter": "PCB_gesamt", "material": "alle", "grenzwert": 3000, "einheit": "ng/m³", "bezug": "kein", "wirkung": "Raumluft: unverzüglich handeln. Berlin: Sanierung unabhängig von der Aufenthaltsdauer", "fundstelle": "VV TB Bln Anl. A 3.2/1", "quelle": "Q16", "haerte": "H2" },
+    { "id": "SI05", "zweck": "innenraum", "parameter": "PCB118", "material": "alle", "grenzwert": 10, "einheit": "ng/m³", "bezug": "kein", "wirkung": "Raumluft: umgehend Maßnahmen (dioxinähnliches PCB)", "fundstelle": "VV TB Bln Anl. A 3.2/1 (bei Deckenplatten, Anstrichen und Gesamt-PCB über 1.000 ng/m³)", "quelle": "Q16", "haerte": "H2" },
+    { "id": "SI06", "zweck": "innenraum", "parameter": "PCP", "material": "alle", "grenzwert": 1000, "einheit": "ng/m³", "bezug": "kein", "wirkung": "Raumluft: Sanierung (Jahresmittel über 1 µg/m³), Zielwert 0,1 µg/m³", "fundstelle": "PCP-Richtlinie, in Berlin eingeführt (VV TB Bln A 3.2.8)", "quelle": "Q16", "haerte": "H2", "hinweis": "PCP_JAHRESMITTEL: Der Wert gilt für das Jahresmittel. Eine Einzelmessung ist nur ein Anhaltspunkt." }
+  ],
+  "merkmale": {
+    "gebaeude_in_nutzung": { "frage": "Wird die Schule bis zur Maßnahme noch genutzt (Unterricht, Hort, Sport)?", "typ": "ja_nein", "faelle": ["N2", "N3", "N4", "I1"] },
+    "kleinkinder_regelmaessig": { "frage": "Halten sich Säuglinge oder Kleinkinder regelmäßig mehrere Stunden in den Räumen auf (z. B. Kita oder Vorklasse im Gebäude)?", "typ": "ja_nein", "faelle": ["I1", "I2"] },
+    "flaechennutzung_boden": { "frage": "Wie wird die Fläche genutzt, von der die Bodenprobe stammt?", "typ": "auswahl", "optionen": ["Kinderspielfläche", "Wohngebiet", "Park/Freizeit", "Industrie/Gewerbe"], "faelle": ["N1"] },
+    "menge_t": { "frage": "Wie viel gefährlicher Abfall fällt voraussichtlich an (t)?", "typ": "zahl", "faelle": ["U1"] },
+    "vorgaben_schultraeger": { "frage": "Hat der Schulträger (z. B. Bezirksamt) eigene Vorgaben oder Werte für Schadstoffe?", "typ": "ja_nein", "faelle": ["N6"] }
+  },
+  "fallregeln": [
+    { "id": "S01", "fall": "N2", "titel": "Schwach gebundener Asbest in genutzter Schule", "haerte": "H2", "nur_hinweis": true, "frage_bei_fehlend": true, "quelle": "Q16", "fundstelle": "Asbest-Richtlinie (VV TB Bln Anhang 16), Abschn. 3.2, Formblatt Z. 22–25",
+      "wenn": { "parameter": ["Asbest"], "ergebnis": ["Befund", "Prüfung erforderlich"], "material_wort": ["Leichtbauplatte", "Spritzasbest", "Spritzputz", "Baufatherm", "Sokalit", "Neptunit"], "merkmale": { "gebaeude_in_nutzung": "ja" } },
+      "dann": { "hinweis": "ASBEST_RICHTLINIE: Schwach gebundenes Produkt in genutzter Schule. Dringlichkeit nach Formblatt bewerten: Raumnutzung durch Kinder und Jugendliche gibt die Höchstpunktzahl 25. Stufe I (≥ 80 Punkte): unverzüglich sanieren. DDR-Platten (Baufatherm, Sokalit, Neptunit) gelten in Berlin immer als schwach gebunden." } },
+    { "id": "S03", "fall": "N3", "titel": "PCB im Material einer genutzten Schule", "haerte": "H2", "nur_hinweis": true, "frage_bei_fehlend": true, "quelle": "Q16", "fundstelle": "PCB-Richtlinie, VV TB Bln Anl. A 3.2/1",
+      "wenn": { "zweck": ["abfall"], "parameter": ["PCB6", "PCB7", "PCB_gesamt"], "wert_ueber": 0, "merkmale": { "gebaeude_in_nutzung": "ja" } },
+      "dann": { "hinweis": "PCB_RAUMLUFT: PCB im Material einer genutzten Schule → Raumluft messen. Über 300 ng/m³ mittelfristig, über 3.000 ng/m³ unverzüglich sanieren (Berlin: unabhängig von der Aufenthaltsdauer). Bei Deckenplatten oder Anstrichen und über 1.000 ng/m³ zusätzlich PCB 118 messen." } },
+    { "id": "S04", "fall": "N3", "titel": "PCB-Produkte vor dem Abbruch entfernen", "haerte": "H2", "nur_hinweis": true, "quelle": "Q16", "fundstelle": "VV TB Bln Anl. A 3.2/1",
+      "wenn": { "zweck": ["abfall"], "parameter": ["PCB6", "PCB7", "PCB_gesamt"], "ergebnis": ["Befund"], "merkmale": { "massnahme": ["abbruch", "umbau", "sanierung"] } },
+      "dann": { "hinweis": "PCB_VOR_ABBRUCH: PCB-haltige Produkte vor Abbruch oder Umbau getrennt ausbauen und entsorgen." } },
+    { "id": "S05", "fall": "N4", "titel": "PCP in Holz einer genutzten Schule", "haerte": "H2", "nur_hinweis": true, "frage_bei_fehlend": true, "quelle": "Q16", "fundstelle": "PCP-Richtlinie (VV TB Bln A 3.2.8), Vorprüfung über Holz; Q19",
+      "wenn": { "zweck": ["abfall"], "parameter": ["PCP"], "material_wort": ["Holz"], "wert_ueber": 50, "merkmale": { "gebaeude_in_nutzung": "ja" } },
+      "dann": { "hinweis": "PCP_RAUMLUFT: PCP im Holz über 50 mg/kg → Raumluft messen. Sanierung, wenn das Jahresmittel über 1 µg/m³ liegt." } },
+    { "id": "S06", "fall": "I1/I2/I3", "titel": "Teer-Parkettkleber in Schule", "haerte": "H4", "nur_hinweis": true, "frage_bei_fehlend": true, "quelle": "Q26", "fundstelle": "PAK-Hinweise Abschn. 3a, 3b, 4",
+      "wenn": { "zweck": ["abfall"], "parameter": ["BaP", "PAK16"], "material_wort": ["Parkettkleber"], "merkmale": { "gebaeude_in_nutzung": "ja" } },
+      "dann": { "hinweis": "INNENRAUM_PAK (Empfehlung): Teerkleber unter Parkett in genutzter Schule → Hausstaub auf BaP prüfen. Maßnahmen ab 100 mg BaP/kg Frischstaub, ab 10 mg/kg, wenn Kleinkinder regelmäßig dort sind. Kleber unter 10 mg BaP/kg gilt nicht als Teerkleber; darüber nur weiter prüfen, wenn das Parkett schadhaft ist." } },
+    { "id": "S11", "fall": "N1", "titel": "Boden: Flächennutzung fehlt", "haerte": "H1", "nur_hinweis": true, "frage_bei_fehlend": true, "quelle": "Q21", "fundstelle": "BBodSchV Anl. 2 Tab. 4",
+      "wenn": { "zweck": ["boden"], "merkmale": { "flaechennutzung_boden": ["Kinderspielfläche", "Wohngebiet", "Park/Freizeit", "Industrie/Gewerbe"] } },
+      "dann": { "hinweis": "BODEN_NUTZUNG: Der Prüfwert hängt von der Flächennutzung ab. Schulhof und Spielbereich: in der Regel Spalte Kinderspielfläche (strengste Werte) [Annahme, PL bestätigt]." } },
+    { "id": "S12", "fall": "U1", "titel": "Mehr als 20 t gefährlicher Abfall (Berlin)", "haerte": "H2", "nur_hinweis": true, "quelle": "Q2", "fundstelle": "Merkblatt 4 S. 2; Merkblatt 2 S. 4",
+      "wenn": { "zweck": ["abfall"], "ergebnis": ["Befund"], "merkmale": { "menge_t": { "gt": 20 } } },
+      "dann": { "hinweis": "BERLIN_MENGE: Über 20 t gefährlicher Abfall → vorab unabhängiges, fachkundiges Ingenieurbüro einbinden. Sammelentsorgung nur bis 20 t pro Jahr und Abfallart, darüber Einzelentsorgungsnachweis." } },
+    { "id": "S13", "fall": "U1", "titel": "Mehr als 500 m³ nicht gefährlicher Abfall (Berlin)", "haerte": "H2", "nur_hinweis": true, "quelle": "Q2", "fundstelle": "Merkblatt 4 S. 2",
+      "wenn": { "zweck": ["abfall"], "ergebnis": ["Kein Befund"], "merkmale": { "menge_m3": { "gt": 500 } } },
+      "dann": { "hinweis": "BERLIN_MENGE: Über 500 m³ nicht gefährlicher Abfall → vorab unabhängiges, fachkundiges Ingenieurbüro einbinden." } },
+    { "id": "S14", "fall": "N6", "titel": "Eigene Vorgaben des Schulträgers", "haerte": "H5", "nur_hinweis": true, "frage_bei_fehlend": true, "quelle": "abgeleitet", "fundstelle": "Abweichungsfälle, Offene Punkte Nr. 3 (nicht recherchiert)",
+      "wenn": { "ergebnis": ["Befund", "Prüfung erforderlich"], "merkmale": { "vorgaben_schultraeger": "ja" } },
+      "dann": { "hinweis": "SCHULTRAEGER: Der Schulträger hat eigene Vorgaben. Diese anwenden und als Korrektur erfassen, damit sie zur Regel werden können." } }
+  ]
+}

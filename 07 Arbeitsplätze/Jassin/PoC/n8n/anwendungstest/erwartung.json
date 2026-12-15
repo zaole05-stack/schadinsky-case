@@ -1,0 +1,15 @@
+{
+  "A01_flo_original_kataster": "Kataster hat keine Grenzwerte: alle 6 Prüfung erforderlich, Grund „kein Grenzwert“",
+  "A02_deklaration_vollstaendig": "2 Befund (P-031 Vinylplatte, P-033 Dichtschnur), 4 Kein Befund, alle vollständig",
+  "A03_deklaration_ohne_merkmale": "Merkmale fehlen: Bewertung wo nötig Prüfung erforderlich mit Klärungsfrage, Status klaerung",
+  "A04_parallelprobe_widerspruch": "P-034 und P-035 beide Prüfung erforderlich, Warnung PARALLELPROBE",
+  "A05_zahlenwerte_pak_pcb": "P-030 Kein Befund, P-031 Befund, P-032 Befund, P-033 Befund, P-034 Kein Befund, P-035 Prüfung erforderlich (unlesbar)",
+  "A06_brandenburg_spuren": "Land BB erkannt. P-030 „Spuren“ bei geordnetem Rückbau: Fallregel F02 (Kein Befund). Übrige wie A02",
+  "A07_fallregeln_warnsignale": "P-030/P-031 Prüfung erforderlich (F06 Tankstelle), P-031 zusätzlich Warnung STICHWORT, P-032 HBCD Kein Befund + POP-Hinweis, P-033 Warnung ANALYSE_ALT",
+  "A08_agent_unbekannter_stoff": "2 Lücken an den Agenten. PCP: Vorschlag mit Quelle, bleibt Prüfung erforderlich, Kandidat „agent“. Xylomethan-Q: nichts gefunden, Kandidat „luecke“. Übrige 4 wie A02",
+  "A09_korrektur_gueltig": "ok: true, Kandidat „korrektur“ (offen, Geltung projekt) in gw_kandidaten",
+  "A10_korrektur_ungueltig": "ok: false mit 4 Fehlern, nichts gespeichert",
+  "A11_lernen_korrektur": "Wie A02, aber P-030 jetzt Prüfung erforderlich durch die gelernte Fallregel E-<Kandidat> (H5). Kein FALL_NEU mehr",
+  "A12_lernen_agentwert": "PCP jetzt mit gelerntem Grenzwert 2.500 mg/kg: Kein Befund, ohne Agent-Aufruf",
+  "A13_anderes_projekt": "Wie A02: Die Korrektur galt nur für ANW-A02, hier bleibt P-030 Kein Befund"
+}

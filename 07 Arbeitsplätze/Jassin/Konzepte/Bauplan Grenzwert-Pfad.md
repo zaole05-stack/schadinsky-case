@@ -2,7 +2,7 @@
 typ: konzept
 tags: [arbeitsplatz, jassin, poc, bauplan, grenzwerte, agent, n8n, berlin, brandenburg]
 besitzer: Jassin
-stand: 2026-12-08
+stand: 2026-12-10
 status: entwurf, ungeprüft
 ---
 
@@ -28,6 +28,9 @@ Stattdessen gibt es: `Objektdaten F00 laden` → `Objektdaten einlesen` → `Obj
 **Warum eine Zeile je Parameter nicht reicht:** Der Grenzwert hängt von Material, Zweck, Bezugsbasis und Bundesland ab. Beispiel PAK: 100 mg/kg OS für alle Abfälle (VH 2022 Tab. 1), bei mineralischem Bauschutt zusätzlich 20 mg/kg TS (Tab. 4). Eine Tabelle mit nur „PAK 100“ stuft einen Putz mit 50 mg/kg falsch als nicht gefährlich ein (Entscheidungslogik, Abschnitt 1a).
 
 ## Aufbau des Workflows „Jassin – Grenzwerte ermitteln und vergleichen“
+
+> [!note] Stand 10.12.2026: ein Workflow, fünf Abschnitte
+> Eingang (verteilt nach dem JSON-Feld `aktion`) · 1 Grenzwerte ermitteln · 2 Recherche-Agent · 3 Ergebnis, Lernspeicher, Ausgabe · 4 Korrektur speichern (Elouan) · 5 Kandidaten bestätigen (Blanco, Formular). Jeder Abschnitt hat einen farbigen Rahmen mit Kommentar. Die Tabelle unten beschreibt Abschnitt 1–3. Schnittstellen: [[JSON-Schnittstelle Grenzwert-Pfad]].
 
 | Nr. | Knoten | Art | Aufgabe |
 |---|---|---|---|
@@ -130,6 +133,10 @@ Was auf dem Weg dahin auffiel:
 - Der kostenlose Plan erlaubt 20 Anfragen am Tag je Modell. Gemini 3.5 Flash war nach den Probeläufen erschöpft, deshalb läuft der Agent auf Flash Lite.
 - Der Agent nennt nur einen Wert. Andere passende Grenzen (z. B. POP-Grenzwert nach Anh. IV) kann er übersehen. Das fängt die Prüfung durch die PL ab, weil ein Vorschlag nie automatisch gilt.
 
+**Ergebnis 10.12.2026 in n8n: 38 von 38 bestanden** (ohne Agent). Neu sind 12 Testfälle für Merkmale, Fallregeln, Klärungsfragen, Warnsignale und POP sowie Testfall 60 für die Lernschleife. Testfall 60 zählt nur, wenn in `gw_regeln` eine bestätigte Korrektur steht. Die übrigen Testfälle laufen immer nur mit der eingebauten Regeltabelle, damit gelernte Regeln sie nicht verfälschen.
+
+**Lernschleife durchgängig getestet (10.12.2026):** Korrektur (`aktion: "korrektur"`) → Kandidat in `gw_kandidaten` → Bestätigung ohne Formular (`aktion: "bestaetigen_test"`) → Fallregel `E-K-…` (H5) in `gw_regeln` → nächster Lauf: PAK in Putz „Prüfung erforderlich“ mit Hinweis `ERFAHRUNG: …`. Eine leere Korrektur wird mit fünf Fehlern abgelehnt. Ein unbekannter Stoff landet als Lücke in `gw_kandidaten`. Testdaten danach gelöscht. Schnittstellen: [[JSON-Schnittstelle Grenzwert-Pfad]].
+
 **Messgrößen:**
 - Regeltreffer stimmen zu 100 %.
 - Kein Agent-Wert ohne bestandene Wächter-Prüfung.
@@ -155,16 +162,18 @@ Nebenbefund: Flos alter Knoten „Messungen nach Testregeln bewerten“ las „4
 
 1. **Gemini:** API-Schlüssel in Google AI Studio anlegen (kostenlos, keine Abrechnung einrichten). In n8n am Knoten „Google Gemini Chat Model“ als Zugangsdaten eintragen. **Erledigt am 08.12.**
 2. **Tavily:** Konto und API-Schlüssel anlegen (tavily.com). In n8n am Knoten `tavily_suche` die Zugangsdaten „Header Auth“ anlegen: Name `Authorization`, Wert `Bearer <Schlüssel>`. **Erledigt am 08.12.**
-3. In „Testfälle“ `MIT_AGENT = true` setzen und den Testlauf starten. **Erledigt am 08.12.** (in n8n steht `true`, im Repo `false`, damit ein normaler Testlauf kein Kontingent verbraucht)
+3. In „Testfälle“ `MIT_AGENT = true` setzen und den Testlauf starten. **Erledigt am 08.12.** (seit 10.12. steht auch in n8n `false`, damit ein normaler Testlauf kein Kontingent verbraucht. Für den Agent-Test wieder auf `true` setzen)
 4. Für den Gesamtlauf mit F00: in „Schadinsky – F00 – mit Grenzwert-Pfad (Jassin)“ an allen GitHub-Knoten den eigenen GitHub-Zugang wählen.
 
 ## Offene Punkte
 
 1. **Agent mit nur drei Lücken getestet.** Für eine belastbare Aussage zur Trefferquote braucht es mehr echte Lücken. Das Tageslimit (20 Anfragen) erlaubt etwa 4 bis 6 Lücken am Tag. Für den Dauerbetrieb wäre ein bezahlter Plan oder ein EU-Anbieter nötig.
-2. **Einbau in Flos Workflow nicht ausgeführt** (GitHub-Zugang fehlt). Der Merge „combineAll“ und der Aufruf per Execute Workflow sind ungetestet.
-3. Materialstichworte und Wassergehalt 20 % sind Annahmen. Die interne Grenzwerttabelle von Schadinsky ist unbekannt (Lücke L10).
-4. Asbest-Gehaltsklassen nach LAGA M 23 (offener Punkt 4 der Recherche), Brandenburger Änderung vom 06.10.2023 und Summenregel Schwermetalle sind nicht abgebildet.
-5. Bestätigte Agent-Vorschläge kommen im PoC von Hand als neue Regel in die JSON-Datei, danach `python bauen.py` und neu importieren.
+2. **Gemini nur für den Funktionstest.** Ein US-Anbieter ist für den Betrieb bei Schadinsky voraussichtlich nicht tragbar (Absprache Jassin, 08.12.2026). Vor dem Dauerbetrieb ein EU-Modell wählen und den Agent-Test damit wiederholen. Im Workflow muss dafür nur der Knoten „Google Gemini Chat Model“ ersetzt werden. Agent, Werkzeug und Wächter bleiben gleich.
+3. **Einbau in Flos Workflow nicht ausgeführt** (GitHub-Zugang fehlt). Der Merge „combineAll“ und der Aufruf per Execute Workflow sind ungetestet.
+4. Materialstichworte und Wassergehalt 20 % sind Annahmen. Die interne Grenzwerttabelle von Schadinsky ist unbekannt (Lücke L10).
+5. Asbest-Gehaltsklassen nach LAGA M 23 (offener Punkt 4 der Recherche), Brandenburger Änderung vom 06.10.2023 und Summenregel Schwermetalle sind nicht abgebildet.
+6. Bestätigte Agent-Vorschläge und Korrekturen werden über Abschnitt 5 des Workflows (Formular für Blanco) zu Regeln in der n8n-Datentabelle `gw_regeln`. Das Formular für Blanco ist nur im Testweg geprüft. Vor dem Aktivieren Basic Auth einschalten.
+7. n8n läuft im Testzeitraum (Trial). Endet er, sind Workflows und Datentabellen nicht mehr erreichbar. Die Workflows liegen als JSON im Repo, die Datentabellen nicht: vorher exportieren.
 
 ## Dateien
 
@@ -172,6 +181,7 @@ Nebenbefund: Flos alter Knoten „Messungen nach Testregeln bewerten“ las „4
 |---|---|
 | `PoC/regeln/grenzwerte_regeln_BE_BB.json` | Regeltabelle mit Quellen, Synonymen, Materialstichworten |
 | `PoC/n8n/code/*.js` | Code der Knoten (`kern.js` = gemeinsame Logik) |
+| `PoC/regeln/variante_berlin_schule.json` | Variante Berlin Schule, gebaut mit `python bauen.py --variante berlin_schule` (siehe [[Variante Berlin Schule]]) |
 | `PoC/n8n/bauen.py` | baut `Jassin – Grenzwerte ermitteln und vergleichen.json` |
 | `PoC/n8n/einbauen.py` | baut Flos Workflow mit eingebautem Pfad. Aufruf: `python einbauen.py "<Flos JSON>" <Workflow-ID>` |
 | `PoC/n8n/Vorlage – Schadinsky - F00 - erster Durchlauf (Flo).json` | Flos Original als Vorlage |

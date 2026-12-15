@@ -1,0 +1,119 @@
+{
+  "gutachten": {
+    "fall": "2026-0043",
+    "status": "Entwurf zur fachlichen Prüfung",
+    "quellen": {
+      "laborbericht": "SIM_LA-20-A.pdf, SIM_LA-20-C.pdf",
+      "probendaten": "Rundgang 18-11.xlsx",
+      "testregeln": "Regeltabelle Grenzwerte Berlin (Jassin, PoC), Stand 2026-12-10"
+    },
+    "kopf": {
+      "objekt": "Bürogebäude West",
+      "adresse": "Musterweg 43, Berlin",
+      "auftraggeber": "Objektverwaltung (Simulation)",
+      "begehung_datum": "2026-11-18",
+      "labor": "Prüflabor A (Simulation), Prüflabor C (Simulation)",
+      "laborbericht_datum": "2026-12-09",
+      "grenzwert_stand": "2026-12-10"
+    },
+    "labore": [
+      { "name": "Prüflabor A (Simulation)", "parameter": "Asbest", "proben": "P-030, P-031, P-032, P-033", "verfahren": "REM/EDX", "pruefbericht": "PB-LA-20-A", "datum": "2026-12-09" },
+      { "name": "Prüflabor C (Simulation)", "parameter": "Asbest", "proben": "P-034, P-035", "verfahren": "REM/EDX", "pruefbericht": "PB-LA-20-C", "datum": "2026-12-09" }
+    ],
+    "offene_messungen": [],
+    "proben": [
+      {
+        "probe": "P-030", "raum": "0.12", "bauteil": "Wand", "material": "Kalkzementputz", "foto": "SIM_IMG_030.jpg",
+        "geschoss": "EG", "probenart": "Einzel", "notiz": "Entnahme vor Rückbau", "parallelprobe_zu": null,
+        "messungen": [
+          {
+            "parameter": "Asbest", "ergebnis": "nicht nachgewiesen", "einheit": "-",
+            "testgrenzwert": "> 0,1 M.-% (Nachweis = Befund)", "bewertung": "Kein Befund",
+            "labornummer": "L26001", "seite": 2, "verfahren": "REM/EDX",
+            "grenzwert_quelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2 (Q1, Stand 18.11.2022, geändert 06.10.2023)",
+            "grenzwert_bezug": "OS",
+            "grenzwert_hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+            "status": "vollstaendig"
+          }
+        ]
+      },
+      {
+        "probe": "P-031", "raum": "0.15", "bauteil": "Boden", "material": "Vinylplatte", "foto": "SIM_IMG_031.jpg",
+        "geschoss": "EG", "probenart": "Einzel", "notiz": "Entnahme vor Rückbau", "parallelprobe_zu": null,
+        "messungen": [
+          {
+            "parameter": "Asbest", "ergebnis": "nachgewiesen (Chrysotil)", "einheit": "-",
+            "testgrenzwert": "> 0,1 M.-% (Nachweis = Befund)", "bewertung": "Befund",
+            "labornummer": "L26002", "seite": 2, "verfahren": "REM/EDX",
+            "faserart": "Chrysotil", "gehaltsklasse": "ca. 1–5 Ma.-%",
+            "grenzwert_quelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2 (Q1, Stand 18.11.2022, geändert 06.10.2023)",
+            "grenzwert_bezug": "OS",
+            "grenzwert_hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+            "status": "vollstaendig"
+          }
+        ]
+      },
+      {
+        "probe": "P-032", "raum": "0.15", "bauteil": "Boden", "material": "Schwarzer Kleber", "foto": "SIM_IMG_032.jpg",
+        "geschoss": "EG", "probenart": "Einzel", "notiz": "Entnahme vor Rückbau", "parallelprobe_zu": null,
+        "messungen": [
+          {
+            "parameter": "Asbest", "ergebnis": "nicht nachgewiesen", "einheit": "-",
+            "testgrenzwert": "> 0,1 M.-% (Nachweis = Befund)", "bewertung": "Kein Befund",
+            "labornummer": "L26003", "seite": 2, "verfahren": "REM/EDX",
+            "grenzwert_quelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2 (Q1, Stand 18.11.2022, geändert 06.10.2023)",
+            "grenzwert_bezug": "OS",
+            "grenzwert_hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+            "status": "vollstaendig"
+          }
+        ]
+      },
+      {
+        "probe": "P-033", "raum": "U.04", "bauteil": "Rohr", "material": "Dichtschnur", "foto": "SIM_IMG_033.jpg",
+        "geschoss": "UG", "probenart": "Einzel", "notiz": "Entnahme vor Rückbau", "parallelprobe_zu": null,
+        "messungen": [
+          {
+            "parameter": "Asbest", "ergebnis": "nachgewiesen (Chrysotil)", "einheit": "-",
+            "testgrenzwert": "> 0,1 M.-% (Nachweis = Befund)", "bewertung": "Befund",
+            "labornummer": "L26004", "seite": 2, "verfahren": "REM/EDX",
+            "faserart": "Chrysotil", "gehaltsklasse": "ca. 1–5 Ma.-%",
+            "grenzwert_quelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2 (Q1, Stand 18.11.2022, geändert 06.10.2023)",
+            "grenzwert_bezug": "OS",
+            "grenzwert_hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+            "status": "vollstaendig"
+          }
+        ]
+      },
+      {
+        "probe": "P-034", "raum": "1.08", "bauteil": "Fensterfuge", "material": "Fugendichtstoff", "foto": "SIM_IMG_034.jpg",
+        "geschoss": "1. OG", "probenart": "Einzel", "notiz": "Entnahme vor Rückbau", "parallelprobe_zu": null,
+        "messungen": [
+          {
+            "parameter": "Asbest", "ergebnis": "nicht nachgewiesen", "einheit": "-",
+            "testgrenzwert": "> 0,1 M.-% (Nachweis = Befund)", "bewertung": "Kein Befund",
+            "labornummer": "L26005", "seite": 3, "verfahren": "REM/EDX",
+            "grenzwert_quelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2 (Q1, Stand 18.11.2022, geändert 06.10.2023)",
+            "grenzwert_bezug": "OS",
+            "grenzwert_hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+            "status": "vollstaendig"
+          }
+        ]
+      },
+      {
+        "probe": "P-035", "raum": "1.08", "bauteil": "Fensterfuge", "material": "Fugendichtstoff", "foto": "SIM_IMG_035.jpg",
+        "geschoss": "1. OG", "probenart": "Einzel", "notiz": "Parallelentnahme am selben Fugenabschnitt", "parallelprobe_zu": "P-034",
+        "messungen": [
+          {
+            "parameter": "Asbest", "ergebnis": "nicht nachgewiesen", "einheit": "-",
+            "testgrenzwert": "> 0,1 M.-% (Nachweis = Befund)", "bewertung": "Kein Befund",
+            "labornummer": "L26007", "seite": 3, "verfahren": "REM/EDX",
+            "grenzwert_quelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2 (Q1, Stand 18.11.2022, geändert 06.10.2023)",
+            "grenzwert_bezug": "OS",
+            "grenzwert_hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+            "status": "vollstaendig"
+          }
+        ]
+      }
+    ]
+  }
+}

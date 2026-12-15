@@ -1,0 +1,42 @@
+[
+  {
+    "aktion": "korrektur",
+    "projekt_id": "ANW-A02",
+    "person": "PL (Anwendungstest)",
+    "messung": {
+      "probe": "P-030",
+      "parameter": "Asbest",
+      "ergebnis_roh": "nicht nachgewiesen",
+      "einheit": "-",
+      "Material": "Kalkzementputz",
+      "Bauteil": "Wand",
+      "projekt_id": "ANW-A02",
+      "bewertung": "Kein Befund",
+      "merkmale": {
+        "baubeginn_vor_1993": "nein",
+        "massnahme": "abbruch",
+        "vornutzung": [
+          "keine"
+        ],
+        "asbest_erkundung": "ja_geordnet",
+        "sichtbare_asbestteile": "nein",
+        "zielanlage_land": "BE",
+        "entsorgungsweg": "deponie",
+        "bauwerksart": "gebaeude",
+        "nutzung": "buero_gewerbe",
+        "entsorgung_datum": "2026-12-10"
+      },
+      "grenzwert_fall": {
+        "bundesland": "BE",
+        "zweck": "abfall",
+        "materialklasse": "mineralisch",
+        "abfallart": "Bauschutt"
+      }
+    },
+    "bewertung_neu": "Befund",
+    "grund": "Putz lag direkt an asbesthaltiger Spachtelmasse, die Kontaktschicht wurde nicht untersucht. Nachbeprobung nötig.",
+    "quelle": "Erfahrung",
+    "geltung": "projekt",
+    "merkmale_relevant": []
+  }
+]

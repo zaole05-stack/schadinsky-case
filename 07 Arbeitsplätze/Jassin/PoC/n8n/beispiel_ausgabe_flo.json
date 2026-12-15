@@ -1,0 +1,85 @@
+{
+  "_hinweis": "Ausgabe des Workflows 'Jassin – Grenzwerte ermitteln und vergleichen', n8n-Lauf 44 vom 14.12.2026. Eingang: Flos Export (Projekt 2026-0043, simuliert), zweck auf deklaration gesetzt und Projektmerkmale ergänzt. Gekürzt: Flos Felder proben, laborauftraege, quellen, status nur angedeutet; messungen nur P-031 vollständig. 'gutachten' ist vollständig bis auf die Wiederholungen.",
+
+  "schema_version": "flo-1.0",
+  "projekt_id": "2026-0043",
+  "auftrag_id": "UA-201",
+  "parameter_code": "asbest",
+  "aktion": "entwurf",
+  "datenstatus": "simuliert",
+  "auftrag": { "objekt_name": "Bürogebäude West", "objekt_adresse": "Musterweg 43, Berlin", "bundesland": "BE", "auftraggeber": "Objektverwaltung (Simulation)", "…": "wie von Flo" },
+  "proben": ["… wie von Flo …"],
+  "laborauftraege": ["… wie von Flo …"],
+  "status": { "titel": "Laborbefunde vollständig zugeordnet", "…": "wie von Flo" },
+  "quellen": { "…": "wie von Flo" },
+  "merkmale": { "baubeginn_vor_1993": "ja", "massnahme": "abbruch", "vornutzung": ["keine"], "asbest_erkundung": "ja_geordnet", "sichtbare_asbestteile": "nein", "zielanlage_land": "BE", "entsorgungsweg": "deponie", "bauwerksart": "gebaeude", "nutzung": "buero_gewerbe", "entsorgung_datum": "2026-12-10" },
+
+  "messungen": [
+    {
+      "probe_id": "SIM-P-031", "probe": "P-031", "labornummer": "L26002", "seite": 2,
+      "parameter": "Asbest", "wert_roh": "nachgewiesen (Chrysotil)", "einheit": "-", "faserart": "Chrysotil", "gehaltsklasse": "ca. 1–5 Ma.-%",
+      "material": "Vinylplatte", "bauteil": "Boden", "raum": "0.15", "…": "alle weiteren Felder von Flo bleiben",
+
+      "bewertung": "Befund",
+      "grenzwert": "> 0,1 M.-% (Nachweis = Befund)",
+      "grenzwert_einheit": "–",
+      "grenzwert_bezug": "OS",
+      "grenzwert_quelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2 (Q1, Stand 18.11.2022, geändert 06.10.2023)",
+      "grenzwert_stand": "2026-12-10",
+      "grenzwert_status": "regel",
+      "grenzwert_hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+      "grenzwerte_angewendet": [{ "id": "A03", "grenzwert": 1000, "einheit": "mg/kg", "bezug": "OS", "wirkung": "gefährlich ab 0,1 Masse-%" }],
+      "grenzwert_klaerung": [],
+      "grenzwert_fallregeln": [],
+      "grenzwert_warnungen": [{ "code": "FALL_NEU", "text": "Diese Kombination kam noch nie vor (…). Bitte besonders prüfen." }],
+      "status": "vollstaendig",
+      "klaerung_grund": null
+    },
+    "… P-030, P-032, P-033, P-034, P-035 gleich aufgebaut …"
+  ],
+
+  "grenzwerte": { "messungen": 6, "befund": 2, "kein_befund": 4, "pruefung_erforderlich": 0, "stand": "2026-12-10" },
+
+  "gutachten": {
+    "fall": "2026-0043",
+    "status": "Entwurf zur fachlichen Prüfung",
+    "quellen": {
+      "laborbericht": "SIM_LA-20-A.pdf, SIM_LA-20-C.pdf",
+      "probendaten": "Rundgang 18-11.xlsx",
+      "testregeln": "Regeltabelle Grenzwerte Berlin (Jassin, PoC), Stand 2026-12-10"
+    },
+    "kopf": {
+      "objekt": "Bürogebäude West",
+      "adresse": "Musterweg 43, Berlin",
+      "auftraggeber": "Objektverwaltung (Simulation)",
+      "begehung_datum": "2026-11-18",
+      "labor": "Prüflabor A (Simulation), Prüflabor C (Simulation)",
+      "laborbericht_datum": "2026-12-09",
+      "grenzwert_stand": "2026-12-10"
+    },
+    "labore": [
+      { "name": "Prüflabor A (Simulation)", "parameter": "Asbest", "proben": "P-030, P-031, P-032, P-033", "verfahren": "REM/EDX", "pruefbericht": "PB-LA-20-A", "datum": "2026-12-09" },
+      { "name": "Prüflabor C (Simulation)", "parameter": "Asbest", "proben": "P-034, P-035", "verfahren": "REM/EDX", "pruefbericht": "PB-LA-20-C", "datum": "2026-12-09" }
+    ],
+    "offene_messungen": [],
+    "proben": [
+      { "probe": "P-030", "raum": "0.12", "bauteil": "Wand", "material": "Kalkzementputz", "foto": "SIM_IMG_030.jpg", "geschoss": "EG", "probenart": "Einzel", "notiz": "Entnahme vor Rückbau", "parallelprobe_zu": null,
+        "messungen": [{ "parameter": "Asbest", "ergebnis": "nicht nachgewiesen", "einheit": "-", "testgrenzwert": "> 0,1 M.-% (Nachweis = Befund)", "bewertung": "Kein Befund", "labornummer": "L26001", "seite": 2, "verfahren": "REM/EDX", "…": "Zusatzfelder wie bei P-031" }] },
+      { "probe": "P-031", "raum": "0.15", "bauteil": "Boden", "material": "Vinylplatte", "foto": "SIM_IMG_031.jpg", "geschoss": "EG", "probenart": "Einzel", "notiz": "Entnahme vor Rückbau", "parallelprobe_zu": null,
+        "messungen": [{
+          "parameter": "Asbest", "ergebnis": "nachgewiesen (Chrysotil)", "einheit": "-",
+          "testgrenzwert": "> 0,1 M.-% (Nachweis = Befund)", "bewertung": "Befund",
+          "labornummer": "L26002", "seite": 2, "verfahren": "REM/EDX",
+          "faserart": "Chrysotil", "gehaltsklasse": "ca. 1–5 Ma.-%",
+          "grenzwert_quelle": "VH 2022 Anl. IV Tab. 1; TRGS 519 Nr. 18 Abs. 2 (Q1, Stand 18.11.2022, geändert 06.10.2023)",
+          "grenzwert_bezug": "OS",
+          "grenzwert_hinweis": "Qualitativer Nachweis ('nachgewiesen') wird als Befund gewertet [Annahme, wie Muster-KB]. Gehaltsklassen wie 'Spuren' oder '< 0,1 %' bleiben offen (LAGA M 23 nicht vollständig gelesen).",
+          "status": "vollstaendig"
+        }] },
+      { "probe": "P-032", "material": "Schwarzer Kleber", "…": "gleich aufgebaut", "messungen": [{ "bewertung": "Kein Befund", "…": "" }] },
+      { "probe": "P-033", "material": "Dichtschnur", "geschoss": "UG", "…": "gleich aufgebaut", "messungen": [{ "bewertung": "Befund", "…": "" }] },
+      { "probe": "P-034", "material": "Fugendichtstoff", "geschoss": "1. OG", "…": "gleich aufgebaut", "messungen": [{ "bewertung": "Kein Befund", "…": "" }] },
+      { "probe": "P-035", "material": "Fugendichtstoff", "geschoss": "1. OG", "parallelprobe_zu": "P-034", "…": "gleich aufgebaut", "messungen": [{ "bewertung": "Kein Befund", "…": "" }] }
+    ]
+  }
+}
