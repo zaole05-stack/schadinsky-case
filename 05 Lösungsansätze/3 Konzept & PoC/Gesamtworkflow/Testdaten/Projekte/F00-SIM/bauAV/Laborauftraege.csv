@@ -1,0 +1,7 @@
+﻿datenstatus,projekt_id,auftrag_id,laborauftrag_id,labor_auftragsnummer,untersuchung_id,probe_id,parameter_code,labor_id,labor,beauftragt_am,laborauftrag_versandt_datum,proben_versandt_datum,exportiert_am
+simuliert,F00-SIM,UA-417,F00-A,EXT-F00-A,U-1,SIM-P-030,asbest,LAB-A,Prüflabor Schule (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,F00-SIM,UA-417,F00-A,EXT-F00-A,U-2,SIM-P-031,asbest,LAB-A,Prüflabor Schule (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,F00-SIM,UA-417,F00-A,EXT-F00-A,U-3,SIM-P-032,asbest,LAB-A,Prüflabor Schule (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,F00-SIM,UA-417,F00-A,EXT-F00-A,U-4,SIM-P-113,asbest,LAB-A,Prüflabor Schule (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,F00-SIM,UA-417,F00-A,EXT-F00-A,U-5,SIM-P-110,asbest,LAB-A,Prüflabor Schule (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,F00-SIM,UA-417,F00-A,EXT-F00-A,U-6,SIM-P-035,asbest,LAB-A,Prüflabor Schule (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
