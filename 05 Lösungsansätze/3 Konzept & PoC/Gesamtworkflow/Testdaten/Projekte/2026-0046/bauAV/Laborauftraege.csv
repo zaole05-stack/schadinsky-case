@@ -1,0 +1,7 @@
+﻿datenstatus,projekt_id,auftrag_id,laborauftrag_id,labor_auftragsnummer,untersuchung_id,probe_id,parameter_code,labor_id,labor,beauftragt_am,laborauftrag_versandt_datum,proben_versandt_datum,exportiert_am
+simuliert,2026-0046,UA-206,LA-46-A,EXT-LA-46-A,U-46-1,SIM-P-061,asbest,LAB-A,Prüflabor A (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,2026-0046,UA-206,LA-46-A,EXT-LA-46-A,U-46-2,SIM-P-062,asbest,LAB-A,Prüflabor A (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,2026-0046,UA-206,LA-46-A,EXT-LA-46-A,U-46-3,SIM-P-063,asbest,LAB-A,Prüflabor A (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,2026-0046,UA-206,LA-46-A,EXT-LA-46-A,U-46-4,SIM-P-064,asbest,LAB-A,Prüflabor A (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,2026-0046,UA-206,LA-46-C,EXT-LA-46-C,U-46-5,SIM-P-065,asbest,LAB-C,Prüflabor C (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
+simuliert,2026-0046,UA-206,LA-46-C,EXT-LA-46-C,U-46-6,SIM-P-066,asbest,LAB-C,Prüflabor C (Simulation),2026-11-19,2026-11-20,2026-11-21,2026-12-11
