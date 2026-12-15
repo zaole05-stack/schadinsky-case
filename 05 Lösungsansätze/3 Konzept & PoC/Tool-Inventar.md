@@ -31,6 +31,7 @@ tags: [kosten, tools, poc, automatisch]
 | GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Flo | 1 |
 | GitHub (Dateien laden) | – | GitHub | kostenlos (Repo) | Jassin | 1 |
 | Langflow (Komponente) | – | Langflow / DataStax | Open Source; Hosting offen | Ole | 3 |
+| Mistral (Chat-Modell) | magistral-medium-latest | Mistral AI | API, pro Token | Ole | 1 |
 | Mistral (Chat-Modell) | mistral-large-latest | Mistral AI | API, pro Token | Carlo | 1 |
 | Mistral (Chat-Modell) | mistral-large-latest | Mistral AI | API, pro Token | Ole | 1 |
 | Mistral OCR (Dokument lesen) | – | Mistral AI | API, pro Seite | Ole | 1 |
@@ -38,6 +39,7 @@ tags: [kosten, tools, poc, automatisch]
 | Outlook | – | Microsoft 365 | M365-Lizenz | Ole | 2 |
 | Tavily (Websuche) | – | Tavily | API, pro Suche (Gratis-Kontingent möglich) | Jassin | 2 |
 | openpyxl (Excel) | – | Open Source | kostenlos | Elouan | 1 |
+| openpyxl (Excel) | – | Open Source | kostenlos | Ole | 2 |
 | pytest (Tests) | – | Open Source | kostenlos | Ole | 2 |
 | python-docx (Word erzeugen) | – | Open Source | kostenlos | Ole | 2 |
 
@@ -67,10 +69,12 @@ tags: [kosten, tools, poc, automatisch]
 - Claude (Dokument/PDF) · claude-sonnet-5 · Anthropic: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
 - Claude SDK · – · Anthropic: `07 Arbeitsplätze/Ole/PoC/laborwerte/lesen.py`; `07 Arbeitsplätze/Ole/PoC/langflow/Laborwerte-Workflow.json`; `07 Arbeitsplätze/Ole/PoC/langflow/baue_flow.py`
 - Langflow (Komponente) · – · Langflow / DataStax: `07 Arbeitsplätze/Ole/PoC-Test/TEST Laborwerte Langflow.json`; `07 Arbeitsplätze/Ole/PoC/langflow/Laborwerte-Workflow.json`; `07 Arbeitsplätze/Ole/PoC/langflow/baue_flow.py`
+- Mistral (Chat-Modell) · magistral-medium-latest · Mistral AI: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
 - Mistral (Chat-Modell) · mistral-large-latest · Mistral AI: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
 - Mistral OCR (Dokument lesen) · – · Mistral AI: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
 - OneDrive · – · Microsoft 365: `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
 - Outlook · – · Microsoft 365: `07 Arbeitsplätze/Ole/Konzepte/n8n/Labor-Eingang (Ole).json`; `07 Arbeitsplätze/Ole/Konzepte/n8n/Testbereich/Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json`
+- openpyxl (Excel) · – · Open Source: `07 Arbeitsplätze/Ole/Konzepte/n8n/Durchlauftest/gemini/py/H4_XL-2026-3015.py`; `07 Arbeitsplätze/Ole/Konzepte/n8n/Durchlauftest/gemini/py/H5_XL-2026-4190.py`
 - pytest (Tests) · – · Open Source: `07 Arbeitsplätze/Ole/PoC/tests/test_lesen_ausgabe_lauf.py`; `07 Arbeitsplätze/Ole/PoC/tests/test_werte_einlesen.py`
 - python-docx (Word erzeugen) · – · Open Source: `07 Arbeitsplätze/Ole/PoC/laborwerte/ausgabe.py`; `07 Arbeitsplätze/Ole/PoC/tests/test_lesen_ausgabe_lauf.py`
 
