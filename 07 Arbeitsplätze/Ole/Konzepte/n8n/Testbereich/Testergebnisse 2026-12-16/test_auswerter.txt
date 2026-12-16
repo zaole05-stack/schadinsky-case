@@ -1,0 +1,49 @@
+ok   perfekt: 3 richtig
+ok   perfekt: keine stillen Fehler
+ok   falscher Wert ohne Mail -> still
+ok   falscher Wert mit Mail -> gemeldet
+ok   fehlender Wert ohne Mail -> still
+ok   erfundener Wert -> still
+ok   Asbest nachgewiesen statt nicht nachgewiesen -> asbest_falsch
+ok   n. n. ist Asbest nein, aber nicht wörtlich gleich
+ok   Leerzeichen und längerer Parametername stören nicht
+ok   falsche Einheit -> still
+ok   K-01 passt zu K-1
+ok   Soll Problem, Ist eingetragen -> Routing falsch
+ok   Soll Problem, Ist Problem-Mail -> richtig
+ok   gültiger Bericht als Problem -> Routing falsch und Fehlalarm
+ok   alle Werte richtig, trotzdem Meldung -> Fehlalarm
+ok   ausstehend: 1 von 2 gefunden
+ok   ausstehend-Zeilen zählen nicht als Wert
+ok   erwarteter Hinweis gefunden, kein Fehlalarm
+ok   Dublette gezählt
+ok   Zeilen anderer Dateien und Projekte zählen nicht
+ok   leeres Soll -> Fall nicht gewertet
+ok   Semikolon und BOM
+ok   Komma, Anführungszeichen, Leerzeile
+ok   Asbest mit Zusatzzeilen: Soll gebündelt, 2 richtig
+ok   falsche Faserart im gebündelten Wert fällt auf
+ok   8 Spalten: Abgleich über parameter_code: {"richtig":2,"falsch":0,"einheit_falsch":0,"fehlend":0,"erfunden":0,"asbest_falsch":0,"asbest_unklar":0,"dubletten":0,"still":0,"fehlalarm":0,"routing_falsch":0,"faelle":1,"nicht_gelaufen":[],"gelaufen":1,"problem_mails":0,"soll_fehlt":[],"protokoll_fehlt":[]}
+ok   8 Spalten: leerer Wert zählt als ausstehend
+ok   12a Befund-Spalte stimmt -> kein Asbest-Fehler
+ok   12b Text richtig, Befund-Spalte sagt das Gegenteil -> asbest_falsch
+ok   12c Befund-Spalte leer bei Asbest -> asbest_falsch
+ok   12d Befund unklar statt nein -> kein falsches Urteil, aber als „unklar“ gezählt
+ok   12e Soll nennt eine Faserart (= Asbest ja), Befund sagt nein -> asbest_falsch
+ok   12f alte Datei ohne Befund-Spalte: Urteil weiter aus dem Text
+ok   13a erwartete Klärung gemeldet -> kein Fehlalarm: [0,1]
+ok   13b Klärung erwartet, Befund sagt trotzdem ja -> asbest_falsch
+ok   13c Klärung erwartet, aber keine Mail -> nicht gefunden
+ok   13d Datei mit Status: Zeile steht als vollstaendig -> Klärung fehlt
+ok   13e Datei mit Status klaerung -> gefunden
+ok   14a nur der gelaufene Fall zählt: Routing falsch 0, gelaufen 1
+ok   14b nicht gelaufene Fälle sind benannt: Y,Z
+ok   14c gelaufen (Protokoll „nein“), aber nichts eingetragen und keine Mail -> Routing falsch
+ok   15a Asbest ja und nein in einer Datei, keine Klärung: {"mehrfach":1,"widerspruch":1,"asbest_widerspruch":1,"unmarkiert":1}
+ok   15b Detail nennt Probe und beide Berichte
+ok   15c eine der Zeilen steht als Klärung -> markiert
+ok   15d gleicher Wert aus zwei Berichten: mehrfach, kein Widerspruch
+ok   15e derselbe Bericht doppelt, anderes Projekt, ausstehend: kein Mehrfach-Eintrag
+ok   15f zwei verschiedene Bleiwerte: Widerspruch, aber nicht Asbest
+
+FEHLER: 0

@@ -1,0 +1,47 @@
+== Tests ==
+  übersprungen  test_b.js (sucht ../parser.js, die es nicht mehr gibt)
+  grün          test_bewertung.js
+  grün          test_bg.js
+  grün          test_direkt.js
+  grün          test_eingang.js
+  grün          test_excel.js
+  grün          test_faserart.js
+  grün          test_fehler.js
+  grün          test_flo_format.js
+  grün          test_ordner.js
+  grün          test_problem.js
+  grün          test_prompts.js
+  grün          test_seite.js
+  grün          test_umbau.js
+  grün          test_vergleich.js
+  grün          test_werte.js
+  grün          test_werte_pdf.js
+  grün          test_zuordnen.js
+  grün          test_auswerter.js
+
+== Abgleich mit Labor-Eingang (Ole) v2 – Live-Stand Runde 4.json ==
+  gleich        Anhänge aufteilen <-> anhaenge.js
+  gleich        Eingang <-> eingang.js
+  gleich        Ordner-Datei aufbereiten <-> ordner.js
+  gleich        Nur manuelle Ablage <-> manuell.js
+  gleich        Excel-Blätter finden <-> excel.js
+  gleich        Text vereinheitlichen <-> text.js
+  gleich        Claude liest PDF <-> prompt_claude_pdf.txt
+  gleich        Claude-Antwort lesen <-> claude_antwort.js
+  gleich        OCR-Text übernehmen <-> ocr_text.js
+  gleich        KI liest Bericht <-> systemprompt_ki.txt
+  gleich        KI liest Bericht <-> schema_ki.json
+  gleich        Werte prüfen <-> werte.js
+  gleich        Projektordner <-> projektordner.js
+  gleich        Unterordner merken <-> unterordner.js
+  gleich        Dateien wählen <-> dateien.js
+  gleich        Zuordnen und eintragen <-> zuordnen.js
+  gleich        Abschluss prüfen <-> abschluss.js
+  gleich        Problemfall aufbereiten <-> problem.js
+  gleich        KI bewertet Problem <-> text_bewertung.txt
+  gleich        KI bewertet Problem <-> systemprompt_bewertung.txt
+  gleich        Bewertung anhängen <-> bewertung.js
+  gleich        Fehler aufbereiten <-> fehler.js
+  gleich        Mail-Text bauen <-> mailtext.js
+
+ERGEBNIS: alles grün
