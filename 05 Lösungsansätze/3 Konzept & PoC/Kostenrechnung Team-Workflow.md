@@ -2,7 +2,7 @@
 typ: business-case
 tags: [kosten, business-case, poc, payback, eu-hosting]
 stand: 2026-12-15
-status: Entwurf, Neufassung 15.12. (ersetzt die reine Werkzeugrechnung vom 14.12.); nach Prüfung 15.12. (Prüfer, CFO-Sicht, Codex) nachgebessert
+status: Entwurf, Neufassung 15.12. (ersetzt die reine Werkzeugrechnung vom 14.12.); nach Prüfung 15.12. (Prüfer, CFO-Sicht, Codex) nachgebessert; 16.12. Rückwärtstest ergänzt
 ---
 
 # Kostenrechnung Team-Workflow
@@ -111,19 +111,23 @@ Kontrolle und Pflege können sich überschneiden, denn die Freigabe von Regelän
 
 **Die „rund 22.000 € Einführung“ der CFO sind ein Rahmen, kein Preis** (CFO 1B 3.4b). Sie bestehen aus 10.000 € extern, ausdrücklich „Obergrenze, nicht der Startwert“ (CFO 1A 1.1), und gut 12.000 € interner Pilotzeit. Wir rechnen deshalb von unten, Posten für Posten.
 
-**Der größte Posten ist die Pilotzeit.** Im Pilot läuft der Workflow parallel zum normalen Ablauf (CFO 1B 3.4a). Der PL schreibt seinen Bericht wie immer und vergleicht ihn mit dem Entwurf. Blanco prüft die Abweichungen. Dazu kommen Zeitmessung, Einweisung, Wochenrunden und der Abschlussbericht. Diese Stunden fehlen für Aufträge, deshalb zählen sie als Kosten.
+**Der größte Posten ist die Pilotzeit.** Im Pilot läuft der Workflow parallel zum normalen Ablauf (CFO 1B 3.4a). Der PL schreibt seinen Bericht wie immer und vergleicht ihn mit dem Entwurf. Blanco prüft die Abweichungen. Dazu kommen Zeitmessung, Einweisung, Wochenrunden, der Rückwärtstest und der Abschlussbericht. Diese Stunden fehlen für Aufträge, deshalb zählen sie als Kosten.
+
+**Rückwärtstest vor dem Live-Pilot** (Ergänzung 16.12., nach Diskussion mit Codex): Herr Blanco prüft den Ablauf an fünf abgeschlossenen Projekten, davon zwei schwierige. Die Eingangsdaten (Laborbericht, bauAV-Auftrag, mobiplan-Export) werden anonymisiert, das echte Gutachten bleibt im Haus und dient intern als Vergleich. Blanco bietet solche Fälle selbst an (BL 2B 1.5). Anonymisierte Altfälle gelten als echte Daten (GF 1B 3.4b), deshalb erst nach Datenschutzberater, EU-Anbieter und den nötigen Zustimmungen (CFO 1B 3.3). Er misst Werte, Zuordnung, Regeln und Problemfälle, aber keine Zeitersparnis. Rund 6–10 h (A), er ersetzt den bisherigen Posten „Testfälle vorbereiten“. In der CFO-Sicht liegt er innerhalb der 200 Stunden. Warum nur fünf Fälle: Vermeidbar sind bei einem negativen Ergebnis nur rund 1.200–1.700 € (erste Live-Vergleiche, Einweisung, ggf. Baseline). Ein Test mit 25 Fällen (~1.500 €) lohnt sich dafür nicht, fünf Fälle (~500 €) schon ab 30–40 % Fehlerwahrscheinlichkeit (E aus A).
+
+**Einweisung:** Gerechnet sind alle 9 PL. Im Pilot ist das nur das Pilotteam (Blanco plus ein, zwei PL, GF 2B 1.4a), die übrigen werden vor dem Dauerbetrieb eingewiesen. Beides gehört zur Einführung.
 - **Die CFO setzt dafür 200 Stunden an** (G, CFO 1B 3.4d), je zur Hälfte Blanco und PL. Das sind 12.500 €.
-- **Unsere Schätzung liegt bei 65 bis 141 Stunden, im Mittel 100** (A). Unser Workflow ist nicht kompliziert: Er füllt einen Teil des Berichts, das Urteil bleibt beim PL.
+- **Unsere Schätzung liegt bei 66 bis 141 Stunden, im Mittel 101** (A). Unser Workflow ist nicht kompliziert: Er füllt einen Teil des Berichts, das Urteil bleibt beim PL.
 
 **Die übrigen Posten sind klein:** Installation durch Blanco 10 bis 15 h (A), Prüfung durch den Datenschutzberater 600 bis 900 € (G, GF 1B 3.5), Werkzeuge im Pilot rund 75 bis 100 € (3 Monate).
 
 | Einführung I | vorsichtig | mittel | günstig |
 |---|---|---|---|
 | mit 200 Pilotstunden (CFO) | 14.475 € | 14.144 € | 13.825 € |
-| mit eigenen Pilotstunden | 10.788 € | 7.920 € | 5.377 € |
+| mit eigenen Pilotstunden | 10.788 € | 7.951 € | 5.440 € |
 | davon extern | 1.000 € | 832 € | 675 € |
 
-Extern fallen höchstens rund 1.000 € an. Die Grenze der CFO von 10.000 € (CFO 1A 1.1) wird weit unterschritten. **Nicht eingerechnet** sind die Umstellung der KI auf EU-Anbieter, der Umzug der Projektordner nach SharePoint, das Einholen der Zustimmungen und ein erster Lauf der ganzen Kette. Die 10–15 Installationsstunden sind deshalb schwach abgesichert.
+Extern fallen höchstens rund 1.000 € an. Die Grenze der CFO von 10.000 € (CFO 1A 1.1) wird weit unterschritten. **Nicht eingerechnet** sind die Umstellung der KI auf EU-Anbieter, der Umzug der Projektordner nach SharePoint, das Einholen der Zustimmungen und die Reparatur der Schnittstellen bis zum ersten Lauf der ganzen Kette. Die 10–15 Installationsstunden sind deshalb schwach abgesichert.
 
 ## 5. Wann sich die Einführung bezahlt hat
 
@@ -133,7 +137,7 @@ Ziel der CFO: Payback nach 12 Monaten, höchstens 18 (CFO 1A 1.1, CFO 1B 3.4b).
 |---|---|---|---|
 | **CFO-Werte** (200 h, Betreuung 3.000 €, Schulung 5.000 €) | nie | 30,6 | 8,4 |
 | CFO-Werte, falls keine Schulung anfällt | nie | 16,1 | 6,7 |
-| **eigene Schätzung** | nie | 8,0 | 2,4 |
+| **eigene Schätzung** | nie | 8,1 | 2,4 |
 | zum Vergleich: 22.000 € als Einführung | nie | 47,5 | 13,3 |
 
 **So liest man die Tabelle:**

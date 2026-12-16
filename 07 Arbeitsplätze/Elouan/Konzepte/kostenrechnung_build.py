@@ -181,11 +181,11 @@ inp("pb", "Berichte im Pilot (3 Monate, nur Berlin)", "Stück", [80, 65, 50], "A
 inp("pv_min", "PL vergleicht Entwurf mit eigenem Bericht", "min je Bericht", [30, 22.5, 15], "A", "Pilot läuft parallel (CFO 1B 3.4a)")
 inp("pb_min", "Blanco prüft Abweichungen", "min je Bericht", [15, 12.5, 10], "A", "")
 inp("p_base", "Zeitaufschreibung Baseline, Mehraufwand", "h", [10, 7.5, 5], "A", "4 Wochen Zeitaufschreibung (CFO 2B 1.2)")
-inp("p_einw", "Einweisung je PL", "h", [2, 1.5, 1], "A", "")
+inp("p_einw", "Einweisung je PL", "h", [2, 1.5, 1], "A", "alle 9 PL: Pilotteam (Blanco + 1–2 PL, GF 2B 1.4a) vor dem Live-Pilot, übrige vor dem Dauerbetrieb; zählt beides zur Einführung")
 inp("p_einw_bl", "Einweisung vorbereiten (Blanco)", "h", [2, 2, 2], "A", "")
 inp("p_rw", "Wochenrunde Blanco + 1 PL: Wochen", "Wochen", [13, 13, 13], "A", "3 Monate Pilot")
 inp("p_rh", "Wochenrunde: Dauer", "h", [1, 0.75, 0.5], "A", "")
-inp("p_tf", "Testfälle vorbereiten (Blanco)", "h", [10, 7.5, 5], "A", "")
+inp("p_tf", "Rückwärtstest: 5 anonymisierte Altprojekte (Blanco)", "h", [10, 8, 6], "A", "Auswahl, Anonymisieren der Eingangsdaten, Lauf, Vergleich mit dem echten Gutachten (intern). Ersetzt 'Testfälle vorbereiten'. Nach Datenschutz/EU-Anbieter, vor dem Live-Betrieb. Codex 16.12.: rund 8 h")
 inp("p_ab", "Fehleranalyse, Abschluss, Go/No-Go-Vorlage", "h", [15, 12.5, 10], "A", "Erfolgs- und Abbruchkriterien vorher schriftlich (GF 1B 3.1a)")
 inp("inst_h", "Installation bei Schadinsky (durch Blanco gerechnet)", "h", [15, 12.5, 10], "A", "Schätzung Elouan 15.12.: 10–15 h; macht es ein Systemhaus, ist es ein externer Posten")
 inp("pil_mon", "Pilotlaufzeit für Werkzeugkosten", "Monate", [3, 3, 3], "G", "zuletzt 3 Monate (CFO 1B 3.5b, GF 2B 1.4a); früher 6 Monate (CFO 1A 1.1), es gilt die neuere Aussage")
@@ -333,7 +333,7 @@ section(ko, r, "Einführung I (einmalig)", 9); r += 1
 krow("ph_own", "Pilotstunden, eigene Schätzung", "h",
      lambda c, s, cfo: (f"={e('pb', s)}*({e('pv_min', s)}+{e('pb_min', s)})/60+{e('p_base', s)}+{e('pl_anz', s)}*{e('p_einw', s)}+{e('p_einw_bl', s)}"
                         f"+2*{e('p_rw', s)}*{e('p_rh', s)}+{e('p_tf', s)}+{e('p_ab', s)}"),
-     "Vergleich + Prüfung je Bericht, Baseline, Einweisung, Wochenrunde (2 Personen), Testfälle, Abschluss", HRS0)
+     "Vergleich + Prüfung je Bericht, Baseline, Einweisung, Wochenrunde (2 Personen), Rückwärtstest, Abschluss", HRS0)
 krow("ph", "Pilotstunden im Ansatz", "h", lambda c, s, cfo: f"={e('pil_cfo', s)}" if cfo else f"={c}{K['ph_own']}",
      "CFO: Richtwert 200 h · eigen: Schätzung", HRS0)
 krow("ps", "Kostensatz im Mittel", "€/h", lambda c, s, cfo: f"={e('pil_bl', s)}*{e('s_bl', s)}+(1-{e('pil_bl', s)})*{e('s_pl', s)}", "½ Blanco 65 €, ½ PL 60 €", EUR2)

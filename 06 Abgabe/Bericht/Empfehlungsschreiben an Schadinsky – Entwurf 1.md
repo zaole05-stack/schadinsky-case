@@ -96,7 +96,7 @@ Der Workflow liest schon heute alle Parameter mit. Beim Ausbau wird der Agent ge
 
 **Wir empfehlen den Pilot, aber noch nicht den Dauerbetrieb.**
 - **Ja zum Pilot.** Er bindet rund 14.000 €, fast alles als Arbeitszeit von Herrn Blanco und einem Projektleiter. Er misst, was wir heute nur schätzen können.
-- **Vor dem Start:** ein Lauf durch die ganze Kette mit Testdaten, ein EU-Anbieter mit festem Kostendach, die Baseline.
+- **Vor dem Start:** ein Lauf durch die ganze Kette, EU-Anbieter mit Kostendach, Baseline. Danach prüft Herr Blanco den Ablauf an fünf anonymisierten Altprojekten, innerhalb der eingeplanten Pilotstunden.
 - **Dauerbetrieb nur, wenn der Pilot zeigt:**
   - Payback höchstens 18 Monate nach Ihren Regeln. Dafür braucht es rund 1,8 Stunden Ersparnis je Bericht, Prüfung eingerechnet. 1,5 Stunden reichen nur, wenn Schulung und Weiterentwicklung höchstens rund 1.100 € im Jahr kosten.
   - mindestens 400 freie Stunden im Jahr und 30 % Zeitersparnis. Worauf sich die 30 % beziehen, legen Sie vor dem Pilot fest.
@@ -139,6 +139,7 @@ Gruppe 1B
 - S2 Go-Schwelle: an Payback ≤ 18 Monate gekoppelt, mit 1,8 h bzw. 1,5 h bei Schulung ≤ 1.100 €.
 - S3 Qualität: Fehlerquote und unmarkiert falsche Werte im Fazit.
 - M1 22.000 € erklärt; M2 Testzahlen mit Rahmen; M3 Grundgesamtheit genannt; M4 Asbest-Anteil als eher hoch markiert; M5 EU-Anbieter offen; M6 nicht bezifferte Posten genannt; M7 Ausbau brutto; L1–L3, L5, L7–L9, L12.
+- 16.12.: Rückwärtstest mit fünf Altprojekten in Abschnitt 7 ergänzt (Diskussion mit Codex, GPT-6.3-Astra; Begründung in [[Kostenrechnung Team-Workflow]] Abschnitt 4).
 - Codex: Kontrolle durch Blanco; Pilot 3 Monate im Rechenblatt; Überschuss in der Tabelle; „sicher“ ersetzt; zweite Prüfung nach 6–12 Monaten.
 
 **Nicht umgesetzt, bewusst:**
