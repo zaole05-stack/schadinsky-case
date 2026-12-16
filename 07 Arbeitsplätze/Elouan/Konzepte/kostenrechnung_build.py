@@ -177,10 +177,10 @@ inp("j_out", "Jassin: Ausgabe je Anfrage", "Token", [1500, 1000, 500], "A", "max
 inp("j_su", "Jassin: Websuchen je Lücke (2 Credits je Suche)", "Stück", [2, 2, 1], "A", "")
 
 sec("4  Einführung und laufende Kosten: eigene Schätzung (A)")
-inp("pb", "Berichte im Pilot (3 Monate, nur Berlin)", "Stück", [80, 65, 50], "A", "320 ÷ 4 = 80; Berliner Anteil unbekannt")
+inp("pb", "Gemessene Berichte im Pilot (passende, dem Pilotteam zugeteilt)", "Stück", [40, 30, 20], "A", "mindestens 20 (CFO 1A 1.4), Ziel 30–40 (Codex 16.12.: 20 trennen 1,5 von 1,8 h nicht sicher). Erreichbar nur, wenn passende Berichte aus dem ganzen Büro dem Pilotteam zugeteilt werden: 2 PL schreiben in 3 Monaten nur ~18 Berichte (320 ÷ 9 PL ÷ 4)")
 inp("pv_min", "PL vergleicht Entwurf mit eigenem Bericht", "min je Bericht", [30, 22.5, 15], "A", "Pilot läuft parallel (CFO 1B 3.4a)")
 inp("pb_min", "Blanco prüft Abweichungen", "min je Bericht", [15, 12.5, 10], "A", "")
-inp("p_base", "Zeitaufschreibung Baseline, Mehraufwand", "h", [10, 7.5, 5], "A", "4 Wochen Zeitaufschreibung (CFO 2B 1.2)")
+inp("p_base", "Zeitaufschreibung Baseline, Mehraufwand", "h", [15, 10, 7.5], "A", "mindestens 20 passende Berichte (CFO 1A 1.4); Start 4 Wochen vor dem Pilot (CFO 2B 1.2, CFO 1C 1.3), verlängern, bis 20 erreicht sind; je Bericht ~20–30 min Aufschreiben")
 inp("p_einw", "Einweisung je PL", "h", [2, 1.5, 1], "A", "alle 9 PL: Pilotteam (Blanco + 1–2 PL, GF 2B 1.4a) vor dem Live-Pilot, übrige vor dem Dauerbetrieb; zählt beides zur Einführung")
 inp("p_einw_bl", "Einweisung vorbereiten (Blanco)", "h", [2, 2, 2], "A", "")
 inp("p_rw", "Wochenrunde Blanco + 1 PL: Wochen", "Wochen", [13, 13, 13], "A", "3 Monate Pilot")

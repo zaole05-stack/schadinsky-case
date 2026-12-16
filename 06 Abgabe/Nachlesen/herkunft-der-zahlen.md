@@ -35,6 +35,7 @@ Zahlen mit Interview-Code sind im Schreiben selbst belegt. Diese Tabelle nennt d
 | Überschuss: −11.000 / 5.600 / 19.800 € | Nutzen minus laufende Kosten mit CFO-Werten, [kostenrechnung.md](kostenrechnung.md), Abschnitte 2 und 3: 9.677 − 20.723 = −11.046 €; 22.464 − 16.910 = 5.554 €; 35.482 − 15.697 = 19.785 € | E aus G und A |
 | bezahlt nach: nie / 31 / 8 Monaten | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5, Zeile „CFO-Werte“ (nie / 30,6 / 8,4) | E aus G und A |
 | mittlerer Fall ohne Schulungskosten: 16 Monate | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5 (16,1) | E aus G und A |
+| mittlerer Fall mit eigener Schätzung aller Posten: 7 Monate | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5, Zeile „eigene Schätzung“ (6,9) | E aus G und A |
 | nach außen rund 700 bis 1.000 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 4, Zeile „davon extern“ (675 bis 1.000 €) | E aus G und A |
 | n8n und KI: 25 bis 33 € im Monat | [kostenrechnung.md](kostenrechnung.md), Abschnitt 3 | E aus C und A |
 | laufende Kosten: 15.700 bis 20.700 € im Jahr | [kostenrechnung.md](kostenrechnung.md), Abschnitt 3 (15.697 bis 20.723 €, mit CFO-Werten) | E aus G und A |
@@ -47,4 +48,6 @@ Zahlen mit Interview-Code sind im Schreiben selbst belegt. Diese Tabelle nennt d
 | Zahl im Schreiben | Herkunft | Kennung |
 |---|---|---|
 | ganzer Bericht: 720 bis 768 Stunden, 31.000 bis 39.000 € | 320 Berichte × 7,5–8 h × 30 %; davon 60–70 % verkauft × 72 €. [problemkosten.md](problemkosten.md), Korrektur M1 | E aus G |
+| mindestens 20 passende Berichte vor und 20 im Pilot; Zuteilung an das Pilotteam | Mindestzahl der CFO (CFO 1A 1.4). Zuteilung, weil Blanco und ein, zwei PL in 3 Monaten nur rund 18 Berichte schreiben (320 ÷ 9 PL ÷ 4 × 2): [kostenrechnung.md](kostenrechnung.md), Abschnitt 5b | E aus G |
+| „knapp daneben, wird weiter gemessen“ | Drei-Zonen-Regel um 1,8 h (etwa ±0,3 h bei 20 Fällen je Phase, angenommene Streuung 0,5 h): [kostenrechnung.md](kostenrechnung.md), Abschnitt 5b | E aus A |
 | höchstens jeder fünfte Laborbericht, den der Workflow nicht lesen kann | Annahme im mittleren Fall des Rechenblatts (Eingabe „Problemfälle in Oles Teil“: 20 %) | A |
