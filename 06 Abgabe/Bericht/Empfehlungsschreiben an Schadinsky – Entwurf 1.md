@@ -20,7 +20,7 @@ grundlagen:
 
 Sehr geehrter Herr Schadinsky,
 
-Sie haben gefragt, wo KI Ihrem Büro helfen kann. Unsere Antwort: **Starten Sie einen dreimonatigen Pilot für das Teilgutachten Asbest. Den Dauerbetrieb sollten Sie aber erst zusagen, wenn der Pilot misst, dass sich die Einführung in höchstens 18 Monaten bezahlt macht.** Die Gründe stehen unten.
+Sie haben gefragt, wo KI Ihrem Büro helfen kann. Unsere Antwort: **Starten Sie einen dreimonatigen Pilot für das Teilgutachten Asbest. Den Dauerbetrieb sollten Sie aber erst zusagen, wenn der Pilot misst, dass sich die Einführung in höchstens 18 Monaten bezahlt macht.**
 
 ## 1 Das Problem: Ihren Projektleitern fehlt Zeit für Aufträge
 
@@ -55,14 +55,14 @@ Gerechnet ist nach der Regel von Frau von Alexingen: 60 bis 70 % der freien Stun
 
 **Wann sich die Einführung bezahlt macht, gezählt ab dem Dauerbetrieb** (CFO 1B 3.4a):
 - günstiger Fall: nach 8 Monaten
-- mittlerer Fall: nach 31 Monaten. Fallen keine Schulungskosten an, nach 16 Monaten. Mit unserer eigenen Schätzung aller Posten nach 8 Monaten.
+- mittlerer Fall: nach 31 Monaten. Fallen keine Schulungskosten an, nach 16 Monaten. Mit unserer eigenen Schätzung aller Posten nach 7 Monaten.
 - vorsichtiger Fall: nie. Die laufenden Kosten sind höher als der Nutzen.
 
 Ihre Vorgabe sind 12 Monate, höchstens 18 (CFO 1B 3.4b). Mit den Werten von Frau von Alexingen hält sie rechnerisch nur der günstige Fall. Mit 22.000 € Einführung bräuchte auch er 13 Monate. Frau von Alexingen sagt: „Einen Agenten, der sich erst im dritten Jahr trägt, brauchen wir nicht“ (CFO 2B 1.4). Der mittlere Fall liegt mit ihren Werten genau dort. Die 400 freien Stunden (CFO 2B 1.5) schafft er, die 30 % Zeitersparnis nur auf dem Teil, den der Workflow bearbeitet (39 %), nicht auf den ganzen Bericht (19 %).
 
 ## 4 So arbeitet der Workflow
 
-Der Projektleiter wählt im Formular sein Projekt. Dann folgen fünf Schritte:
+Der Projektleiter wählt sein Projekt, dann folgen fünf Schritte:
 1. **Lesen:** Eine KI liest die Werte aus dem Laborbericht, ob PDF, CSV oder Excel. Eine Gegenprobe ohne KI prüft, ob jeder Wert wörtlich im Bericht steht. Problemfälle stuft die KI ein und meldet sie.
 2. **Zuordnen:** Der Workflow verbindet die Werte über Projekt- und Probennummer mit dem Laborauftrag aus bauAV und den Probendaten aus mobiplan. Passt etwas nicht, rät er nicht. Er meldet einen Klärfall.
 3. **Bewerten:** Feste Regeln vergleichen jeden Wert mit den Berliner Grenzwerten, mit Fundstelle.
@@ -82,8 +82,8 @@ Der Workflow darf nur unter diesen Bedingungen laufen:
 - **Daten bleiben in der EU:** Auftragsverarbeitungsvertrag, Verarbeitung in der EU, kein Training mit Ihren Daten (GF 1B 3.4a). Im Test läuft die KI noch über Dienste in den USA. Vor dem Pilot muss sie auf einen Anbieter in der EU umgestellt werden. Welcher, ist noch zu entscheiden.
 - **Vor dem Pilot:** Prüfung durch den Datenschutzberater (GF 1B 3.5), schriftliche Antwort des Versicherers (GF 1B 3.1b) und Zustimmung der Auftraggeber (CFO 1B 3.3).
 - **Festes Kostendach:** Die KI-Kosten müssen hart begrenzt sein (CFO 1C 1.1). Belegt ist das bisher nur bei Mistral.
-- **Baseline:** vier Wochen Zeitaufschreibung vor dem Pilot (CFO 2B 1.2). Sie zählt auch, wie viele Berichte Asbest enthalten und in Berlin liegen.
-- **Ablage:** Der Workflow liest die Projektdaten aus der Microsoft-Cloud. Ihre Projektordner liegen aber noch auf dem Dateiserver (CFO 1B 3.2a). Sie brauchen eine gemeinsame Projektbibliothek in SharePoint.
+- **Messung:** mindestens 20 passende Berichte vor und 20 im Pilot, je mit Prüfzeit (CFO 1A 1.4). Dafür bekommt das Pilotteam die passenden Berichte des Büros. Die Baseline zählt auch, wie viele Berichte Asbest enthalten und in Berlin liegen.
+- **Ablage:** Der Workflow liest aus der Microsoft-Cloud, Ihre Projektordner liegen aber noch auf dem Dateiserver (CFO 1B 3.2a). Sie brauchen eine gemeinsame Projektbibliothek.
 - **Pilot:** drei Monate (CFO 1B 3.5b), nur Berlin, parallel zum normalen Ablauf (CFO 1B 3.4a), mit schriftlichen Abbruchkriterien (GF 1B 3.1a).
 
 ## 6 Ausblick: der ganze Bericht
@@ -98,7 +98,7 @@ Der Workflow liest schon heute alle Parameter mit. Beim Ausbau wird der Agent ge
 - **Ja zum Pilot.** Er bindet rund 14.000 €, fast alles als Arbeitszeit von Herrn Blanco und einem Projektleiter. Er misst, was wir heute nur schätzen können.
 - **Vor dem Start:** ein Lauf durch die ganze Kette, EU-Anbieter mit Kostendach, Baseline. Danach prüft Herr Blanco den Ablauf an fünf anonymisierten Altprojekten, innerhalb der eingeplanten Pilotstunden.
 - **Dauerbetrieb nur, wenn der Pilot zeigt:**
-  - Payback höchstens 18 Monate nach Ihren Regeln. Dafür braucht es rund 1,8 Stunden Ersparnis je Bericht, Prüfung eingerechnet. 1,5 Stunden reichen nur, wenn Schulung und Weiterentwicklung höchstens rund 1.100 € im Jahr kosten.
+  - Payback höchstens 18 Monate nach Ihren Regeln. Dafür braucht es rund 1,8 Stunden Ersparnis je Bericht, Prüfung eingerechnet. 1,5 Stunden reichen nur, wenn Schulung und Weiterentwicklung höchstens rund 1.100 € im Jahr kosten. Liegt das Ergebnis knapp daneben, wird weiter gemessen.
   - mindestens 400 freie Stunden im Jahr und 30 % Zeitersparnis. Worauf sich die 30 % beziehen, legen Sie vor dem Pilot fest.
   - keine höhere Fehlerquote (CFO 2B 1.5): kein falscher Wert unmarkiert bis zur Freigabe, nicht mehr Korrekturen als heute.
   - höchstens jeder fünfte Laborbericht ein Problemfall.
@@ -110,7 +110,7 @@ Mit freundlichen Grüßen
 
 Gruppe 1B
 
-**Zum Nachlesen:** Kostenrechnung mit Rechenblatt, Überblick über den Workflow, Konzept für den Dauerbetrieb, Problemkosten (Anhang bzw. Projektablage).
+**Zum Nachlesen:** Kostenrechnung, Testprotokolle, Workflow, Dauerbetrieb, Problemkosten (Anhang).
 
 <!-- Ende des Schreibens. Alles darunter ist Arbeitsnotiz und zählt nicht mit. -->
 
@@ -139,6 +139,7 @@ Gruppe 1B
 - S2 Go-Schwelle: an Payback ≤ 18 Monate gekoppelt, mit 1,8 h bzw. 1,5 h bei Schulung ≤ 1.100 €.
 - S3 Qualität: Fehlerquote und unmarkiert falsche Werte im Fazit.
 - M1 22.000 € erklärt; M2 Testzahlen mit Rahmen; M3 Grundgesamtheit genannt; M4 Asbest-Anteil als eher hoch markiert; M5 EU-Anbieter offen; M6 nicht bezifferte Posten genannt; M7 Ausbau brutto; L1–L3, L5, L7–L9, L12.
+- 16.12.: Messung in Abschnitt 5 (je 20 passende Berichte vorher und im Pilot, Zuteilung an das Pilotteam) und Unsicherheitszone in Abschnitt 7 ergänzt; Begründung in [[Kostenrechnung Team-Workflow]] Abschnitt 5b (Diskussion mit Codex).
 - 16.12.: Rückwärtstest mit fünf Altprojekten in Abschnitt 7 ergänzt (Diskussion mit Codex, GPT-6.3-Astra; Begründung in [[Kostenrechnung Team-Workflow]] Abschnitt 4).
 - Codex: Kontrolle durch Blanco; Pilot 3 Monate im Rechenblatt; Überschuss in der Tabelle; „sicher“ ersetzt; zweite Prüfung nach 6–12 Monaten.
 

@@ -2,7 +2,7 @@
 typ: business-case
 tags: [kosten, business-case, poc, payback, eu-hosting]
 stand: 2026-12-15
-status: Entwurf, Neufassung 15.12. (ersetzt die reine Werkzeugrechnung vom 14.12.); nach Prüfung 15.12. (Prüfer, CFO-Sicht, Codex) nachgebessert; 16.12. Rückwärtstest ergänzt
+status: Entwurf, Neufassung 15.12. (ersetzt die reine Werkzeugrechnung vom 14.12.); nach Prüfung 15.12. (Prüfer, CFO-Sicht, Codex) nachgebessert; 16.12. Rückwärtstest und Messdesign ergänzt
 ---
 
 # Kostenrechnung Team-Workflow
@@ -13,7 +13,7 @@ Bezug: Auftragsschritt 3, PoC betriebswirtschaftlich prüfen. Gerechnet ist der 
 
 ## Kurz gesagt
 
-**Der Workflow kann sich rechnen, aber nur im mittleren oder günstigen Fall, und nur, wenn die Schulungskosten deutlich unter der Obergrenze der CFO bleiben.** Im mittleren Fall hat sich die Einführung nach 16 Monaten bezahlt gemacht, wenn keine Schulungskosten anfallen. Setzt man die Obergrenze der CFO für Schulung voll an, sind es 31 Monate. Mit unserer eigenen Schätzung aller Posten sind es 8 Monate. Die CFO sagt selbst: „Einen Agenten, der sich erst im dritten Jahr trägt, brauchen wir nicht“ (CFO 2B 1.4).
+**Der Workflow kann sich rechnen, aber nur im mittleren oder günstigen Fall, und nur, wenn die Schulungskosten deutlich unter der Obergrenze der CFO bleiben.** Im mittleren Fall hat sich die Einführung nach 16 Monaten bezahlt gemacht, wenn keine Schulungskosten anfallen. Setzt man die Obergrenze der CFO für Schulung voll an, sind es 31 Monate. Mit unserer eigenen Schätzung aller Posten sind es 7 Monate. Die CFO sagt selbst: „Einen Agenten, der sich erst im dritten Jahr trägt, brauchen wir nicht“ (CFO 2B 1.4).
 
 **Der größte Kostenblock ist Arbeitszeit, nicht Software.** Die Einführung besteht zu rund 90 % aus Stunden von Blanco und den Projektleitern. Die Werkzeuge (n8n und KI) kosten nur 25 bis 33 € im Monat.
 
@@ -117,14 +117,14 @@ Kontrolle und Pflege können sich überschneiden, denn die Freigabe von Regelän
 
 **Einweisung:** Gerechnet sind alle 9 PL. Im Pilot ist das nur das Pilotteam (Blanco plus ein, zwei PL, GF 2B 1.4a), die übrigen werden vor dem Dauerbetrieb eingewiesen. Beides gehört zur Einführung.
 - **Die CFO setzt dafür 200 Stunden an** (G, CFO 1B 3.4d), je zur Hälfte Blanco und PL. Das sind 12.500 €.
-- **Unsere Schätzung liegt bei 66 bis 141 Stunden, im Mittel 101** (A). Unser Workflow ist nicht kompliziert: Er füllt einen Teil des Berichts, das Urteil bleibt beim PL.
+- **Unsere Schätzung liegt bei 56 bis 116 Stunden, im Mittel 83** (A). Gerechnet sind 20 bis 40 gemessene Pilotberichte, nicht alle Berichte im Quartal (siehe Abschnitt 5b). Unser Workflow ist nicht kompliziert: Er füllt einen Teil des Berichts, das Urteil bleibt beim PL.
 
 **Die übrigen Posten sind klein:** Installation durch Blanco 10 bis 15 h (A), Prüfung durch den Datenschutzberater 600 bis 900 € (G, GF 1B 3.5), Werkzeuge im Pilot rund 75 bis 100 € (3 Monate).
 
 | Einführung I | vorsichtig | mittel | günstig |
 |---|---|---|---|
 | mit 200 Pilotstunden (CFO) | 14.475 € | 14.144 € | 13.825 € |
-| mit eigenen Pilotstunden | 10.788 € | 7.951 € | 5.440 € |
+| mit eigenen Pilotstunden | 9.225 € | 6.832 € | 4.815 € |
 | davon extern | 1.000 € | 832 € | 675 € |
 
 Extern fallen höchstens rund 1.000 € an. Die Grenze der CFO von 10.000 € (CFO 1A 1.1) wird weit unterschritten. **Nicht eingerechnet** sind die Umstellung der KI auf EU-Anbieter, der Umzug der Projektordner nach SharePoint, das Einholen der Zustimmungen und die Reparatur der Schnittstellen bis zum ersten Lauf der ganzen Kette. Die 10–15 Installationsstunden sind deshalb schwach abgesichert.
@@ -137,12 +137,12 @@ Ziel der CFO: Payback nach 12 Monaten, höchstens 18 (CFO 1A 1.1, CFO 1B 3.4b).
 |---|---|---|---|
 | **CFO-Werte** (200 h, Betreuung 3.000 €, Schulung 5.000 €) | nie | 30,6 | 8,4 |
 | CFO-Werte, falls keine Schulung anfällt | nie | 16,1 | 6,7 |
-| **eigene Schätzung** | nie | 8,1 | 2,4 |
+| **eigene Schätzung** | nie | 6,9 | 2,2 |
 | zum Vergleich: 22.000 € als Einführung | nie | 47,5 | 13,3 |
 
 **So liest man die Tabelle:**
 - **Im günstigen Fall** hält der Workflow die 12 Monate in jeder Rechnung, außer mit den vollen 22.000 €.
-- **Im mittleren Fall** entscheidet die Schulung. Mit der vollen Obergrenze von 5.000 € im Jahr bleibt nur ein Überschuss von rund 460 € im Monat, und der Payback liegt bei 31 Monaten. Ohne Schulungskosten sind es 16 Monate, also innerhalb der 18. Mit unserer Schätzung von rund 900 € sind es 8 Monate. 18 Monate hält der mittlere Fall mit CFO-Werten nur, wenn Schulung und Weiterentwicklung höchstens rund 1.100 € im Jahr kosten.
+- **Im mittleren Fall** entscheidet die Schulung. Mit der vollen Obergrenze von 5.000 € im Jahr bleibt nur ein Überschuss von rund 460 € im Monat, und der Payback liegt bei 31 Monaten. Ohne Schulungskosten sind es 16 Monate, also innerhalb der 18. Mit unserer eigenen Schätzung aller Posten sind es 7 Monate. 18 Monate hält der mittlere Fall mit CFO-Werten nur, wenn Schulung und Weiterentwicklung höchstens rund 1.100 € im Jahr kosten.
 - **Im vorsichtigen Fall** gibt es keinen Payback. Die laufenden Kosten sind höher als der Nutzen, egal wie günstig die Einführung ist.
 
 **Die Pilotstunden sind der zweite Hebel.** Mit CFO-Werten ohne Schulung hält der mittlere Fall die 12 Monate, wenn der Pilot höchstens rund 140 Stunden braucht (genau 143 h). Unsere Schätzung von 100 Stunden liegt darunter.
@@ -157,6 +157,32 @@ Was muss der Pilot messen, damit der Dauerbetrieb die Vorgabe hält? Gerechnet m
 Dazu kommen Bedingungen ohne Geld: keine höhere Fehlerquote und keine zusätzlichen Haftungsrisiken (CFO 2B 1.5), kein unmarkiert falscher Wert bis zur Freigabe (GF 1B 3.1a).
 
 **Grundgesamtheit:** Gerechnet ist, als hätten alle 320 Berichte einen Asbest-Teil und lägen in Berlin. Beides ist nicht gezählt ([[Widersprüche & Datenlücken]] UA24, UA25). Bei 1,5 Stunden reichen 267 passende Berichte für 400 Stunden. Die Baseline soll beides zählen.
+
+## 5b. Wie der Pilot misst (Ergänzung 16.12., nach Diskussion mit Codex)
+
+Die CFO will die Zeit an „mindestens 20 bis 30 echten Vorgängen“ messen, vorher und im Pilot, Prüfung und Korrektur eingerechnet (CFO 1A 1.4). Daraus folgen drei getrennte Stichproben:
+
+| Stufe | Fälle | Zweck |
+|---|---|---|
+| Baseline | mindestens 20 passende Berichte | Zeit vorher. Start 4 Wochen vor dem Pilot (CFO 2B 1.2), verlängern, bis 20 erreicht sind |
+| Rückwärtstest | 5 Altprojekte, davon 2 schwierige | Freigabetor, misst keine Zeit (Abschnitt 4) |
+| Live-Pilot | mindestens 20, Ziel 30–40 passende Berichte | Zeit nachher, Korrekturen, Problemfälle |
+
+„Passend“ heißt: Berlin, mit Asbest-Teil. Gemessen werden alle Arbeitsschritte, die der Workflow berührt, mit Prüfung, Korrektur und Nacharbeit, nicht nur der Asbest-Teil. Jeder Projektleiter wird mit sich selbst verglichen, vorher gegen nachher. Ein zweiter Projektleiter, der denselben Bericht noch einmal schreibt, wäre genauer, verdoppelt aber die Arbeit und reißt die Grenze von einem Tag pro Woche je Beteiligtem (GF 2B 1.4a).
+
+**Die 20 Fälle sind nur mit Zuteilung erreichbar.** 320 Berichte im Jahr (CFO 1B 3.1) bei rund 9 Projektleitern sind etwa 9 Berichte je Projektleiter im Quartal. Das Pilotteam aus Blanco und ein, zwei Projektleitern (GF 2B 1.4a) schreibt in drei Monaten also nur rund 18 Berichte, davon nicht alle passend. Deshalb werden passende Berichte aus dem ganzen Büro dem Pilotteam zugeteilt. Dann reichen 20 Fälle, wenn mindestens jeder vierte Bericht passt (E aus G und A). Bei der Baseline gilt dasselbe: Vier Wochen bei drei, vier Mitarbeitern (CFO 1C 1.3) ergeben nur 8 bis 11 Berichte. Sie läuft deshalb über alle Projektleiter oder länger ([[Widersprüche & Datenlücken]]).
+
+**Freigabetor nach den fünf Altprojekten:** kein unmarkierter falscher Wert, keine falsche Zuordnung, richtiger Stand der Grenzwerttabelle mit Quelle, fehlende Pflichtdaten sperren den Entwurf, widersprüchliche Befunde stehen auf der Prüfliste. Sonst nachbessern und mit neuen Fällen erneut testen.
+
+**Entscheidung nach drei Zonen.** 20 Fälle trennen 1,5 von 1,8 Stunden nicht sicher. Je nach Streuung bräuchte das 30 bis 90 Fälle je Phase (Annahme Reststreuung 0,4–0,7 h, E). Deshalb gilt um die Schwelle von 1,8 h (Abschnitt 5a):
+
+| gemessene Ersparnis je Bericht | Entscheidung |
+|---|---|
+| ab etwa 2,1 h | Go, wenn die übrigen Kriterien erfüllt sind |
+| etwa 1,5 bis 2,1 h | unsicher: bis Pilotende weitermessen, sonst Dauerbetrieb zurückstellen |
+| unter etwa 1,5 h | No-Go |
+
+Die Grenzen sind ±0,3 h um 1,8 h bei 20 Fällen je Phase und 0,5 h Reststreuung (A). Die genauen Werte folgen aus der Streuung, die die Baseline misst. Für die Problemquote („höchstens jeder fünfte Laborbericht“) reichen 40 Laborberichte nur für eine grobe Aussage: 8 von 40 heißt 9 bis 36 %.
 
 ## 6. Gegen die Vorgaben der CFO
 
