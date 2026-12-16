@@ -14,7 +14,8 @@ o=run('projektordner.js',it([{name:'F00-SIM',id:'P0',folder:{}},{name:'readme.tx
 ok(o.length===1&&o[0].json.projekt==='F00-SIM','projektordner');
 o=run('unterordner.js',it([{name:'bauAV',id:'B0',folder:{},parentReference:{id:'P0'}},{name:'laborberichte',id:'L0',folder:{},parentReference:{id:'P0'}},{name:'mobiplan',id:'M0',folder:{},parentReference:{id:'P0'}}]),$);
 ok(o.length===2&&o[1].json.art==='laborberichte','unterordner');
-o=run('dateien.js',it([{name:'bauAV_Laborauftraege.csv',id:'f1',parentReference:{id:'B0'}},{name:'bauAV_Auftragsdaten.xlsx',id:'f2',parentReference:{id:'B0'}},{name:'F00-SIM_laborwerte.csv',id:'f3',parentReference:{id:'L0'}},{name:'testdaten_flo.pdf',id:'f4',parentReference:{id:'L0'}}]),$);
+// 15.12. (Vorgabe Ole): Flos Laborauftragsliste heißt Laborauftraege.csv (Projekte 2026-0043/0046/0047, F00-SIM).
+o=run('dateien.js',it([{name:'Laborauftraege.csv',id:'f1',parentReference:{id:'B0'}},{name:'Auftragsdaten.xlsx',id:'f2',parentReference:{id:'B0'}},{name:'laborwerte.csv',id:'f3',parentReference:{id:'L0'}},{name:'testdaten_flo.pdf',id:'f4',parentReference:{id:'L0'}}]),$);
 ok(o.length===2&&o[0].json.typ==='auftraege'&&o[1].json.typ==='werte','dateien '+JSON.stringify(o));
 o=run('dateien.js',it([]),$);ok(o[0].json.leer,'leer');
 // R4-03: Fehler beim Öffnen eines Ordners wird zum Sperr-Eintrag, nicht still verworfen

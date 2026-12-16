@@ -15,6 +15,9 @@ const FASERN = /chrysotil|amosit|krokydolith|tremolit|aktinolith?|anthophyllit/g
 const flach = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 // Faserarten so, wie sie im Wert stehen („Chrysotil“, „Aktinolit“), mehrere mit Komma getrennt.
 const fasern = roh => [...new Set(roh.match(FASERN) ?? [])].join(', ') || null;
+// 15.12. (Lauf 64): Parameter, unter dem ein Labor nur die Faserart nennt (eigene Spalte „Faserart“).
+// „Asbest Faserart“ gehört nicht dazu, die Zeile fasst „Zuordnen und eintragen“ schon mit dem Asbestwert zusammen.
+const NUR_FASER = /^(faser(art|typ)(en)?|asbestart(en)?)$/i;
 // Medium laut Datenvertrag: nur feststoff, eluat oder luft. Alles andere im Feld „medium“ ist Material oder Bezug.
 const mediumLabor = s => (/feststoff/i.test(s) ? 'feststoff' : /eluat/i.test(s) ? 'eluat' : /luft/i.test(s) ? 'luft' : null);
 // Bezug laut Datenvertrag: OS, TS oder leer. Trockenmasse (TM) ist dasselbe wie Trockensubstanz (TS).
@@ -223,8 +226,9 @@ return $input.all().map((item, i) => {
     return greift ? false : null;
   }
 
-  let nichtGefunden = 0;
-  const messungen = alle.map(m => {
+  const nichtDa = new Set();                                 // Messungen, deren Wert nicht bei der Probe steht
+  const faserSteht = (probe, f) => f.split(', ').every(x => bloecke(probe).some(b => steht(b, x)));
+  let messungen = alle.map(m => {
     const probe = flach(m.probe), parameter = flach(m.parameter), wert_roh = flach(m.wert_roh);
     const einheitRoh = flach(m.einheit);
     const [wert_art, wert_zahl, zusatz] = wertArt(wert_roh, stil);
@@ -233,36 +237,61 @@ return $input.all().map((item, i) => {
     // Ob ein unklarer Wert stört, entscheidet „Zuordnen und eintragen“ (eine Zusatzzeile wie „Faserart Chrysotil“ stört nicht).
     const zeile = [];
     const gefunden = matrixPasst(probe, parameter, wert_roh) ?? bloecke(probe).some(b => passt(b, probe, parameter, wert_roh));
-    if (!gefunden) { zeile.push(`Wert ${wert_roh} zu ${wo} steht so nicht bei dieser Probe im Dokument`); nichtGefunden++; }
+    if (!gefunden) zeile.push(`Wert ${wert_roh} zu ${wo} steht so nicht bei dieser Probe im Dokument`);
     const istIndex = /\bKI\b|index/i.test(parameter) || /^KI\b/i.test(wert_roh); // KMF-Kanzerogenitätsindex hat keine Einheit
     const brauchtEinheit = ['zahl', 'kleiner_bg', 'groesser'].includes(wert_art) && !istIndex;
     if (brauchtEinheit && !einheitRoh) zeile.push(`Einheit fehlt zu ${wo}`);
     if (einheitRoh && !/^[-–]$/.test(einheitRoh) && !einheitSteht(voll, einheitRoh)) zeile.push(`Einheit ${einheitRoh} zu ${wo} steht nicht im Dokument`);
     const bgRoh = flach(m.bestimmungsgrenze);
     let bg = wert_art === 'kleiner_bg' ? wert_zahl : null;
+    let bgBasis = wert_art === 'kleiner_bg' && wert_zahl != null ? wert_roh : null; // Schreibweise im Dokument, für bg in der Datei
     if (bgRoh) {
       const bgZahl = (bgRoh.replace(/^[<≤]\s*/, '').match(/^\d[\d.,]*\d|^\d/) ?? [''])[0]; // „0,5 mg/kg“ -> „0,5“
       const z = zahl(bgZahl, stil);
+      bgBasis = null;
       if (!steht(voll, bgZahl || bgRoh)) zeile.push(`Bestimmungsgrenze ${bgRoh} zu ${wo} steht nicht im Dokument`);
-      else if (z && !z.mehrdeutig) bg = z.z;
+      else { bgBasis = bgRoh; if (z && !z.mehrdeutig) bg = z.z; }
     }
     const mediumRoh = flach(m.medium), medium_labor = mediumLabor(mediumRoh);
     // Bezug: eigenes Feld, sonst ein Bezug im Feld „medium“, sonst das Kürzel hinter der Einheit („mg/kg TS“).
     const bezug = bezugNorm(flach(m.bezug)) ?? bezugNorm(mediumRoh) ?? bezugNorm((einheitRoh.match(/ (TS|TM|OS)$/i) ?? [null, ''])[1]);
+    // 15.12. (Vorgabe Ole): In der Datei steht die BG wie in Flos Muster als Text mit Einheit und Bezug, z. B. „100 mg/kg OS“.
+    // Ohne eigene BG gilt bei „< x“ der Wert x. bg bleibt intern eine Zahl.
+    let bg_text = bgBasis ? bgBasis.replace(/^[<≤]\s*/, '').trim() : null;
+    if (bg_text && /^\d[\d.,]*$/.test(bg_text) && einheitRoh && !/^[-–]$/.test(einheitRoh)) bg_text += ' ' + einheitRoh;
+    if (bg_text && bezug && !new RegExp(`\\b${bezug}$`, 'i').test(bg_text)) bg_text += ' ' + bezug;
     const istAsbest = /asbest/i.test(parameter);
     // Verfahren nur, wenn es so im Dokument steht. Sonst aus dem Parameter, sonst leer.
     const verfahrenKi = flach(m.verfahren);
-    return {
+    // 15.12.: Faserart aus eigener Spalte liefert die KI im Feld „faserart“. Übernommen wird sie nur, wenn sie bei dieser Probe steht.
+    const faserKiRoh = flach(m.faserart), faserKi = faserKiRoh ? fasern(faserKiRoh) ?? faserKiRoh : null;
+    let faserart = zusatz.faserart ?? null;
+    if (faserKi && faserSteht(probe, faserKi)) faserart = [...new Set([faserart, faserKi].filter(Boolean).flatMap(f => f.split(', ')))].join(', ');
+    else if (faserKi) zeile.push(`Faserart ${faserKiRoh} zu ${wo} steht nicht bei dieser Probe im Dokument`);
+    const o = {
       probe, parameter, wert_roh, wert_art, wert_zahl,
       einheit: einheitRoh || '–', labornummer: m.labornummer ?? null, seite: m.seite ?? null,
-      medium_labor, material: flach(m.material) || (medium_labor || bezugNorm(mediumRoh) ? null : mediumRoh || null), bezug, bg,
-      faserart: zusatz.faserart ?? null, gehaltsklasse: zusatz.gehaltsklasse ?? null,
+      medium_labor, material: flach(m.material) || (medium_labor || bezugNorm(mediumRoh) ? null : mediumRoh || null), bezug, bg, bg_text,
+      faserart, gehaltsklasse: zusatz.gehaltsklasse ?? null,
       asbest_befund: istAsbest ? asbestBefund(wert_art) : null,
       verfahren_labor: (verfahrenKi && steht(voll, verfahrenKi) ? verfahrenKi : null) ?? verfahrenAus(parameter),
       befund_ki: befundNorm(m.befund), unklar_grund: wert_art === 'unklar' ? (zusatz.grund ?? 'Wert nicht deutbar') : null,
       probleme: zeile,
     };
+    if (!gefunden) nichtDa.add(o);
+    return o;
   });
+  // 15.12. (Lauf 64): Hat die KI die Faserart doch als eigene Messung „Faserart“ geliefert, gehört sie zur Asbest-Messung
+  // derselben Probe. Sie geht darin auf, wenn die Faserart bei dieser Probe im Dokument steht. Sonst bleibt die Zeile mit ihrem Problem.
+  messungen = messungen.filter(x => {
+    if (!NUR_FASER.test(x.parameter)) return true;
+    const f = fasern(x.wert_roh);
+    const a = messungen.find(m => m.probe === x.probe && /asbest/i.test(m.parameter) && !NUR_FASER.test(m.parameter));
+    if (!a || !f || !faserSteht(x.probe, f)) return true;
+    a.faserart = [...new Set([a.faserart, f].filter(Boolean).flatMap(s => s.split(', ')))].join(', ');
+    return false;
+  });
+  const nichtGefunden = messungen.filter(m => nichtDa.has(m)).length;
   if (messungen.length === 0) probleme.push('Keine Messwerte erkannt');
   // Steht die Mehrzahl der Werte nicht im Dokument, hat die KI falsch gelesen (oder ein anderes Dokument): ganzer Bericht an einen Menschen.
   if (messungen.length && nichtGefunden * 2 > messungen.length)

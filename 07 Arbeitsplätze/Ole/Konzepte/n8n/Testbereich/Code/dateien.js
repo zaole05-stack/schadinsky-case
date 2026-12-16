@@ -1,4 +1,4 @@
-// Dateien wählen: aus bauAV die Laborauftragsliste, aus laborberichte unsere bisherige Ergebnis-CSV des Projekts.
+// Dateien wählen: aus bauAV die Laborauftragsliste (15.12.: Flos Datei heißt Laborauftraege.csv), aus laborberichte die Ergebnis-CSV „laborwerte.csv“ (15.12.: Flos Dateiname, damit nur eine CSV im Ordner liegt).
 const ordner = new Map($('Unterordner merken').all().filter(i => i.json.id).map(i => [i.json.id, i.json]));
 const out = [];
 $input.all().forEach((item, i) => {
@@ -15,7 +15,7 @@ $input.all().forEach((item, i) => {
   const o = ordner.get(j.parentReference?.id) ?? $('Unterordner merken').itemMatching(i)?.json;
   if (!o) return;
   const name = j.name.toLowerCase();
-  if (o.art === 'bauAV' && name === 'bauav_laborauftraege.csv') out.push({ json: { projekt: o.projekt, typ: 'auftraege', id: j.id } });
-  if (o.art === 'laborberichte' && name === (o.projekt + '_laborwerte.csv').toLowerCase()) out.push({ json: { projekt: o.projekt, typ: 'werte', id: j.id, groesse: j.size ?? null } });
+  if (o.art === 'bauAV' && name === 'laborauftraege.csv') out.push({ json: { projekt: o.projekt, typ: 'auftraege', id: j.id } });
+  if (o.art === 'laborberichte' && name === 'laborwerte.csv') out.push({ json: { projekt: o.projekt, typ: 'werte', id: j.id, groesse: j.size ?? null } });
 });
 return out.length ? out : [{ json: { leer: true } }];

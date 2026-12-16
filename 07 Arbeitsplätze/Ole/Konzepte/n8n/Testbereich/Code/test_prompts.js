@@ -48,7 +48,8 @@ ok(pdf.includes(K5) && ki.includes(K5), 'K5 Schutzsatz in beiden Prompts');
 
 // Beispiele dürfen keine Werte aus den Testberichten enthalten
 const fx = path.join(__dirname, '..', 'fixtures');
-const berichte = fs.readdirSync(fx).map(f => fs.readFileSync(path.join(fx, f), 'utf8')).join('\n');
+// Nur Dateien direkt im Ordner (Unterordner wie 2026-0047 sind Testablagen für OneDrive).
+const berichte = fs.readdirSync(fx).filter(f => fs.statSync(path.join(fx, f)).isFile()).map(f => fs.readFileSync(path.join(fx, f), 'utf8')).join('\n');
 const quellen = [regeln, pdf, ki, lies('schema_ki.json'), bew].join('\n');
 const beispiele = [...quellen.matchAll(/Beispiel:[^\n]*|z\. B\. [^"\n)]*/g)].map(m => m[0]);
 // Diese Wörter stehen auch in den Testberichten, sind aber keine Werte (Beschriftung, allgemeine Wörter).
@@ -75,5 +76,15 @@ const k7 = regel(/befund/);
 ok(/nachgewiesen/.test(k7) && /nicht_nachgewiesen/.test(k7) && /unklar/.test(k7) && /Beispiel:/.test(k7), 'K7 Regel zu befund mit den drei Werten und Beispiel');
 ok(!!schema.properties.messungen.items.properties.befund, 'K7 Schema hat das Feld befund');
 ok(/"befund"/.test(pdf), 'K7 JSON-Vorlage im PDF-Prompt enthält befund');
+
+// K8 (15.12., Lauf 64): Faserart aus eigener Spalte an die Asbest-Messung, Befund bei Asbest auch mit Messzahl
+const k8 = regel(/Faserart/);
+ok(/eigene[nr]? Spalte/.test(regeln) && /Feld faserart/.test(regeln) && /kein eigener Eintrag/.test(regeln), 'K8 Regel: Faserart aus eigener Spalte ins Feld faserart, kein eigener Eintrag');
+ok(/Asbest/.test(k7) && /auch mit Messzahl|auch bei Messzahl/.test(k7) && /Beispiel:/.test(k7), 'K8 befund bei Asbest auch mit Messzahl, mit Beispiel: ' + k7);
+const sItem = schema.properties.messungen.items.properties;
+ok(!!sItem.faserart && /Faserart/.test(sItem.faserart.description), 'K8 Schema hat das Feld faserart');
+ok(/Asbest/.test(sItem.befund.description) && !/^Nur bei qualitativen/.test(sItem.befund.description), 'K8 Schema-Beschreibung befund nennt Asbest auch mit Messzahl: ' + sItem.befund.description);
+ok(pdfForm.includes('"faserart": ' + JSON.stringify(sItem.faserart?.description ?? '')) && pdfForm.includes('"befund": ' + JSON.stringify(sItem.befund.description)),
+  'K8 PDF-Vorlage beschreibt faserart und befund wie das Schema');
 
 console.log(`FEHLER: ${fehler}`);

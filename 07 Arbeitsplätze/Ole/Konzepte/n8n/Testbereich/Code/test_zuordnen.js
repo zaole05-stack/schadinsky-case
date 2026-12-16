@@ -36,7 +36,7 @@ const ok = (c, t) => { if (!c) { fehler++; console.log('FEHLER:', t); } };
 let out = lauf([bericht()]);
 ok(out.length === 1 && out[0].json.art === 'projekt' && out[0].json.projektnummer === 'F00-SIM', 'Zuordnung F00 über Projektnummer');
 ok(out[0].json.ausstehend === 2, 'Soll-Ist: P-030 PAK und P-031 Asbest ausstehend');
-ok(out[0].json.ordner_id === 'ORD-F00' && out[0].json.datei_name === 'F00-SIM_laborwerte.csv', 'Ablageordner und Dateiname');
+ok(out[0].json.ordner_id === 'ORD-F00' && out[0].json.datei_name === 'laborwerte.csv', 'Ablageordner und Dateiname');
 const csvZeilen = out[0].json.csv_voll.trim().split('\n');
 ok(csvZeilen.length === 5 && csvZeilen.filter(z => z.includes(',ausstehend,')).length === 2, 'Kopf + 2 Werte + 2 ausstehend');
 ok(csvZeilen[2].includes('"3,1"') && csvZeilen[2].includes('SIM-LA-B') && csvZeilen[2].includes('pak_16'), 'Komma im Wert gequotet, Laborauftrag und Code aus bauAV: ' + csvZeilen[2]);

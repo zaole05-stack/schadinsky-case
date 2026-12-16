@@ -1,12 +1,13 @@
 // Zuordnen und eintragen (Projektordner-Struktur):
-// Projekte/<projekt>/bauAV/bauAV_Laborauftraege.csv  -> welche Proben zu welchem Projekt gehören (nur lesen, Flos Datei)
-// Projekte/<projekt>/laborberichte/<projekt>_laborwerte.csv -> unser Ergebnis, je Projekt eine Datei, wird fortgeschrieben
+// Projekte/<projekt>/bauAV/Laborauftraege.csv  -> welche Proben zu welchem Projekt gehören (nur lesen, Flos Datei)
+// Projekte/<projekt>/laborberichte/laborwerte.csv -> unser Ergebnis, je Projekt eine Datei, wird fortgeschrieben
+// (15.12.: Flos Dateiname. Flos Gesamtworkflow erwartet dort genau eine CSV; vorhandene Zeilen bleiben stehen.)
 // Manuell abgelegte Berichte bringen ihr Projekt aus dem Ordnerpfad mit. Mail-Berichte werden über die Proben zugeordnet.
 // Stand 10.12. (Analyse): Soll-Ist mit „ausstehend“, Hinweis bei nicht beauftragten Werten, Einheit gegen Soll,
 // Korrekturberichte, PCB 6/7 genau, Probennamen P7/P07/25-0412-P07, kein Überschreiben bei unlesbarer Datei.
 // Nachtrag 10.12. abends (BL 1B 3.4b): Das Projekt kommt aus der Projektnummer im Bericht (Kundenreferenz) oder vor der Probe.
 // Die Proben sind nur die Gegenprobe. Ohne Projektnummer geht der Bericht an einen Menschen, es wird nicht geraten.
-// Die Auftragsnummer des Labors wird gespeichert, aber nicht zum Zuordnen genutzt (sie steht nicht in bauAV).
+// Die Auftragsnummer des Labors wird gespeichert, aber nicht zum Zuordnen genutzt (seit 15.12. steht sie in Flos Laborauftraege.csv, noch ungenutzt).
 // Nachtrag 10.12.: Projekt nur, wenn alle Proben passen. Projektnummer vor der Probe und projekt_referenz zählen zuerst,
 // bei gleichen Probennummern entscheiden die Parameter, sonst Problem mit Kandidatenliste. Neue Spalte material.
 // 13.12. Datenvertrag Team-PoC (Stand 10.12., Abschnitte D, F, H): Status vollstaendig/ausstehend/klaerung mit klaerung_grund,
@@ -23,8 +24,12 @@ const SPALTEN = ['projekt_id', 'pruefbericht_nr', 'labor', 'labor_auftragsnummer
 // weiter als csv_voll im Ausgang des Knotens (für Prüfung und Tests), gespeichert wird sie nicht.
 // 14.12. abends: Hinter den 8 Spalten stehen einheit, status und klaerung_grund. Ohne sie wurde beim nächsten Lauf
 // jede Zeile mit Wert „vollstaendig“ und eine offene Klärung ging verloren (Durchlauftest, Projekt 2026-0412).
-const AUSGABE = ['projekt_id', 'pruefbericht_nr', 'labor_auftragsnummer', 'probe', 'parameter_code', 'wert_roh', 'asbest_befund', 'datei',
-  'einheit', 'status', 'klaerung_grund'];
+// 15.12. (Vorgabe Ole): Die Datei hat genau Flos Format (Muster 2026-0043_laborwerte_Muster_Ole.csv, Gesamtworkflow v1.0,
+// Knoten „Spalten und Projekt prüfen“): 27 Spalten in dieser Reihenfolge. Werte siehe fuerDatei().
+const AUSGABE = ['projekt_id', 'labor_auftragsnummer', 'probe', 'pruefbericht_nr', 'labor', 'labornummer', 'parameter_code',
+  'wert_roh', 'wert_art', 'wert_zahl', 'einheit', 'asbest_befund', 'faserart', 'gehaltsklasse', 'medium_labor', 'bezug', 'bg',
+  'verfahren_labor', 'seite', 'pruefbericht_datum', 'eingang', 'datei', 'version', 'ersetzt_pruefbericht_nr', 'bericht_status',
+  'status', 'klaerung_grund'];
 
 // Runde 4 (Si4): Ein Feld, das mit =, +, @, Tab oder CR beginnt, würde Excel als Formel lesen. Davor kommt ein Hochkomma.
 // Ein „-“ am Anfang nur, wenn keine Zahl folgt („-0,5“ bleibt eine Zahl, ein einzelnes „-“ bleibt „keine Einheit“).
@@ -204,6 +209,10 @@ function befund(teile, auftrag) {
       : negativ ? 'nicht_nachgewiesen' : positiv ? 'nachgewiesen' : 'unklar';
     const ki = teile.map(t => t.befund_ki).find(b => b && b !== 'unklar') ?? null;
     if (text === 'widerspruch') { asbest_befund = 'unklar'; gruende.push('Widerspruch im Bericht: nicht nachgewiesen, aber Faserart oder Gehalt genannt'); }
+    // 15.12. (Flos Muster 2026-0047): Asbest als Zahl („250“ mg/kg) ist ein Nachweis, wenn die Zahl größer 0 ist,
+    // eine Faserart genannt ist und die KI ebenfalls „nachgewiesen“ sagt. Fehlt eins davon, bleibt es Klärung.
+    else if (text === 'unklar' && ki === 'nachgewiesen' && (fasern.length > 0 || haupt.faserart)
+      && haupt.wert_art === 'zahl' && Number(haupt.wert_zahl) > 0) asbest_befund = 'nachgewiesen';
     else if (text === 'unklar') { asbest_befund = 'unklar'; gruende.push(ki ? `Asbest-Befund unklar, KI schlägt ${ki} vor, bitte bestätigen` : 'Asbest-Befund unklar'); }
     else if (ki && ki !== text) { asbest_befund = 'unklar'; gruende.push(`KI deutet ${ki}, der Text ergibt ${text}`); }
     else asbest_befund = text;
@@ -213,8 +222,22 @@ function befund(teile, auftrag) {
 
 const csv = (liste, spalten = SPALTEN) => [spalten.join(','), ...liste.map(z => spalten.map(k => csvFeld(z[k])).join(','))].join('\n') + '\n';
 // Nicht beauftragter Wert hat keinen Code: in der Datei steht dann der Name aus dem Bericht, sonst wäre der Stoff unbekannt.
-const fuerDatei = liste => liste.map(z => ({ ...z, parameter_code: z.parameter_code || z.parameter || '' }));
-const dateiname = p => String(p).replace(/[\\/:*?"<>|]/g, '-') + '_laborwerte.csv';
+// 15.12. Flos Format: wert_art nur qualitativ/quantitativ (nicht bestimmt, unklar: leer), keine Einheit bei qualitativen Werten,
+// eingang als Datum JJJJ-MM-TT (Berliner Zeit), bericht_status „gueltig“ für jede Zeile mit Wert. csv_voll bleibt wie bisher.
+const ART = { zahl: 'quantitativ', kleiner_bg: 'quantitativ', groesser: 'quantitativ', quantitativ: 'quantitativ',
+  positiv: 'qualitativ', negativ: 'qualitativ', nn: 'qualitativ', gehaltsklasse: 'qualitativ', qualitativ: 'qualitativ' };
+const nurDatum = v => {
+  const s = String(v ?? '');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s) || !Number.isFinite(Date.parse(s))) return s;
+  return new Date(s).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+};
+// 16.12. Vorgabe Ole: CSV- und Excel-Berichte haben keine Seiten, Flos „Asbestformat prüfen“ verlangt aber seite ≥ 1 -> dort seite 1.
+const ohneSeiten = d => /\.(csv|xlsx?|xlsm)$/i.test(String(d ?? ''));
+const fuerDatei = liste => liste.map(z => ({ ...z, parameter_code: z.parameter_code || z.parameter || '',
+  seite: z.seite || (z.status !== 'ausstehend' && ohneSeiten(z.datei) ? 1 : z.seite),
+  wert_art: ART[z.wert_art] ?? '', einheit: ohneEinheit(z.einheit) ? '' : z.einheit, eingang: nurDatum(z.eingang),
+  bericht_status: z.status === 'ausstehend' ? '' : (z.bericht_status || 'gueltig') }));
+const dateiname = () => 'laborwerte.csv';
 const schluessel = z => z.pruefbericht_nr ? `nr:${z.pruefbericht_nr}` : `datei:${z.datei}`;
 
 const neu = new Map();                                       // projekt -> Zeilen
@@ -290,9 +313,10 @@ for (const b of $('Werte prüfen').all()) {
       wert_roh: m.wert_roh, einheit: m.einheit, wert_art: m.wert_art, wert_zahl: m.wert_zahl, seite: m.seite,
       im_laborauftrag: auftrag ? 'ja' : 'nein', quelle: r.projekt_ordner ? 'ordner' : 'mail',
       datei: r.datei, eingang: r.eingang, eingetragen_am: jetzt, ki: r.ki,
-      status: gruende.length ? 'klaerung' : 'vollstaendig', medium_labor: m.medium_labor, bezug: m.bezug, bg: m.bg, faserart: m.faserart,
+      status: gruende.length ? 'klaerung' : 'vollstaendig', medium_labor: m.medium_labor, bezug: m.bezug, bg: m.bg_text ?? m.bg, faserart: m.faserart,
       gehaltsklasse: m.gehaltsklasse, pruefbericht_datum: r.pruefbericht_datum, material: m.material,
       version, asbest_befund: m.asbest_befund, verfahren_labor: m.verfahren_labor, klaerung_grund: gruende.join('; '),
+      ersetzt_pruefbericht_nr: r.ersetzt_bericht ?? '', bericht_status: 'gueltig',
     });
   }
   neu.set(projekt, liste);
@@ -301,6 +325,7 @@ for (const b of $('Werte prüfen').all()) {
 }
 
 // Soll-Ist: jeder beauftragte Parameter ohne Wert bekommt eine Zeile „ausstehend“ (neu berechnet bei jedem Lauf).
+// 15.12. (Flos Muster): Diese Zeilen zählen nur intern (Abschluss, csv_voll). In die Datei kommen sie nicht, Flo bildet sie selbst.
 for (const [p, liste] of neu) {
   for (const a of projekte.get(p) ?? []) {
     const da = liste.some(z => z.status !== 'ausstehend' && gleicheProbe(z.probe, a.probe_id)
@@ -313,6 +338,6 @@ for (const [p, liste] of neu) {
 const speichern = [...neu.entries()].map(([p, liste]) => ({
   json: { art: 'projekt', projektnummer: p, ordner_id: ablage.get(p), datei_name: dateiname(p), zeilen: liste.length,
     ausstehend: liste.filter(z => z.status === 'ausstehend').length,
-    klaerung: liste.filter(z => z.status === 'klaerung').length, csv: csv(fuerDatei(liste), AUSGABE), csv_voll: csv(liste) },
+    klaerung: liste.filter(z => z.status === 'klaerung').length, csv: csv(fuerDatei(liste.filter(z => z.status !== 'ausstehend')), AUSGABE), csv_voll: csv(liste) },
 }));
 return [...speichern, ...probleme];

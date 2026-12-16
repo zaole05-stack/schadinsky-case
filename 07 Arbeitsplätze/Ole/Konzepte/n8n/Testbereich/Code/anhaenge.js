@@ -5,7 +5,8 @@
 // Runde 4 (Si1, Si2): Anhänge von Absendern außerhalb der Liste und zu große Anhänge gehen nicht an die KI.
 // Sie laufen als Problemfall (dateityp „gesperrt“) direkt an die Sammeladresse.
 const BEIFANG_NAME = /^(image\d*|logo|signatur|signature|agb|rechnung|invoice|outlook-)/i;
-const SYSTEM = [/\[Labor-Eingang\] Problem/i, /\[Ablauf gestoppt\]/i, /^(undeliverable|unzustellbar|nicht zustellbar|delivery status notification)/i];
+// 15.12.: auch „[Labor-Eingang] Hinweis“. Die Hinweis-Mail geht an dieses Postfach, mit Bericht im Anhang (Schleife, Lauf 62/66).
+const SYSTEM = [/\[Labor-Eingang\]/i, /\[Ablauf gestoppt\]/i, /^(undeliverable|unzustellbar|nicht zustellbar|delivery status notification)/i];
 // Erlaubte Absender: ganze Adresse („befund@labor.de“) oder Domain mit @ davor („@labor.de“).
 // Leer = alle Absender erlaubt. Ole füllt die Liste, sobald die Labore feststehen.
 const ERLAUBTE_ABSENDER = [];

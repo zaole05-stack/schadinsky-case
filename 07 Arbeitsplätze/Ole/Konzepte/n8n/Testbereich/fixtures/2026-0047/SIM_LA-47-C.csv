@@ -1,0 +1,9 @@
+Prüflabor C (Simulation);Ergebnisexport
+Prüfbericht;PB-LA-47-C
+Auftragsnummer Labor;EXT-LA-47-C
+Datum Prüfbericht;10.12.2026
+Hinweis;ERFUNDENE TESTUNTERLAGE - Case Schadinsky, Gruppe 1B. Keine echten Personen, Firmen oder Messwerte.
+
+Probe;Labornummer;Parameter;Ergebnis;Einheit;Matrix;Verfahren
+P-075;C-47-0501;Asbest;nicht nachgewiesen;;Feststoff;PLM
+P-076;C-47-0502;Asbest;nachgewiesen (Amosit);;Feststoff;PLM

@@ -18,7 +18,8 @@
 - [Vorbild NovaBiotec](project_vorbild_novabiotec.md) — reales Vorbild; Ole 10.12.: Website-Infos gelten als richtig, nutzbar
 - [Erst planen](feedback_erst_planen.md) — bei geteiltem Stand reden/planen, nicht ungefragt Code bauen (08.12.)
 - [Feedback Prof 10.12.](project_feedback_1012.md) — 10.000 Zeichen GF-Bericht, Teilgutachten, Zwischenstand per Klick, nur Berlin
-- [Labor-Eingang Runde 4](project_labor_eingang_r4.md) — Oles n8n-Workflow umgebaut (11.12.), nur Unit-Tests, kein Lauf; offen R4-07, R4-10, Durchlauftest
+- [Labor-Eingang Runde 4](project_labor_eingang_r4.md) — Oles n8n-Flow live `e28e2dd0` (seite 1 bei CSV/Excel), GESAMT `a1513163` Blanco-Mail via Outlook; Stand 16.12.
 - [Kostenrechnung](project_kostenrechnung.md) — Stand 15.12. abends: Payback mittel 31/16/8 Mon., Go 1,8 h; Empfehlungsschreiben Entwurf 1
 - [Zahlen beschreiben](feedback_zahlen_beschreiben.md) — jede Zahl/Kurzform mit Bedeutung, Herkunft, G/E/A; Rechenweg am Beispiel
 - [EU vor Open Source](feedback_eu_vor_open_source.md) — erste Voraussetzung EU-Hosting; proprietäre EU-Modelle gleichwertig, kein Open-Source-Zwang
+- [Flos Struktur](feedback_flo_struktur.md) — Flos OneDrive-Dateien nie verschieben; Konflikte im Oles Flow lösen

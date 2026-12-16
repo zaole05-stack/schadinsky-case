@@ -202,10 +202,11 @@ ok(/nicht eindeutig lesbar/.test(e.zeilen.find(x => x.parameter_code === 'blei')
 // ---------- Ausgabe-Datei (14.12., Vorgabe Ole: 8 Spalten; 14.12. abends: dazu einheit, status, klaerung_grund) ----------
 // Die ersten 8 Spalten bleiben an ihrem Platz. Hinten hängen Einheit, Status und Klärungsgrund, damit eine Klärung
 // den nächsten Lauf übersteht. Die volle Zeile (mit Version usw.) bleibt in csv_voll für Mail und Tests.
-const SPALTEN_DATEI = 'projekt_id,pruefbericht_nr,labor_auftragsnummer,probe,parameter_code,wert_roh,asbest_befund,datei,einheit,status,klaerung_grund';
+// 15.12.: Die Datei hat Flos Format (27 Spalten, Muster 2026-0043_laborwerte_Muster_Ole.csv). Mehr dazu in test_flo_format.js.
+const SPALTEN_DATEI = 'projekt_id,labor_auftragsnummer,probe,pruefbericht_nr,labor,labornummer,parameter_code,wert_roh,wert_art,wert_zahl,einheit,asbest_befund,faserart,gehaltsklasse,medium_labor,bezug,bg,verfahren_labor,seite,pruefbericht_datum,eingang,datei,version,ersetzt_pruefbericht_nr,bericht_status,status,klaerung_grund';
 e = lauf(G1_TEXT, G1_KI);
 const projektOut = e.out.find(o => o.json.art === 'projekt').json;
-ok(projektOut.csv.split('\n')[0] === SPALTEN_DATEI, 'A1 Datei hat die 8 Spalten und dahinter einheit, status, klaerung_grund: ' + projektOut.csv.split('\n')[0]);
+ok(projektOut.csv.split('\n')[0] === SPALTEN_DATEI, 'A1 Datei hat Flos 27 Spalten: ' + projektOut.csv.split('\n')[0]);
 const d1 = e.datei.find(x => x.probe === 'MP-01' && x.parameter_code === 'asbest') ?? {};
 ok(d1.wert_roh === 'positiv (Chrysotil, ca. 5–20 Ma.-%)' && d1.asbest_befund === 'nachgewiesen' && d1.datei === 'G1.pdf' && d1.pruefbericht_nr === 'PB-2026-1104',
   'A2 Asbest-Zeile in der Datei: ' + JSON.stringify(d1));

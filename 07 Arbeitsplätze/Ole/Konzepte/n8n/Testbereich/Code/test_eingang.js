@@ -36,4 +36,11 @@ ok(out[1].json.dateityp === 'pdf', 'Si2 830 kB -> normal gelesen');
 ok(out[2].json.dateityp === 'gesperrt', 'Si2 Größe aus „bytes“ erkannt');
 out = lade('anhaenge.js')({ all: () => [mail('M1', { a: gross('B64.pdf', { data: 'A'.repeat(16000000) }) })] });
 ok(out[0].json.dateityp === 'gesperrt', 'Si2 Größe aus Base64-Daten geschätzt');
+// 15.12. Schleife (Lauf 62, 66): Die Hinweis-Mail geht an das überwachte Postfach, mit dem Bericht als Anhang.
+// Jede Mail, die der Flow selbst schreibt („[Labor-Eingang] …“), wird nicht noch einmal gelesen. Antworten darauf auch nicht.
+for (const betreff of ['[Labor-Eingang] Hinweis (hoch): SIM_LA-47-A.pdf – Projekt 2026-0047', '[Labor-Eingang] Problem (mittel): A.pdf – Projekt 2026-0043',
+  'AW: [Labor-Eingang] Hinweis (niedrig): B.pdf – Projekt 2026-0046', 'WG: [labor-eingang] Hinweis: C.pdf'])
+  ok(lade('anhaenge.js')({ all: () => [mail('M1', { a: pdf('SIM_LA-47-A.pdf') }, betreff)] }).length === 0, 'Schleife: eigene Mail nicht gelesen: ' + betreff);
+ok(lade('anhaenge.js')({ all: () => [mail('M1', { a: pdf('Bericht.pdf') }, 'Prüfbericht Labor-Eingang 2026-0047')] }).length === 1, 'Schleife: normale Mail mit „Labor-Eingang“ ohne Klammern wird gelesen');
+
 console.log(`FEHLER: ${fehler}`);

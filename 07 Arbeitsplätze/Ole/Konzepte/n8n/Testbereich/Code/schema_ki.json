@@ -64,7 +64,11 @@
      },
      "befund": {
       "type": "string",
-      "description": "Nur bei qualitativen Ergebnissen ohne Messzahl: nachgewiesen, nicht_nachgewiesen oder unklar, sonst leer"
+      "description": "Bei Asbest und KMF immer, auch mit Messzahl: nachgewiesen, nicht_nachgewiesen oder unklar. Bei anderen Parametern mit Messzahl leer"
+     },
+     "faserart": {
+      "type": "string",
+      "description": "Nur bei Asbest: Faserart genau wie im Dokument, wenn sie in einer eigenen Spalte oder Zeile steht, z. B. Tremolit, sonst leer"
      }
     },
     "required": [

@@ -103,7 +103,7 @@ Die Beispielzeile folgt dem Testbericht F00: PAK für P-034 steht auf Seite 3 mi
 | `status` | Ole | `vollstaendig`, `ausstehend` (beauftragt, noch kein Wert) oder `klaerung` (Wert steht da, ein Mensch muss prüfen) |
 | `medium_labor` | Ole (aus dem Bericht) | nur `feststoff`, `eluat` oder `luft`. Leer, wenn der Bericht kein Medium nennt. Es wird nichts aus der Einheit abgeleitet |
 | `bezug` | Ole (aus dem Bericht) | `TS` (Trockensubstanz, auch für „TM“), `OS` (Originalsubstanz) oder leer. Steht der Bezug hinter der Einheit („mg/kg TS“), wird er von dort übernommen |
-| `bg` | Ole | Bestimmungsgrenze als Zahl, wenn der Bericht sie nennt |
+| `bg` | Ole | Bestimmungsgrenze, wenn der Bericht sie nennt. **Seit 15.12. (Vorgabe Ole, Flos Muster):** in der Datei als Text mit Einheit und Bezug, z. B. `100 mg/kg OS`, Zahl in der Schreibweise des Berichts. Weicht vom Datenvertrag ab (dort Zahl). Intern bleibt `bg` eine Zahl |
 | `faserart` | Ole | nur bei Asbest: Faserart in der Schreibweise des Berichts (`Chrysotil`, `Aktinolit`). Mehrere mit Komma getrennt |
 | `gehaltsklasse` | Ole | nur bei Asbest: Gehaltsklasse aus dem Wert (`Spuren`, `ca. 1–5 Ma.-%`) |
 | `pruefbericht_datum` | Ole (Kopf des Berichts) | Datum als `JJJJ-MM-TT`. Ist es kein eindeutiger Tag („November 2026“), bleibt es wie im Bericht |
