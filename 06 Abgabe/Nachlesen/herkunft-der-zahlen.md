@@ -2,7 +2,7 @@
 
 Zurück zur [Übersicht](README.md).
 
-Zahlen mit Interview-Code sind im Schreiben selbst belegt. Diese Tabelle nennt die Herkunft aller übrigen Zahlen. Sie folgt den Abschnitten des Schreibens (Stand: Fassung der Abgabe vom 16.12.2026).
+Zahlen mit Interview-Code sind im Schreiben selbst belegt. Diese Tabelle nennt die Herkunft aller übrigen Zahlen. Sie folgt den Abschnitten des Schreibens (Stand: Fassung der Abgabe vom 16.12.2026, Kosten nach der Kostenrechnung vom 16.12.).
 
 **Kennungen:** G = von Schadinsky genannt, E = daraus errechnet, A = unsere Annahme, G (Test) = im Test gemessen, mit erfundenen Daten.
 
@@ -10,9 +10,10 @@ Zahlen mit Interview-Code sind im Schreiben selbst belegt. Diese Tabelle nennt d
 
 | Zahl im Schreiben | Herkunft | Kennung |
 |---|---|---|
-| Pilot kostet rund 14.000 €, nach außen fließen bis zu 1.000 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 4: 14.475 / 14.144 / 13.825 € je Fall, davon 12.500 € für 200 Pilotstunden (CFO 1B 3.4d) und 675 bis 1.000 € extern | E aus G und A |
+| Pilot mit Einführung kostet rund 9.500 €, nach außen fließen rund 800 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 3: 9.480,25 € Einführung, davon 834 € extern (750 € Datenschutzberater, GF 1B 3.5, und 84 € Software im Pilot); [kostenrechnung.xlsx](kostenrechnung.xlsx), Blatt „Kosten“ | E aus G und A |
+| der Basisfall braucht 20 Monate | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5 (19,7 Monate) | E aus G und A |
 | drei Einsatzbereiche: 2.500–2.700 / 380–770 / 360–750 Stunden im Jahr | [problemkosten.md](problemkosten.md), Rangliste 1b: Rang 1 (2.507–2.720 h), A3 (383–767 h), B5 (360–750 h). Auswahl: [Entscheidungslog](../../01%20Auftrag%20%26%20Projekt/Entscheidungslog.md) Nr. 6 und Nr. 10 | E aus G und A |
-| Asbest-Teil berührt knapp die Hälfte eines Berichts | [kostenrechnung.md](kostenrechnung.md), Abschnitt 1 | A |
+| Asbest-Teil berührt knapp die Hälfte eines Berichts | rund 3,6 bis 4 von 7,5 bis 8 Stunden: [kostenrechnung.xlsx](kostenrechnung.xlsx), Blatt „Annahmen“, Zeilen „Betroffene Zeit“; hergeleitet in der [Fassung vom 15.12.](../../05%20L%C3%B6sungsans%C3%A4tze/3%20Konzept%20%26%20PoC/Kostenrechnung%20Team-Workflow.md), Abschnitt 1 | A |
 
 ## Abschnitt 2: Tests
 
@@ -29,25 +30,28 @@ Zahlen mit Interview-Code sind im Schreiben selbst belegt. Diese Tabelle nennt d
 
 | Zahl im Schreiben | Herkunft | Kennung |
 |---|---|---|
-| gesparte Zeit je Bericht: 0,7 / 1,5 / 2,2 h | [kostenrechnung.md](kostenrechnung.md), Abschnitt 1; [kostenrechnung.xlsx](kostenrechnung.xlsx), Blatt „Ersparnis“ | E aus G und A |
-| freie Stunden: 224 / 480 / 704 h | 320 Berichte × gesparte Zeit je Bericht | E aus G und A |
-| Deckungsbeitrag: 9.700 / 22.500 / 35.500 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 2 (9.677 / 22.464 / 35.482 €) | E aus G und A |
-| Überschuss: −11.000 / 5.600 / 19.800 € | Nutzen minus laufende Kosten mit CFO-Werten, [kostenrechnung.md](kostenrechnung.md), Abschnitte 2 und 3: 9.677 − 20.723 = −11.046 €; 22.464 − 16.910 = 5.554 €; 35.482 − 15.697 = 19.785 € | E aus G und A |
-| bezahlt nach: nie / 31 / 8 Monaten | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5, Zeile „CFO-Werte“ (nie / 30,6 / 8,4) | E aus G und A |
-| mittlerer Fall ohne Schulungskosten: 16 Monate | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5 (16,1) | E aus G und A |
-| mittlerer Fall mit eigener Schätzung aller Posten: 7 Monate | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5, Zeile „eigene Schätzung“ (6,9) | E aus G und A |
-| nach außen rund 700 bis 1.000 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 4, Zeile „davon extern“ (675 bis 1.000 €) | E aus G und A |
-| n8n und KI: 25 bis 33 € im Monat | [kostenrechnung.md](kostenrechnung.md), Abschnitt 3 | E aus C und A |
-| laufende Kosten: 15.700 bis 20.700 € im Jahr | [kostenrechnung.md](kostenrechnung.md), Abschnitt 3 (15.697 bis 20.723 €, mit CFO-Werten) | E aus G und A |
-| günstiger Fall mit 22.000 € Einführung: 13 Monate | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5, Zeile „zum Vergleich: 22.000 € als Einführung“ (13,3) | E aus G und A |
-| Schwelle: rund 1,8 Stunden je Bericht | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5a; Rechenblatt, Blatt „Ergebnis“, Abschnitt „Schwellen“ (1,76 h) | E aus G und A |
-| die Schwelle ist rund die Hälfte der Zeit im Asbest-Teil | 1,8 h gegen rund 2,6 h Asbest je Bericht plus 1 bis 1,4 h allgemeine Teile, [kostenrechnung.md](kostenrechnung.md), Abschnitt 1 | E aus A |
+| alle 320 Berichte haben einen Asbest-Teil und liegen in Berlin | [kostenrechnung.md](kostenrechnung.md), Abschnitt 1; [kostenrechnung.xlsx](kostenrechnung.xlsx), Blatt „Annahmen“, Zeile „Geeigneter Anteil“ (100 %) | A |
+| Ersparnis je Bericht, störungsfrei: 1,5 / 1,75 / 2,0 h | [kostenrechnung.md](kostenrechnung.md), Abschnitte 1 und 5; Blatt „Annahmen“, Zeilen „Bruttoersparnis“, „Mittleres Szenario“, „Günstiges Szenario“ (90 / 105 / 120 min) | A |
+| freie Stunden im Jahr: 363 / 435 / 507 h | [kostenrechnung.md](kostenrechnung.md), Abschnitte 1 und 5 (362,7 / 434,7 / 506,7 h); Blätter „Zeit“ und „Ergebnis“ | E aus G und A |
+| zusätzlicher Deckungsbeitrag: 17.000 / 20.300 / 23.700 € | [kostenrechnung.md](kostenrechnung.md), Abschnitte 2 und 5 (16.973 / 20.342 / 23.712 €) | E aus G und A |
+| Überschuss nach laufenden Kosten: 5.800 / 9.100 / 12.500 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5 (5.771 / 9.141 / 12.510 €) | E aus G und A |
+| Einführung bezahlt nach 20 / 12 / 9 Monaten | [kostenrechnung.md](kostenrechnung.md), Abschnitt 5 (19,7 / 12,4 / 9,1 Monate) | E aus G und A |
+| Störungen wie Handarbeit, Fehlalarme und Nacharbeit sind abgezogen | [kostenrechnung.md](kostenrechnung.md), Abschnitt 1: im Basisfall 117,3 von 480 Stunden; Blatt „Zeit“ | A |
+| verkauft werden 65 % der freien Stunden | Mitte der Spanne von 60 bis 70 % (CFO 1B 3.4b); Blatt „Annahmen“, Zeile „Verkaufsquote“ | A aus G |
+| Einführung rund 9.500 €, davon rund 7.100 € der Pilot | [kostenrechnung.md](kostenrechnung.md), Abschnitt 3 (9.480,25 € und 7.052,75 €); Blatt „Kosten“ | E aus G und A |
+| 113 Stunden von Herrn Blanco und drei Projektleitern | [kostenrechnung.md](kostenrechnung.md), Abschnitt 3: 112,5 Stunden, davon 43,75 Herr Blanco und 68,75 die Projektleiter | A |
+| nach außen fließen rund 800 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 3 (834 €) | E aus G und A |
+| n8n und KI kosten zusammen 28 € im Monat | [kostenrechnung.md](kostenrechnung.md), Abschnitt 4: n8n 24 € (Listenpreis), KI 4 € (geschätzter Verbrauch) | C und A |
+| laufende Kosten rund 11.200 € im Jahr, Kontrolle 5.400 €, Grenzwertpflege 2.700 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 4 (11.201,83 €; 5.362,50 €; 2.730 €). Kontrolle: 5 % von 1.650 h × 65 € (CFO 1B 3.4c). Pflege: 3,5 h im Monat × 65 € (GF 1B 3.2a) | E aus G und A |
+| mit den Obergrenzen der CFO für Schulung und Betreuung bleibt im Basisfall kein Überschuss | [kostenrechnung.md](kostenrechnung.md), Abschnitt 7: laufende Kosten 17.282 €, Überschuss −309 € | E aus G und A |
+| Grenze: rund 1,6 Stunden Ersparnis je Bericht | [kostenrechnung.md](kostenrechnung.md), Abschnitt 7: 92 Minuten für 18 Monate, 98 Minuten für 400 freie Stunden | E aus G und A |
+| mit 22.000 € Einführung: 2,2 Stunden | [kostenrechnung.md](kostenrechnung.md), Abschnitt 7 (130 Minuten für 18 Monate) | E aus G und A |
 
 ## Abschnitt 5 bis 7
 
 | Zahl im Schreiben | Herkunft | Kennung |
 |---|---|---|
 | ganzer Bericht: 720 bis 768 Stunden, 31.000 bis 39.000 € | 320 Berichte × 7,5–8 h × 30 %; davon 60–70 % verkauft × 72 €. [problemkosten.md](problemkosten.md), Korrektur M1 | E aus G |
-| mindestens 20 passende Berichte vor und 20 im Pilot; Zuteilung an das Pilotteam | Mindestzahl der CFO (CFO 1A 1.4). Zuteilung, weil Blanco und ein, zwei PL in 3 Monaten nur rund 18 Berichte schreiben (320 ÷ 9 PL ÷ 4 × 2): [kostenrechnung.md](kostenrechnung.md), Abschnitt 5b | E aus G |
-| „knapp daneben, wird weiter gemessen“ | Drei-Zonen-Regel um 1,8 h (etwa ±0,3 h bei 20 Fällen je Phase, angenommene Streuung 0,5 h): [kostenrechnung.md](kostenrechnung.md), Abschnitt 5b | E aus A |
-| höchstens jeder fünfte Laborbericht, den der Workflow nicht lesen kann | Annahme im mittleren Fall des Rechenblatts (Eingabe „Problemfälle in Oles Teil“: 20 %) | A |
+| rund 1,6 Stunden Ersparnis je Bericht als Bedingung für den Dauerbetrieb | wie in Abschnitt 3: [kostenrechnung.md](kostenrechnung.md), Abschnitt 7 | E aus G und A |
+| 30 % Zeitersparnis: der Bezug ist offen | [kostenrechnung.md](kostenrechnung.md), Abschnitt 6: 68 Minuten sind 28 % von 4 Stunden, 31 % von 3,6 Stunden und 14 bis 15 % des ganzen Berichts | E aus A |
+| höchstens jeder fünfte Laborbericht, den der Workflow nicht lesen kann | [kostenrechnung.md](kostenrechnung.md), Abschnitt 1; Blatt „Annahmen“, Zeile „Problemquote“ (20 %) | A |

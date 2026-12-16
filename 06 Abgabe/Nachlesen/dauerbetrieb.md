@@ -2,7 +2,7 @@
 > In der Kopie sind nur die Verweise an GitHub angepasst, der Inhalt ist unverändert.
 > Zurück zur [Übersicht](README.md).
 >
-> **Achtung, ältere Zahlen (Stand 12.12.).** Die Abschnitte zu Kosten, Einführung und Payback rechnen noch mit einer Einführung von 22.000 bis 22.500 € und kommen zu dem Satz, der Asbest-Teil allein trage sich nicht. Die Kostenrechnung vom 15.12. ([kostenrechnung.md](kostenrechnung.md)) rechnet mit rund 14.000 € Einführung und ersetzt diese Zahlen. Für Geld und Payback gilt die Kostenrechnung. Ausführlich beschrieben sind hier Stufen, Verantwortung, Messung und Abbruch. Der Text ist nicht vom Prüfer des Teams geprüft.
+> **Achtung, ältere Zahlen (Stand 12.12.).** Die Abschnitte zu Kosten, Einführung und Payback rechnen noch mit einer Einführung von 22.000 bis 22.500 € und kommen zu dem Satz, der Asbest-Teil allein trage sich nicht. Die Kostenrechnung vom 16.12. ([kostenrechnung.md](kostenrechnung.md)) rechnet mit rund 9.500 € Einführung und ersetzt diese Zahlen. Für Geld und Payback gilt die Kostenrechnung. Ausführlich beschrieben sind hier Stufen, Verantwortung, Messung und Abbruch. Der Text ist nicht vom Prüfer des Teams geprüft.
 
 # Kapitel Dauerbetrieb – Textbausteine
 
@@ -256,7 +256,7 @@ Die ersten acht Zeilen zeigen, ob das System funktioniert. Die letzten vier zeig
 ## 10 Kosten im Dauerbetrieb
 
 > **Achtung:** Zahlen überholt (Hinweis 15.12.2026)
-> Kosten, Einführung und Payback in diesem Abschnitt sind älter als die [Kostenrechnung Team-Workflow](kostenrechnung.md) vom 15.12. Dort gilt: Einführung rund 14.000 € (200 Pilotstunden + bekannte externe Posten), Werkzeuge 25–33 €/Monat, Payback im mittleren Fall 31 Monate mit CFO-Obergrenzen. Für die Abgabe gilt die neue Rechnung; dieser Abschnitt ist noch nicht angeglichen.
+> Kosten, Einführung und Payback in diesem Abschnitt sind älter als die [Kostenrechnung Team-Workflow](kostenrechnung.md) vom 16.12. Dort gilt: Einführung rund 9.500 € (112,5 Pilotstunden + bekannte externe Posten), Werkzeuge 28 €/Monat, Payback im Basisfall 20 Monate, im mittleren Fall 12. Für die Abgabe gilt die neue Rechnung; dieser Abschnitt ist noch nicht angeglichen.
 
 
 Die CFO hält für den Dauerbetrieb höchstens 20–30 T€ im Jahr für tragbar (CFO 2B 1.4). Die Tabelle zeigt ihre Obergrenzen je Posten und die Werte im Business Case (Stack A und andere Stacks):

@@ -60,7 +60,7 @@ Alles läuft in **n8n**. KI steckt nur an zwei Stellen: beim **Lesen** (Ole) und
 - **Bedienoberfläche:** Flos Projektassistenz bietet ein Formular (Projekt wählen) und eine Statusseite. Eine Klärungsliste und das Bestätigen von Agent-Vorschlägen fehlen. Elouan hatte die Oberfläche bis 12.12. Der Prof wollte den Zwischenstand per Klick (Feedback Prof 10.12.).
 
 ### Begleitend: Kosten (Elouan)
-- [Kostenrechnung Team-Workflow](kostenrechnung.md) (Neufassung 15.12.): nur EU-Hosting (Log #30), Werkzeuge 25–33 €/Monat (n8n Starter plus KI bei Ole und Jassin). Das liegt weit unter dem Dach von 1.000 €/Monat (CFO 1C 1.1). Der größte Kostenblock ist Arbeitszeit, nicht Software.
+- [Kostenrechnung Team-Workflow](kostenrechnung.md) (Fassung 16.12.): nur EU-Hosting (Log #30), Werkzeuge 28 €/Monat (n8n Starter plus KI). Das liegt weit unter dem Dach von 1.000 €/Monat (CFO 1C 1.1). Der größte Kostenblock ist Arbeitszeit, nicht Software.
 - Achtung: Die Rechnung enthält noch einen KI-Schritt bei Carlo (Word-Entwurf mit Mistral) und Carlos Klärfall-Agent S50. Carlos aktueller Baustein nutzt keine KI. Ob S50 noch Teil der Kette ist, ist unklar.
 
 ## Wer macht was
