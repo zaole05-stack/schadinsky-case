@@ -119,7 +119,7 @@ Anzahl Erwähnungen in den Notizen der Arbeitsplätze. Hinweis, wo man nachfrage
 | Copilot |  |  |  | 10 |
 | Gemini |  | 2 | 15 | 2 |
 | Langflow |  |  |  | 30 |
-| Mistral | 22 | 14 | 1 | 40 |
+| Mistral | 22 | 15 | 1 | 40 |
 | OpenAI / GPT |  |  |  | 10 |
 | Power Automate |  |  |  | 31 |
 | Tavily |  | 3 | 12 |  |
