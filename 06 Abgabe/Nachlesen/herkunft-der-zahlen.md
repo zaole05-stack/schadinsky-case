@@ -56,28 +56,10 @@ Zahlen mit Interview-Code sind im Schreiben selbst belegt. Diese Tabelle nennt d
 | 30 % Zeitersparnis: der Bezug ist offen | [kostenrechnung.md](kostenrechnung.md), Abschnitt 6: 68 Minuten sind 28 % von 4 Stunden, 31 % von 3,6 Stunden und 14 bis 15 % des ganzen Berichts | E aus A |
 | höchstens jeder fünfte Laborbericht, den der Workflow nicht lesen kann | [kostenrechnung.md](kostenrechnung.md), Abschnitt 1; Blatt „Annahmen“, Zeile „Problemquote“ (20 %) | A |
 
-## Nachtrag vom 19.12.2026: Zahlen der zweiten Rechnung
-
-Diese Zahlen stehen **nicht** im Empfehlungsschreiben. Sie stammen aus der zweiten Rechnung des Teams vom 16.12.2026, die auf 10,8 Monate kommt. Wer sie aus der Präsentation des Teams kennt, findet hier die Fundstelle. Den Unterschied zu den Zahlen des Schreibens erklärt [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.2.
-
-| Zahl der zweiten Rechnung | Entspricht im Schreiben | Herkunft | Kennung |
-|---|---|---|---|
-| Einführung bezahlt nach 10,8 Monaten, mittlerer Fall | 20 Monate, Basisfall | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1: 8.960,25 € ÷ 831,85 € im Monat | E aus G und A |
-| vorsichtiger Fall: nie; günstiger Fall: 4,7 Monate | kein vorsichtiger Fall; günstig 9 Monate | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1: 0,7 h mit 60 % und 2,2 h mit 70 % verkauftem Anteil | E aus G und A |
-| einmalige Kosten 8.960 €, davon Pilot 6.630 € | rund 9.500 €, davon rund 7.100 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1: 520,00 € weniger, weil Herr Blanco je Entwurf 10 statt 20 Minuten prüft und die Schulungsleitung nicht angesetzt ist | E aus G und A |
-| 106 Stunden im Pilot | 113 Stunden | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1: 37,25 Stunden Herr Blanco, 68,75 Stunden die Projektleiter | A |
-| laufende Kosten 12.482 € im Jahr | rund 11.200 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1: zusätzlich 1.280,00 € für die Nacharbeit des Projektleiters an Laborberichten | E aus G und A |
-| 480 freie Stunden, davon 312 verkauft | 363 freie Stunden, davon 236 verkauft | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1: 320 Berichte × 1,5 h, Störungen nicht abgezogen | E aus G und A |
-| zusätzlicher Deckungsbeitrag 22.464 € | 17.000 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1: 312 h × 72 € | E aus G und A |
-| Überschuss 9.982 € im Jahr | 5.800 € | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1 | E aus G und A |
-| Grenze: 1,25 Stunden Ersparnis je Bericht | rund 1,6 Stunden | [kostenrechnung.md](kostenrechnung.md), Abschnitte 10.1 und 10.3: beide Werte stehen für 400 freie Stunden, einmal nach und einmal vor den Störungen | E aus G und A |
-
-Das Rechenblatt dazu liegt im Arbeitsordner: [Kostenrechnung Elouan – Endfassung.xlsx](../../07%20Arbeitspl%C3%A4tze/Elouan/Konzepte/Kostenrechnung%20Elouan%20%E2%80%93%20Endfassung.xlsx).
-
 ## Nachtrag vom 19.12.2026: Belege zu Werten ohne Code in der Kostenrechnung
 
 | Wert | Herkunft | Kennung |
 |---|---|---|
-| Assistenz 40 € je Stunde | CFO 2B 1.2; siehe [kostenrechnung.md](kostenrechnung.md), Abschnitt 11.1 | G |
-| rund neun Projektleiter | GF 1B 1.8a; siehe [kostenrechnung.md](kostenrechnung.md), Abschnitt 11.1 | G |
-| 400 freie Stunden bringen bei 65 % verkauftem Anteil 18.720 €, die Einführung wäre nach 15,1 Monaten bezahlt | [kostenrechnung.md](kostenrechnung.md), Abschnitt 11.4 | E aus G und A |
+| Assistenz 40 € je Stunde | CFO 2B 1.2; siehe [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1 | G |
+| rund neun Projektleiter | GF 1B 1.8a; siehe [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.1 | G |
+| 400 freie Stunden bringen bei 65 % verkauftem Anteil 18.720 €, die Einführung wäre nach 15,1 Monaten bezahlt | [kostenrechnung.md](kostenrechnung.md), Abschnitt 10.4 | E aus G und A |

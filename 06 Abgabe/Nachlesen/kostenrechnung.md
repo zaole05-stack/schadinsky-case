@@ -1,7 +1,7 @@
 > **Stand: 16.12.2026.** Diese Fassung gehört zum Empfehlungsschreiben vom 16.12.2026 und ersetzt hier die Fassung vom 15.12. Die frühere Rechnung liegt weiter im Arbeitsordner: [Kostenrechnung Team-Workflow](../../05%20L%C3%B6sungsans%C3%A4tze/3%20Konzept%20%26%20PoC/Kostenrechnung%20Team-Workflow.md). Was sich geändert hat, steht in Abschnitt 9.
 > Zurück zur [Übersicht](README.md).
 >
-> **Nachtrag vom 19.12.2026:** Die Abschnitte 10 und 11 sind nach der Abgabe ergänzt. Abschnitt 10 erklärt die zweite Rechnung aus dem Team, die auf 10,8 Monate kommt, und zeigt Schritt für Schritt den Unterschied zu den 19,7 Monaten. Abschnitt 11 trägt Belege, Formeln und Gegenproben nach. Die Abschnitte 1 bis 9 sind unverändert und gehören zum Schreiben vom 16.12.
+> **Nachtrag vom 19.12.2026:** Abschnitt 10 ist nach der Abgabe ergänzt. Er trägt Belege, Formeln und Gegenproben zu den Abschnitten 1 bis 9 nach. Die Abschnitte 1 bis 9 sind unverändert. Ihre Zahlen sind die des Schreibens vom 16.12.
 
 # Kostenrechnung Team-Workflow
 
@@ -225,139 +225,9 @@ Im Basisfall bliebe dann kein Überschuss. Das steht so im Empfehlungsschreiben.
 
 Der Hauptunterschied liegt bei den Kosten: Die Fassung vom 15.12. setzte die Obergrenzen der CFO voll an. Diese Fassung plant Pilot, Schulung und Betreuung einzeln und kommt auf niedrigere Beträge. Die Gegenrechnung mit den Obergrenzen steht in Abschnitt 7. Bei der Ersparnis ist diese Fassung vorsichtiger als der frühere mittlere Fall: 363 statt 480 freie Stunden.
 
-## 10. Nachtrag vom 19.12.2026: die zweite Rechnung mit 10,8 Monaten
+## 10. Nachtrag vom 19.12.2026: Belege, Formeln und Gegenproben zu den Abschnitten 1 bis 9
 
-Am Abend des 16.12.2026 sind im Team zwei Rechenblätter entstanden. Beide hat Elouan aus unserer Gruppe gebaut, beide nutzen dieselben Grunddaten.
-
-| | Rechnung des Schreibens | zweite Rechnung |
-|---|---|---|
-| Datei | [kostenrechnung.xlsx](kostenrechnung.xlsx), erklärt in den Abschnitten 1 bis 9 | [Kostenrechnung Elouan – Endfassung.xlsx](../../07%20Arbeitspl%C3%A4tze/Elouan/Konzepte/Kostenrechnung%20Elouan%20%E2%80%93%20Endfassung.xlsx) im Arbeitsordner, bitte herunterladen |
-| Hauptfall | Basisfall: 19,7 Monate | mittlerer Fall: 10,8 Monate |
-| Ersparnis je Bericht im Hauptfall | 1,5 Stunden, davon gehen Störungen ab | 1,5 Stunden, Störungen gehen nicht ab |
-| freie Stunden im Jahr | 362,7 | 480 |
-
-**Kurz gesagt:** Beide Rechnungen nehmen 1,5 Stunden Ersparnis je Bericht an. Die Rechnung des Schreibens zieht davon Handarbeit, Zusammenführen und Fehlalarme ab. Die zweite Rechnung zieht sie nicht ab. Das erklärt fast den ganzen Unterschied von rund neun Monaten. Das Empfehlungsschreiben stützt sich auf die Abschnitte 1 bis 9. Wer die Zahl 10,8 Monate aus der Präsentation des Teams kennt, findet hier die Herleitung.
-
-Die Werte dieses Abschnitts haben wir mit den Formeln und Eingaben des zweiten Rechenblatts nachgerechnet (E). Das Blatt selbst zeigt die Ergebnisse erst nach dem Öffnen in Excel.
-
-### 10.1 Was die zweite Rechnung ansetzt
-
-**Der Pilot.** Rahmen wie in Abschnitt 3: drei Monate, drei Projektleiter, 30 Gutachten (A).
-
-| Posten im Pilot | Menge | Satz | Betrag | Unterschied zu Abschnitt 3 |
-|---|---|---|---|---|
-| Durchführung: PL bedient den Workflow und vergleicht, 40 min je Gutachten | 20 h | 60 € | 1.200,00 € | gleich |
-| Kontrolle: Herr Blanco prüft jeden Entwurf, 10 min je Gutachten | 5 h | 65 € | 325,00 € | 10 statt 20 Minuten: −325,00 € |
-| Zeitmessung für den Vergleich, 30 min je Gutachten | 15 h | 60 € | 900,00 € | gleich |
-| Vorbereitung der Einweisung durch Herrn Blanco | 2 h | 65 € | 130,00 € | gleich |
-| Einweisung der drei Pilot-PL, 1,5 h je Person | 4,5 h | 60 € | 270,00 € | gleich |
-| Schulungsleitung durch Herrn Blanco | 0 h | 65 € | 0,00 € | nicht angesetzt: −97,50 € |
-| Wochenrunden Herr Blanco, 13 Termine zu 45 min | 9,75 h | 65 € | 633,75 € | gleich |
-| Wochenrunden der drei Pilot-PL | 29,25 h | 60 € | 1.755,00 € | gleich |
-| Rückwärtstest an fünf abgeschlossenen Projekten | 8 h | 65 € | 520,00 € | gleich |
-| Auswertung und Korrekturen am Ende | 12,5 h | 65 € | 812,50 € | gleich |
-| **Arbeitszeit im Pilot** | **106 h** | | **6.546,25 €** | −6,5 h, −422,50 € |
-| Software: n8n und KI, drei Monate | 3 | 28 € | 84,00 € | gleich |
-| **Pilot gesamt** | | | **6.630,25 €** | −422,50 € |
-
-Zur Schulungsleitung: Das zweite Rechenblatt führt als offene Frage, ob Herr Blanco die Einweisung selbst hält. Der Schalter dafür steht auf „nein“. Hält er sie selbst, kommen 97,50 € dazu.
-
-**Einrichtung und Schulung der übrigen Projektleiter:** Installation 1.040,00 €, Datenschutzberater 750,00 € (5 Stunden zu 150 €, G, GF 1B 3.5), Einweisung der übrigen sechs PL 540,00 €. Zusammen 2.330,00 €. Die Schulungsleitung durch Herrn Blanco (97,50 € in Abschnitt 3) ist auch hier nicht angesetzt.
-
-**Einmalige Kosten insgesamt: 8.960,25 €.** Das sind 520,00 € weniger als in Abschnitt 3 (325,00 € + 97,50 € + 97,50 €). Nach außen fließen wie dort 834 €.
-
-**Laufende Kosten im Jahr:** alle Posten aus Abschnitt 4 (11.201,83 €) und ein weiterer:
-
-| Posten im Jahr | Menge | Satz | Betrag | Kennung |
-|---|---|---|---|---|
-| Summe aus Abschnitt 4 | | | 11.201,83 € | E |
-| Nacharbeit an Laborberichten, Anteil PL | 21,3 h | 60 € | 1.280,00 € | A |
-| **laufende Kosten im Jahr** | | | **12.481,83 €** | E |
-
-Das sind 1.040 € im Monat. Die Rechnung des Schreibens zieht diese 21,3 Stunden von der freien Zeit ab (Abschnitt 1). Die zweite Rechnung lässt die Zeit stehen und setzt dafür Kosten an.
-
-**Nutzen im mittleren Fall:**
-
-| Schritt | Rechnung | Ergebnis | Kennung |
-|---|---|---|---|
-| freie Stunden | 320 Berichte × 1,5 h | 480 h | E aus G und A |
-| verkaufte Stunden | 480 h × 65 % | 312 h | E; 60 bis 70 % nennt die CFO (G, CFO 1B 3.4b) |
-| zusätzlicher Deckungsbeitrag im Jahr | 312 h × 72 € | 22.464,00 € | E |
-| laufende Kosten im Jahr | | 12.481,83 € | E |
-| **Überschuss im Jahr** | | **9.982,17 €** | E |
-| **Einführung bezahlt nach** | 8.960,25 € ÷ 831,85 € im Monat | **10,8 Monaten** | E |
-
-**Die drei Fälle der zweiten Rechnung.** Sie unterscheiden sich in der Ersparnis und im verkauften Anteil. Die Werte 0,7 / 1,5 / 2,2 Stunden stammen aus der Fassung vom 15.12. (Abschnitt 9), die Kosten aus der zweiten Rechnung.
-
-| | vorsichtig | mittel | günstig |
-|---|---|---|---|
-| Ersparnis je Bericht | 0,7 h (42 min) | 1,5 h (90 min) | 2,2 h (132 min) |
-| verkaufter Anteil der freien Stunden | 60 % | 65 % | 70 % |
-| freie Stunden im Jahr | 224 h | 480 h | 704 h |
-| verkaufte Stunden im Jahr | 134,4 h | 312 h | 492,8 h |
-| zusätzlicher Deckungsbeitrag im Jahr | 9.676,80 € | 22.464,00 € | 35.481,60 € |
-| laufende Kosten im Jahr | 12.481,83 € | 12.481,83 € | 12.481,83 € |
-| **Überschuss im Jahr** | **−2.805,03 €** | **9.982,17 €** | **22.999,77 €** |
-| **Einführung bezahlt nach** | **nie** | **10,8 Monaten** | **4,7 Monaten** |
-
-Anders als die Rechnung des Schreibens hat die zweite Rechnung also einen vorsichtigen Fall. In ihm deckt der Nutzen die laufenden Kosten nicht.
-
-**Wie stark das Ergebnis schwankt.** Monate, bis die Einführung bezahlt ist, je nach Ersparnis und verkauftem Anteil (Blatt „Payback“ des zweiten Rechenblatts):
-
-| Ersparnis je Bericht | 60 % verkauft | 65 % verkauft | 70 % verkauft |
-|---|---|---|---|
-| 1,0 h | 80,1 | 43,1 | 29,5 |
-| 1,25 h | 22,4 | 17,2 | 14,0 |
-| 1,5 h | 13,0 | 10,8 | 9,2 |
-| 2,0 h | 7,1 | 6,2 | 5,4 |
-
-**Schwellen der zweiten Rechnung** bei 65 % verkauftem Anteil (E, von uns mit ihren Formeln errechnet):
-
-| Ziel | nötige Ersparnis je Bericht | freie Stunden im Jahr |
-|---|---|---|
-| Überschuss von null | 50 min (0,8 h) | 267 h |
-| Einführung in 18 Monaten bezahlt | 74 min (1,2 h) | 394 h |
-| 400 freie Stunden im Jahr | 75 min (1,25 h) | 400 h |
-| Einführung in 12 Monaten bezahlt | 86 min (1,4 h) | 458 h |
-
-### 10.2 Von 19,7 auf 10,8 Monate in drei Schritten
-
-| Schritt | freie Stunden | Deckungsbeitrag im Jahr | laufende Kosten im Jahr | Überschuss im Jahr | Einführung | bezahlt nach |
-|---|---|---|---|---|---|---|
-| Rechnung des Schreibens, Basisfall | 362,7 h | 16.972,80 € | 11.201,83 € | 5.770,97 € | 9.480,25 € | 19,7 Monaten |
-| 1. Die Abzüge für Berichte von Hand (48 h), Zusammenführen (41,6 h) und Fehlalarme (6,4 h) entfallen | 458,7 h | 21.465,60 € | 11.201,83 € | 10.263,77 € | 9.480,25 € | 11,1 Monaten |
-| 2. Die Nacharbeit des PL (21,3 h) zählt als Kosten statt als Zeitabzug | 480,0 h | 22.464,00 € | 12.481,83 € | 9.982,17 € | 9.480,25 € | 11,4 Monaten |
-| 3. Die Einführung ist 520,00 € niedriger | 480,0 h | 22.464,00 € | 12.481,83 € | 9.982,17 € | 8.960,25 € | **10,8 Monaten** |
-
-**Was die Schritte zeigen:**
-- **Schritt 1 trägt fast alles.** 96 Stunden mehr freie Zeit verkürzen die Dauer um 8,6 Monate.
-- **Schritt 2 wirkt leicht dagegen.** Eine Stunde Nacharbeit kostet als Arbeitszeit 60 €. Als entgangene freie Stunde hätte sie 46,80 € gekostet (65 % von 72 €). Deshalb steigt die Dauer um 0,3 Monate.
-- **Schritt 3 ist klein.** 520 € weniger Einführung verkürzen die Dauer um 0,6 Monate.
-
-### 10.3 Wie die beiden Rechnungen zu lesen sind
-
-**Die zweite Rechnung ist die günstigere Lesart.** Sie nimmt an, dass alle 320 Berichte ohne Störung durch den Workflow laufen. Ihr eigenes Blatt „Annahmen“ nennt die Ersparnis deshalb „eher zu hoch“ und zählt auf, was nicht abgezogen ist: die Prüfung jedes Entwurfs durch den Projektleiter, Berichte von Hand, das Zusammenführen mit anderen Schadstoffen und Fehlalarme. Die letzten drei Punkte zieht die Rechnung des Schreibens ab. Die Prüfung des Entwurfs rechnet sie in die 90 Minuten ein (Abschnitt 4).
-
-**Bei 1,5 Stunden Ersparnis liegt das Ergebnis also zwischen rund 11 und rund 20 Monaten.** Wo in dieser Spanne, hängt daran, wie viel Zeit die Störungen wirklich kosten. Die Abzüge sind Annahmen (A), gemessen hat sie niemand.
-
-**Die beiden Grenzen meinen dasselbe Ziel.** Das Schreiben nennt rund 1,6 Stunden Ersparnis je Bericht im störungsfreien Ablauf. Die zweite Rechnung kommt für 400 freie Stunden auf 1,25 Stunden. Beides ist dieselbe Vorgabe, einmal vor und einmal nach den Störungen: 98 Minuten störungsfrei sind nach den Abzügen aus Abschnitt 1 rund 75 Minuten je Bericht, also 400 Stunden im Jahr.
-
-**Gegen die Vorgaben der CFO, mittlerer Fall der zweiten Rechnung:**
-
-| Vorgabe | Quelle | zweite Rechnung | Ergebnis |
-|---|---|---|---|
-| mindestens 400 freie PL-Stunden im Jahr | CFO 2B 1.5 | 480 h | eingehalten |
-| Einführung nach 12 Monaten bezahlt | CFO 1A 1.1 | 10,8 Monate | eingehalten |
-| spätestens nach 18 Monaten | CFO 1A 1.1, CFO 1B 3.4b | 10,8 Monate | eingehalten |
-| mindestens 30 % Zeitersparnis | CFO 2B 1.5 | 38 % bei 4 h Bezug, 42 % bei 3,6 h, 19 bis 20 % des ganzen Berichts | hängt am Bezug, wie in Abschnitt 6 |
-
-Eingehalten sind die Vorgaben nur, solange keine Störungen auftreten. Mit den Abzügen aus Abschnitt 1 gilt die Tabelle in Abschnitt 6.
-
-**Was beide Rechnungen gemeinsam haben:** Die Ersparnis je Bericht ist geschätzt. Belastbar wird keine der beiden vor der Zeitmessung im Pilot (CFO 2B 1.2). Der Pilot muss deshalb zwei Dinge getrennt messen: die Ersparnis im störungsfreien Ablauf und den Anteil der Berichte mit Störung.
-
-## 11. Nachtrag vom 19.12.2026: Belege, Formeln und Gegenproben zu den Abschnitten 1 bis 9
-
-### 11.1 Belege, die oben fehlen
+### 10.1 Belege, die oben fehlen
 
 | Wert | Wo verwendet | Beleg | Kennung |
 |---|---|---|---|
@@ -369,7 +239,7 @@ Eingehalten sind die Vorgaben nur, solange keine Störungen auftreten. Mit den A
 
 Abschnitt 8 nennt den Satz der Assistenz und die Zahl der Projektleiter als aus der Fassung vom 15.12. übernommen. Beide Werte sind von Schadinsky genannt.
 
-### 11.2 Die Formeln hinter den Schwellen in Abschnitt 7
+### 10.2 Die Formeln hinter den Schwellen in Abschnitt 7
 
 Mit m als Ersparnis je Bericht in Minuten, störungsfrei:
 
@@ -379,7 +249,7 @@ Mit m als Ersparnis je Bericht in Minuten, störungsfrei:
 
 Beispiel 18 Monate: (11.201,83 € + 6.320,17 €) ÷ 46,80 € = 374,4 Stunden. Daraus m = (374,4 + 69,3) ÷ 4,8 = 92,4 Minuten.
 
-### 11.3 Weitere Vorgaben von Schadinsky, gegen die Planung gehalten
+### 10.3 Weitere Vorgaben von Schadinsky, gegen die Planung gehalten
 
 Abschnitt 6 prüft die vier Vorgaben für den Dauerbetrieb. Diese Vorgaben kommen dazu:
 
@@ -398,7 +268,7 @@ Zum Tag je Woche: Die Angabe stammt aus der ersten Fragerunde. In der dritten ne
 
 **Nicht als eigener Posten gerechnet:** Frau von Alexingen verlangt vor dem Pilot vier Wochen Zeitaufschreibung bei einigen Mitarbeitern als Ausgangswert (CFO 2B 1.2). Die Rechnung enthält dafür nur die 15 Stunden Zeitmessung im Pilot (A). Reicht das nicht, steigen die Pilotkosten.
 
-### 11.4 Gegenprobe mit der Rechnung der CFO
+### 10.4 Gegenprobe mit der Rechnung der CFO
 
 Frau von Alexingen rechnet für ihre Vorgabe von 400 freien Stunden so: 400 Stunden zu 90 € bei rund 80 % Deckungsbeitrag decken knapp 30.000 € laufende Kosten (CFO 2B 1.5). Das sind 400 × 72 € = 28.800 €. Dabei ist jede freie Stunde verkauft.
 
@@ -409,7 +279,6 @@ In der dritten Fragerunde nennt sie 60 bis 70 % als realistisch (CFO 1B 3.4b). E
 ## Quellen
 
 - Interviews: `03 Interviews/Iteration 1/Volltext/` und `03 Interviews/Iteration 3/Volltext/`
-- Zweite Rechnung (Abschnitt 10, ergänzt am 19.12.2026): [Kostenrechnung Elouan – Endfassung.xlsx](../../07%20Arbeitspl%C3%A4tze/Elouan/Konzepte/Kostenrechnung%20Elouan%20%E2%80%93%20Endfassung.xlsx), Blätter „Annahmen“, „Pilot“, „Einführung“, „Dauerbetrieb“, „Nutzen“, „Payback“ und „Szenarien“
 - Herleitung der Ersparnis je Bericht und der Abzüge: [Kostenrechnung Team-Workflow, Fassung 15.12.](../../05%20L%C3%B6sungsans%C3%A4tze/3%20Konzept%20%26%20PoC/Kostenrechnung%20Team-Workflow.md), Abschnitt 1. Das Rechenblatt nennt sie „Team-Excel“; gemeint ist das [Rechenblatt vom 15.12.](../../05%20L%C3%B6sungsans%C3%A4tze/3%20Konzept%20%26%20PoC/Kostenrechnung%20Team-Workflow.xlsx).
 - Preise: n8n Cloud Starter 24 € im Monat (C, n8n.io/pricing, abgerufen 15.12.2026); KI 4 € im Monat als geschätzter Verbrauch (A)
 - Werkzeugwahl: [Entscheidungslog](../../01%20Auftrag%20%26%20Projekt/Entscheidungslog.md) Nr. 30 (EU-Hosting) und Nr. 31 (n8n Cloud Starter)

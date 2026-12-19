@@ -9,7 +9,7 @@ Diese Seite gehört zum Empfehlungsschreiben der Gruppe 1B an Herrn Schadinsky v
 | Sie suchen | Datei | Was drinsteht |
 |---|---|---|
 | Woher eine Zahl im Schreiben kommt | [herkunft-der-zahlen.md](herkunft-der-zahlen.md) | Nennt für jede Zahl ohne Interview-Code die Datei, den Abschnitt und ob sie genannt, errechnet oder angenommen ist. |
-| Kosten, Ersparnis, Payback | [kostenrechnung.md](kostenrechnung.md) | Rechnet in drei Fällen, was der Workflow spart, was er kostet und wann sich die Einführung bezahlt hat. Nachtrag vom 19.12.: Abschnitt 10 erklärt die zweite Rechnung des Teams mit 10,8 Monaten und den Unterschied zu den 19,7 Monaten des Schreibens. |
+| Kosten, Ersparnis, Payback | [kostenrechnung.md](kostenrechnung.md) | Rechnet in drei Fällen, was der Workflow spart, was er kostet und wann sich die Einführung bezahlt hat. Nachtrag vom 19.12.: Abschnitt 10 trägt Belege, Formeln und Gegenproben nach, die Zahlen bleiben die des Schreibens. |
 | Dieselbe Rechnung zum Nachrechnen | [kostenrechnung.xlsx](kostenrechnung.xlsx) | Rechenblatt mit allen Eingaben und Formeln. GitHub zeigt es nicht an, bitte herunterladen. |
 | Warum der Bericht gewählt wurde | [problemkosten.md](problemkosten.md) | Beziffert alle Probleme in Stunden und Euro pro Jahr und bringt sie in eine Rangliste. |
 | Test der ganzen Kette | [test-gesamtkette-1612.md](test-gesamtkette-1612.md) | Protokoll vom 16.12.: vom Laborbericht bis zum Entwurf, mit dem Fall der zwei widersprüchlichen Parallelproben. Noch nicht gegengelesen. |
